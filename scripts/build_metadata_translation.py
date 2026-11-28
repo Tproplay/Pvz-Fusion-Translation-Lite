@@ -1252,7 +1252,9 @@ def main() -> int:
     missing_structured_modifier_records = [
         {"index": index, "source": literal.text}
         for index, literal in enumerate(literals)
-        if literal.text in modifier_sources and index not in recognized_modifier_indexes
+        if literal.text in modifier_sources
+        and literal.text not in in_level_overrides
+        and index not in recognized_modifier_indexes
     ]
     if missing_structured_modifier_records:
         preview = json.dumps(missing_structured_modifier_records[:10], ensure_ascii=False)

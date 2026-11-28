@@ -38,7 +38,10 @@ def package_pc_zip(pc_dir: Path, output_zip: Path) -> None:
 
 
 if __name__ == "__main__":
-    if Path("build/PC_PVZ-Fusion-4.1").exists():
+    if Path("build/PC_PVZ-Fusion-4.2").exists():
+        pc_folder = Path("build/PC_PVZ-Fusion-4.2")
+        zip_dest = Path("build/PvZ-Fusion-4.2-English-PC.zip")
+    elif Path("build/PC_PVZ-Fusion-4.1").exists():
         pc_folder = Path("build/PC_PVZ-Fusion-4.1")
         zip_dest = Path("build/PvZ-Fusion-4.1-English-PC.zip")
     else:

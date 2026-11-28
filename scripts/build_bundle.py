@@ -795,6 +795,56 @@ def patch_ui_strings(
                 print(f"Patched HoverGardenConfig quality tiers (PathID {obj.path_id}): {replaced_names}")
                 break
 
+    # Patch Parallel Universe (NewPVZ) MonoBehaviour strings from JSON
+    pu_path = data_dir / "Strings" / "parallel_universe_monos.json"
+    if pu_path.exists():
+        pu_map = json.loads(pu_path.read_text(encoding="utf-8-sig"))
+        pu_patched_objects = 0
+        pu_patched_strings = 0
+        for obj in env.objects:
+            if obj.type.name != "MonoBehaviour":
+                continue
+            raw = bytes(obj.get_raw_data())
+            # Quick pre-filter: skip if no CJK bytes
+            if not any(b >= 0xE4 for b in raw):
+                continue
+            out_buf = bytearray()
+            i = 0
+            n = len(raw)
+            changed = False
+            while i + 4 <= n:
+                ln = struct.unpack_from("<i", raw, i)[0]
+                if 2 <= ln <= 2000 and i + 4 + ln <= n:
+                    padded_old = (ln + 3) & ~3
+                    if i + 4 + padded_old <= n:
+                        try:
+                            s = raw[i + 4 : i + 4 + ln].decode("utf-8")
+                            if s in pu_map:
+                                en_bytes = pu_map[s].encode("utf-8")
+                                out_buf.extend(struct.pack("<i", len(en_bytes)))
+                                out_buf.extend(en_bytes)
+                                pad = (-len(en_bytes)) % 4
+                                if pad:
+                                    out_buf.extend(b"\x00" * pad)
+                                i += 4 + padded_old
+                                changed = True
+                                pu_patched_strings += 1
+                                continue
+                        except UnicodeDecodeError:
+                            pass
+                out_buf.extend(raw[i : i + 4])
+                i += 4
+            if i < n:
+                out_buf.extend(raw[i:])
+            if changed:
+                obj.set_raw_data(bytes(out_buf))
+                pu_patched_objects += 1
+        stats["parallel_universe_monos"] = {
+            "objects": pu_patched_objects,
+            "strings": pu_patched_strings,
+        }
+        print(f"Patched Parallel Universe MonoBehaviours: {pu_patched_objects} objects, {pu_patched_strings} strings")
+
     game_object_name_map = {
         name: exact_map[name] for name in ("铅笔", "橡皮") if name in exact_map
     }
@@ -818,14 +868,79 @@ def patch_ui_strings(
             except Exception as e:
                 print(f"Warning patching {obj.path_id}: {e}")
 
-    # Patch Plant/Buff and Zombie Almanac RectTransforms to give right margin and avoid scrollbar overlap
-    # Scroll views: AlmanacPlantMenu (186280), AlmanacPlantWindow (189200), AlmanacBuffMenu (185468)
-    # Plant/Buff text containers: AlmanacPlantMenu (190504), AlmanacPlantWindow (192671), AlmanacBuffMenu (193589)
-    # Zombie text containers: AlmanacZombieMenu (189563), AlmanacZombieWindow (187081)
-    almanac_scroll_rts = {186280: "AlmanacPlantMenu", 189200: "AlmanacPlantWindow", 185468: "AlmanacBuffMenu"}
-    almanac_plant_desc_rts = {190504: "AlmanacPlantMenu", 192671: "AlmanacPlantWindow"}
-    almanac_buff_desc_rts = {193589: "AlmanacBuffMenu"}
-    almanac_zombie_desc_rts = {189563: "AlmanacZombieMenu", 187081: "AlmanacZombieWindow"}
+    # Patch Plant/Buff and Zombie Almanac RectTransforms dynamically by hierarchy path
+    # (avoids hardcoded PathIDs breaking across game updates like 4.1 -> 4.2)
+    go_names: dict[int, str] = {}
+    go_components: dict[int, list[int]] = {}
+    rt_to_go: dict[int, int] = {}
+    rt_father: dict[int, int] = {}
+    obj_by_pid = {obj.path_id: obj for obj in env.objects}
+
+    for obj in env.objects:
+        if obj.type.name == "GameObject":
+            try:
+                d = obj.read()
+                go_names[obj.path_id] = d.m_Name
+                go_components[obj.path_id] = [c.component.path_id for c in d.m_Component]
+            except Exception:
+                pass
+        elif obj.type.name in ("RectTransform", "Transform"):
+            try:
+                d = obj.read()
+                rt_to_go[obj.path_id] = d.m_GameObject.path_id
+                rt_father[obj.path_id] = d.m_Father.path_id
+            except Exception:
+                pass
+
+    def _rt_path(rt_pid: int) -> str:
+        parts: list[str] = []
+        cur = rt_pid
+        seen: set[int] = set()
+        while cur and cur not in seen:
+            seen.add(cur)
+            parts.append(go_names.get(rt_to_go.get(cur, 0), "?"))
+            cur = rt_father.get(cur, 0)
+        return "/".join(reversed(parts))
+
+    almanac_scroll_rts: dict[int, str] = {}
+    almanac_plant_desc_rts: dict[int, str] = {}
+    almanac_buff_desc_rts: dict[int, str] = {}
+    almanac_zombie_desc_rts: dict[int, str] = {}
+    almanac_buff_vlg_pids: set[int] = set()
+    almanac_buff_tmp_pids: set[int] = set()
+
+    for rt_pid, go_pid in rt_to_go.items():
+        path = _rt_path(rt_pid)
+        if path in (
+            "AlmanacPlantMenu/Window/InroduceScroll",
+            "AlmanacPlantWindow/InroduceScroll",
+            "AlmanacBuffMenu/Window/InroduceScroll",
+        ):
+            almanac_scroll_rts[rt_pid] = path.split("/")[0]
+        elif path in (
+            "AlmanacPlantMenu/Window/InroduceScroll/Viewport/Content/Description",
+            "AlmanacPlantWindow/InroduceScroll/Viewport/Content/Description",
+        ):
+            almanac_plant_desc_rts[rt_pid] = path.split("/")[0]
+        elif path == "AlmanacBuffMenu/Window/InroduceScroll/Viewport/Content/Description":
+            almanac_buff_desc_rts[rt_pid] = "AlmanacBuffMenu"
+            for comp_pid in go_components.get(go_pid, []):
+                comp_obj = obj_by_pid.get(comp_pid)
+                if comp_obj is not None and comp_obj.type.name == "MonoBehaviour":
+                    almanac_buff_tmp_pids.add(comp_pid)
+        elif path == "AlmanacBuffMenu/Window/InroduceScroll/Viewport/Content":
+            for comp_pid in go_components.get(go_pid, []):
+                comp_obj = obj_by_pid.get(comp_pid)
+                if comp_obj is not None and comp_obj.type.name == "MonoBehaviour":
+                    raw_comp = bytes(comp_obj.get_raw_data())
+                    # VerticalLayoutGroup has 84+ bytes and is not a TMP text component
+                    if len(raw_comp) >= 84 and read_tmp_text(raw_comp) is None:
+                        almanac_buff_vlg_pids.add(comp_pid)
+        elif path in (
+            "AlmanacZombieMenu/Window/InroduceScroll/Viewport/Content/Description",
+            "AlmanacZombieWindow/InroduceScroll/Viewport/Content/Description",
+        ):
+            almanac_zombie_desc_rts[rt_pid] = path.split("/")[0]
 
     for obj in env.objects:
         if obj.path_id in almanac_scroll_rts and obj.type.name in ("RectTransform", "Transform"):
@@ -860,7 +975,7 @@ def patch_ui_strings(
                 obj.set_raw_data(bytes(raw))
                 stats[f"patched_almanac_desc_{obj.path_id}"] = True
                 print(f"Patched {almanac_buff_desc_rts[obj.path_id]} Description RectTransform (PathID {obj.path_id}: size.x=223.0)")
-        elif obj.path_id == 210773 and obj.type.name == "MonoBehaviour":
+        elif obj.path_id in almanac_buff_vlg_pids and obj.type.name == "MonoBehaviour":
             # AlmanacBuffMenu Content VerticalLayoutGroup: add 14px left padding and 28px right padding, enable childControlWidth
             raw = bytearray(obj.get_raw_data())
             if len(raw) >= 84:
@@ -871,19 +986,20 @@ def patch_ui_strings(
                 struct.pack_into("<i", raw, 64, 1)   # m_ChildControlWidth = 1
                 obj.set_raw_data(bytes(raw))
                 stats["patched_almanac_buff_vlg"] = True
-                print("Patched AlmanacBuffMenu Content VerticalLayoutGroup (PathID 210773: padding=(L:14, R:28, T:10), controlWidth=1)")
-        elif obj.path_id == 206706 and obj.type.name == "MonoBehaviour":
+                print(f"Patched AlmanacBuffMenu Content VerticalLayoutGroup (PathID {obj.path_id}: padding=(L:14, R:28, T:10), controlWidth=1)")
+        elif obj.path_id in almanac_buff_tmp_pids and obj.type.name == "MonoBehaviour":
             # AlmanacBuffMenu Description TextMeshProUGUI: change font size from 24 to 18 (matching Plant/Zombie Almanac)
             # Retain any translated text already patched in obj.data rather than reading unpatched raw bytes
             raw = bytearray(getattr(obj, "data", None) or obj.get_raw_data())
             parsed = read_tmp_text(bytes(raw))
-            font_offset = (parsed[1] + 192) if parsed is not None else 296
-            if len(raw) >= font_offset + 8:
-                struct.pack_into("<f", raw, font_offset, 18.0)      # m_fontSize = 18.0f
-                struct.pack_into("<f", raw, font_offset + 4, 18.0)  # m_fontSizeBase = 18.0f
-                obj.set_raw_data(bytes(raw))
-                stats["patched_almanac_buff_tmp_font"] = True
-                print(f"Patched AlmanacBuffMenu Description TextMeshProUGUI (PathID 206706: fontSize=18.0 at offset {font_offset})")
+            if parsed is not None:
+                font_offset = parsed[1] + 192
+                if len(raw) >= font_offset + 8:
+                    struct.pack_into("<f", raw, font_offset, 18.0)      # m_fontSize = 18.0f
+                    struct.pack_into("<f", raw, font_offset + 4, 18.0)  # m_fontSizeBase = 18.0f
+                    obj.set_raw_data(bytes(raw))
+                    stats["patched_almanac_buff_tmp_font"] = True
+                    print(f"Patched AlmanacBuffMenu Description TextMeshProUGUI (PathID {obj.path_id}: fontSize=18.0 at offset {font_offset})")
         elif obj.path_id in almanac_zombie_desc_rts and obj.type.name in ("RectTransform", "Transform"):
             raw = bytearray(obj.get_raw_data())
             if len(raw) >= 100:

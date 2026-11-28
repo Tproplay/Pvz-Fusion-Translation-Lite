@@ -133,6 +133,7 @@
   "131": "Gatling Snow Zombie",
   "132": "Bedrock Tall-nut Yeti",
   "133": "Nyan Squash Zombie",
+  "136": "Buckethead Pole Vaulter",
   "200": "Sharkmarine",
   "201": "Michael Zomboni",
   "202": "Giga Trident-nut",
@@ -234,5 +235,8 @@
   "335": "Trident Heavy Hwacha",
   "336": "Shadow Elephant",
   "337": "Terror Elephant",
-  "338": "Crimson Elephant"
+  "338": "Crimson Elephant",
+  "340": "Parade Float",
+  "400": "Dolphin Gargantuar",
+  "401": "Zombie Dolphin"
 }

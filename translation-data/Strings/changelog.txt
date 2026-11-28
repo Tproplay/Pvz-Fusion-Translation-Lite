@@ -3,71 +3,70 @@ The Official source of PvZ Fusion is only on the dev, 蓝飘飘fly's Bilibili</c
 The only valid source of this translation is from this github repository: <color=#64DD17>github.com/Tproplay/Pvz-Fusion-Translation-Lite</color>.
 Stay away from other sources like <color=#8B0000>pvzfusion.net</color> or <color=#8B0000>pvzfusion.pro</color> as they redistribute our work without permission.
 
-<align=center><size=130%>Plants VS. Zombies: Fusion - Update 4.1 Changelog</size></align>
+<align=center><size=130%>Plants VS. Zombies: Fusion - Update 4.2 Changelog</size></align>
 
-1. Odyssey: Evolved Rework
-- Earn Points by completing rounds to purchase plants, upgrade the shop, and reroll
-- Synthesize duplicate cards or upgrade the shop to acquire higher-tier cards
-- Equip seed packets with various equipment for powerful bonus stats
-- Fusion plants inherit the tiers and gear of both component materials
-- Zombies reaching the house deduct HP instead of causing an instant defeat
+1. New Adventure: Parallel Universe
+- Enter from the bottom-right corner of the main menu (Day chapter currently open)
+- Progress through stages to unlock fusion recipes, items, and abilities
+- Completely independent from the standard game, with rebalanced plant and zombie mechanics
 
 2. New Plants
-- Common & Basic Series:
-  - Artist Sunflower
-  - Ball Cactus
-  - Magnetic Cabbage-pult
-  - Bucket Cabbage-pult
-  - Chrono Cabbage-pult
-  - Floating Fume-shroom
-  - Fume-shroom Flower Pot
-  - Magnetic Squash
-  - Umbrella Squash
-  - Melon-pult Shooter
-  - Threepeater Scaredy-shroom
-  - Squash Fume-shroom
-  - Cabbage-pult Shooter
-  - Melon Scaredy-shroom
-  - Garlic Squash
-  - Silver Squash
-  - Gold Squash
-- Ultimate Series:
-  - Ultimate Disillusion-shroom
-  - Ultimate Greed-shroom
-  - Magnetic Squash Wall-nut
-  - Hurricane Dragon
-  - Parallel Spacetime Torchwood
+- Standard Series:
+  - Hypno Spikeweed
+  - Potted Squash
+  - Doom Spikeweed
+  - Umbrella Spikeweed
+  - Silver Spikeweed
+  - Gold Spikeweed
+  - Sun Threepeater
+  - Triple Magnet-shroom
+  - Triple Puff-shroom
+  - Silver Threepeater
+  - Gold Threepeater
+  - Triple Hypno-shroom
+  - Star Threepeater
+  - Sky Threepeater
+  - Triple Chomper
+  - Triple Sea-shroom
+  - Lumino-Squash
+- Odyssey & Mystery Series:
+  - Dreadnought Cattail
+  - Titan Doom-nut
+  - Titan Doom Spikeweed
 
 3. New Zombies
-- Derivative Zombie:
-  - Cherry Warlord Zombie
-- Ultimate Zombie:
-  - Dolphin Football Tall-nut Zombie
-- Boss:
-  - Abyssal Trident
+- Standard Zombies:
+  - Dolphin Gargantuar
+  - Buckethead Pole Vaulter
+- Spawned Zombies:
+  - Zombie Dolphin
+  - Parade Float
 
 4. Level Updates
-- Super Random: Question Mark Showdown: Paint portraits of random plants recruited by Artist Sunflower and use them to fight off incoming zombies
+- The Gods: Evolution: Added Solar God Transmutations, plus new evolution paths for Magnet-shroom King, Super Mecha-nut, and Dreadnought Cattail
+- The Gods: Evolution — Fruit Ninja: Slice melons to damage zombies and pick modifiers for buffs
+- The Gods: Evolution — It Takes Two: Record your actions in a match and co-op alongside your past self in later matches
+- Nutris (Wall-nut Tetris): Clear rows of nuts quickly to score enough points to win
 
-5. New Modifiers
-- Shrink Ray — Mini Professor Z!
+5. Balance Adjustments
+- Squash Pumpkin: Added 3 new Mini-Squash types
+- Potato / Ice / Pea Puff-shroom series: Attack interval adjusted to 1.5s
+- Flame Pot: Attack speed buff changed to Attack buff
+- Silver / Gold Flower Pot & Kernel-pult: Drop more fitting coins
+- Ultimate Cherrybomber & variants: [Brute Force] moved to general modifiers; added [Cherry Sky-Strike] for bonus Attack
+- Ultimate Cactus: Added ×4 anti-air damage and chance to retrigger battlecry on basic attacks; [Extreme Frost] moved to general modifiers and reworked; added [Tidal Surge] for speed and anti-air charm chance
+- Ultimate Gloom-shroom: [Fight Fire with Fire] reworked to grant speed on Doom explosions
+- Ultimate Laser Pumpkin: Drone armor-shred moved to [Focused Laser] and double damage changed to double Attack; [Trinity] now halves laser drone spawn interval; now shares Multi-tool Pumpkin modifier effects with variants
+- Ultimate Mag-Blast Pumpkin: [Focused Laser] now lets drones attach Half-baked Cherries
+- Ultimate Hypno Pumpkin: [Perpetual Motion] prevents charge from dropping below Lv.2
+- Jackson Universe: Added multiple new skills
 
-6. Balance Adjustments
-- Blover Pot, Levitater, Sunny Pumpkin: Numerical stat buffs
-- Threepeater Cannoneer series: Attack speed nerfed
-- Buck-nut, Steel Pumpkin, Football-nut: Significantly increased HP recovery when consuming matching metal objects
-- Magnet Blover: Converts digested metal into item drops
-- Calamity-shroom & Avarice-shroom: Reworked effects. Removed Avarice-shroom's restriction in Odyssey Cursed Difficulty
-- Trident Zombie: Added a slowing effect when inflicting Wet status
-- Pozeidon: Can bite and amplify Wet debuff like Trident Zombie; giant tridents create whirlpools that attract projectiles
-- Trident Jugger-nut Gargantuar: Throwing tridents no longer requires HP to fall below 50%
+6. Other Improvements
+- [The Gods: Evolution] now lets you choose spawn routes and Bosses, and revived plants gain brief invincibility
+- Three-Spikeweed Shooter gains attack compensation on land lanes
+- [Classic Tower Defense: Evolution] roads now allow planting solid plants (Wall-nuts, Pumpkins) and Spikeweeds
 
-7. Other Improvements
-- Random Mode no longer immediately triggers the next wave when total zombie HP on the lawn is low
-- Polished expression animations for select plants
-- The Magic Brush recognition plugin is now server-deployed, eliminating device-dependent discrepancies
-- Improved the pacing of points and modifier acquisition in Classic Odyssey Mode
-
-8. Bug Fixes & Quality of Life
-- Fixed a bug where Floating Super Gatling Pea vanished upon scene transition
-- Fixed a bug where Bountiful Points erroneously received Cursed Difficulty point multipliers
+7. Bug Fixes
+- Fixed a bug where Cherry Potato Mine and Jalapeno Potato Mine deathrattles failed to trigger properly
+- Fixed a bug where vehicle zombies jittered abnormally during lag
+- Fixed a bug where zombie-side Cherry explosions hit through targets

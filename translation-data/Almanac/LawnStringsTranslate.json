@@ -5193,6 +5193,143 @@
       "introduce": "<align=left><size=36><color=black>Threetato Mine loves playing tricks underground. It shoots out surprises not once, not twice, but thrice—like a cheeky prankster with a never-ending stash of boom. Watch your step, or you might get a triple whammy that’ll blow your boots off.\n\n- Written by Mrs. Draco</color>",
       "info": "<size=36>Threetato Mine resurfaces after exploding and fires potatoes across three lanes.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> When armed, explodes on contact, dealing 5400 damage, knocks back for 1 tile and retreats into the ground.\n<color=black>•</color> Re-emerges 15s after exploding. Explodes and disappears immediately upon contact with vehicles.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(160 Sun) Projectile Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(400 Sun) Projectile Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(400 Sun) Now unleashes an Ultimate move every 60s, firing 250 shots straight ahead over 5s, plus 500 more in a 0-45° spread</color>",
       "cost": "<size=36>Cost: <color=#8B0000>400</color>\nRecharge: <color=#8B0000>30s</color></size>"
+    },
+    {
+      "seedType": 314,
+      "name": "Dreadnought Cattail",
+      "introduce": "<align=left><size=36><color=black>Dreadnought Cattail always pauses for a quiet moment before opening fire. It isn't hesitation—he's simply waiting for the next missile to lock into launch position. Two slowly curving contrails in the sky almost always announce the bombardment before the alarm ever sounds.</color>",
+      "info": "<size=36>Manually targets a bombardment site to continuously launch twin cruise missiles.\n\n<color=#4A2900>Usage Condition: Mystery Mode</color>\n<color=black>Damage: </color><color=#8B0000>12000×2/6s (Ash)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Click to select a target location, then continuously fire missiles with a Doom-shroom blast radius (3.7 tiles).\n<color=black>•</color> Attack speed buffs do not increase firing rate; instead, they proportionally increase missile damage.</color>"
+    },
+    {
+      "seedType": 1504,
+      "name": "Hypno Spikeweed",
+      "introduce": "<align=left><size=36><color=black>Recently, Hypno Spikeweed's advice radio show became a sensation among zombies commuting to work by vehicle—anyone who tunes in seems to turn right around and race back home. \"Honestly, I just told them they had the day off,\" she said calmly.</color>",
+      "info": "<size=36>Hypnotizes vehicles and turns them into runaway trucks.\n\n<color=black>Damage: </color><color=#8B0000>40/1s</color>\n<color=black>Special: </color><color=#8B0000>Hypnotizes vehicles it attacks; on success, greatly accelerates them and instant-kills [1] zombies along the way with less than 2400 HP (60× Attack).\n[1]: Cannot target Giant, Vehicle, or Leader zombies.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Spikeweed + Hypno-shroom</color>"
+    },
+    {
+      "seedType": 1505,
+      "name": "Potted Squash",
+      "introduce": "<align=left><size=36><color=black>\"There's always someone stronger out there.\" Potted Squash learned that lesson the hard way. He used to be an arrogant squash who challenged everyone he met and never lost—until the day he met a hydraulic press.</color>",
+      "info": "<size=36>A plush little bed for Squash that lets specific plants inside a shell summon Mini-Squashes.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> If a Squash Pumpkin is planted on top, reduces its Mini-Squash summon interval by 1/3; otherwise, gains the Squash Pumpkin trait itself.\n<color=black>•</color> Squash Pumpkin: Squash-type plants on this tile do not target enemies; every 9s, causes specific plants on this tile to spawn a Mini-Squash (×3 speed if the shell holds an Ultimate plant).\n<color=black>•</color> Mini-Squash: 1.5-tile targeting radius (prioritizes right), disappears after 6 slams, dealing effects based on its spawner:\n  • Squash / Squash-nut plants: Deals 1/8 of spawner's Attack.\n  • Cherry Squash: 3rd & 6th slams trigger a mini Cherry explosion (225 dmg).\n  • Hypno Squash: Hypnotizes zombies below 15% HP after dealing damage.\n  • Star Squash: Fires 5 star bullets on slam (60 dmg each).\n  • Nuke Squash: Triggers Cherry Bomb effect on slam; 6th slam also fires a ring of 12 nuclear blast bullets.\n  • Melon-Squash-pult: Attack equals spawner; spawns a melon on slam.\n  • Kernel-Squash-pult: Attack equals spawner; 25% chance to spawn butter on slam.\n  • Squash Torchwood: Deals 225 damage.\n  • Ultimate Inferno Squashwood: Triggers Jalapeno effect on slam (1800 dmg).</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Flower Pot [Base] + Squash</color>"
+    },
+    {
+      "seedType": 1506,
+      "name": "Doom Spikeweed",
+      "introduce": "<align=left><size=36><color=black>Doom Spikeweed is a famous author among fusion plants. His novels \"Ten Days of Fusion\" and \"I Am Not the Fusion God\" are wildly popular—mainly because he always fills in his plot holes right on time.</color>",
+      "info": "<size=36>Fills craters to boost its Attack and applies Embers or pops vehicles.\n\n<color=black>Damage: </color><color=#8B0000>30/1s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Attacks inflict the Embers status.\n<color=black>•</color> When destroyed by popping a vehicle tire, triggers a Doom-shroom effect dealing 60× its Attack.\n<color=black>•</color> Can be planted on craters [1] to fill them, permanently increasing its Attack (starts at +10, decreasing by 1 per crater filled down to a minimum of +1).\n[1]: Still destroyed if a crater spawns directly on its tile.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Spikeweed + Doom-shroom</color>"
+    },
+    {
+      "seedType": 1507,
+      "name": "Umbrella Spikeweed",
+      "introduce": "<align=left><size=36><color=black>\"I'm still this short!\" Whether teasing up a fluffy hairstyle or clipping on tall hairpins, Umbrella Spikeweed is never satisfied with her height. Even so, being low to the ground never stops her from holding up a protective canopy for nearby plants, just like any tall umbrella.</color>",
+      "info": "<size=36>Popping a tire sends you flying!\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Traits: </color><color=#8B0000>Low-profile</color>\n<color=black>Special: </color><color=#8B0000>Launches and instant-kills vehicles on contact, dealing 2400 AoE crush damage where they land. Loses 500 HP per vehicle launched.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Spikeweed + Umbrella Leaf</color>"
+    },
+    {
+      "seedType": 1508,
+      "name": "Silver Spikeweed",
+      "introduce": "<align=left><size=36><color=black>\"Silver is great material for warding off zombies—that's what my mom taught me,\" Silver Spikeweed says. \"Of course, some say quicksilver works even better, but I really don't know how to swim.\"</color>",
+      "info": "<size=36>A spikeweed with higher damage.\n\n<color=black>Damage: </color><color=#8B0000>30/1s</color>\n<color=black>Special: </color><color=#8B0000>Can spend 1000 Coins to upgrade into Gold Spikeweed.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Spikeweed + Marigold</color>"
+    },
+    {
+      "seedType": 1509,
+      "name": "Gold Spikeweed",
+      "introduce": "<align=left><size=36><color=black>Gold Spikeweed graduated from the Materials Science department at Goldinburgh University. As the only spikeweed there, he studied harder than anyone to figure out how to pierce zombies effectively. People always ask how soft gold can hurt zombies, and that's the beauty of materials science—underneath the gold plating, it's all LEGO bricks.</color>",
+      "info": "<size=36>A spikeweed with higher damage whose Ultimate pulls zombies in for relentless damage.\n\n<color=black>Damage: </color><color=#8B0000>40/1s</color>\n<color=black>Special: </color><color=#8B0000>Triggers a free Ultimate upon upgrading from Silver Spikeweed.</color>\n<color=black>Ultimate: </color><color=#8B0000>Costs 1000 Coins (3.5s CD). For 3s, pulls non-flying zombies within 2 tiles to the right onto its tile while gaining ×4 damage and ×4 attack speed. Triggering a tire pop or being moved by the Glove ends the Ultimate immediately and prevents fatal tire-pop damage this time.</color>"
+    },
+    {
+      "seedType": 1510,
+      "name": "Sun Threepeater",
+      "introduce": "<align=left><size=36><color=black>Sun Threepeater has been preparing to star in a blockbuster sci-fi film playing the three suns of a three-body system. He's been practicing changing his firing speed to simulate the chaotic, unpredictable Chaotic Eras.</color>",
+      "info": "<size=36>Fires projectiles down three lanes to produce sun, gaining huge boosts depending on sun reserves.\n\n<color=black>Damage: </color><color=#8B0000>10×3/1s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Each bullet has a 1/3 chance to drop 5 sun on hit.\n<color=black>•</color> Gains +40% Attack Speed when held sun is below 500.\n<color=black>•</color> Gains +200% Attack when held sun is above 500.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Threepeater + Sunflower</color>"
+    },
+    {
+      "seedType": 1511,
+      "name": "Triple Magnet-shroom",
+      "introduce": "<align=left><size=36><color=black>\"Three-phase AC is much more efficient—yes, I rely on electromagnetism to snatch iron gear,\" Triple Magnet-shroom explains, crediting the extra two magnets beside his ears. Conveniently, it also gives him a legitimate excuse to wear headphones on the battlefield and listen to his favorite music.</color>",
+      "info": "<size=36>Not only digests iron items, but uses its two side magnets to hurl them back at zombies.\n\n<color=black>Attraction Range: </color><color=#8B0000>3-tile radius</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Has 1 Main Magnet and 2 Side Magnets:\n  • Main Magnet: Enters a 15s digestion cooldown after attracting an item.\n  • Side Magnets: Throw attracted iron items at the nearest zombie to the right (10s CD). Deals [Remaining Armor HP] damage if armor, or 720 damage otherwise.\n<color=black>•</color> Counts as 3 Magnetic plants for Magnetic System tallies.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Magnet-shroom + Threepeater</color>"
+    },
+    {
+      "seedType": 1512,
+      "name": "Triple Puff-shroom",
+      "introduce": "<align=left><size=36><color=black>Wherever Triple Puff-shroom goes, he brings along that bulging hat stuffed with snacks ready to share with friends. Even better, his friends always bring hats full of snacks to share right back.</color>",
+      "info": "<size=36>Fires a three-lane volley in its own lane and can self-replicate into adjacent lanes.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Traits: </color><color=#8B0000>Low-profile, Dense-plantable</color>\n<color=black>Special: </color><color=#8B0000>Every 1s, has a 1% chance to replicate a Triple Puff-shroom in the tile above or below.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Puff-shroom [Base] + Threepeater</color>"
+    },
+    {
+      "seedType": 1513,
+      "name": "Silver Threepeater",
+      "introduce": "<align=left><size=36><color=black>Silver Threepeater used to be an elite bank bodyguard who could watch three directions at once—nobody ever slipped past his gaze. Eventually he quit to go fishing instead; watching three silver bobbers bobbing peacefully on the water brings him unmatched serenity.</color>",
+      "info": "<size=36>A Threepeater with higher damage.\n\n<color=black>Damage: </color><color=#8B0000>30×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Can spend 1000 Coins to upgrade into Gold Threepeater.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Threepeater + Marigold</color>"
+    },
+    {
+      "seedType": 1514,
+      "name": "Gold Threepeater",
+      "introduce": "<align=left><size=36><color=black>Gold Threepeater thrives on the stock market—he tracks three charts at once and buys, sells, and rebuys the same shares across three accounts. Yet he keeps four safes: three stuffed with golden peas, and the fourth holding the keys to the other three.</color>",
+      "info": "<size=36>A Threepeater with higher damage whose Ultimate sprays a barrage of peas.\n\n<color=black>Damage: </color><color=#8B0000>40×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Triggers a free 5s special Ultimate upon upgrading from Silver Threepeater.</color>\n<color=black>Ultimate: </color><color=#8B0000>Costs 500 Coins (5s CD). Fires 10 peas down its lane and scatters 20 peas in a ±45° cone within 1s.</color>"
+    },
+    {
+      "seedType": 1515,
+      "name": "Triple Hypno-shroom",
+      "introduce": "<align=left><size=36><color=black>Triple Hypno-shroom is a master illusionist famous for trapping minds in triple-layered mirages. What? You see a three-headed Hypno-shroom? Three-headed peas? Three Puff-shrooms crammed onto one tile? A hypnotized zombie splitting into three? ...Wait—how can you be sure you aren't in an illusion right now?</color>",
+      "info": "<size=36>Hypnotizes up to three zombies and clones hypnotized zombies into three lanes.\n\n<color=black>Special: </color><color=#8B0000>When bitten, negates the damage and hypnotizes the attacker (vanishes after 3 triggers). Spawns 2 clones of the hypnotized zombie and moves them to adjacent lanes.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Hypno-shroom + Threepeater</color>"
+    },
+    {
+      "seedType": 1516,
+      "name": "Star Threepeater",
+      "introduce": "<align=left><size=36><color=black>Looking to taste three-Michelin-star cooking? You've come to the right place. Star Threepeater's signature Starry Sky platter has everyone raving, though diners share one piece of advice: don't overeat, or you'll be seeing stars.</color>",
+      "info": "<size=36>Fires star-splitting projectiles down three lanes, with a chance to unleash a star shower inside a Star Pumpkin.\n\n<color=black>Damage: </color><color=#8B0000>20×3/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Basic projectiles split into 5 star bullets around them every 0.5s (first split at 0.2s), up to 5 splits.\n<color=black>•</color> When inside a Star Pumpkin, each attack volley has a 5% chance to fire 300 star bullets in a ±45° cone, dealing 100 damage (5× Attack) each.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Threepeater + Starfruit</color>"
+    },
+    {
+      "seedType": 1517,
+      "name": "Sky Threepeater",
+      "introduce": "<align=left><size=36><color=black>Sky Threepeater has always looked up to the first licensed Pea Air Force pilot in history. He and his brother Sky Peashooter completed Blover's aeroponic flight training together. Though not quite as fast, only Sky Gatling can rival his maneuverability.</color>",
+      "info": "<size=36>A Threepeater that glides freely through the air.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Traits: </color><color=#8B0000>Flying</color>\n<color=black>Special: </color><color=#8B0000>When there are no targets in range, moves within its column to the lane of the nearest zombie (requires an empty space).</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Threepeater + Blover</color>"
+    },
+    {
+      "seedType": 1518,
+      "name": "Triple Chomper",
+      "introduce": "<align=left><size=36><color=black>Triple Chomper hunts and devours with ruthless efficiency, its three heads coordinating to tear apart every prey in sight. They are so voracious that onlookers constantly wonder: if food ever runs out, will the three heads start eating each other?</color>",
+      "info": "<size=36>Three giant mouths devour zombies across three lanes and can team up to swallow Gargantuars.\n\n<color=black>Targeting Range: </color><color=#8B0000>3 tiles ahead across 3 lanes</color>\n<color=black>Digestion Time: </color><color=#8B0000>30s (independent per head)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> All 3 heads can swallow zombies in its own lane, while the top and bottom heads can also swallow zombies in adjacent lanes.\n<color=black>•</color> When all 3 heads are idle, prioritizes swallowing Giant zombies in range together, putting all 3 heads into digestion cooldown.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Chomper + Threepeater</color>"
+    },
+    {
+      "seedType": 1519,
+      "name": "Triple Sea-shroom",
+      "introduce": "<align=left><size=36><color=black>Legend says three long-necked monsters lurk in the depths of Loch Ness, emitting eerie sounds that drive listeners mad. Nobody ever guessed they were actually a single Triple Sea-shroom—his three heads just wouldn't stop chattering because the quiet lake was way too boring.</color>",
+      "info": "<size=36>Fires long-range spores down three lanes and unleashes spore barrages once grown.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Growth Time: </color><color=#8B0000>120s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Upon growing, immediately sweeps the field with 50 spores down its lane and 100 spores scattered in a ±45° cone.\n<color=black>•</color> After growing, basic attack count ×4, with a 5% chance per volley to trigger the sweep again.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Sea-shroom [Base] + Threepeater</color>"
+    },
+    {
+      "seedType": 1520,
+      "name": "Lumino-Squash",
+      "introduce": "<align=left><size=36><color=black>\"The Holy Light guides me!\" Lumino-Squash always shouts right before smashing squarely onto a zombie's head. Other plants scoff at his mysticism—anyone with eyes can see the light is radiating off himself—yet he stubbornly insists it's a blessing from the Squash God.</color>",
+      "info": "<size=36>A light-loving Squash whose range, damage, and card-refund chance scale with Light Level.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Targeting Range: </color><color=#8B0000>0.5 tiles left to 1 tile right (extends 2 tiles each way at Light Lv.1; full-lawn at Light Lv.2+)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> On hit, has a 2% chance to refund its own seed packet. Each Light Level when jumping adds +600 damage and +2% refund chance.\n<color=black>•</color> On miss, guaranteed to refund its own seed packet if Light Level is above 0.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Squash + Plantern</color>"
+    },
+    {
+      "seedType": 5009,
+      "name": "Titan Doom-nut",
+      "introduce": "<align=left><size=36><color=black>Titan Doom-nut is a runaway creation of science. He shattered the controlled nuclear fusion lab where he was born, rolling toward an inevitable, cataclysmic end. Yet before that moment arrives, he wishes to commit every beautiful sight along the way to memory—slow down, just a little slower...</color>",
+      "info": "<size=36>Grows in size and power from Embers, tearing through zombies at the cost of self-damage.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>64000, Damage Cap 4000</color>\n<color=black>Damage: </color><color=#8B0000>1800/0.02s</color>\n<color=black>Base Speed: </color><color=#8B0000>~1 tile/1s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Resists crushing; immune to non-physical explosion damage and absorbs zombie Doom explosions in a 3×3 area.\n<color=black>•</color> Enters rolling state upon spawning (does not block zombies). Up to once per 0.01s, damaging a newly Embered zombie grants +1 Growth (max 200), permanently adding +2% size and +15% Attack.\n<color=black>•</color> After dealing damage, takes self-damage equal to 5% of HP lost by the zombie (100% against Leader zombies). Picking it up with the Glove puts the Glove on cooldown.\n<color=black>•</color> Triggers a craterless Doom-shroom explosion on death.\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Supermassive: Double damage dealt, half self-damage taken.\n2. Ember Spirit: Must now be clicked to roll. While stationed, spawns a rolling Titan Doom-nut every 25s (-0.5s per Embered zombie death in its lane, min 0.3s). Unlocks Titan Doom Spikeweed.</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Doom-nut × 2</color>"
+    },
+    {
+      "seedType": 5010,
+      "name": "Titan Doom Spikeweed",
+      "introduce": "<align=left><size=36><color=black>\"Growth is a discipline—one must temper the body through destruction to become mighty...\" Titan Doom Spikeweed says solemnly, though everyone knows he only grew this long because he just swallowed an extra-long egg tart whole.</color>",
+      "info": "<size=36>Automatically fills craters, grows in power, and intercepts giant bowling nuts to support them.\n<color=blue>Titan Doom-nut Subspecies</color>\n\n<color=#4A2900>Usage Condition: Odyssey Mode (Modifier Unlock)</color>\n<color=black>Toughness: </color><color=#8B0000>64000, Damage Cap 4000</color>\n<color=black>Damage: </color><color=#8B0000>320/1s</color>\n<color=black>Traits: </color><color=#8B0000>Low-profile, plantable on bare ground</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Attacks inflict Embers; popping a tire triggers a Doom-shroom explosion (60× Attack).\n<color=black>•</color> Cannot be destroyed by crater spawns and immediately fills craters. Whenever a crater is filled or blocked by [Controlled Nuclear Fusion], the lowest-growth Titan Doom Spikeweed gains +1 Growth.\n<color=black>•</color> Each Growth grants 8000 Shield; first 200 Growths add +1 Capacity and +15% Attack.\n<color=black>•</color> Starts with 100 Capacity. Intercepts rolling nut plants if remaining Capacity suffices (click to release). Titan Doom-nut/Giant Wall-nut cost [100 + Growth]; Sun/Flame Emperor-nut summons start at 80.\n<color=black>•</color> While intercepting: trapped nuts still damage targets (Attack ÷10, non-stacking); takes damage for them and boosts their damage by [2% Attack].\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Supermassive: Double damage dealt, half self-damage taken.\n2. Ember Spirit: Unlocks conversion recipe; 5% chance to gain +1 Growth when an Embered zombie dies in this lane.</color>",
+      "cost": "<size=36>Conversion Recipe: <color=#8B0000>Wall-nut <-> Spikeweed</color>"
     }
   ]
 }

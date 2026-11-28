@@ -44,7 +44,9 @@ def build_android(
     py_exe = sys.executable
     scripts_dir = Path(__file__).resolve().parent
 
-    android_output = output_dir / "android-41"
+    version_tag = "4.2" if "4.2" in base_apk.name else ("4.1" if "4.1" in base_apk.name else "4.0.5")
+    version_slug = version_tag.replace(".", "")
+    android_output = output_dir / f"android-{version_slug}"
     android_output.mkdir(parents=True, exist_ok=True)
 
     meta_orig = android_output / "global-metadata.dat.orig"
@@ -94,7 +96,7 @@ def build_android(
     run_command(cmd_android_bundle, "Building Android data.unity3d")
 
     # 3. Package Unsigned APK
-    unsigned_apk = android_output / "unsigned-pvzrh4.1.apk"
+    unsigned_apk = android_output / f"unsigned-pvzrh{version_tag}.apk"
     pkg_report = android_output / "package-report.json"
     cmd_pkg = [
         py_exe,
@@ -134,7 +136,7 @@ def build_android(
     run_command(cmd_sign, "Signing Android APK (v1, v2, v3)")
 
     # 5. Move and name final signed APK
-    final_signed_name = "PvZ-Fusion-4.1-English-Android.apk"
+    final_signed_name = f"PvZ-Fusion-{version_tag}-English-Android.apk"
     final_signed_path = android_output / final_signed_name
 
     matched_apks = list(signed_dir.glob("*-aligned-*.apk"))
@@ -164,12 +166,16 @@ def main() -> int:
         "--base-apk",
         type=Path,
         default=(
-            Path("build/pvzrh4.1.apk")
-            if Path("build/pvzrh4.1.apk").exists()
+            Path("build/pvzrh4.2.apk")
+            if Path("build/pvzrh4.2.apk").exists()
             else (
-                Path("build/android-41/PvZ-Fusion-4.1-English-Android.apk")
-                if Path("build/android-41/PvZ-Fusion-4.1-English-Android.apk").exists()
-                else Path("build/pvzrh4.0.5.apk")
+                Path("build/pvzrh4.1.apk")
+                if Path("build/pvzrh4.1.apk").exists()
+                else (
+                    Path("build/android-41/PvZ-Fusion-4.1-English-Android.apk")
+                    if Path("build/android-41/PvZ-Fusion-4.1-English-Android.apk").exists()
+                    else Path("build/pvzrh4.0.5.apk")
+                )
             )
         ),
         help="Path to clean official base Android APK (default: build/pvzrh4.1.apk)",
