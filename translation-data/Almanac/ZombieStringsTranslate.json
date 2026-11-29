@@ -266,7 +266,7 @@
     },
     {
       "theZombieType": 44,
-      "name": "<u>Dr. Zomboss</u>",
+      "name": "Dr. Zomboss",
       "introduce": "<align=left><size=36><color=black>Edgar George Zomboss achieved his Doctorate in Thanatology in only two years. Quickly mastering thanatological technology, he built his fearsome Zombot and set about establishing absolute dominance of his local subdivision.</color>",
       "info": "<size=36>Dr. Zomboss rules them all.\n\n<color=black>Toughness: </color><color=#4B0082>60000</color>\n<color=black>Traits: </color><color=#4B0082>Drops a trophy upon defeat. Incoming damage is capped at 5000 before reduction. Immune to most status effects, except Chill, Freeze, and Enflamed. Has multiple attack modes:\n<color=black>•</color> Deploys regular zombies on the right half of the lawn.\n<color=black>•</color> Stomps on plants in the rightmost 4 columns.\n<color=black>•</color> Releases rolling ice and fireballs that crush plants in a lane.\n<color=black>•</color> Drops 3 Bungee Zombies on the left half of the lawn.\n<color=black>•</color> At half health, starts to throw campers that crush all plants in a 2x3 area.</color>"
     },
@@ -278,7 +278,7 @@
     },
     {
       "theZombieType": 46,
-      "name": "<u>Dr. Zomboss Auric Prime</u>",
+      "name": "Dr. Zomboss Auric Prime",
       "introduce": "<align=left><size=36><color=black>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In non consectetur odio, ac consectetur dui.</color>",
       "info": "<size=36>I'm watching you every step of the way.\n\n<color=black>Toughness: </color><color=#4B0082>60000</color>\n<color=black>Traits: </color><color=#4B0082>Inherits all traits from Dr. Zomboss. Additionally, disables player's gloves and mallet on appearance. Mallet is unlocked at 2/3 health. Gloves are unlocked at 1/3 health. Thrown campers also clears the conveyor belt.</color>\n<size=36>Fusion Recipe: <color=#4B0082>Dr. Zomboss + Trophy</color>"
     },
@@ -878,7 +878,7 @@
     },
     {
       "theZombieType": 212,
-      "name": "<u>Abyssal Gargantuar</u>",
+      "name": "Abyssal Gargantuar",
       "introduce": "<align=left><size=36><color=black>By ancient writ, it is recorded that the abyssal obsidian armor may only be borne by a body tempered through trials of bitter frost and searing flame. When the kin of zombies art plunged into utmost peril, his visage may yet appear at the heart of the dreadest battlefield. 'Stir not great commotion, lest ye rouse the giant that slumbereth beneath the earth.' A warning to the plants.</color>",
       "info": "<size=36>An ancient, eldritch and insidious threat.\n\n<color=black>Toughness: </color><color=#4B0082>32000 + 32000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Mini-boss, giant zombie. . While present, provides +500 DR value to all zombies on screen, spawns 1-3 Abyssal Imps when he smashes the ground, and throws a Mecha-nut Zombie at half health. His smashing range is 2.5 tiles in front of him and deals 7200 damage to hypnotized zombies.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Summons Dr. Zomboss on death</color>"
     },
@@ -914,43 +914,43 @@
     },
     {
       "theZombieType": 218,
-      "name": "<u>Pozeidon</u>",
+      "name": "Pozeidon",
       "introduce": "<align=left><size=36><color=black>The sea splits apart as Pozeidon ascends, water cascading from his mighty form. His trident, crackling with the fury of the deep, is already poised to strike. \"The tides are mine to command,\" he roars, his voice carrying over the howling winds. With a swift motion, the weapon hurtles forward, crashing into enemy lines like a tidal wave. \"Run if you wish—but no one outruns the sea.\"</color>",
       "info": "<size=36>King of the drowned.\n\n<color=black>Toughness: </color><color=#4B0082>24000 + 24000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knockback. Bites deal extra damage equal to a trident and apply Drenched. Can't be moved from the 10th column with the zombie glove if he is holding his Giant Trident.\n<color=black>•</color>Summons 1 column of Giga Trident-nut Zombies. In Purgatory or Cursed difficulty in Odyssey Survivals, summons 1 more column of Giga Trident-nut Zombies for each Giga Trident-nut Zombie modifier not selected.\n<color=black>•</color>While Pozeidon is on the field, summoned Giga Trident-nut Zombies attack non-stop and are constantly replenished. For each Pozeidon and Giant Trident on the field, thrown tridents deal 3x damage and Drenched slow amount +25%.\n<color=black>•</color>Giant Trident: Has toughness equal to the thrower and can be destroyed, will vanish if Pozeidon is killed. It is thrown at a fixed angle and deal 1M damage to plants it passes through. Every 10 seconds, generates a vortex with a 1.5 radius which continuously applies Drenched and absorbs plant projectiles."
     },
     {
       "theZombieType": 219,
-      "name": "<u>Ultra Mecha-nut</u>",
+      "name": "Ultra Mecha-nut",
       "introduce": "<align=left><size=36><color=black>The Ultra Mecha-nut Zombie was meant to be a smaller, precise Giga Mecha-nut, but a blueprint mix-up made it much bigger. The engineers noticed too late—so they just rolled with it.</color>",
       "info": "<size=36>Secret artifact of the Gfishtus Corps.\n\n<color=black>Toughness: </color><color=#4B0082>300000</color>\n<color=black>Movement Speed: </color><color=#4B0082>Extremely Fast</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss.\n<color=black>•</color> Inherits traits from Giga Mecha-nut.\n<color=black>•</color> Takes a maximum of 300 damage per hit after damage reduction calculations.\n<color=black>•</color> The Ultra Mecha-nut Zombie Zombie reduces the damage taken by all other zombies (except Mystery-box Zombies) to 1, but redirects the original damage to itself.</color>"
     },
     {
       "theZombieType": 220,
-      "name": "<u>Giga Football Striker</u>",
+      "name": "Giga Football Striker",
       "introduce": "<align=left><size=36><color=black>A general forged through countless bloody battles, the God of War of the zombie horde. When his army was defeated, he managed to lead the remnants in a desperate last stand, fighting their way out through the encirclement. The banners behind him bear the names of the enemies slain in that battle, their souls forever shackled within.</color>",
       "info": "<size=36>Giga Football Striker can tear down your defense with ease!\n\n<color=black>Damage: </color><color=#4B0082>200</color>\n<color=black>Toughness: </color><color=#4B0082>24000 + 24000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knockbacks.\n<color=black>•</color> Disables plant healing, converting it to 0.1× damage against himself, capped at 1% of his max HP.\n<color=black>•</color> Instantly kills non-defensive plants when he bites them, turning them into Giga Football-nut Zombies.\n<color=black>•</color> Every 3s, damage ×2 (stackable, max 1M), restores 6000 armor HP, and increases speed by 30% (max 3 times the original speed).</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Now gains buffs 2× faster</color>"
     },
     {
       "theZombieType": 221,
-      "name": "<u>Skystrider Mecha</u>",
+      "name": "Skystrider Mecha",
       "introduce": "<align=left><size=36><color=black>The battlefield trembled as Skystrider Mecha rolled in, its mechanical frame gleaming under the dim light. \"Engaging ground assault,\" it announced, crushing plants like twigs. But the true horror began when it took to the skies. \"Aerial dominance achieved,\" it declared, summoning Kirov Zomppelins and dropping bombs with surgical precision. \"Your defenses are obsolete.\"</color>",
       "info": "<size=36>Lift off! We have a lift off!\n\n<color=black>Toughness: </color><color=#4B0082>15000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knockbacks and being downed by Magnet Cactus's special traits.\n<color=black>•</color> Very fast on land, crushes plants.\n<color=black>•</color> At 2/3 Toughness, it briefly becomes invincible then takes off, summoning a fleet of Kirov Zomppelins every 3s and dropping Jack-in-the-Box bombs.</color>"
     },
     {
       "theZombieType": 222,
-      "name": "<u>Jackson Worldwide</u>",
+      "name": "Jackson Worldwide",
       "introduce": "<align=left><size=36><color=black>The spotlight flickered as Jackson Worldwide stepped forward, his grin sharp and his voice low. \"You think this is a game?\" he said, snapping his fingers. Superstar Zombies materialized, their instruments screeching. \"This garden's my stage now. Let's see how long you last.\"",
       "info": "<size=36>Jackson Worldwide has dedicated his entire life to the passion of stage performance and touring.\n\n<color=black>Toughness: </color><color=#4B0082>48000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to all status effects.\n<color=black>•</color> Crushes plants.\n<color=black>•</color> Takes a maximum damage of 480 when affected by spikeweed-like attacks.\n<color=black>•</color> Grants cryo-immunity to zombies nearby and summons 4 Superstar Zombies and 4 Super Dancing Pole Vaulters every 10 dance movements.\n<color=black>•</color> Spawns 2 Michael Zombonis and a Superstar Zombie upon death.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Now gains a 50% incoming Damage Reduction</color>"
     },
     {
       "theZombieType": 223,
-      "name": "<u>Professor Cherryz</u>",
+      "name": "Professor Cherryz",
       "introduce": "<align=left><size=36><color=black>As Dr. Edgar's mentor, the esteemed Prof. Cherryz exudes an air of refined calm and grace in his speech. But he is obsessed with the studying of scientific artifacts, especially explosives; rumor has it that Zombizilla was originally his creation...</color>",
       "info": "<size=36>A scholar who calmly reads the newspaper, but when provoked, he teaches you a lesson with a swarm of cherry-picked students.\n\n<color=black>Damage: </color><color=#4B0082>1000</color>\n<color=black>Toughness: </color><color=#4B0082>6000 + 15000 (Type 1) + 3000 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knockbacks.\n<color=black>•</color> Invulnerable until his newspaper is destroyed. Upon losing it, he briefly becomes invincible and converts up to 30 zombies (including hypnotized ones) into enraged Gatling Cherry Newspaper Zombie. During this process, he can convert up to 30 zombies that have left the battlefield, and Explosive Cherries that hit plants also trigger a cross-shaped explosion dealing 300 physical damage. He then fires a cherry barrage, catapulting cherries to the last column while accelerating forward. He cannot convert vehicles, flying zombies, aquatic zombies, giant zombies, mini-bosses, bosses or Gatling Doom Newspaper Zombies.\n<color=black>•</color> Stops only upon encountering Spikeweed, which instantly destroys his newspaper.\nProfessor Cherryz has the following 2 skills:</color>\n<color=#A86A44>Enlightenment: </color><color=#4B0082>Converts zombies into enraged Gatling Cherry Newspaper Zombies (in Evolved Modes, Gatling Cherry Doctor Zombies).</color>\n<color=#A86A44>Backup: </color><color=#4B0082>Carries 1 spare newspaper. When his HP falls below 50%, he takes out the newspaper and resets his state. In Purgatory or Cursed difficulty in Odyssey Survival Mode, he carries 1 additional spare newspaper for each of [Breakthrough] and [Absolute Immunity] modifiers that was not selected.</color>"
     },
     {
       "theZombieType": 224,
-      "name": "<u>Queen Jill-in-the-Box</u>",
+      "name": "Queen Jill-in-the-Box",
       "introduce": "<align=left><size=36><color=black>The Queen's gaze alone is enough to make her servants tremble. None dare defy her. But power is not her only delight—she loves to give. Within her ornate gift box, toys and trinkets await young hands... along with bombs primed to surprise. And oh, how she loves surprises.</color>",
       "info": "<size=36>Queen Jill-in-the-Box is very keen on creating \"explosive scenes.\"\n\n<color=black>Toughness: </color><color=#4B0082>48000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to freeze and stuns.\n<color=black>•</color> Crushes plants.\n<color=black>•</color> Explodes on death, dealing physical damage.\n<color=black>•</color> Emerges from her box at regular intervals, causing one of the following effects at random:\n1. Summons Clown-in-the-Box zombies on every tile of the fifth column and each column to its right.\n2. Same but summons Clown-on-the-Pogo Zombies instead.\n3. Releases an explosion in her column, dealing physical damage.</color>"
     },
@@ -974,13 +974,13 @@
     },
     {
       "theZombieType": 228,
-      "name": "<u>Ice-borg Executrix Mk. Alpha</u>",
+      "name": "Ice-borg Executrix Mk. Alpha",
       "introduce": "<align=left><size=36><color=black>With blades of ice and a cloak of blizzard, she carves statues from shattered flesh and molds divine power with unyielding will. An artificial deity, a specter of the tundra. When hell reunites us, will she remember this land of sorrow?</color>",
       "info": "<size=36>Sovereign of the Frozen Tundra.\n\n<color=black>Damage: </color><color=#4B0082>1000</color>\n<color=black>Toughness: </color><color=#4B0082>64000</color>\n<color=black>•</color> Mini-boss. Immune to chill, freeze, knockbacks and stuns.\n<color=black>•</color> Crushes plants. All damage dealt applies a 5s Attack Freeze.\n<color=black>•</color> Upon entering, performs a slash that damages all plants in her column and in front of her (can be protected by Pumpkin), then releases 5 heavy snowballs around her lane, each damaging a 3×3 area.\n<color=black>•</color> Afterwards, attacks every 3s. When HP is below [1, 1/2, 1/6]×, performs a slash after every [20, 10, 2] normal attacks.\n<color=black>•</color> Normal attacks launch 4 ice swords along her lane.\n<color=black>•</color> After each round of slashing, her 5th normal attack also triggers a special attack, summoning a large number of white snowballs toward the left half of the field.\n<color=black>•</color> On Snow map, this special attack also instantly summons a blizzard.</color>"
     },
     {
       "theZombieType": 229,
-      "name": "<u>Archduke Deathrider</u>",
+      "name": "Archduke Deathrider",
       "introduce": "<align=left><size=36><color=black>Giga Football Striker and Archduke Deathrider have known each other for a long time. They have attacked gardens together, trained soldiers together, and competed for vice-generals. In their spare time, they also play a tense and exciting game of live-action Chinese chess, letting their subordinates act as the pieces while the two commanders direct from the center, although they always can't resist running out of the palace.</color>",
       "info": "<size=36>Commands the calamitous wrath of the cursed iron cavalry.\n\n<color=black>Damage: </color><color=#4B0082>80/0.1s</color>\n<color=black>Movement Speed: </color><color=#4B0082>Fast; Extremely Fast during Charge</color>\n<color=black>Toughness: </color><color=#4B0082>36000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to chill, knockbacks and stuns. Crushes plants. \n<color=black>•</color> Heals for 200 HP every 0.1s.\n<color=black>•</color> Without plants blocking his way, he can appear in as far as the fifth column from the right and then charges, riding a warhorse that crushes plants.\n<color=black>•</color> When its charge hits a plant, it pauses for ~1.5s, then charges again every 10s.\n<color=black>Curse Application</color> Every 0.1s, 1/3 chance to apply [0.1%×(Plant HP + Toughness)] curse stacks to all plants. Bullet hits apply [0.25%×(Plant HP + Toughness)] stacks. Upon collision, applies [5%×(Plant HP + Toughness)] stacks to plants in a 5×5 area.\n<color=black>Curse: </color>Damages a plant at full health. When stacks are not zero, increases by 1 stack every 0.1s. If the plant's HP is lower than the stack count, the plant dies immediately. Healing first cancels an equal number of stacks, then restores HP.\n<color=black>Odyssey Modifier:</color> When dismounting, transforms the steed into a scythe. Recovers 200 HP for its armor every 0.1s. No longer bites plants, but attacks by swinging the scythe.\nSwing: Every 1.35s, causes plants in its current tile and the 5 tiles ahead (can be blocked by Pumpkins) to lose HP equal to its own bite damage, and reduces their Toughness by 50% of the damage dealt, while recovering 10% of the damage as HP for itself. For each plant this effect acts upon, all its damage permanently increases by 10%.\nCharge: Every 10 seconds, if in the 4th column or to its right on the map, it can leap to the 2nd column, sequentially releasing 1, 4, and 8 explosions with damages of 1500, 1200, and 1000 respectively (can be blocked by Pumpkins), then vaults to the rightmost column to repeat the aforementioned explosion sequence once.</color>"
     },
@@ -992,7 +992,7 @@
     },
     {
       "theZombieType": 231,
-      "name": "<u>Vengeful Archduke</u>",
+      "name": "Vengeful Archduke",
       "introduce": "<align=left><size=36><color=black>War is the finest whetstone for a commander. Once demoted and defeated, the Archduke Deathrider returned from hellish training with his steed, ready to rebuild his command platform from the corpses of his enemies.</color>",
       "info": "<size=36>\"Come, my fallen warriors - take their souls!\"\n\n<color=black>Damage: </color><color=#4B0082>500 (sword slash)</color>\n<color=black>Toughness: </color><color=#4B0082>90000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Boss. Crushes plants and instantly defeats hypnotized zombies. Normally moves up and down in the rightmost column. Periodically uses one of the following skills:\n<color=black>1.</color> Waves his banner to summon 1 zombie in each lane.\n<color=black>2.</color> Charges forward, releasing a sword slash, then turns and releases another.\n<color=black>3.</color> Fires three wide sword slashes ahead.\n<color=black>4.</color> Summons a Phantom Archduke at the far right of each lane that charges left, dealing 1000 damage to plants along the way.\n<color=black>5.</color> Leaps to a random spot in the left or middle area, crushing plants, then returns to the right side.</color>"
     },
@@ -1010,7 +1010,7 @@
     },
     {
       "theZombieType": 234,
-      "name": "<u>Imperor's Ark of the Duck</u>",
+      "name": "Imperor's Ark of the Duck",
       "introduce": "<align=left><size=36><color=black>As the boss of all Imps, he reigns supreme in their world. No need to be as knowledgeable as Scholar Zombie, nor as elegant as Michael Zombie - he just does what delights him: riding his beloved golden speedboat nicknamed Ark of the Duck and causing major trouble for those pesky plants. There's no need for explanation: let's set sail and embrace the adventure!</color>",
       "info": "<size=36>Final Imp at the end of your Odyssey. Pilots the luxurious Ark of the Duck, leading the undead fleet.\n\n<color=black>Toughness: </color><color=#4B0082>48000</color>\n<color=black>Movement Speed: </color><color=#4B0082>Medium; Extremely Fast on Land</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to stun and tangle.\n<color=black>•</color> Crushes plants rapidly.\n<color=black>•</color> While present, grants +400 DR value to all zombies.\n<color=black>•</color> When present, all zombies gain a 20% movement speed boost and a 33% chance to reduce incoming damage to 1.\n<color=black>•</color> Upon death, ejects the Imperor onto nearby land.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Now recovers 500 HP every time he dodges an attack</color>"
     },
@@ -1064,13 +1064,13 @@
     },
     {
       "theZombieType": 243,
-      "name": "<u>Omega Assassin Squad</u>",
+      "name": "Omega Assassin Squad",
       "introduce": "<align=left><size=36><color=black>Their blades can cut through anything. They can infiltrate any defense. Their coordination and teamwork have long since reached perfection. When they mobilize, they become a legion capable of sweeping aside all obstacles, rendering the garden's so-called impregnable defenses completely meaningless.</color>",
       "info": "<size=36>Elite Assassin Zombies that deploy as a coordinated unit.\n\n<color=black>Damage: </color><color=#4B0082>500 × 2 (Non-bite)</color>\n<color=black>Toughness: </color><color=#4B0082>30000 +30000 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Comes in a unit with 5 in each lane.\n<color=black>•</color> Has no resistance against insta-kills. When taking fatal damage, if another squadmate in the same unit is not incapacitated, they remain at 1 HP and enter an incapacitated state instead (up to 2 times).\n<color=black>•</color> While incapacitated, they're immune to damage and knockback (only for the first time), block projectiles, but won't be targeted by plants.\n<color=black>•</color> After 10s of incapacitation, they revive with full health, charge forward 2.5 tiles, which deals 500 damage to all plants they collide with, and trigger a Jack-in-the-Box Explosion.</color>"
     },
     {
       "theZombieType": 244,
-      "name": "<u>Millennium Dragon & Warden</u>",
+      "name": "Millennium Dragon & Warden",
       "introduce": "<color=black>Once upon a time, a dragon bearing a sword split the heavens during a peaceful autumn. Its body was formed from vine tendrils, with a corpse bound as its attendant and a sword erected as its coffin. Beholding the lush vegitation, it declared, \"When I first attained enlightenment ten thousand years ago, I never witnessed such strange wonders.\" Pointing with its tendrils, it shattered the landscape in an instant and drifted away. To this day, people remain uncertain whether it was a corpse, a plant, or a dragon; merely calling it the millennium-old undecaying bones.</color>",
       "info": "\"Bind the body, release the spirit; I command thee immortality for a millennium.\"\n\n<color=black>Toughness: </color><color=#4B0082>15000 × 4</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to knockback, freezing, poison, stunning, redirection, and crushing.\n<color=black>•</color> First appears in its sealed form, guarded by the Millennium Warden. Any hypnotized zombies will immediately die when coming in contact with the coffin.\n<color=black>•</color> There are 4 phases in total, each having 15k HP total. When its HP reaches 0, it will transition to the next phase, temporarily becoming invincible and restoring its full health. Each phase has a separate set of abilities, those being:\n<color=black>  • </color><color=#8a4700>Phase 1 (Hammer): </color>Steals the player's Mallet. Attacks all plants on the field, dealing 1000 damage (100 in any non-Odyssey mode). After that, every 3s, it will target the plant with the highest HP in each row.\n<color=black>  • </color><color=#0e6900>Phase 2 (Glove): </color>Steals the player's Gloves. Every 4s, it will move the rightmost non-mini-boss, non-flying zombie in each row forward by 2 tiles.\n<color=black>  • </color><color=#ab8e74>Phase 3 (Shovel): </color>Steals the player's Shovel. Every 5s, it will dig up the plant that costs the lowest amount of sun on the field.\n<color=black>  • </color><color=#ff0000>Phase 4 (Dragon): </color>Now unsealed, uses all attacks from previous phases every 5s. When defeated, drops seed packets of all the plants it shoveled previously.</color>"
     },
@@ -1100,7 +1100,7 @@
     },
     {
       "theZombieType": 249,
-      "name": "<u>Cerasocetus Rider</u>",
+      "name": "Cerasocetus Rider",
       "introduce": "<align=left><size=36><color=black>Few know the exact location of the raging Cherry Volcano, but Dr. Zomboss eventually found it and brought forth an ancient Cerasocetus. A brave knight took on the task of taming it, and since then, deafening explosions have constantly echoed through the doctor's ranks.</color>",
       "info": "<size=36>Harnessing the fury of the ancient giant whale, it leaps into the frontline, infusing Explosive Cherries with devastating power.\n\n<color=black>Projectile Damage: </color><color=#4B0082>300 (Cherry)\n1000 (Explosive Cherry)\n<color=black>Damage: </color>300 (Non-bite)\n<color=black>Toughness: </color>48000\n<color=black>Movement Speed: </color>Medium; Fast when Enraged\n<color=black>Traits:</color>\n<color=black>•</color> Mini-boss. Immune to freeze and stuns.\n<color=black>•</color> Starts in a Calm state upon entering the field, and thereafter switches between this state and the Enraged state every 10s.\n<color=black>•</color> When entering the Enraged state, it ignores plants and leaps forward 3 tiles.\n<color=black>•</color> Every 0.5s, depending on its current state, it receives 1 corresponding projectile as fire support in a random lane.\n<color=black>Calm State: </color>Fires 4 Cherries every 2s.\n<color=black>Enraged State: </color>Movement speed is doubled. Fires 4 Explosive Cherries every 1s. Furthermore, before the zombie's Explosive Cherry deals direct or splash damage, it applies the \"weakened\" effect. Each stack of \"weakened\" lasts 15s, stacking up to 100 times. Each stack increases damage taken by 3%, and causes plants to lose HP equal to 0.3% of the projectile's attack power when hit by explosive cherry explosions.</color>"
     },
@@ -1160,19 +1160,19 @@
     },
     {
       "theZombieType": 259,
-      "name": "<u>King Necroflame</u>",
+      "name": "King Necroflame",
       "introduce": "<align=left><size=36><color=black>Deep within the jungle lies a century-old flower: its roots are connected to the Tree of Wisdom, its blazing azure flames can burn all things, and countless souls filled with burning desires are hidden within its body. At first, everyone dismissed it as nothing more than a legend, until the zombies truly discovered an endless black-and-yellow root that stretched beyond sight....</color>",
       "info": "<size=36>Approaches in a budding form, carrying signs of life, only to reveal its sinister nature and harbinger of death upon blooming.\n\n<color=black>Damage: </color><color=#4B0082>100 (Non-bite)\n<color=black>Toughness: </color>48000\n<color=black>Movement Speed: </color>Extremely Slow\n<color=black>Traits:</color>\n<color=black>•</color> Mini-boss. Immune to chill, freeze, knockback and stuns.\n<color=black>•</color> Ignores plants while moving. Enters the battlefield in Bud Form and periodically switches between Bud Form and Bloomed Form.\n<color=black>•</color> While present, prevents the lawn from producing plant Fertilizer, and increases the number of projectiles required to remove Wisped to [245 + 5 × the cube root of its Toughness]. Upon death, removes Wisped from all plants.\n<color=black>Bud Form: </color>Lasts 15s. King Necroflame is immune to damage in this form. Disables using plant Fertilizer on plants. For every [49 + the cube root of its Toughness] projectiles absorbed, drops a bag of plant Fertilizer, loses 3% max HP, retreats backward, and changes lanes.\n<color=black>Bloomed Form: </color>Lasts 30s. Slightly recoils when attacked, with the distance increasing based on damage taken. Every 5s, produces one Zombie Fertilizer in the top-left corner of the lawn and sprays flames forward, damaging all plants within 6 tiles (excluding flying plants). Check the mechanics almanac for explanations on Wisped effect and Zombie Fertilizer mechanics.</color>"
     },
     {
       "theZombieType": 260,
-      "name": "<u>Last Striker</u>",
+      "name": "Last Striker",
       "introduce": "<align=left><size=36><color=red>War is a grand drama with no final act. This is Last Striker's promise to return to the battlefield. He frees the vengeful spirits bound within his war banners and unleashes the power buried within him. Revenge after defeat? Or pursuit after victory? He cares not. It is the war itself that he enjoys.</color>",
       "info": "<color=red>Your towering walls are nothing but fleeting illusions.</color>\n\n<color=black>Toughness: </color>90000\n<color=black>Movement Speed: </color>Fast\n<color=black>Traits:</color>\n<color=black>•</color> Boss. Immune to freeze, knockback, stuns, and lane-switching effects. Instantly kills any hypnotized zombies it touches. Enters in Charge Formation state when spawned, then changes state each time he re-enters.\n<color=black>• Charge Formation:</color> Enters from the right side of the field, planting 3 banners ahead of himself. Each banner spawns a Football-type zombie every 5s for 5 and lasts 5 summons. Attacks convert plants into Giga Football-nut Leader Zombies. Retreats and re-enters the field upon reaching the 2nd column.\n<color=black>• Acrobat Formation:</color> Rolls back and forth across the lawn, changing lanes whenever he reaches the 2nd or rightmost column and converts all plants encountered into Giga Football Strikers. Retreats and re-enters the lawn after 20s.</color>"
     },
     {
       "theZombieType": 261,
-      "name": "<u>Jackson Universe</u>",
+      "name": "Jackson Universe",
       "introduce": "<align=left><size=36><color=red>This is the final frontier of his world tour, the swan song of a stage legend. Fans from around the galaxy have gathered for one last show of madness. The songs and dances go on again and again; no one wants it to end. Stage smoke rises, if only to hide the reluctant eyes of those who cannot bear to say goodbye.</color>",
       "info": "<color=red>A flawless stage tour that never takes its final bow.</color>\n\n<color=black>Toughness: </color>90000\n<color=black>Movement Speed: </color>Fast\n<color=black>Traits:</color>\n<color=black>•</color> Boss. Immune to freeze, stuns, and tire puncturing. Also negates chill, poison, and enflamed effects. But takes damage equal to 0.01% of its HP. And takes ×4 damage when negating enflamed.\n<color=black>•</color> Instantly kills any plants or hypnotized zombies it touches and deals continuous damage to Spikeweeds and Spikerocks.\n<color=black>•</color> Moves back and forth across the right half of the lawn. Changes lanes every 5s. Approximately every 10s, summons 4 Superstar Zombies and 4 Super Dancing Pole Vaulters.</color>"
     },
@@ -1418,7 +1418,7 @@
     },
     {
       "theZombieType": 339,
-      "name": "<u>Channeler Pozeidon</u>",
+      "name": "Channeler Pozeidon",
       "introduce": "<align=left><size=36><color=red>After a long and arduous training, Pozeidon has finally won the recognition of the sea, completing its metamorphosis from a mear tool into the wielder of the storm, casting aside the base instincts of biting and destruction. At this very moment, both it and the trident represent the will of the ancient abyss; before absolute lightning, no matter how fierce the struggle, it is nothing more than a fleeting splash in the eternal waves.</color>",
       "info": "<color=red>Descending amid the storm, the raging waves of the trident shall plunge everything into the abyss.</color>\n\n<color=black>Toughness: </color>90000\n<color=black>Traits:</color>\n<color=black>•</color> Boss. Immune to freeze, stuns, and knockbacks.\n<color=black>•</color> Switches between channeling & casting lightning:\n<color=black>•</color> Channeling: Throws his giant trident at a random plant. Then summons 2 Giga Trident-nut Captain Zombies on every lane. After 9 seconds, retrieves his giant trident and gains electric charge.\n<color=black>•</color> Casting: 50% chance to guide the electricity to a random plant, dealing 120 × 12 damage. Otherwise, turns into a ball of lightning and zaps around the lawn, frying any plants in the way."
     },
