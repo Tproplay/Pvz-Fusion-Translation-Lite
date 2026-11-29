@@ -70,3 +70,6 @@ Stay away from other sources like <color=#8B0000>pvzfusion.net</color> or <color
 - Fixed a bug where Cherry Potato Mine and Jalapeno Potato Mine deathrattles failed to trigger properly
 - Fixed a bug where vehicle zombies jittered abnormally during lag
 - Fixed a bug where zombie-side Cherry explosions hit through targets
+
+
+

@@ -690,8 +690,11 @@ def patch_ui_strings(
         new_raw = raw
         text_modified = False
 
-        if CJK_RE.search(text):
-            stats["total_cjk_seen"] += 1
+        has_cjk = bool(CJK_RE.search(text))
+        norm_text = text.replace("\r", "").strip()
+        if has_cjk or text in exact_map or norm_text in exact_map_norm:
+            if has_cjk:
+                stats["total_cjk_seen"] += 1
             if is_input_field:
                 replacer = replace_input_field_text
             elif is_ui_text:
