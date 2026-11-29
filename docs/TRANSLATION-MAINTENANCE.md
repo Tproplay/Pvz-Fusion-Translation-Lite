@@ -185,6 +185,37 @@ production cooldown, and Lumos level each retain the official trailing newline.
 Removing it causes adjacent labels and values to run together even though the
 individual words are correctly translated.
 
+### Why protected enum/group literals (`shooting_group_names.json`) cannot be translated
+
+Some Chinese strings (such as `"动物"`, `"空军"`, and `"无"`) remain visible in
+places like "The Gods: Evolved" (`动物Route`, `空军Route`, `无`) because they are
+protected in `translation-data/Strings/shooting_group_names.json` and must **not**
+be translated at the `global-metadata.dat` level:
+
+1. **String literals vs. enum metadata (`string` heap)**:
+   `build_metadata_translation.py` translates the IL2CPP **string literal**
+   table (`stringLiteral`), not the enum/field name table (`string`). Even if
+   enum members were renamed in the metadata `string` heap, C# enum identifiers
+   cannot contain spaces or punctuation (for example, `"Air Force"` is not a
+   valid enum identifier), and renaming enum members breaks reflection and save
+   compatibility.
+2. **External configs and saves still use Chinese keys**:
+   Level/buff configs inside `data.unity3d` `TextAsset`s (for example,
+   `TravelRogue` / `Shooting` JSON data) and existing player save files store
+   the original Chinese names (`"无"`, `"动物"`, `"空军"`, etc.). If the enum
+   and the incoming config/save string disagree, `Enum.Parse()` throws an
+   exception and zombie waves fail to start.
+3. **IL2CPP deduplicates shared string literals**:
+   In `global-metadata.dat`, identical string literals are stored once and
+   shared across all call sites. When the game uses `"动物"` or `"无"` both for
+   internal logic (`Enum.Parse()`, `TravelRogueSpawnPlanData` default checks,
+   group lookups) and for UI display (`groupName + "路线"` → `动物Route`),
+   translating the literal breaks the internal lookup.
+
+Translating these remaining UI-facing fragments safely requires a runtime UI
+hook (such as a BepInEx/MelonLoader patch on `TMP_Text.text` at render time)
+rather than static `global-metadata.dat` replacement.
+
 ## Required audits before a release
 
 - metadata literal count and round-trip validation;
