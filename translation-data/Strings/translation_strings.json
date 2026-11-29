@@ -9586,5 +9586,11 @@
   "\n<size=65%>命中 {0} 次": "\n<size=65%>Hits: {0}",
   " 伤害": " DMG",
   "护体 {0}/{1}  ·  ": "Guard {0}/{1}  ·  ",
-  "{0}阳光/{1:0.##}秒": "{0} Sun/{1:0.##}s"
+  "{0}阳光/{1:0.##}秒": "{0} Sun/{1:0.##}s",
+  "空军": "Air Force",
+  "动物": "Animal",
+  "刷怪池": "Spawn Pool",
+  "boss刷怪池：": "Boss Spawn Pool: ",
+  "铭记此刻": "Remember This Moment",
+  "落下": "Drop"
 }
