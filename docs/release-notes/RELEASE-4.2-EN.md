@@ -4,6 +4,17 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
 
 ---
 
+## 🚨 Hotfix 1 (Nov 29, 2026)
+- **The Gods: Evolved Wave Fix**:
+  - Protected `Shooting_*` enum group keys (`动物`, `空军`, `慎行`, `护盾保护`, `爆炸保护`, `系统`) in `shooting_group_names.json` to fix `Enum.Parse` crashes preventing zombie waves from starting in "The Gods: Evolved" levels.
+- **UI & Almanac Fixes**:
+  - Resized `thanks.png` to native `1400×600` so the credits screen is no longer zoomed in.
+  - Removed `<u>` / `</u>` tags from Zombie Almanac entries.
+  - Wrapped `The Gods: Evolution\n- Purgatory` onto two lines on the menu button.
+  - Added missing UI strings (`boss刷怪池：` -> **Boss Spawn Pool: **, `落下` -> **Drop**, and Fork Protection requirement lines).
+
+---
+
 ## 🌟 What's New in v4.2
 
 - **Updated to Official PvZ Fusion v4.2**:
@@ -28,17 +39,6 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
   - Updated 6 modified `DetailStrings` entries (`Gameplay: Shovel`, `Plant Mechanics: Chill & Freeze`, `Plant Mechanics: Kelp Value`, `Plant Mechanics: Warp Status`, `Travel: Cursed Difficulty`, `Misc: Card Unlocks II`).
   - Updated [build_bundle.py](file:///c:/Users/Tproplay/Desktop/Programming/Pvz%20Fusion%20Translation/scripts/build_bundle.py) to patch length-prefixed UTF-8 strings in Parallel Universe `MonoBehaviour` objects.
   - Updated [build_metadata_translation.py](file:///c:/Users/Tproplay/Desktop/Programming/Pvz%20Fusion%20Translation/scripts/build_metadata_translation.py) to exclude `in_level_overrides` entries from modifier normalization validation.
-
----
-
-## 🔧 Hotfix 1
-
-- **The Gods: Evolution Wave Fix**: Protected `Shooting_*` enum group keys (`动物`, `空军`, `慎行`, `护盾保护`, `爆炸保护`, `系统`) in `shooting_group_names.json` to fix `Enum.Parse` crashes preventing zombie waves from starting in "The Gods: Evolution" levels.
-- **UI & Almanac Fixes**:
-  - Resized `thanks.png` to native `1400x600` so the credits screen is no longer zoomed in.
-  - Removed `<u>` / `</u>` tags from Zombie Almanac entries.
-  - Wrapped `The Gods: Evolution\n- Purgatory` onto two lines on the menu button.
-  - Added missing UI strings (`boss刷怪池：` -> `Boss Spawn Pool: `, `落下` -> `Drop`, and Fork Protection requirement lines).
 
 ---
 
