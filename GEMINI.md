@@ -22,3 +22,4 @@
 * **Regex 1-Based Numbering**: In `translation_regexs.json`, all dynamic capture group replacements must strictly use 1-based indexing (`{1}`, `{2}` or `$1`, `$2`). Never use `{0}` as a group reference.
 * **Screenshot Cleanup Policy**: When processing untranslated UI screenshots from `translation-data/untranslated_screenshot/`, delete only the processed `.png` files after verification. Never delete or remove the directories/subfolders themselves.
 * **Protected Internal Enums**: Never translate enum names and identifiers that are parsed dynamically via reflection or `Enum.Parse()` (such as entries listed in `translation-data/Strings/shooting_group_names.json`), as translating them causes runtime crashes and corrupts save files.
+* **Version Docstrings & Banners**: When updating the project to a new game version, update all script docstrings and console banners in `scripts/*.py` to reflect the new version number.

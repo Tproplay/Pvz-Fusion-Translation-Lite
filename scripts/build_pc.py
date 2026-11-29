@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build PC English translation for PvZ Fusion 4.1.
+"""Build PC English translation for PvZ Fusion 4.2.
 
 Rebuilds:
 1. IL2CPP string literal metadata (global-metadata.dat)
@@ -34,7 +34,7 @@ def build_pc(
 ) -> int:
     start_time = time.time()
     print("=" * 60)
-    print("PvZ Fusion 4.1 — PC Translation Builder")
+    print("PvZ Fusion 4.2 — PC Translation Builder")
     print("=" * 60)
 
     py_exe = sys.executable

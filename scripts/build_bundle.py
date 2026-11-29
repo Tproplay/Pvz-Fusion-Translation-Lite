@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and patch the Unity data.unity3d bundle for PvZ Fusion 4.1 (PC & Android).
+"""Build and patch the Unity data.unity3d bundle for PvZ Fusion 4.2 (PC & Android).
 
 Consumes clean translation data from translation-data/ directory:
 1. Almanac TextAssets (LawnStrings, ZombieStrings, DetailStrings)

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Publish PvZ Fusion 4.1 English Release to GitHub.
+"""Publish PvZ Fusion 4.2 English Release to GitHub.
 
-Creates or updates the GitHub release for tag v4.1 and uploads:
-1. PvZ-Fusion-4.1-English-PC.zip
-2. PvZ-Fusion-4.1-English-Android.apk
-3. BepInEx-Harmony-Fix-v4.1.zip
+Creates or updates the GitHub release for tag v4.2 and uploads:
+1. PvZ-Fusion-4.2-English-PC.zip
+2. PvZ-Fusion-4.2-English-Android.apk
+3. BepInEx-Harmony-Fix-v4.2.zip
 """
 
 from __future__ import annotations

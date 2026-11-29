@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Android English translation release for PvZ Fusion 4.1.
+"""Build Android English translation release for PvZ Fusion 4.2.
 
 Pipeline:
 1. Android Metadata: global-metadata.dat (aligned with Android base)
@@ -38,7 +38,7 @@ def build_android(
 ) -> int:
     total_start = time.time()
     print("=" * 70)
-    print("PvZ Fusion 4.1 — Android Translation Release Builder")
+    print("PvZ Fusion 4.2 — Android Translation Release Builder")
     print("=" * 70)
 
     py_exe = sys.executable
