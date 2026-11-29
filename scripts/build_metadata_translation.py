@@ -27,6 +27,7 @@ if hasattr(sys.stderr, "reconfigure"):
 
 MAGIC = b"\xaf\x1b\xb1\xfa"
 CJK_RE = re.compile(r"[\u3400-\u9fff]")
+ARROW_SYMBOL_RE = re.compile(r"[\u2190-\u21ff]")
 CSHARP_FORMAT_FIELD_RE = re.compile(r"\{(\d+)(?:,[^}:]+)?(?::[^}]+)?\}")
 EXACT_FILES = ("translation_strings.json", "customlevel_strings.json", "abyss_buffs.json", "odyssey_evolution.json")
 REGEX_FILES = ("translation_regexs.json", "customlevel_regexs.json")
@@ -834,7 +835,7 @@ def translate_literal(
             seen.add(value)
         return value
 
-    if not CJK_RE.search(text):
+    if not CJK_RE.search(text) and not (text in exact and ARROW_SYMBOL_RE.search(text)):
         return text, None
     if text in ROUGE_SHOOTING_GROUP_NAMES:
         return text, None
