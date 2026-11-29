@@ -4,6 +4,17 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
 
 ---
 
+## 🚨 Hotfix 2 (Nov 29, 2026)
+- **Nutris & Mini-Game UI Fixes**:
+  - Updated `build_metadata_translation.py` to translate Unicode arrow literals (`←`, `→`, `↓`) in `global-metadata.dat` into `Left`, `Right`, and `Down` so Nutris directional buttons render properly.
+  - Added missing Fruit Ninja / Nutris modifier, command placeholder, and screen-edge unlock strings (`Unlock from top/left/right side of screen`, `Greatblade hit radius increased by {0}%`, `Command, e.g.: add Nut Guard / set Power 10 / remove Ricochet 1`).
+- **The Gods: Evolved & Naming Fixes**:
+  - Protected additional internal enum/spawn-plan keys (`僵尸类型`, `僵尸词条`, `无`, `植物类型`) in `shooting_group_names.json` to ensure wave spawning works reliably.
+  - Renamed `God of War` -> `Chrrizilla` across Odyssey/Almanac files.
+  - Added missing UI strings (`Zombies entered your house!`, `changelog.txt` trailing padding, and Shooting route names).
+
+---
+
 ## 🚨 Hotfix 1 (Nov 29, 2026)
 - **The Gods: Evolved Wave Fix**:
   - Protected `Shooting_*` enum group keys (`动物`, `空军`, `慎行`, `护盾保护`, `爆炸保护`, `系统`) in `shooting_group_names.json` to fix `Enum.Parse` crashes preventing zombie waves from starting in "The Gods: Evolved" levels.
@@ -46,8 +57,8 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
 
 | Platform | File | Size | SHA-256 Checksum | Google Drive Mirror |
 | :--- | :--- | :--- | :--- | :--- |
-| **PC (Windows)** | [`PvZ-Fusion-4.2-English-PC.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 491.93 MB | `0f45703febb81744d0afe49c826acf24d1bb30ff49b8c1d8cc3c27f85e343939` | [PC Drive Mirror](https://drive.google.com/file/d/144wpRsiN0O4dCPFkzwcwrfFgXONGgCq4/view?usp=sharing) |
-| **Android** | [`PvZ-Fusion-4.2-English-Android.apk`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 639.19 MB | `9417d07c7ae8c0bfc0ed48418810aefafef2843788c9d6046d2db0e932576a13` | [Android Drive Mirror](https://drive.google.com/file/d/1xLQUsHAmRqggBsJV7WXIbdWJKRurUkSH/view?usp=sharing) |
+| **PC (Windows)** | [`PvZ-Fusion-4.2-English-PC.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 491.95 MB | `51562f9ad434363a596cffb374ca4bd24f50c062982aea6270c5e1f4a6d37294` | [PC Drive Mirror](https://drive.google.com/file/d/144wpRsiN0O4dCPFkzwcwrfFgXONGgCq4/view?usp=sharing) |
+| **Android** | [`PvZ-Fusion-4.2-English-Android.apk`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 639.21 MB | `0d123e436d05d90eb39b71233f06519e0bd2c8c407b824a18b4f42f4e6c01788` | [Android Drive Mirror](https://drive.google.com/file/d/1xLQUsHAmRqggBsJV7WXIbdWJKRurUkSH/view?usp=sharing) |
 
 ### 🌐 Google Drive Release Folder
 - [Version 4.2 Folder](https://drive.google.com/drive/folders/1wY730XxCc7oFpocK8AUOBmIa4r5t9MpB?usp=sharing)
