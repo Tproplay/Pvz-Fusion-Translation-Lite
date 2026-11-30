@@ -1080,14 +1080,14 @@ def patch_textures(
             except Exception as e:
                 print(f"Warning: failed to patch texture {name}: {e}")
 
-    # Patch Sprite 'thanks' (PathID 15872) if thanks texture was replaced with 2800x1200
+    # Patch Sprite 'thanks' by name if thanks texture was replaced with 2800x1200
     if "thanks" in texture_files:
         try:
             thanks_img = Image.open(texture_files["thanks"])
             tw, th = thanks_img.size
             if (tw, th) == (2800, 1200):
                 for obj in env.objects:
-                    if obj.type.name == "Sprite" and obj.path_id == 15872:
+                    if obj.type.name == "Sprite" and obj.peek_name() == "thanks":
                         sp = obj.read()
                         sp.m_Rect.width = float(tw)
                         sp.m_Rect.height = float(th)
@@ -1101,7 +1101,7 @@ def patch_textures(
                                 sp.m_RD.uvTransform.z = 200.0
                                 sp.m_RD.uvTransform.w = 600.0
                         sp.save()
-                        print(f"Patched Sprite thanks (15872) to {tw}x{th} (pixelsToUnits=200.0)")
+                        print(f"Patched Sprite thanks ({obj.path_id}) to {tw}x{th} (pixelsToUnits=200.0)")
                         stats["sprite_thanks_patched"] = True
                         break
         except Exception as e:
