@@ -9708,5 +9708,7 @@
     "清空": "Clear",
     "清空记录": "Clear Log",
     "精准打击  ·  ": "Precision Strike · ",
-    "已清空全部卡牌冷却": "All card cooldowns cleared"
+    "已清空全部卡牌冷却": "All card cooldowns cleared",
+    "＋": "+",
+    "－": "-"
 }
