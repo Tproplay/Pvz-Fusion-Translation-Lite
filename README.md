@@ -11,17 +11,17 @@ This project provides automated tools to build, test, and package complete Engli
 
 ---
 
-## 📥 Downloads (v4.1)
+## 📥 Downloads (v4.2)
 
 | Platform | Primary Download (GitHub) | Alternative Mirror (Google Drive) |
 | :--- | :--- | :--- |
-| **PC (Windows)** | [GitHub Release (v4.1)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.1) | [Google Drive Mirror](https://drive.google.com/file/d/1icQjixqbtUE6k0XM9ehCD_hJL30vs-3R/view?usp=sharing) |
-| **Android (APK)** | [GitHub Release (v4.1)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.1) | [Google Drive Mirror](https://drive.google.com/file/d/1iu52ubJdl3rYl-Umgw2sevTtHhAIdemU/view?usp=sharing) |
+| **PC (Windows)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | [Google Drive Mirror](https://drive.google.com/file/d/144wpRsiN0O4dCPFkzwcwrfFgXONGgCq4/view?usp=sharing) |
+| **Android (APK)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | [Google Drive Mirror](https://drive.google.com/file/d/1xLQUsHAmRqggBsJV7WXIbdWJKRurUkSH/view?usp=sharing) |
 | **Custom Level Converter** | [GitHub Release Download](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.1/PvZ-Fusion-Custom-Level-Converter.zip) | [Google Drive Mirror](https://drive.google.com/file/d/1-IDkf0dmqLkaIBYpWeSGc36VwwVnNsDd/view?usp=sharing) |
 
-> 📁 **Google Drive Folder**: Access all v4.1 downloads in the [Version 4.1 Folder](https://drive.google.com/drive/folders/1vFkBmV5aZXHBiYlVDd9H6xjclvs_G8fk?usp=sharing).
+> 📁 **Google Drive Folder**: Access all v4.2 downloads in the [Version 4.2 Folder](https://drive.google.com/drive/folders/1wY730XxCc7oFpocK8AUOBmIa4r5t9MpB?usp=sharing).
 >
-> 📜 **Release Notes & Checksums**: View complete release notes, changelog, and SHA-256 verification hashes in [docs/release-notes/RELEASE-4.1-EN.md](docs/release-notes/RELEASE-4.1-EN.md).
+> 📜 **Release Notes & Checksums**: View complete release notes, changelog, and SHA-256 verification hashes in [docs/release-notes/RELEASE-4.2-EN.md](docs/release-notes/RELEASE-4.2-EN.md).
 
 ---
 

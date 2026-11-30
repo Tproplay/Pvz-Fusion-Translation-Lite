@@ -9694,5 +9694,14 @@
     "屏幕右侧": "right side of screen",
     "屏幕左侧": "left side of screen",
     "[1]轨道炮：": "[1]Railgun: ",
-    "轨道炮冷却已重置": "Railgun cooldown reset"
+    "轨道炮冷却已重置": "Railgun cooldown reset",
+    "每一波僵尸刷新时，不会刷新在第1路": "Zombies will not spawn in Lane 1.",
+    "每一波僵尸刷新时，不会刷新在第2路": "Zombies will not spawn in Lane 2.",
+    "每一波僵尸刷新时，不会刷新在第3路": "Zombies will not spawn in Lane 3.",
+    "每一波僵尸刷新时，不会刷新在第4路": "Zombies will not spawn in Lane 4.",
+    "每一波僵尸刷新时，不会刷新在第5路": "Zombies will not spawn in Lane 5.",
+    "每一波僵尸刷新时，不会刷新在1路": "Zombies will not spawn in Lane 1.",
+    "每一波僵尸刷新时，不会刷新在3路": "Zombies will not spawn in Lane 3.",
+    "每一波僵尸刷新时，不会刷新在5路": "Zombies will not spawn in Lane 5.",
+    "每一波僵尸刷新时，僵尸只会刷新在第3路\n非boss类僵尸出现在第3路以外会被瞬间抹除": "Zombies only spawn in Lane 3. Non-boss zombies outside Lane 3 are instantly erased."
 }
