@@ -43,9 +43,9 @@ Stay away from other sources like <color=#8B0000>pvzfusion.net</color> or <color
   - Parade Float
 
 4. Level Updates
-- The Gods: Evolution: Added Solar God Transmutations, plus new evolution paths for Magnet-shroom King, Super Mecha-nut, and Dreadnought Cattail
-- The Gods: Evolution — Fruit Ninja: Slice melons to damage zombies and pick modifiers for buffs
-- The Gods: Evolution — It Takes Two: Record your actions in a match and co-op alongside your past self in later matches
+- The Gods: Evolved: Added Solar God Transmutations, plus new evolution paths for Magnet-shroom King, Super Mecha-nut, and Dreadnought Cattail
+- The Gods: Evolved — Fruit Ninja: Slice melons to damage zombies and pick modifiers for buffs
+- The Gods: Evolved — It Takes Two: Record your actions in a match and co-op alongside your past self in later matches
 - Nutris (Wall-nut Tetris): Clear rows of nuts quickly to score enough points to win
 
 5. Balance Adjustments
@@ -62,7 +62,7 @@ Stay away from other sources like <color=#8B0000>pvzfusion.net</color> or <color
 - Jackson Universe: Added multiple new skills
 
 6. Other Improvements
-- [The Gods: Evolution] now lets you choose spawn routes and Bosses, and revived plants gain brief invincibility
+- [The Gods: Evolved] now lets you choose spawn routes and Bosses, and revived plants gain brief invincibility
 - Three-Spikeweed Shooter gains attack compensation on land lanes
 - [Classic Tower Defense: Evolution] roads now allow planting solid plants (Wall-nuts, Pumpkins) and Spikeweeds
 
