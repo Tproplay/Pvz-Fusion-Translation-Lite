@@ -110,7 +110,7 @@ def main() -> int:
     parser.add_argument(
         "--pc-dir",
         type=Path,
-        default=Path("build/PC_PVZ-Fusion-4.2") if Path("build/PC_PVZ-Fusion-4.2").exists() else Path("build/PC_PVZ-Fusion-4.1"),
+        default=Path("build/PC_PVZ-Fusion-4.2"),
         help="Path to PC game folder (default: build/PC_PVZ-Fusion-4.2)",
     )
     parser.add_argument(
@@ -122,8 +122,8 @@ def main() -> int:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("build/pc-42") if Path("build/PC_PVZ-Fusion-4.2").exists() else Path("build/pc-41"),
-        help="Path to output release artifacts directory (default: build/pc-42)",
+        default=Path("build/patched_files"),
+        help="Path to output release artifacts directory (default: build/patched_files)",
     )
     parser.add_argument("--skip-bundle", action="store_true", help="Skip rebuilding data.unity3d")
     parser.add_argument("--skip-metadata", action="store_true", help="Skip rebuilding global-metadata.dat")

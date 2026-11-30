@@ -1,4 +1,4 @@
-<align=center><size=20>Disclaimer</size></align>
+<align=center><size=160%>Disclaimer</size></align>
 The Official source of PvZ Fusion is only on the dev, 蓝飘飘fly's Bilibili</color>
 The only valid source of this translation is from this github repository: <color=#64DD17>github.com/Tproplay/Pvz-Fusion-Translation-Lite</color>.
 Stay away from other sources like <color=#8B0000>pvzfusion.net</color> or <color=#8B0000>pvzfusion.pro</color> as they redistribute our work without permission.
