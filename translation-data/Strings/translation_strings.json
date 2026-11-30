@@ -9710,5 +9710,6 @@
     "精准打击  ·  ": "Precision Strike · ",
     "已清空全部卡牌冷却": "All card cooldowns cleared",
     "＋": "+",
-    "－": "-"
+    "－": "-",
+    "名称不存在或不唯一，请使用完整名称或英文枚举": "Name does not exist or is not unique; please use the full name or English enum"
 }
