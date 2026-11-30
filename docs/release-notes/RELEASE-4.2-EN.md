@@ -4,6 +4,18 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
 
 ---
 
+## 🚨 Hotfix 3 (Nov 30, 2026)
+- **Nutris & Modifier Console Button Rendering**:
+  - Fixed `load_pc_translations` in [build_metadata_translation.py](file:///c:/Users/Tproplay/Desktop/Programming/Pvz%20Fusion%20Translation/scripts/build_metadata_translation.py) so non-CJK UI symbol keys (`←`, `→`, `↓`, `＋`, `－`) are loaded and translated in `global-metadata.dat` (`Left`, `Right`, `Down`, `+`, `-`), fixing blank Nutris directional buttons and blank `+`/`-` buttons in the Fruit Ninja Modifier Console.
+- **Additional UI & Console Translations**:
+  - Translated `无` -> `None`, `植物类型` -> `Plant Type`, `僵尸类型` -> `Zombie Type`, and `僵尸词条` -> `Zombie Modifier` (removed from `shooting_group_names.json`).
+  - Added missing strings: Railgun HUD (`[1]Railgun: `, `Railgun cooldown reset`), `Precision Strike · `, Execution Log (`Start Recording`, `Clear`, `Clear Log`), `All card cooldowns cleared`, standalone `Cautious` lane descriptions, and modifier console error messages (`Name does not exist or is not unique...`, `Invalid command format...`).
+  - Standardized `The Gods: Evolution` -> `The Gods: Evolved`.
+- **Tools & Build**:
+  - Updated `build_pc.py` defaults to `v4.2` and released updated `PvZ-Fusion-Custom-Level-Converter.zip` (`272` nodes, `657` ports).
+
+---
+
 ## 🚨 Hotfix 2 (Nov 29, 2026)
 - **Nutris & Mini-Game UI Fixes**:
   - Updated `build_metadata_translation.py` to translate Unicode arrow literals (`←`, `→`, `↓`) in `global-metadata.dat` into `Left`, `Right`, and `Down` so Nutris directional buttons render properly.
@@ -57,8 +69,8 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
 
 | Platform | File | Size | SHA-256 Checksum | Google Drive Mirror |
 | :--- | :--- | :--- | :--- | :--- |
-| **PC (Windows)** | [`PvZ-Fusion-4.2-English-PC.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 491.95 MB | `51562f9ad434363a596cffb374ca4bd24f50c062982aea6270c5e1f4a6d37294` | [PC Drive Mirror](https://drive.google.com/file/d/144wpRsiN0O4dCPFkzwcwrfFgXONGgCq4/view?usp=sharing) |
-| **Android** | [`PvZ-Fusion-4.2-English-Android.apk`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 639.21 MB | `0d123e436d05d90eb39b71233f06519e0bd2c8c407b824a18b4f42f4e6c01788` | [Android Drive Mirror](https://drive.google.com/file/d/1xLQUsHAmRqggBsJV7WXIbdWJKRurUkSH/view?usp=sharing) |
+| **PC (Windows)** | [`PvZ-Fusion-4.2-English-PC.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 491.94 MB | `28f567140adc5cc28b36e3711fe36aebb953bdeae71e8ae5932937e44040db1b` | [PC Drive Mirror](https://drive.google.com/file/d/144wpRsiN0O4dCPFkzwcwrfFgXONGgCq4/view?usp=sharing) |
+| **Android** | [`PvZ-Fusion-4.2-English-Android.apk`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 639.20 MB | `5dc7704a03d966453eaeb82c33d8e7ef45c488b575752f8832526ef1823e26a6` | [Android Drive Mirror](https://drive.google.com/file/d/1xLQUsHAmRqggBsJV7WXIbdWJKRurUkSH/view?usp=sharing) |
 | **Custom Level Converter** | [`PvZ-Fusion-Custom-Level-Converter.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-Custom-Level-Converter.zip) | 34.44 KB | `0f40a39c7a805afb98b6726f38946e5a4f9d7a1d6ba3d07c692ddd24aa5feedd` | [Converter Drive Mirror](https://drive.google.com/file/d/1-IDkf0dmqLkaIBYpWeSGc36VwwVnNsDd/view?usp=sharing) |
 
 ### 🌐 Google Drive Release Folder
