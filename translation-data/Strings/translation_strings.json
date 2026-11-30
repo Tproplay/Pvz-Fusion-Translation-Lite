@@ -1371,7 +1371,7 @@
     "宝石迷阵2": "Beghouled 2:\nBotany Crush",
     "一次性消除4个及以上植物会有额外效果": "Match 4 or more plants at once for special effects!",
     "泡泡龙": "Nut-o-mite",
-    "黑橄榄尸骑士的复仇": "Archduke's Revenge",
+    "黑橄榄尸骑士的复仇": "<size=150%>Archduke's Revenge",
     "饮鸩止渴": "Diminishing Returns",
     "小丑回魂": "Balloon Bomb",
     "跑酷高手": "Pro Parkour",
@@ -9703,5 +9703,10 @@
     "每一波僵尸刷新时，不会刷新在1路": "Zombies will not spawn in Lane 1.",
     "每一波僵尸刷新时，不会刷新在3路": "Zombies will not spawn in Lane 3.",
     "每一波僵尸刷新时，不会刷新在5路": "Zombies will not spawn in Lane 5.",
-    "每一波僵尸刷新时，僵尸只会刷新在第3路\n非boss类僵尸出现在第3路以外会被瞬间抹除": "Zombies only spawn in Lane 3. Non-boss zombies outside Lane 3 are instantly erased."
+    "每一波僵尸刷新时，僵尸只会刷新在第3路\n非boss类僵尸出现在第3路以外会被瞬间抹除": "Zombies only spawn in Lane 3. Non-boss zombies outside Lane 3 are instantly erased.",
+    "开启记录": "Start Recording",
+    "清空": "Clear",
+    "清空记录": "Clear Log",
+    "精准打击  ·  ": "Precision Strike · ",
+    "已清空全部卡牌冷却": "All card cooldowns cleared"
 }
