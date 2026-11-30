@@ -17,7 +17,7 @@ This project provides automated tools to build, test, and package complete Engli
 | :--- | :--- | :--- |
 | **PC (Windows)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | [Google Drive Mirror](https://drive.google.com/file/d/144wpRsiN0O4dCPFkzwcwrfFgXONGgCq4/view?usp=sharing) |
 | **Android (APK)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | [Google Drive Mirror](https://drive.google.com/file/d/1xLQUsHAmRqggBsJV7WXIbdWJKRurUkSH/view?usp=sharing) |
-| **Custom Level Converter** | [GitHub Release Download](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.1/PvZ-Fusion-Custom-Level-Converter.zip) | [Google Drive Mirror](https://drive.google.com/file/d/1-IDkf0dmqLkaIBYpWeSGc36VwwVnNsDd/view?usp=sharing) |
+| **Custom Level Converter** | [GitHub Release Download](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-Custom-Level-Converter.zip) | [Google Drive Mirror](https://drive.google.com/file/d/1-IDkf0dmqLkaIBYpWeSGc36VwwVnNsDd/view?usp=sharing) |
 
 > 📁 **Google Drive Folder**: Access all v4.2 downloads in the [Version 4.2 Folder](https://drive.google.com/drive/folders/1wY730XxCc7oFpocK8AUOBmIa4r5t9MpB?usp=sharing).
 >

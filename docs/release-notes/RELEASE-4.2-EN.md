@@ -59,6 +59,7 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
 | :--- | :--- | :--- | :--- | :--- |
 | **PC (Windows)** | [`PvZ-Fusion-4.2-English-PC.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 491.95 MB | `51562f9ad434363a596cffb374ca4bd24f50c062982aea6270c5e1f4a6d37294` | [PC Drive Mirror](https://drive.google.com/file/d/144wpRsiN0O4dCPFkzwcwrfFgXONGgCq4/view?usp=sharing) |
 | **Android** | [`PvZ-Fusion-4.2-English-Android.apk`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 639.21 MB | `0d123e436d05d90eb39b71233f06519e0bd2c8c407b824a18b4f42f4e6c01788` | [Android Drive Mirror](https://drive.google.com/file/d/1xLQUsHAmRqggBsJV7WXIbdWJKRurUkSH/view?usp=sharing) |
+| **Custom Level Converter** | [`PvZ-Fusion-Custom-Level-Converter.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-Custom-Level-Converter.zip) | 34.44 KB | `0f40a39c7a805afb98b6726f38946e5a4f9d7a1d6ba3d07c692ddd24aa5feedd` | [Converter Drive Mirror](https://drive.google.com/file/d/1-IDkf0dmqLkaIBYpWeSGc36VwwVnNsDd/view?usp=sharing) |
 
 ### 🌐 Google Drive Release Folder
 - [Version 4.2 Folder](https://drive.google.com/drive/folders/1wY730XxCc7oFpocK8AUOBmIa4r5t9MpB?usp=sharing)

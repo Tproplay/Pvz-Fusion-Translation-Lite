@@ -20,7 +20,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-DUMP_CS = Path(r"c:\Users\Tproplay\Desktop\Programming\REA\Projects\Pvz Fusion 4.1\Il2Cpp Dumper\dump.cs")
+_DUMP_42 = Path(r"c:\Users\Tproplay\Desktop\Programming\REA\Projects\Pvz Fusion 4.2\Il2Cpp Dumper\dump.cs")
+_DUMP_41 = Path(r"c:\Users\Tproplay\Desktop\Programming\REA\Projects\Pvz Fusion 4.1\Il2Cpp Dumper\dump.cs")
+DUMP_CS = _DUMP_42 if _DUMP_42.is_file() else _DUMP_41
 HELP_JSON = REPO_ROOT / "translation-data" / "Dumps" / "LevelCreatorHelp.json"
 STRINGS_JSON = REPO_ROOT / "translation-data" / "Strings" / "translation_strings.json"
 OUTPUT_JSON = REPO_ROOT / "translation-data" / "Strings" / "eventnode_port_map.json"
@@ -268,7 +270,7 @@ def main():
     # Load Help JSON if available
     help_map = {}
     if HELP_JSON.is_file():
-        with open(HELP_JSON, "r", encoding="utf-8") as f:
+        with open(HELP_JSON, "r", encoding="utf-8-sig") as f:
             data = json.load(f)
             for node in data.get("nodes", []):
                 t = node.get("type")
@@ -278,7 +280,7 @@ def main():
     # Load translation strings
     dict_strings = {}
     if STRINGS_JSON.is_file():
-        with open(STRINGS_JSON, "r", encoding="utf-8") as f:
+        with open(STRINGS_JSON, "r", encoding="utf-8-sig") as f:
             dict_strings = json.load(f)
 
     # Parse dump.cs for EventNode classes and fields
@@ -351,7 +353,7 @@ def main():
 
     result = {
         "_metadata": {
-            "version": "4.1",
+            "version": "4.2",
             "description": "PvZ Fusion Custom Level EventNodes translation mapping between Chinese and English (nodes, port names, directions, and field identifiers).",
             "total_nodes": len(nodes_out),
             "total_port_mappings": len(ports_cn2en),

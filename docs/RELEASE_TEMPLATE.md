@@ -10,12 +10,14 @@ A complete, unified English translation release of **Plants vs. Zombies: Fusion 
 | :--- | :--- | :--- | :--- |
 | **PC (Windows)** | `PvZ-Fusion-[VERSION]-English-PC.zip` | [SIZE_PC] | `[SHA256_PC]` |
 | **Android** | `PvZ-Fusion-[VERSION]-English-Android.apk` | [SIZE_APK] | `[SHA256_APK]` |
+| **Custom Level Converter** | `PvZ-Fusion-Custom-Level-Converter.zip` | [SIZE_CONVERTER] | `[SHA256_CONVERTER]` |
 
 ### 🌐 Alternative Download Mirror (Google Drive)
 If you experience slow download speeds or issues downloading from GitHub Releases, you can use the Google Drive mirror:
 - **Google Drive Mirror Folder**: [Download from Google Drive](INSERT_GOOGLE_DRIVE_FOLDER_LINK_HERE)
   - 🖥️ `PvZ-Fusion-[VERSION]-English-PC.zip`
   - 📱 `PvZ-Fusion-[VERSION]-English-Android.apk`
+  - 🔧 `PvZ-Fusion-Custom-Level-Converter.zip`
 
 ---
 

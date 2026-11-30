@@ -5,6 +5,7 @@ Creates or updates the GitHub release for tag v4.2 and uploads:
 1. PvZ-Fusion-4.2-English-PC.zip
 2. PvZ-Fusion-4.2-English-Android.apk
 3. BepInEx-Harmony-Fix-v4.2.zip
+4. PvZ-Fusion-Custom-Level-Converter.zip
 """
 
 from __future__ import annotations
@@ -110,6 +111,7 @@ def publish_release(
     pc_zip: Path | None = None,
     android_apk: Path | None = None,
     harmony_fix_zip: Path | None = None,
+    converter_zip: Path | None = None,
 ) -> int:
     token = get_github_token()
 
@@ -170,6 +172,8 @@ def publish_release(
         assets_to_upload.append((android_apk, android_apk.name))
     if harmony_fix_zip and harmony_fix_zip.exists():
         assets_to_upload.append((harmony_fix_zip, harmony_fix_zip.name))
+    if converter_zip and converter_zip.exists():
+        assets_to_upload.append((converter_zip, converter_zip.name))
 
     for path, asset_name in assets_to_upload:
         if asset_name in existing_assets:
@@ -213,8 +217,14 @@ def main() -> int:
     parser.add_argument(
         "--harmony-fix-zip",
         type=Path,
-        default=Path("build/BepInEx-Harmony-Fix-v4.1.zip"),
+        default=Path("build/BepInEx-Harmony-Fix-v4.2.zip"),
         help="Path to BepInEx Harmony Fix zip asset",
+    )
+    parser.add_argument(
+        "--converter-zip",
+        type=Path,
+        default=Path("build/PvZ-Fusion-Custom-Level-Converter.zip"),
+        help="Path to Custom Level Converter zip asset",
     )
 
     args = parser.parse_args()
@@ -228,6 +238,7 @@ def main() -> int:
             pc_zip=args.pc_zip,
             android_apk=args.android_apk,
             harmony_fix_zip=args.harmony_fix_zip,
+            converter_zip=args.converter_zip,
         )
     except Exception as exc:
         print(f"Failed to publish release: {exc}", file=sys.stderr)

@@ -13,6 +13,7 @@
   * **PC Build**: Run `scripts/build_pc.py`, then package via `scripts/package_pc_zip.py` (`build/PvZ-Fusion-4.1-English-PC.zip`).
   * **Android Build**: Run `scripts/build_android.py` to compile mobile metadata/bundles, assemble the APK, and sign with `uber-apk-signer.jar` (`build/android-41/PvZ-Fusion-4.1-English-Android.apk`).
   * **Harmony Fix**: Package via `scripts/package_harmony_fix.py` (`build/BepInEx-Harmony-Fix-v4.1.zip`) if applicable.
+  * **Custom Level Converter**: Regenerate `translation-data/Strings/eventnode_port_map.json` via `scripts/tools/generate_eventnode_map.py` and package `build/PvZ-Fusion-Custom-Level-Converter.zip` via `scripts/package_converter.py` for every version release.
 * **Documentation & Verification**: Compute SHA256 checksums and file sizes, update release notes in `docs/release-notes/`, commit, and push to `origin/main`.
 * **Distribution Mirrors**:
   * **Google Drive**: Update existing file IDs in-place using `gdrive mutate update`.
