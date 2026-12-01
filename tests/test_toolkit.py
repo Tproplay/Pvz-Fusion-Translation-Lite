@@ -249,6 +249,33 @@ class TestMetadataRoundTripAndRules(unittest.TestCase):
         self.assertEqual(payload["eventNodeGraph"]["nodes"][0]["inputDefaults"][0]["portName"], "Row")
         self.assertEqual(payload["eventNodeGraph"]["nodes"][0]["trigger_PortName"], "On Complete")
 
+    def test_travel_buff_source_matching(self) -> None:
+        fresh = {
+            "name": "Call to Arms",
+            "desc": "Interval 30s -> 10s",
+            "source": {"name": "", "desc": "撒豆成兵：\r\n间隔从30秒降至10秒"},
+        }
+        stale = {
+            "name": "Overkill",
+            "desc": "Old desc",
+            "source": {"name": "", "desc": "旧描述：伤害×2"},
+        }
+        self.assertTrue(
+            bmt._travel_buff_source_matches(
+                {"desc": "撒豆成兵：\n间隔从30秒降至10秒 "}, fresh
+            )
+        )
+        self.assertFalse(
+            bmt._travel_buff_source_matches(
+                {"desc": "新描述：伤害×3"}, stale
+            )
+        )
+        self.assertFalse(
+            bmt._travel_buff_source_matches(
+                {"desc": "任意"}, {"name": "NoSource", "desc": "Test"}
+            )
+        )
+
 
 class TestAllScriptsCompile(unittest.TestCase):
     def test_all_python_files_compile_cleanly(self) -> None:

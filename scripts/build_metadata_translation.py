@@ -28,6 +28,7 @@ from lib.common import (  # noqa: E402
     csharp_format,
     find_dumps_dir,
     load_almanac_name_map,
+    normalize_almanac_text,
     read_json,
     read_json_optional,
     sha256_bytes as sha256,
@@ -141,6 +142,18 @@ def clean_modifier_source_title(source: str) -> str:
     return re.sub(r"<[^>]+>", "", title).strip()
 
 
+def _travel_buff_source_matches(source_record: dict[str, Any], translated_record: dict[str, Any]) -> bool:
+    """Return True when a travel_buffs.json entry's inline `source` matches the dump."""
+    source_meta = translated_record.get("source")
+    if not isinstance(source_meta, dict):
+        return False
+    expected_desc = source_meta.get("desc")
+    actual_desc = source_record.get("desc")
+    if not isinstance(expected_desc, str) or not isinstance(actual_desc, str):
+        return False
+    return normalize_almanac_text(actual_desc) == normalize_almanac_text(expected_desc)
+
+
 def load_modifier_sources(
     strings_dir: Path,
 ) -> tuple[set[str], dict[str, str], dict[str, str], dict[str, list[str]], set[str]]:
@@ -168,6 +181,8 @@ def load_modifier_sources(
                 continue
             description = record.get("desc")
             translated_record = translated_records.get(record_id, {})
+            if isinstance(translated_record, dict) and "source" in translated_record and not _travel_buff_source_matches(record, translated_record):
+                continue
             if isinstance(description, str) and ("：" in description or ":" in description):
                 sources.add(description)
                 translated_name = translated_record.get("name")
@@ -335,6 +350,8 @@ def normalize_modifier_translation(
 
 def load_pc_translations(
     strings_dir: Path,
+    *,
+    stale_travel_buffs: list[dict[str, object]] | None = None,
 ) -> tuple[
     dict[str, str],
     set[str],
@@ -375,10 +392,6 @@ def load_pc_translations(
         source_payload = read_json(source_path)
         translated_payload = read_json(translated_path)
         added = 0
-        for source, translated in aligned_string_pairs(source_payload, translated_payload):
-            if CJK_RE.search(source) and translated and source != translated and source not in exact:
-                exact[source] = translated
-                added += 1
         if filename == "travel_buffs.json" and isinstance(source_payload, dict) and isinstance(translated_payload, dict):
             for section, source_records in source_payload.items():
                 translated_records = translated_payload.get(section)
@@ -391,14 +404,32 @@ def load_pc_translations(
                     source_desc = source_record.get("desc")
                     translated_name = translated_record.get("name")
                     translated_desc = translated_record.get("desc")
-                    if not all(
+                    if not _travel_buff_source_matches(source_record, translated_record):
+                        if stale_travel_buffs is not None:
+                            source_meta = translated_record.get("source")
+                            stale_travel_buffs.append({
+                                "section": section,
+                                "id": record_id,
+                                "name": translated_name or "",
+                                "old_cn": source_meta.get("desc") if isinstance(source_meta, dict) else None,
+                                "new_cn": source_desc,
+                            })
+                        continue
+                    for source, translated in aligned_string_pairs(source_record, translated_record):
+                        if CJK_RE.search(source) and translated and source != translated and source not in exact:
+                            exact[source] = translated
+                            added += 1
+                    if all(
                         isinstance(value, str) and value
                         for value in (source_desc, translated_name, translated_desc)
-                    ):
-                        continue
-                    if CJK_RE.search(source_desc):
+                    ) and CJK_RE.search(source_desc):
                         exact[source_desc] = f"{translated_name}：\n{translated_desc}"
                         added += 1
+        else:
+            for source, translated in aligned_string_pairs(source_payload, translated_payload):
+                if CJK_RE.search(source) and translated and source != translated and source not in exact:
+                    exact[source] = translated
+                    added += 1
         counts[f"structured:{filename}"] = added
 
     almanac_dir = dumps_dir.parent / "Almanac"
@@ -845,9 +876,20 @@ def main() -> int:
 
     base = args.base.read_bytes()
     layout, literals = parse_metadata(base)
+    stale_travel_buffs: list[dict[str, object]] = []
     exact, pc_exact_sources, regex_entries, pc_counts, required_overrides = load_pc_translations(
-        args.strings_dir
+        args.strings_dir,
+        stale_travel_buffs=stale_travel_buffs,
     )
+    if stale_travel_buffs:
+        print(
+            f"WARNING: travel_buffs.json has {len(stale_travel_buffs)} stale/modified modifier(s) "
+            f"(left in Chinese; see metadata report):"
+        )
+        for sb in stale_travel_buffs[:10]:
+            print(f"  - [{sb['section']}:{sb['id']}] {sb['name']}")
+        if len(stale_travel_buffs) > 10:
+            print(f"  ... and {len(stale_travel_buffs) - 10} more")
     protected_names = load_protected_shooting_group_names(args.strings_dir)
     in_level_overrides = read_json_optional(
         args.strings_dir / "in_level_overrides.json", default=METADATA_IN_LEVEL_OVERRIDES
@@ -1139,6 +1181,8 @@ def main() -> int:
         },
         "sp_evolution_recipe_occurrences": len(sp_evolution_records),
         "sp_evolution_recipe_records": sp_evolution_records,
+        "stale_travel_buffs_count": len(stale_travel_buffs),
+        "stale_travel_buffs": stale_travel_buffs,
         "method_counts": dict(sorted(method_counts.items())),
         "changed_literal_occurrences": len(changes),
         "changes": changes,
