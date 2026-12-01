@@ -2627,7 +2627,7 @@
     {
       "theZombieType": 400,
       "name": "Dolphin Gargantuar",
-      "introduce": "<align=left><size=36><color=black>\"Looks like the student has finally surpassed the master!\" Dolphin Rider sighed—by now, his pet dolphin had grown nearly three times larger than himself! He felt a little sidelined, but the kindhearted dolphin came up with a plan so Dolphin Rider could still stay in the game.</color>",
+      "introduce": "<align=left><size=36><color=black>\"Looks like the student has outgrown the teacher!\" Dolphin Rider says, now that his pet has grown to almost triple his size! He now feels left out however, so the dolphin, having a heart of gold, figured out a way the rider can still be useful.</color>",
       "info": "<size=36>Charges in alongside Dolphin Rider, and retreats under cover of its dolphin when heavily injured.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Giant</color>\n<color=black>Special: </color><color=#4B0082>\n<color=black>•</color> At half HP, throws a 600-HP Zombie Dolphin, then turns around and retreats off the right edge, returning with a new Zombie Dolphin at full HP (does not trigger if hypnotized).\n<color=black>•</color> Zombie Dolphin: Stationary, immune to knockback, applies Wet to plants within a 1-tile radius.</color>",
       "source": {
         "name": "海豚巨人僵尸",
@@ -2660,7 +2660,7 @@
     {
       "theZombieType": 340,
       "name": "Parade Float",
-      "introduce": "<align=left><size=36><color=black>Dancing Zombie poured all his hard-earned merch royalties into developing high-tech self-driving Zombonis to accompany his tour. Fans often wondered: what's the point of an ice machine that can't eat brains and doesn't even have a driver? Still, at least it makes for a pretty decent portable speaker.</color>",
+      "introduce": "<align=left><size=36><color=black>Michael had been putting his hard-earned merchandising royalties into developing high-tech self-driving Zombonis to accompany him on his stage tours. His fans, however, often question what use a Zomboni that can't eat brains or even be driven serves. At least they make nice portable speakers.</color>",
       "info": "<size=36>An unmanned parade performance vehicle.\n\n<color=black>Toughness: </color><color=#4B0082>300000</color>\n<color=black>Speed: </color><color=#4B0082>Medium-Fast</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Crushes plants.\n<color=black>•</color> Immune to knockback, chill, freeze, immobilization, and lane-switching. Does not trigger lawnmowers or cause game over. While above 1/3 HP, tire-pop effects deal 1/3 of its max toughness instead.</color>",
       "source": {
         "name": "舞装花车",
