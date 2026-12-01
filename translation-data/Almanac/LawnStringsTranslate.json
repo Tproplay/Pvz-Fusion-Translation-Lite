@@ -2929,7 +2929,7 @@
       "seedType": 1018,
       "name": "Pea-shroom",
       "introduce": "<align=left><size=36><color=black>\"Don't let my size fool you; even a small body can contain a lot of energy,\" Pea-shroom cautions those who underestimate him. \"We all began as tiny mushrooms, making progress a little at a time. With dedication to a sunny breakfast, you can become just like me.\"</color></size>",
-      "info": "<size=36>Pea-shroom shoots further than Puff-shroom.\n\n<color=black>Damage: </color><color=#8B0000>20/2.25s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color></size>",
+      "info": "<size=36>Pea-shroom shoots further than Puff-shroom.\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color></size>",
       "cost": "<size=36>Fusion Recipe: <color=#8B0000>Peashooter > Puff-shroom</color>",
       "source": {
         "name": "豌豆小喷菇",
@@ -2942,7 +2942,7 @@
       "seedType": 1019,
       "name": "Repeat-shroom",
       "introduce": "<align=left><size=36><color=black>\"Who am I? The double-shot holds the answer!\" exclaims the little Repeat-shroom, proudly flaunting the twin leaves atop its head. With double the firing rate and double the cheer, these spirited beings thrive in groups, eagerly pouring their firepower onto the battlefield, showcasing that size doesn't define their strength.</color></size>",
-      "info": "<size=36>Repeat-shroom can fire two small peas from afar.\n\n<color=black>Damage: </color><color=#8B0000>20×2/2.25s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color></size>",
+      "info": "<size=36>Repeat-shroom can fire two small peas from afar.\n\n<color=black>Damage: </color><color=#8B0000>20×2/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color></size>",
       "cost": "<size=36>Fusion Recipe: <color=#8B0000>Repeater > Puff-shroom</color>",
       "source": {
         "name": "双发小喷菇",
@@ -3540,7 +3540,7 @@
       "seedType": 1065,
       "name": "Gatling Pea-shroom",
       "introduce": "<align=left><size=36><color=black>\"We're off to join the army!\" the three little mushrooms shouted with joy. Although their heights didn't meet the requirements and locating small helmets was a struggle, these challenges couldn't hold back the Gatling Pea-shrooms. United as one, they set their sights on becoming the top trio in the army.</color></size>",
-      "info": "<size=36>Gatling Pea-shroom fires 4 small peas at once, with the added benefit of being able to be stacked!\n\n<color=black>Damage: </color><color=#8B0000>20×4/2.25s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color></size>",
+      "info": "<size=36>Gatling Pea-shroom fires 4 small peas at once, with the added benefit of being able to be stacked!\n\n<color=black>Damage: </color><color=#8B0000>20×4/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles).</color></size>",
       "cost": "<size=36>Fusion Recipe: <color=#8B0000>Gatling Pea > Puff-shroom</color>",
       "source": {
         "name": "机枪小喷菇",
@@ -4684,7 +4684,7 @@
       "seedType": 1153,
       "name": "Split Pea-shroom",
       "introduce": "<align=left><size=36><color=black>The front head declares, 'My turn to use the eyebrow!' The back head replies, 'Guess we'll have to split it.' Born just two minutes apart, their eternal battle over the eyebrow shows no signs of stopping.</color>",
-      "info": "<size=36>Split Pea-shroom shoots small peas both forward and backward.\n\n<color=black>Damage: </color><color=#8B0000>20×3/2.25s</color>\n<color=black>Special: </color><color=#8B0000>Short plant. Backward peas rebound if no zombie is hit.</color>",
+      "info": "<size=36>Split Pea-shroom shoots small peas both forward and backward.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Short plant. Backward peas rebound if no zombie is hit.</color>",
       "cost": "<size=36>Fusion Recipe: <color=#8B0000>Split Pea > Puff-shroom</color>",
       "source": {
         "name": "裂荚小喷菇",
