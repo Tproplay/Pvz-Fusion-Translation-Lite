@@ -122,8 +122,8 @@ def main() -> int:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("build/patched_files"),
-        help="Path to output release artifacts directory (default: build/patched_files)",
+        default=Path("build/pc-42"),
+        help="Path to output release artifacts directory (default: build/pc-42)",
     )
     parser.add_argument("--skip-bundle", action="store_true", help="Skip rebuilding data.unity3d")
     parser.add_argument("--skip-metadata", action="store_true", help="Skip rebuilding global-metadata.dat")

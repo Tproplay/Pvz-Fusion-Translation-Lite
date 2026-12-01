@@ -44,7 +44,7 @@ def build_android(
     py_exe = sys.executable
     scripts_dir = Path(__file__).resolve().parent
 
-    version_tag = "4.2"
+    version_tag = "4.2" if "4.2" in base_apk.name else ("4.1" if "4.1" in base_apk.name else "4.0.5")
     version_slug = version_tag.replace(".", "")
     android_output = output_dir / f"android-{version_slug}"
     android_output.mkdir(parents=True, exist_ok=True)
