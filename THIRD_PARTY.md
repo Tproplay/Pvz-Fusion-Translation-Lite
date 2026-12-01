@@ -1,7 +1,8 @@
 # Third-party projects and attribution
 
-- **Plants vs. Zombies Fusion translation data**  -
-  <https://github.com/Teyliu/PVZF-Translation>, licensed CC BY-NC 4.0.
+- **Plants vs. Zombies Fusion translation data and custom Almanac frame
+  textures**  - <https://github.com/Teyliu/PVZF-Translation>, licensed CC
+  BY-NC 4.0.
 - **PVZFusionTranslation source**  -
   <https://github.com/Teyliu/PVZFusionTranslation>.
 - **PVZ Hyper Fusion Mod** by ArifRios1st  -
