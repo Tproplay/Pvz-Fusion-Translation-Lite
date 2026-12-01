@@ -10,15 +10,19 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from build_metadata_translation import (  # noqa: E402
     load_pc_translations,
+    load_protected_shooting_group_names,
     parse_metadata,
     translate_literal,
 )
+from lib.common import CJK_RE, configure_utf8_stdio, write_json_atomic  # noqa: E402
 
+configure_utf8_stdio()
 
-CJK_RE = re.compile(r"[\u3400-\u9fff]")
 LATIN_RE = re.compile(r"[A-Za-z]")
 ENUM_BLOCK_RE = re.compile(
     r"(?ms)^(?:public|private|internal|protected)?\s*enum\s+(?P<name>[^\s/]+)"
@@ -45,14 +49,7 @@ def safe_text(value: str) -> str:
 
 
 def audit_dump_enums(path: Path | None) -> list[dict[str, object]]:
-    """Inventory CJK enum members that may surface through Enum.ToString().
-
-    These names live in the metadata definition-string heap rather than the
-    string-literal table. The original audit therefore missed player-facing
-    enums such as InvestBuff and SynergyType even though their values appeared
-    on screen. The inventory is intentionally broad and remains a review list:
-    many enum names are internal and must not be translated blindly.
-    """
+    """Inventory CJK enum members that may surface through Enum.ToString()."""
     if path is None:
         return []
     text = path.read_text(encoding="utf-8", errors="replace")
@@ -195,11 +192,22 @@ def main() -> int:
     pc_translatable_remnants = []
     pc_counts = None
     if args.pc_strings_dir is not None:
-        exact, regex_entries, pc_counts = load_pc_translations(args.pc_strings_dir)
+        exact, pc_exact_sources, regex_entries, pc_counts, required_overrides = load_pc_translations(
+            args.pc_strings_dir
+        )
+        protected_names = load_protected_shooting_group_names(args.pc_strings_dir)
         for index, literal in enumerate(literals):
             if not CJK_RE.search(literal.text):
                 continue
-            translated, method = translate_literal(literal.text, exact, {}, regex_entries)
+            translated, method = translate_literal(
+                literal.text,
+                exact,
+                pc_exact_sources,
+                {},
+                regex_entries,
+                required_overrides,
+                protected_names=protected_names,
+            )
             if method is not None and translated != literal.text:
                 pc_translatable_remnants.append(
                     {
@@ -245,8 +253,7 @@ def main() -> int:
             "enums": enum_definitions,
         },
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json_atomic(args.output, report)
     print(
         json.dumps(
             {

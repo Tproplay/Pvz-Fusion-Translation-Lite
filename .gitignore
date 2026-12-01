@@ -16,6 +16,8 @@
 !/scripts/**
 !/scripts//tools/
 !/scripts//tools/**
+!/tests/
+!/tests/**
 !/assets/
 !/assets/**
 !/translation-data/

@@ -15,6 +15,18 @@ import sys
 import time
 from pathlib import Path
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from lib.common import (  # noqa: E402
+    DEFAULT_GAME_VERSION,
+    configure_utf8_stdio,
+    extract_version_tag,
+    version_to_slug,
+)
+
+configure_utf8_stdio()
+
 
 def ensure_orig_backup(target: Path, orig: Path) -> None:
     if not orig.exists():
@@ -33,8 +45,9 @@ def build_pc(
     skip_metadata: bool = False,
 ) -> int:
     start_time = time.time()
+    version_tag = extract_version_tag(pc_dir.name, default=DEFAULT_GAME_VERSION)
     print("=" * 60)
-    print("PvZ Fusion 4.2 — PC Translation Builder")
+    print(f"PvZ Fusion {version_tag} — PC Translation Builder")
     print("=" * 60)
 
     py_exe = sys.executable
@@ -52,7 +65,6 @@ def build_pc(
     meta_report = output_dir / "metadata-report.json"
     bundle_report = output_dir / "bundle-report.json"
 
-    # 1. Build Metadata
     if not skip_metadata:
         print("\n[1/2] Building PC global-metadata.dat...")
         cmd_meta = [
@@ -65,15 +77,13 @@ def build_pc(
         ]
         res = subprocess.run(cmd_meta)
         if res.returncode != 0:
-            print(f"ERROR: Metadata build failed with code {res.returncode}")
+            print(f"ERROR: Metadata build failed with code {res.returncode}", file=sys.stderr)
             return res.returncode
-        # Copy to output release directory
         shutil.copy2(meta_target, output_dir / "global-metadata.dat")
         print(f"-> Metadata built successfully: {meta_target}")
     else:
         print("\n[1/2] Skipping metadata build (--skip-metadata)")
 
-    # 2. Build Unity Bundle
     if not skip_bundle:
         print("\n[2/2] Building PC data.unity3d...")
         cmd_bundle = [
@@ -88,9 +98,8 @@ def build_pc(
         ]
         res = subprocess.run(cmd_bundle)
         if res.returncode != 0:
-            print(f"ERROR: Bundle build failed with code {res.returncode}")
+            print(f"ERROR: Bundle build failed with code {res.returncode}", file=sys.stderr)
             return res.returncode
-        # Copy to output release directory
         shutil.copy2(bundle_target, output_dir / "data.unity3d")
         print(f"-> Bundle built successfully: {bundle_target}")
     else:
@@ -110,8 +119,8 @@ def main() -> int:
     parser.add_argument(
         "--pc-dir",
         type=Path,
-        default=Path("build/PC_PVZ-Fusion-4.2"),
-        help="Path to PC game folder (default: build/PC_PVZ-Fusion-4.2)",
+        default=Path(f"build/PC_PVZ-Fusion-{DEFAULT_GAME_VERSION}"),
+        help=f"Path to PC game folder (default: build/PC_PVZ-Fusion-{DEFAULT_GAME_VERSION})",
     )
     parser.add_argument(
         "--data-dir",
@@ -122,17 +131,21 @@ def main() -> int:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("build/pc-42"),
-        help="Path to output release artifacts directory (default: build/pc-42)",
+        default=None,
+        help="Path to output release artifacts directory (default: build/pc-<version> or build/patched_files)",
     )
     parser.add_argument("--skip-bundle", action="store_true", help="Skip rebuilding data.unity3d")
     parser.add_argument("--skip-metadata", action="store_true", help="Skip rebuilding global-metadata.dat")
 
     args = parser.parse_args()
+    output_dir = args.output_dir
+    if output_dir is None:
+        ver_tag = extract_version_tag(args.pc_dir.name)
+        output_dir = Path(f"build/pc-{version_to_slug(ver_tag)}") if ver_tag else Path("build/patched_files")
     return build_pc(
         pc_dir=args.pc_dir,
         data_dir=args.data_dir,
-        output_dir=args.output_dir,
+        output_dir=output_dir,
         skip_bundle=args.skip_bundle,
         skip_metadata=args.skip_metadata,
     )

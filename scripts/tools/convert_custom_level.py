@@ -57,14 +57,14 @@ def load_mappings(map_file: Path | None = None) -> tuple[dict[str, str], dict[st
     resolved_file = find_map_file(map_file)
     if resolved_file and resolved_file.is_file():
         try:
-            with open(resolved_file, "r", encoding="utf-8") as f:
+            with open(resolved_file, "r", encoding="utf-8-sig") as f:
                 data = json.load(f)
             ports = data.get("ports", {})
             cn2en = ports.get("cn_to_en", {})
             en2cn = ports.get("en_to_cn", {})
             if cn2en:
                 return cn2en, en2cn
-        except Exception as e:
+        except (OSError, json.JSONDecodeError) as e:
             print(f"[Warning] Failed to read {resolved_file}: {e}", file=sys.stderr)
 
     # Core embedded fallback dictionary (essential port mappings)
@@ -202,9 +202,9 @@ class LevelConverter:
         backup: bool = False,
     ) -> bool:
         try:
-            with open(src, "r", encoding="utf-8") as f:
+            with open(src, "r", encoding="utf-8-sig") as f:
                 data = json.load(f)
-        except Exception as e:
+        except (OSError, json.JSONDecodeError) as e:
             print(f"[Error] Failed reading {src}: {e}", file=sys.stderr)
             return False
 
