@@ -9460,7 +9460,6 @@
     "无法设置：请先解锁对应瓜种，或检查词条上限": "Cannot apply: unlock the melon type first or check modifier cap.",
     "当前没有可控制的水果忍者对局": "No active Fruit Ninja match to control.",
     "所有词条已清空": "All modifiers cleared.",
-    "坚果俄罗斯方块": "Nutris",
     "坚果\n俄罗斯方块": "<size=130%>Nutris",
     "分数 {0}\n消除行 {1}\n等级 {2}": "Score {0}\nLines {1}\nLevel {2}",
     "消除 {0} 行": "Cleared {0} line(s)",
