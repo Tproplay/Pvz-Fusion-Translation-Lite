@@ -2004,7 +2004,7 @@
         },
         "18": {
             "name": "Savior's Benevolence",
-            "desc": "Charmatron: Hypnotization HP threshold increased from 60% to 100% | Pumpkaptivator: Damage to captured hypnotized Zombies halved",
+            "desc": "<color=red>Charmatron</color>: Hypnotization HP threshold increased from 60% to 100%\n<color=red>Pumpkaptivator</color>: Damage to captured hypnotized Zombies halved",
             "source": {
                 "name": "",
                 "desc": "普度众生：\n◆<nobr><color=red>究极魅惑菇</color></nobr>：子弹的魅惑血量阈值提高到100%\n◆<nobr><color=red>究极魅惑南瓜</color></nobr>：对魅惑僵尸的伤害减半"
