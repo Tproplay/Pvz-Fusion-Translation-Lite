@@ -2,7 +2,7 @@
     "advancedBuffs": {
         "0": {
             "name": "Call to Arms",
-            "desc": "<color=red>Enchantress-shroom</color> Subspecies Unlocked\n<color=red>Empress-shroom</color> & <color=red>Enchantress-shroom</color>: Summon Interval 30s → 10s",
+            "desc": "<color=red>Enchantress-shroom</color> Subspecies Unlocked\n<color=red>Empress-shroom</color> & <color=red>Enchantress-shroom</color>: Summon Interval 30s -> 10s",
             "source": {
                 "name": "",
                 "desc": "撒豆成兵：\n<nobr>·解锁<color=red>魅后菇</color></nobr>\n◆<color=red>魅帝菇</color>：召唤间隔从30秒降至10秒\n◆<color=red>魅后菇</color>：共享以上效果"
@@ -34,7 +34,7 @@
         },
         "4": {
             "name": "Photosynthesis",
-            "desc": "<color=red>Twin Solar-nut</color>: Click Cost 500 → 200 Sun\n<color=red>Twin Inferno-nut</color>: Healing amount ×2\nEffects also apply to SP variants",
+            "desc": "<color=red>Twin Solar-nut</color>: Click Cost 500 -> 200 Sun\n<color=red>Twin Inferno-nut</color>: Healing amount ×2\nEffects also apply to SP variants",
             "source": {
                 "name": "",
                 "desc": "妙手回春：\n◆<color=red>阳光帝果</color>：点击消耗的阳光降低至200\n◆<color=red>火焰帝果</color>：回血量翻倍\n◆进阶形态共享以上效果"
@@ -42,7 +42,7 @@
         },
         "5": {
             "name": "Hematopoiesis",
-            "desc": "<color=red>Twin Inferno-nut</color> Subspecies Unlocked\n<color=red>Twin Solar-nut</color>: Toughness reduces by 10 for each hit instead of 50\n<color=red>Twin Inferno-nut</color>: Click cost 500 → 200 HP\nEffects also apply to SP variants",
+            "desc": "<color=red>Twin Inferno-nut</color> Subspecies Unlocked\n<color=red>Twin Solar-nut</color>: Toughness reduces by 10 for each hit instead of 50\n<color=red>Twin Inferno-nut</color>: Click cost 500 -> 200 HP\nEffects also apply to SP variants",
             "source": {
                 "name": "",
                 "desc": "无关痛痒：\n<nobr>·解锁<color=red>火焰帝果</color></nobr>\n◆<color=red>阳光帝果</color>：固定受伤降低至10点\n◆<color=red>火焰帝果</color>：点击消耗的血量降低至200\n◆进阶形态共享以上效果"
@@ -74,7 +74,7 @@
         },
         "9": {
             "name": "Melting Point",
-            "desc": "<color=red>Phoenix Threepeater</color> & <color=red>Phoenix Drone</color>: Global enflamed damage bonus 50% → 150%, and regular ignited projectiles can now inflict the debuff\nEffects also apply to SP variants",
+            "desc": "<color=red>Phoenix Threepeater</color> & <color=red>Phoenix Drone</color>: Global enflamed damage bonus 50% -> 150%, and regular ignited projectiles can now inflict the debuff\nEffects also apply to SP variants",
             "source": {
                 "name": "",
                 "desc": "怒火攻心：\n火焰豌豆类子弹会施加红温状态。红温增伤幅度+100%"
@@ -90,7 +90,7 @@
         },
         "11": {
             "name": "Icebreaker",
-            "desc": "<color=red>Gatling Sunburst-shroom</color> Subspecies Unlocked\n<color=red>Gatling Icicle-shroom</color>: Damage to Frozen/Chill-immune zombies 4× → 12×\nEffects also apply to SP variants",
+            "desc": "<color=red>Gatling Sunburst-shroom</color> Subspecies Unlocked\n<color=red>Gatling Icicle-shroom</color>: Damage to Frozen/Chill-immune zombies 4× -> 12×\nEffects also apply to SP variants",
             "source": {
                 "name": "",
                 "desc": "冻彻心扉：\n<nobr>·解锁<color=red>阳光机枪小喷菇</color></nobr>\n◆<color=red>寒冰机枪小喷菇</color>：子弹对处于冻结或免疫寒冷的单位造成的伤害再×3\n◆进阶形态共享以上效果"
@@ -122,7 +122,7 @@
         },
         "15": {
             "name": "Home Run",
-            "desc": "<color=red>Midas Umbrella</color>: Damage Boost 100% → 300%",
+            "desc": "<color=red>Midas Umbrella</color>: Damage Boost 100% -> 300%",
             "source": {
                 "name": "",
                 "desc": "弹射起步：\n<color=red>绿宝石伞</color>：对投手子弹的伤害增幅从100%增加到300%"
@@ -186,7 +186,7 @@
         },
         "23": {
             "name": "Energy Focus",
-            "desc": "<color=red>Pharos Umbrella</color>: Normal Attack Damage ×3, Explosion Damage ×10, Attack Interval → 2s\n<color=red>Boreas Umbrella</color>: Cryo-beam in Focus Mode now applies Freeze for 1s",
+            "desc": "<color=red>Pharos Umbrella</color>: Normal Attack Damage ×3, Explosion Damage ×10, Attack Interval -> 2s\n<color=red>Boreas Umbrella</color>: Cryo-beam in Focus Mode now applies Freeze for 1s",
             "source": {
                 "name": "",
                 "desc": "高能射线：\n◆<color=red>流光仙萤伞</color>：激光伤害、爆炸伤害及频率大幅提升\n◆<color=red>寒晶仙萤伞</color>：聚焦阶段的光束会施加1秒冻结"
@@ -218,7 +218,7 @@
         },
         "27": {
             "name": "Magnetomania",
-            "desc": "<color=red>Tesla Magnet</color>: Absorbs 3 Metal Objects at once, damage to Giga Trident-nut Zombies or Giga <color=red>Football-nut</color> Zombies ×3\n<color=red>Dyson Magnet</color>: Heal amount ×3, extra Metal Object production limit (3 + (n/m)/4) → (3 + (n/m)/3)",
+            "desc": "<color=red>Tesla Magnet</color>: Absorbs 3 Metal Objects at once, damage to Giga Trident-nut Zombies or Giga <color=red>Football-nut</color> Zombies ×3\n<color=red>Dyson Magnet</color>: Heal amount ×3, extra Metal Object production limit (3 + (n/m)/4) -> (3 + (n/m)/3)",
             "source": {
                 "name": "",
                 "desc": "万磁王：\n◆<color=red>磁力菇王</color>：一次能吸3个铁器，对黑橄榄、三叉戟橄榄的辐射伤害×3\n◆<color=red>磁力菇后</color>：对磁力植物的治疗量×3，额外生产的铁器数量上限提升"
@@ -266,7 +266,7 @@
         },
         "33": {
             "name": "Slide Show",
-            "desc": "<color=red>Cornveyor Weed</color>: Now makes zombies on it to continuously slide to the right\n<color=red>Cornposter Pot</color>: Butter Chance for the plant above 50% → 100%",
+            "desc": "<color=red>Cornveyor Weed</color>: Now makes zombies on it to continuously slide to the right\n<color=red>Cornposter Pot</color>: Butter Chance for the plant above 50% -> 100%",
             "source": {
                 "name": "",
                 "desc": "滑滑梯：\n◆<color=red>窝油帝刺</color>：使接触的僵尸持续向右滑动\n◆<color=red>窝油帝盆</color>：本格的玉米投手类植物必定投出特殊子弹"
@@ -338,7 +338,7 @@
         },
         "42": {
             "name": "Weathering Gale",
-            "desc": "<color=red>Quetzalcoatl Blover</color>: Dizzy effect damage bonus 20% → 40%, and attacks reduce DR value by 10",
+            "desc": "<color=red>Quetzalcoatl Blover</color>: Dizzy effect damage bonus 20% -> 40%, and attacks reduce DR value by 10",
             "source": {
                 "name": "",
                 "desc": "风蚀空旅：\n<color=red>风神三叶草</color>：施加的易伤效果翻倍，且会削减10点护甲"
@@ -346,7 +346,7 @@
         },
         "43": {
             "name": "Swift Winds",
-            "desc": "<color=red>Quetzalcoatl Blover</color>: <color=red>Blover</color> spawning CD 10s → 3s",
+            "desc": "<color=red>Quetzalcoatl Blover</color>: <color=red>Blover</color> spawning CD 10s -> 3s",
             "source": {
                 "name": "",
                 "desc": "飓风相生：\n<color=red>风神三叶草</color>：生成三叶草的速度提高到三秒一次"
@@ -402,7 +402,7 @@
         },
         "1002": {
             "name": "Abundant Sun",
-            "desc": "Each Sun now gives more value\n5 → 15 → 25 → 50 → 75",
+            "desc": "Each Sun now gives more value\n5 -> 15 -> 25 -> 50 -> 75",
             "source": {
                 "name": "",
                 "desc": "熠熠生辉：每个阳光的价值等级+1。5→15→25→50→75"
@@ -418,7 +418,7 @@
         },
         "1004": {
             "name": "Fast Copy",
-            "desc": "<color=red>Imitater</color>'s Recharge: 5mins → 50s",
+            "desc": "<color=red>Imitater</color>'s Recharge: 5mins -> 50s",
             "source": {
                 "name": "",
                 "desc": "复制中心：模仿者冷却时间降低至50秒"
@@ -482,7 +482,7 @@
         },
         "1012": {
             "name": "Solar Reserve",
-            "desc": "Gain 3000 Sun, then double your total amount of Sun after\nSun Cap 50k → 100k",
+            "desc": "Gain 3000 Sun, then double your total amount of Sun after\nSun Cap 50k -> 100k",
             "source": {
                 "name": "",
                 "desc": "聚光盆：使阳光上限增加5万，再获得3000阳光，然后使当前阳光翻倍"
@@ -1330,7 +1330,7 @@
         },
         "12024": {
             "name": "Ascend: Gigantism",
-            "desc": "<color=red>Obsidian Tall-nut</color> and its holographic projections have vastly larger hitboxes and are immune to crushing from bosses\nHealing CD: 15s → 10s",
+            "desc": "<color=red>Obsidian Tall-nut</color> and its holographic projections have vastly larger hitboxes and are immune to crushing from bosses\nHealing CD: 15s -> 10s",
             "source": {
                 "name": "",
                 "desc": "质变-虚无黑曜：究极黑曜石高坚果及其分身的碰撞体积大幅增加，且免疫boss碾压\n回血间隔15→10秒"
@@ -1626,7 +1626,7 @@
         },
         "13033": {
             "name": "Luck • Bounty - X",
-            "desc": "Immediately doubles your current Luck and Luck cap (if your Luck is negative, its absolute value is taken before doubling, e.g.: -50 Luck → 100)",
+            "desc": "Immediately doubles your current Luck and Luck cap (if your Luck is negative, its absolute value is taken before doubling, e.g.: -50 Luck -> 100)",
             "source": {
                 "name": "",
                 "desc": "宝藏-双倍幸运：立即使你当前幸运与幸运值上限翻倍\n若为负数则取绝对值后再翻倍，如-50幸运时：-50→100"
@@ -1924,7 +1924,7 @@
         },
         "8": {
             "name": "Meteor Storm",
-            "desc": "<color=red>Magnetar</color>: Attack Interval 1s → 0.5s\n<color=red>Pulsar</color>: Storage Limit ×2, Attraction Range greatly increased",
+            "desc": "<color=red>Magnetar</color>: Attack Interval 1s -> 0.5s\n<color=red>Pulsar</color>: Storage Limit ×2, Attraction Range greatly increased",
             "source": {
                 "name": "",
                 "desc": "流星雨：\n◆<nobr><color=red>究极杨桃大帝</color></nobr>：攻击间隔降低至0.5秒\n◆<nobr><color=red>究极五叶草</color></nobr>：对星星子弹的吸引范围和吸附容量大幅增加"
@@ -1964,7 +1964,7 @@
         },
         "13": {
             "name": "Toxic Overdose",
-            "desc": "<color=red>Wither-pult</color> & Rot-pult: Lv1: Stacking Poison points will immediately poison the zombie and Poison Value Cap → 120; Lv2: Poison Value Cap removed",
+            "desc": "<color=red>Wither-pult</color> & Rot-pult: Lv1: Stacking Poison points will immediately poison the zombie and Poison Value Cap -> 120; Lv2: Poison Value Cap removed",
             "source": {
                 "name": "",
                 "desc": "蒜毒骤发：\n赋予蒜值会施加剧毒效果，且蒜值上限被突破时增加到120\n<color=#FF7400>升级</color>：蒜值上限被突破后不再有上限"
@@ -1980,7 +1980,7 @@
         },
         "15": {
             "name": "Artillery Battery",
-            "desc": "<color=red>Cob-literator</color> & <color=red>Panmelonium</color>: Reload Time 36s → 12s",
+            "desc": "<color=red>Cob-literator</color> & <color=red>Panmelonium</color>: Reload Time 36s -> 12s",
             "source": {
                 "name": "",
                 "desc": "兵贵神速：\n◆<nobr><color=red>究极冷寂加农炮</color></nobr>：装填时间降为1/3倍\n◆<nobr><color=red>究极冷寂榴弹炮</color></nobr>：共享以上效果"
@@ -2012,7 +2012,7 @@
         },
         "19": {
             "name": "Ceaseless Rhythm",
-            "desc": "<color=red>Charmatron</color>: Attack Interval → 1s, Charge Level will not drop below 2 and can be fed metal to reach Charge Level 3 for 5 mins\n<color=red>Pumpkaptivator</color>: Charge Level 3 unlocked",
+            "desc": "<color=red>Charmatron</color>: Attack Interval -> 1s, Charge Level will not drop below 2 and can be fed metal to reach Charge Level 3 for 5 mins\n<color=red>Pumpkaptivator</color>: Charge Level 3 unlocked",
             "source": {
                 "name": "",
                 "desc": "永动机：\n◆<nobr><color=red>究极魅惑菇</color></nobr>：充能不会低于2级，可以手动消耗铁器充能至第3级，持续5分钟\n◆<nobr><color=red>究极魅惑南瓜</color></nobr>：解锁第3级充能"
@@ -2052,7 +2052,7 @@
         },
         "24": {
             "name": "Trinity Strike",
-            "desc": "Laser & <color=red>Blast Pumpkin</color>: Wingmen Amount 1 → 3",
+            "desc": "Laser & <color=red>Blast Pumpkin</color>: Wingmen Amount 1 -> 3",
             "source": {
                 "name": "",
                 "desc": "三位一体：\n◆<nobr><color=red>究极激光南瓜</color></nobr>：僚机增加至3个\n◆<nobr><color=red>究极磁爆南瓜</color></nobr>：共享以上效果"
@@ -2100,7 +2100,7 @@
         },
         "30": {
             "name": "Accretion Disk",
-            "desc": "<color=red>Cosmo-pult</color>: Ultimate Black Hole's damage conversion from projectiles 60% → 80%\n<color=red>Astro-nut</color>: Gains 33% Damage Reduction when its Black Hole is active",
+            "desc": "<color=red>Cosmo-pult</color>: Ultimate Black Hole's damage conversion from projectiles 60% -> 80%\n<color=red>Astro-nut</color>: Gains 33% Damage Reduction when its Black Hole is active",
             "source": {
                 "name": "",
                 "desc": "无尽贪婪：\n◆<nobr><color=red>究极超时空玉米</color></nobr>：黑洞吸收子弹伤害的转化率提升至80%\n◆<nobr><color=red>究极超时空坚果</color></nobr>：开启黑洞时获得33%减伤"
@@ -2494,7 +2494,7 @@
         },
         "23": {
             "name": "Wide Suction",
-            "desc": "Frost Legion Frayer Disc: Siphon Drainer's range: 1 Tile → 3×3 Area",
+            "desc": "Frost Legion Frayer Disc: Siphon Drainer's range: 1 Tile -> 3×3 Area",
             "source": {
                 "name": "",
                 "desc": "范围打击：镭射幽浮的能量光束的吸引范围扩大到3x3"
@@ -2678,7 +2678,7 @@
         },
         "1004": {
             "name": "Necrotic Growth",
-            "desc": "Zombie max HP increment rate after each round: 20% → 30%",
+            "desc": "Zombie max HP increment rate after each round: 20% -> 30%",
             "source": {
                 "name": "",
                 "desc": "强尸健体：僵尸每轮的韧性成长倍率由20%增加至30%"
