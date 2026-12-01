@@ -44,7 +44,7 @@ def build_android(
     py_exe = sys.executable
     scripts_dir = Path(__file__).resolve().parent
 
-    version_tag = "4.2" if "4.2" in base_apk.name else ("4.1" if "4.1" in base_apk.name else "4.0.5")
+    version_tag = "4.2"
     version_slug = version_tag.replace(".", "")
     android_output = output_dir / f"android-{version_slug}"
     android_output.mkdir(parents=True, exist_ok=True)
@@ -165,20 +165,8 @@ def main() -> int:
     parser.add_argument(
         "--base-apk",
         type=Path,
-        default=(
-            Path("build/pvzrh4.2.apk")
-            if Path("build/pvzrh4.2.apk").exists()
-            else (
-                Path("build/pvzrh4.1.apk")
-                if Path("build/pvzrh4.1.apk").exists()
-                else (
-                    Path("build/android-41/PvZ-Fusion-4.1-English-Android.apk")
-                    if Path("build/android-41/PvZ-Fusion-4.1-English-Android.apk").exists()
-                    else Path("build/pvzrh4.0.5.apk")
-                )
-            )
-        ),
-        help="Path to clean official base Android APK (default: build/pvzrh4.1.apk)",
+        default=(Path("build/pvzrh4.2.apk")),
+        help="Path to clean official base Android APK (default: build/pvzrh4.2.apk)",
     )
     parser.add_argument(
         "--output-dir",
