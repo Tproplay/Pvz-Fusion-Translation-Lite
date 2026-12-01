@@ -699,6 +699,14 @@ def patch_ui_strings(
     for protected in protected_names:
         exact_map.pop(protected, None)
 
+    cn_changelog_path = dumps_dir / "changelog.txt"
+    en_changelog_path = strings_dir / "changelog.txt"
+    if cn_changelog_path.is_file() and en_changelog_path.is_file():
+        cn_changelog = cn_changelog_path.read_text(encoding="utf-8-sig")
+        en_changelog = en_changelog_path.read_text(encoding="utf-8-sig")
+        if cn_changelog.strip() and en_changelog.strip():
+            exact_map[cn_changelog] = en_changelog
+
     compiled_regexs = _load_compiled_regex_pairs(
         strings_dir, ("translation_regexs.json", "customlevel_regexs.json")
     )

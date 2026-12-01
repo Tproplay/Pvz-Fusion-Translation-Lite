@@ -54,7 +54,7 @@ Stay away from other sources like <color=#8B0000>pvzfusion.net</color> or <color
 - Flame Pot: Attack speed buff changed to Attack buff
 - Silver / Gold Flower Pot & Kernel-pult: Drop more fitting coins
 - Ultimate Cherrybomber & variants: [Brute Force] moved to general modifiers; added [Cherry Sky-Strike] for bonus Attack
-- Ultimate Cactus: Added ×4 anti-air damage and chance to retrigger battlecry on basic attacks; [Extreme Frost] moved to general modifiers and reworked; added [Tidal Surge] for speed and anti-air charm chance
+- Thornminator: Added ×4 anti-air damage and chance to retrigger battlecry on basic attacks; [Extreme Frost] moved to general modifiers and reworked; added [Tidal Surge] for speed and anti-air charm chance
 - Ultimate Gloom-shroom: [Fight Fire with Fire] reworked to grant speed on Doom explosions
 - Ultimate Laser Pumpkin: Drone armor-shred moved to [Focused Laser] and double damage changed to double Attack; [Trinity] now halves laser drone spawn interval; now shares Multi-tool Pumpkin modifier effects with variants
 - Ultimate Mag-Blast Pumpkin: [Focused Laser] now lets drones attach Half-baked Cherries
