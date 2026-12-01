@@ -2,8 +2,8 @@
 """Generate comprehensive EventNodes node and port translation mapping.
 
 Extracts:
-1. All 272 EventNode classes from dump.cs
-2. All 118 *_PortName fields and port definitions
+1. All EventNode classes from Il2CppDumper dump.cs
+2. All *_PortName fields and port definitions
 3. Node descriptions and Chinese titles from LevelCreatorHelp.json
 4. All port string literals (CN <-> EN)
 Outputs: translation-data/Strings/eventnode_port_map.json
@@ -11,21 +11,37 @@ Outputs: translation-data/Strings/eventnode_port_map.json
 
 from __future__ import annotations
 
-import json
+import argparse
+import os
 import re
 import sys
 from pathlib import Path
 
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-_DUMP_42 = Path(r"c:\Users\Tproplay\Desktop\Programming\REA\Projects\Pvz Fusion 4.2\Il2Cpp Dumper\dump.cs")
-_DUMP_41 = Path(r"c:\Users\Tproplay\Desktop\Programming\REA\Projects\Pvz Fusion 4.1\Il2Cpp Dumper\dump.cs")
-DUMP_CS = _DUMP_42 if _DUMP_42.is_file() else _DUMP_41
+from lib.common import (  # noqa: E402
+    DEFAULT_GAME_VERSION,
+    configure_utf8_stdio,
+    read_json_optional,
+    write_json_atomic,
+)
+
+configure_utf8_stdio()
+
+REPO_ROOT = SCRIPTS_DIR.parent
 HELP_JSON = REPO_ROOT / "translation-data" / "Dumps" / "LevelCreatorHelp.json"
 STRINGS_JSON = REPO_ROOT / "translation-data" / "Strings" / "translation_strings.json"
 OUTPUT_JSON = REPO_ROOT / "translation-data" / "Strings" / "eventnode_port_map.json"
+
+
+def _default_dump_cs() -> Path:
+    env_dump = os.environ.get("PVZ_DUMP_CS")
+    if env_dump:
+        return Path(env_dump)
+    return REPO_ROOT / "translation-data" / "Dumps" / "dump.cs"
+
 
 # Canonical General Port Translations (Chinese -> English)
 CANONICAL_PORTS = {
@@ -264,31 +280,30 @@ NODE_METADATA_FALLBACKS = {
 }
 
 
-def main():
+def generate_eventnode_map(
+    dump_cs: Path,
+    help_json: Path = HELP_JSON,
+    strings_json: Path = STRINGS_JSON,
+    output_json: Path = OUTPUT_JSON,
+    version: str = DEFAULT_GAME_VERSION,
+) -> Path:
     print("Generating eventnode_port_map.json...")
 
-    # Load Help JSON if available
     help_map = {}
-    if HELP_JSON.is_file():
-        with open(HELP_JSON, "r", encoding="utf-8-sig") as f:
-            data = json.load(f)
-            for node in data.get("nodes", []):
-                t = node.get("type")
-                if t:
-                    help_map[t] = node
+    help_data = read_json_optional(help_json, default=None)
+    if isinstance(help_data, dict):
+        for node in help_data.get("nodes", []):
+            t = node.get("type")
+            if t:
+                help_map[t] = node
 
-    # Load translation strings
-    dict_strings = {}
-    if STRINGS_JSON.is_file():
-        with open(STRINGS_JSON, "r", encoding="utf-8-sig") as f:
-            dict_strings = json.load(f)
+    dict_strings = read_json_optional(strings_json, default={}) or {}
 
-    # Parse dump.cs for EventNode classes and fields
-    classes = {}
-    if DUMP_CS.is_file():
+    classes: dict[str, dict[str, object]] = {}
+    if dump_cs.is_file():
         current_cls = None
         in_event_nodes = False
-        with open(DUMP_CS, "r", encoding="utf-8", errors="ignore") as f:
+        with dump_cs.open("r", encoding="utf-8", errors="ignore") as f:
             for line in f:
                 ls = line.strip()
                 if "Namespace: GameLevel.EventNodes" in ls:
@@ -301,27 +316,22 @@ def main():
                     m = re.match(r"public class (\w+)(?: : (\w+))?", ls)
                     if m:
                         current_cls = m.group(1)
-                        parent = m.group(2)
-                        classes[current_cls] = {
-                            "parent": parent,
-                            "fields": [],
-                        }
+                        classes[current_cls] = {"parent": m.group(2), "fields": []}
                         continue
                     if current_cls and "_PortName;" in ls:
                         fm = re.search(r"public string (\w+_PortName);", ls)
                         if fm:
                             classes[current_cls]["fields"].append(fm.group(1))
+    else:
+        print(f"Warning: dump.cs not found at {dump_cs}; generating port map without class scan.", file=sys.stderr)
 
-    # Build node mapping
     nodes_out = {}
     for cls_name, info in sorted(classes.items()):
         meta = NODE_METADATA_FALLBACKS.get(cls_name, {})
         h = help_map.get(cls_name, {})
-        
         cn_name = meta.get("cn") or h.get("purpose", "").split("，")[0].split("。")[0] or cls_name
         en_name = meta.get("en") or dict_strings.get(cn_name, cls_name)
         category = meta.get("category", "General")
-        
         nodes_out[cls_name] = {
             "name_cn": cn_name,
             "name_en": en_name,
@@ -330,13 +340,11 @@ def main():
             "port_fields": info.get("fields", []),
         }
 
-    # Bidirectional port dictionary
     ports_cn2en = dict(CANONICAL_PORTS)
-    # augment from dict_strings
+    port_suffixes = ("触发", "完成", "列表", "对象", "植物", "僵尸", "卡牌", "数量", "血量", "行", "列", "大小", "位置")
     for cn, en in dict_strings.items():
-        if 1 <= len(cn) <= 15 and cn not in ports_cn2en:
-            # check if common port suffix
-            if any(cn.endswith(sfx) for sfx in ["触发", "完成", "列表", "对象", "植物", "僵尸", "卡牌", "数量", "血量", "行", "列", "大小", "位置"]):
+        if isinstance(cn, str) and isinstance(en, str) and 1 <= len(cn) <= 15 and cn not in ports_cn2en:
+            if cn.endswith(port_suffixes):
                 ports_cn2en[cn] = en
 
     ports_en2cn = {en: cn for cn, en in ports_cn2en.items()}
@@ -353,7 +361,7 @@ def main():
 
     result = {
         "_metadata": {
-            "version": "4.2",
+            "version": version,
             "description": "PvZ Fusion Custom Level EventNodes translation mapping between Chinese and English (nodes, port names, directions, and field identifiers).",
             "total_nodes": len(nodes_out),
             "total_port_mappings": len(ports_cn2en),
@@ -365,12 +373,33 @@ def main():
         },
     }
 
-    OUTPUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
+    write_json_atomic(output_json, result)
+    print(f"Generated {output_json} successfully ({len(nodes_out)} nodes, {len(ports_cn2en)} ports).")
+    return output_json
 
-    print(f"Generated {OUTPUT_JSON} successfully ({len(nodes_out)} nodes, {len(ports_cn2en)} ports).")
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--dump-cs",
+        type=Path,
+        default=_default_dump_cs(),
+        help="Path to Il2CppDumper dump.cs (or set PVZ_DUMP_CS)",
+    )
+    parser.add_argument("--help-json", type=Path, default=HELP_JSON)
+    parser.add_argument("--strings-json", type=Path, default=STRINGS_JSON)
+    parser.add_argument("--output", type=Path, default=OUTPUT_JSON)
+    parser.add_argument("--version", default=DEFAULT_GAME_VERSION)
+    args = parser.parse_args()
+    generate_eventnode_map(
+        dump_cs=args.dump_cs,
+        help_json=args.help_json,
+        strings_json=args.strings_json,
+        output_json=args.output,
+        version=args.version,
+    )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

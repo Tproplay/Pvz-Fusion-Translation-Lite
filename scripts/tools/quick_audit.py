@@ -12,80 +12,82 @@ Usage:
 
 from __future__ import annotations
 
-import glob
+import argparse
 import json
-import os
-import re
-import struct
 import sys
 from pathlib import Path
 
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
-if hasattr(sys.stderr, "reconfigure"):
-    sys.stderr.reconfigure(encoding="utf-8")
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+from lib.common import (  # noqa: E402
+    CJK_RE,
+    CSHARP_FORMAT_FIELD_RE as CSHARP_FORMAT_RE,
+    DEFAULT_GAME_VERSION,
+    configure_utf8_stdio,
+    read_json,
+)
+from lib.il2cpp_metadata import read_metadata_literals  # noqa: E402
+
+configure_utf8_stdio()
+
+ROOT = SCRIPTS_DIR.parent
 SCREENSHOTS_DIR = ROOT / "translation-data/untranslated_screenshot"
 STRINGS_DIR = ROOT / "translation-data/Strings"
-PC_BUILD_DIR = ROOT / "build/PC_PVZ-Fusion-4.1"
 
-CJK_RE = re.compile(r"[\u3400-\u9fff]")
-CSHARP_FORMAT_RE = re.compile(r"\{(\d+)(?:,[^}:]+)?(?::[^}]+)?\}")
+
+def _detect_pc_build_dir() -> Path:
+    for version in (DEFAULT_GAME_VERSION, "4.1", "4.0.5"):
+        candidate = ROOT / f"build/PC_PVZ-Fusion-{version}"
+        if candidate.is_dir():
+            return candidate
+    return ROOT / f"build/PC_PVZ-Fusion-{DEFAULT_GAME_VERSION}"
+
+
+PC_BUILD_DIR = _detect_pc_build_dir()
 
 
 def audit_screenshots() -> list[Path]:
     if not SCREENSHOTS_DIR.is_dir():
         return []
-    return list(SCREENSHOTS_DIR.glob("*.png")) + list(SCREENSHOTS_DIR.glob("*.jpg"))
+    return sorted(
+        list(SCREENSHOTS_DIR.rglob("*.png")) + list(SCREENSHOTS_DIR.rglob("*.jpg"))
+    )
 
 
-def audit_json_files() -> dict:
+def audit_json_files(strings_dir: Path = STRINGS_DIR) -> dict:
     results = {}
-    for jf in STRINGS_DIR.glob("*.json"):
+    if not strings_dir.is_dir():
+        return results
+    for jf in sorted(strings_dir.glob("*.json")):
         try:
-            with open(jf, "r", encoding="utf-8") as f:
-                data = json.load(f)
+            data = read_json(jf)
             count = len(data) if isinstance(data, (dict, list)) else 0
             mismatches = 0
             if isinstance(data, dict) and "regex" not in jf.name:
                 for k, v in data.items():
                     if isinstance(k, str) and isinstance(v, str):
-                        sk = set(CSHARP_FORMAT_RE.findall(k))
-                        sv = set(CSHARP_FORMAT_RE.findall(v))
-                        if sk != sv:
+                        if set(CSHARP_FORMAT_RE.findall(k)) != set(CSHARP_FORMAT_RE.findall(v)):
                             mismatches += 1
             results[jf.name] = {"count": count, "valid": True, "placeholder_mismatches": mismatches}
-        except Exception as e:
-            results[jf.name] = {"valid": False, "error": str(e)}
+        except (OSError, json.JSONDecodeError) as exc:
+            results[jf.name] = {"valid": False, "error": str(exc)}
     return results
 
 
-def audit_build() -> dict:
-    meta_path = PC_BUILD_DIR / "PlantsVsZombiesRH_Data/il2cpp_data/Metadata/global-metadata.dat"
-    bundle_path = PC_BUILD_DIR / "PlantsVsZombiesRH_Data/data.unity3d"
-    res = {}
-    if meta_path.exists():
-        data = meta_path.read_bytes()
-        str_offset, str_size = struct.unpack_from("<II", data, 8)
-        lit_offset, lit_size = struct.unpack_from("<II", data, 16)
-        count = str_size // 8
-        cjk_count = 0
-        for i in range(count):
-            length, rel_offset = struct.unpack_from("<II", data, str_offset + i * 8)
-            abs_offset = lit_offset + rel_offset
-            if abs_offset + length <= len(data):
-                try:
-                    s = data[abs_offset : abs_offset + length].decode("utf-8")
-                    if CJK_RE.search(s):
-                        cjk_count += 1
-                except:
-                    pass
-        res["metadata"] = {"exists": True, "total_literals": count, "cjk_literals": cjk_count}
+def audit_build(pc_build_dir: Path = PC_BUILD_DIR) -> dict:
+    meta_path = pc_build_dir / "PlantsVsZombiesRH_Data/il2cpp_data/Metadata/global-metadata.dat"
+    bundle_path = pc_build_dir / "PlantsVsZombiesRH_Data/data.unity3d"
+    res: dict[str, object] = {}
+    if meta_path.is_file():
+        literals = read_metadata_literals(meta_path)
+        cjk_count = sum(1 for s in literals if CJK_RE.search(s))
+        res["metadata"] = {"exists": True, "total_literals": len(literals), "cjk_literals": cjk_count}
     else:
         res["metadata"] = {"exists": False}
 
-    if bundle_path.exists():
+    if bundle_path.is_file():
         res["bundle"] = {"exists": True, "size_mb": round(bundle_path.stat().st_size / (1024 * 1024), 2)}
     else:
         res["bundle"] = {"exists": False}
@@ -93,19 +95,26 @@ def audit_build() -> dict:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--pc-dir",
+        type=Path,
+        default=PC_BUILD_DIR,
+        help=f"PC build directory to inspect (default: {PC_BUILD_DIR})",
+    )
+    args = parser.parse_args()
+
     print("=" * 60)
     print("PvZ Fusion Translation — Quick Health & Status Audit")
     print("=" * 60)
 
-    # 1. Screenshots
     shots = audit_screenshots()
     print(f"\n[1] Pending Screenshots in translation-data/untranslated_screenshot/: {len(shots)}")
     for s in shots:
-        print(f"  - {s.name}")
+        print(f"  - {s.relative_to(SCREENSHOTS_DIR)}")
     if not shots:
         print("  (None — no pending screenshot work)")
 
-    # 2. JSON Files
     print("\n[2] Translation Dictionaries Integrity:")
     j_res = audit_json_files()
     all_ok = True
@@ -120,9 +129,8 @@ def main() -> int:
     if all_ok:
         print("  All JSON files are structurally sound.")
 
-    # 3. Build Status
     print("\n[3] Current PC Build Status:")
-    b_res = audit_build()
+    b_res = audit_build(args.pc_dir)
     if b_res["metadata"]["exists"]:
         meta = b_res["metadata"]
         print(f"  global-metadata.dat: {meta['total_literals']} literals ({meta['cjk_literals']} CJK remaining)")

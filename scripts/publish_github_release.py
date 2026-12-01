@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import urllib.error
@@ -20,33 +21,32 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
-if hasattr(sys.stderr, "reconfigure"):
-    sys.stderr.reconfigure(encoding="utf-8")
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from lib.common import DEFAULT_GAME_VERSION, configure_utf8_stdio, version_to_slug  # noqa: E402
+
+configure_utf8_stdio()
 
 
 def get_github_token() -> str:
-    # 1. Environment variable
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if token:
         return token
 
-    # 2. Git credential helper
     try:
-        p = subprocess.Popen(
+        proc = subprocess.run(
             ["git", "credential", "fill"],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            input="protocol=https\nhost=github.com\n\n",
+            capture_output=True,
             text=True,
+            check=False,
         )
-        out, _ = p.communicate("protocol=https\nhost=github.com\n\n")
-        data = dict(line.split("=", 1) for line in out.strip().splitlines() if "=" in line)
+        data = dict(line.split("=", 1) for line in proc.stdout.strip().splitlines() if "=" in line)
         if data.get("password"):
             return data["password"]
-    except Exception as e:
-        print(f"Warning: git credential fill failed: {e}")
+    except OSError as exc:
+        print(f"Warning: git credential fill failed: {exc}", file=sys.stderr)
 
     raise RuntimeError("Could not obtain GitHub token. Set GITHUB_TOKEN environment variable.")
 
@@ -80,14 +80,16 @@ def upload_asset_with_curl(
     file_path: Path,
     asset_name: str,
 ) -> None:
+    curl_bin = shutil.which("curl.exe") or shutil.which("curl") or "curl"
     encoded_name = urllib.parse.quote(asset_name)
     target_url = f"{upload_url_base}?name={encoded_name}"
     size_mb = file_path.stat().st_size / (1024 * 1024)
-    print(f"\n--> Uploading {asset_name} ({size_mb:.2f} MB) via curl...")
+    print(f"\n--> Uploading {asset_name} ({size_mb:.2f} MB) via {curl_bin}...")
 
     cmd = [
-        "curl.exe",
+        curl_bin,
         "-L",
+        "--fail",
         "-X", "POST",
         "-H", f"Authorization: Bearer {token}",
         "-H", "Content-Type: application/octet-stream",
@@ -105,8 +107,8 @@ def upload_asset_with_curl(
 def publish_release(
     owner: str = "Tproplay",
     repo: str = "Pvz-Fusion-Translation-Lite",
-    tag: str = "v4.1",
-    name: str = "PvZ: Fusion v4.1 — English Release (PC & Android)",
+    tag: str = f"v{DEFAULT_GAME_VERSION}",
+    name: str = f"PvZ: Fusion v{DEFAULT_GAME_VERSION} — English Release (PC & Android)",
     notes_file: Path | None = None,
     pc_zip: Path | None = None,
     android_apk: Path | None = None,
@@ -127,8 +129,8 @@ def publish_release(
     try:
         release_info = api_request(f"{repo_url}/releases/tags/{tag}", token)
         print(f"Found existing release: ID {release_info['id']} ({release_info['html_url']})")
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
             print(f"No release found for {tag}. Creating new release...")
         else:
             raise
@@ -145,11 +147,7 @@ def publish_release(
         release_info = api_request(f"{repo_url}/releases", token, method="POST", data=create_data)
         print(f"Created release: ID {release_info['id']} ({release_info['html_url']})")
     else:
-        # Update existing release body and title
-        update_data = {
-            "name": name,
-            "body": body,
-        }
+        update_data = {"name": name, "body": body}
         release_info = api_request(
             f"{repo_url}/releases/{release_info['id']}",
             token,
@@ -158,22 +156,14 @@ def publish_release(
         )
         print(f"Updated release metadata for ID {release_info['id']}")
 
-    # Clean upload_url (remove template "{?name,label}")
-    raw_upload_url = release_info["upload_url"]
-    upload_url_base = raw_upload_url.split("{")[0]
-
-    # Check existing assets to delete if replacing
+    upload_url_base = release_info["upload_url"].split("{")[0]
     existing_assets = {a["name"]: a["id"] for a in release_info.get("assets", [])}
 
-    assets_to_upload = []
-    if pc_zip and pc_zip.exists():
-        assets_to_upload.append((pc_zip, pc_zip.name))
-    if android_apk and android_apk.exists():
-        assets_to_upload.append((android_apk, android_apk.name))
-    if harmony_fix_zip and harmony_fix_zip.exists():
-        assets_to_upload.append((harmony_fix_zip, harmony_fix_zip.name))
-    if converter_zip and converter_zip.exists():
-        assets_to_upload.append((converter_zip, converter_zip.name))
+    assets_to_upload = [
+        (p, p.name)
+        for p in (pc_zip, android_apk, harmony_fix_zip, converter_zip)
+        if p and p.exists()
+    ]
 
     for path, asset_name in assets_to_upload:
         if asset_name in existing_assets:
@@ -182,42 +172,52 @@ def publish_release(
             api_request(f"{repo_url}/releases/assets/{asset_id}", token, method="DELETE")
         upload_asset_with_curl(upload_url_base, token, path, asset_name)
 
-    # Fetch final release details
     final_info = api_request(f"{repo_url}/releases/{release_info['id']}", token)
     print("\n" + "=" * 70)
     print("RELEASE PUBLISHED SUCCESSFULLY!")
     print(f"Release URL: {final_info['html_url']}")
     print("Assets:")
-    for a in final_info.get("assets", []):
-        size_mb = a["size"] / (1024 * 1024)
-        print(f"  - {a['name']} ({size_mb:.2f} MB): {a['browser_download_url']}")
+    for asset in final_info.get("assets", []):
+        size_mb = asset["size"] / (1024 * 1024)
+        print(f"  - {asset['name']} ({size_mb:.2f} MB): {asset['browser_download_url']}")
     print("=" * 70)
     return 0
 
 
 def main() -> int:
+    ver = DEFAULT_GAME_VERSION
+    slug = version_to_slug(ver)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--owner", default="Tproplay", help="GitHub repo owner")
     parser.add_argument("--repo", default="Pvz-Fusion-Translation-Lite", help="GitHub repo name")
-    parser.add_argument("--tag", default="v4.1", help="Git tag name")
-    parser.add_argument("--name", default="PvZ: Fusion v4.1 — English Release (PC & Android)", help="Release title")
-    parser.add_argument("--notes", type=Path, default=Path("docs/release-notes/NEXT-RELEASE.md"), help="Path to release notes")
+    parser.add_argument("--tag", default=f"v{ver}", help="Git tag name")
+    parser.add_argument(
+        "--name",
+        default=f"PvZ: Fusion v{ver} — English Release (PC & Android)",
+        help="Release title",
+    )
+    parser.add_argument(
+        "--notes",
+        type=Path,
+        default=Path("docs/release-notes/NEXT-RELEASE.md"),
+        help="Path to release notes",
+    )
     parser.add_argument(
         "--pc-zip",
         type=Path,
-        default=Path("build/PvZ-Fusion-4.1-English-PC.zip"),
+        default=Path(f"build/PvZ-Fusion-{ver}-English-PC.zip"),
         help="Path to PC zip asset",
     )
     parser.add_argument(
         "--android-apk",
         type=Path,
-        default=Path("build/android-41/PvZ-Fusion-4.1-English-Android.apk"),
+        default=Path(f"build/android-{slug}/PvZ-Fusion-{ver}-English-Android.apk"),
         help="Path to Android APK asset",
     )
     parser.add_argument(
         "--harmony-fix-zip",
         type=Path,
-        default=Path("build/BepInEx-Harmony-Fix-v4.2.zip"),
+        default=Path(f"build/BepInEx-Harmony-Fix-v{ver}.zip"),
         help="Path to BepInEx Harmony Fix zip asset",
     )
     parser.add_argument(

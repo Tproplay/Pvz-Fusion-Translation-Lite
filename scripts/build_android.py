@@ -11,17 +11,24 @@ Pipeline:
 from __future__ import annotations
 
 import argparse
-import re
 import shutil
 import subprocess
 import sys
 import time
+import zipfile
 from pathlib import Path
 
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
-if hasattr(sys.stderr, "reconfigure"):
-    sys.stderr.reconfigure(encoding="utf-8")
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from lib.common import (  # noqa: E402
+    DEFAULT_GAME_VERSION,
+    configure_utf8_stdio,
+    extract_version_tag,
+    version_to_slug,
+)
+
+configure_utf8_stdio()
 
 
 def run_command(cmd: list[str], desc: str) -> None:
@@ -38,16 +45,16 @@ def build_android(
     tools_dir: Path,
 ) -> int:
     total_start = time.time()
+    version_tag = extract_version_tag(base_apk.name, default="custom") or "custom"
+    version_slug = version_to_slug(version_tag)
+
     print("=" * 70)
-    print("PvZ Fusion 4.2 — Android Translation Release Builder")
+    print(f"PvZ Fusion {version_tag} — Android Translation Release Builder")
     print("=" * 70)
 
     py_exe = sys.executable
     scripts_dir = Path(__file__).resolve().parent
 
-    ver_match = re.search(r"(\d+(?:\.\d+)+)", base_apk.name)
-    version_tag = ver_match.group(1) if ver_match else "custom"
-    version_slug = version_tag.replace(".", "")
     android_output = output_dir / f"android-{version_slug}"
     android_output.mkdir(parents=True, exist_ok=True)
 
@@ -58,58 +65,61 @@ def build_android(
         if not base_apk.exists():
             raise FileNotFoundError(f"Base APK not found at {base_apk}")
         print(f"Extracting base data files from {base_apk}...")
-        import zipfile
-        with zipfile.ZipFile(base_apk, "r") as z:
+        with zipfile.ZipFile(base_apk, "r") as zf:
             if not meta_orig.exists():
-                with meta_orig.open("wb") as f:
-                    f.write(z.read("assets/bin/Data/Managed/Metadata/global-metadata.dat"))
+                meta_orig.write_bytes(zf.read("assets/bin/Data/Managed/Metadata/global-metadata.dat"))
                 print(f"Extracted {meta_orig}")
             if not bundle_orig.exists():
-                with bundle_orig.open("wb") as f:
-                    f.write(z.read("assets/bin/Data/data.unity3d"))
+                bundle_orig.write_bytes(zf.read("assets/bin/Data/data.unity3d"))
                 print(f"Extracted {bundle_orig}")
 
     # 1. Android Metadata
     meta_target = android_output / "global-metadata.dat"
     meta_report = android_output / "metadata-report.json"
-    cmd_android_meta = [
-        py_exe,
-        str(scripts_dir / "build_metadata_translation.py"),
-        "--base", str(meta_orig),
-        "--strings-dir", str(data_dir / "Strings"),
-        "--output", str(meta_target),
-        "--report", str(meta_report),
-    ]
-    run_command(cmd_android_meta, "Building Android global-metadata.dat")
+    run_command(
+        [
+            py_exe,
+            str(scripts_dir / "build_metadata_translation.py"),
+            "--base", str(meta_orig),
+            "--strings-dir", str(data_dir / "Strings"),
+            "--output", str(meta_target),
+            "--report", str(meta_report),
+        ],
+        "Building Android global-metadata.dat",
+    )
 
     # 2. Android Unity Bundle
     bundle_target = android_output / "data.unity3d"
     bundle_report = android_output / "bundle-report.json"
-    cmd_android_bundle = [
-        py_exe,
-        str(scripts_dir / "build_bundle.py"),
-        "--base-bundle", str(bundle_orig),
-        "--data-dir", str(data_dir),
-        "--output", str(bundle_target),
-        "--report", str(bundle_report),
-        "--platform", "android",
-        "--packer", "lz4",
-    ]
-    run_command(cmd_android_bundle, "Building Android data.unity3d")
+    run_command(
+        [
+            py_exe,
+            str(scripts_dir / "build_bundle.py"),
+            "--base-bundle", str(bundle_orig),
+            "--data-dir", str(data_dir),
+            "--output", str(bundle_target),
+            "--report", str(bundle_report),
+            "--platform", "android",
+            "--packer", "lz4",
+        ],
+        "Building Android data.unity3d",
+    )
 
     # 3. Package Unsigned APK
     unsigned_apk = android_output / f"unsigned-pvzrh{version_tag}.apk"
     pkg_report = android_output / "package-report.json"
-    cmd_pkg = [
-        py_exe,
-        str(scripts_dir / "package_apk_payload.py"),
-        "--base-apk", str(base_apk),
-        "--data-bundle", str(bundle_target),
-        "--metadata", str(meta_target),
-        "--output", str(unsigned_apk),
-        "--report", str(pkg_report),
-    ]
-    run_command(cmd_pkg, "Packaging APK payload (data.unity3d + metadata)")
+    run_command(
+        [
+            py_exe,
+            str(scripts_dir / "package_apk_payload.py"),
+            "--base-apk", str(base_apk),
+            "--data-bundle", str(bundle_target),
+            "--metadata", str(meta_target),
+            "--output", str(unsigned_apk),
+            "--report", str(pkg_report),
+        ],
+        "Packaging APK payload (data.unity3d + metadata)",
+    )
 
     # 4. Sign APK
     signer_jar = tools_dir / "uber-apk-signer.jar"
@@ -128,20 +138,20 @@ def build_android(
         "--out", str(signed_dir),
     ]
     if keystore_path.exists():
-        cmd_sign.extend([
-            "--ks", str(keystore_path),
-            "--ksAlias", "androiddebugkey",
-            "--ksPass", "android",
-            "--ksKeyPass", "android",
-        ])
+        cmd_sign.extend(
+            [
+                "--ks", str(keystore_path),
+                "--ksAlias", "androiddebugkey",
+                "--ksPass", "android",
+                "--ksKeyPass", "android",
+            ]
+        )
 
     run_command(cmd_sign, "Signing Android APK (v1, v2, v3)")
 
     # 5. Move and name final signed APK
-    final_signed_name = f"PvZ-Fusion-{version_tag}-English-Android.apk"
-    final_signed_path = android_output / final_signed_name
-
-    matched_apks = list(signed_dir.glob("*-aligned-*.apk"))
+    final_signed_path = android_output / f"PvZ-Fusion-{version_tag}-English-Android.apk"
+    matched_apks = sorted(signed_dir.glob("*-aligned-*.apk"))
     if matched_apks:
         shutil.move(str(matched_apks[0]), str(final_signed_path))
         print(f"-> Signed APK ready: {final_signed_path}")
@@ -167,8 +177,8 @@ def main() -> int:
     parser.add_argument(
         "--base-apk",
         type=Path,
-        default=(Path("build/pvzrh4.2.apk")),
-        help="Path to clean official base Android APK (default: build/pvzrh4.2.apk)",
+        default=Path(f"build/pvzrh{DEFAULT_GAME_VERSION}.apk"),
+        help=f"Path to clean official base Android APK (default: build/pvzrh{DEFAULT_GAME_VERSION}.apk)",
     )
     parser.add_argument(
         "--output-dir",
@@ -198,4 +208,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-

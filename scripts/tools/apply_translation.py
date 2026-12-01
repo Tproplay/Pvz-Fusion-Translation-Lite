@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Safe, atomic translation applicator for PvZ Fusion.
+r"""Safe, atomic translation applicator for PvZ Fusion.
 
 Adds exact string translations or regex rules to JSON dictionaries with:
 - Placeholder validation ({0}, {1}, etc. matching 1-to-1)
@@ -9,38 +9,41 @@ Adds exact string translations or regex rules to JSON dictionaries with:
 
 Usage:
     python scripts/tools/apply_translation.py --zh "测试" --en "Test" --file odyssey_evolution.json
-    python scripts/tools/apply_translation.py --regex "^第(\\d+)页$" --repl "Page {1}"
+    python scripts/tools/apply_translation.py --regex "^第(\d+)页$" --repl "Page {1}"
     python scripts/tools/apply_translation.py --batch new_strings.json --file odyssey_evolution.json
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
 
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
-if hasattr(sys.stderr, "reconfigure"):
-    sys.stderr.reconfigure(encoding="utf-8")
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+from lib.common import (  # noqa: E402
+    CSHARP_FORMAT_FIELD_RE as CSHARP_FORMAT_RE,
+    configure_utf8_stdio,
+    read_json,
+    read_json_optional,
+    write_json_atomic,
+)
+
+configure_utf8_stdio()
+
+ROOT = SCRIPTS_DIR.parent
 STRINGS_DIR = ROOT / "translation-data/Strings"
 
-CSHARP_FORMAT_RE = re.compile(r"\{(\d+)(?:,[^}:]+)?(?::[^}]+)?\}")
-REGEX_TEMPLATE_RE = re.compile(r"\{(\d+)\}")
+REGEX_TEMPLATE_RE = re.compile(r"\{(\d+)\}|\$(\d+)")
 OPEN_TAG_RE = re.compile(r"<([a-zA-Z0-9]+)(?:=[^>]+)?>")
 CLOSE_TAG_RE = re.compile(r"</([a-zA-Z0-9]+)>")
 
 PROTECTED_NAMES_FILE = STRINGS_DIR / "shooting_group_names.json"
-PROTECTED_NAMES = set()
-if PROTECTED_NAMES_FILE.exists():
-    try:
-        PROTECTED_NAMES = set(json.loads(PROTECTED_NAMES_FILE.read_text(encoding="utf-8")))
-    except Exception:
-        pass
+_protected_raw = read_json_optional(PROTECTED_NAMES_FILE, default=[], warn=False)
+PROTECTED_NAMES: set[str] = set(_protected_raw) if isinstance(_protected_raw, list) else set()
 
 
 def validate_format_placeholders(src: str, trans: str) -> None:
@@ -48,34 +51,36 @@ def validate_format_placeholders(src: str, trans: str) -> None:
     trans_indices = set(CSHARP_FORMAT_RE.findall(trans))
     if src_indices != trans_indices:
         raise ValueError(
-            f"Placeholder mismatch:\n  Source has {sorted(list(src_indices))}\n  Translation has {sorted(list(trans_indices))}"
+            f"Placeholder mismatch:\n  Source has {sorted(src_indices)}\n"
+            f"  Translation has {sorted(trans_indices)}"
         )
 
 
 def validate_regex_templates(pattern: str, repl: str) -> None:
-    # Test valid regex compile
     try:
         compiled = re.compile(pattern)
-    except re.error as e:
-        raise ValueError(f"Invalid regular expression {pattern!r}: {e}")
+    except re.error as exc:
+        raise ValueError(f"Invalid regular expression {pattern!r}: {exc}") from exc
 
     num_groups = compiled.groups
-    used_groups = [int(g) for g in REGEX_TEMPLATE_RE.findall(repl)]
-    for g in used_groups:
-        if g < 1 or g > num_groups:
+    used_groups = [int(a or b) for a, b in REGEX_TEMPLATE_RE.findall(repl)]
+    for group_idx in used_groups:
+        if group_idx < 1 or group_idx > num_groups:
             raise ValueError(
-                f"Regex template group {{{g}}} out of range (pattern has {num_groups} capture groups)"
+                f"Regex template group {{{group_idx}}} out of range "
+                f"(pattern has {num_groups} capture groups)"
             )
 
 
 def validate_xml_tags(text: str) -> None:
     opens = [m.lower() for m in OPEN_TAG_RE.findall(text)]
     closes = [m.lower() for m in CLOSE_TAG_RE.findall(text)]
-    # Some tags like <br> are self-closing
     opens = [t for t in opens if t not in ("br", "hr")]
     if sorted(opens) != sorted(closes):
-        # Warning only
-        print(f"Warning: XML tag mismatch in {text!r} (opened {opens}, closed {closes})", file=sys.stderr)
+        print(
+            f"Warning: XML tag mismatch in {text!r} (opened {opens}, closed {closes})",
+            file=sys.stderr,
+        )
 
 
 def apply_exact_translation(src: str, trans: str, target_filename: str) -> bool:
@@ -89,24 +94,17 @@ def apply_exact_translation(src: str, trans: str, target_filename: str) -> bool:
     if not target_path.exists():
         raise FileNotFoundError(f"Target file does not exist: {target_path}")
 
-    with open(target_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
-
+    data = read_json(target_path)
     data[src] = trans
+    write_json_atomic(target_path, data)
 
-    with open(target_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-
-    # Sync to translation_strings.json if target was a specialized file
     if target_filename != "translation_strings.json":
         main_path = STRINGS_DIR / "translation_strings.json"
-        with open(main_path, "r", encoding="utf-8") as f:
-            main_data = json.load(f)
+        main_data = read_json(main_path)
         main_data[src] = trans
-        with open(main_path, "w", encoding="utf-8") as f:
-            json.dump(main_data, f, ensure_ascii=False, indent=2)
+        write_json_atomic(main_path, main_data)
 
-    print(f"Applied exact translation: {repr(src)} -> {repr(trans)} in {target_filename}")
+    print(f"Applied exact translation: {src!r} -> {trans!r} in {target_filename}")
     return True
 
 
@@ -114,22 +112,16 @@ def apply_regex_rule(pattern: str, repl: str, target_filename: str = "translatio
     validate_regex_templates(pattern, repl)
 
     target_path = STRINGS_DIR / target_filename
-    with open(target_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
-
+    data = read_json(target_path)
     data[pattern] = repl
+    write_json_atomic(target_path, data)
 
-    with open(target_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-
-    print(f"Applied regex rule: {repr(pattern)} -> {repr(repl)} in {target_filename}")
+    print(f"Applied regex rule: {pattern!r} -> {repl!r} in {target_filename}")
     return True
 
 
 def apply_batch(batch_path: Path, target_filename: str) -> int:
-    with open(batch_path, "r", encoding="utf-8") as f:
-        batch_data = json.load(f)
-
+    batch_data = read_json(batch_path)
     count = 0
     for src, trans in batch_data.items():
         if isinstance(src, str) and isinstance(trans, str):
@@ -142,7 +134,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--zh", help="Chinese source text")
     parser.add_argument("--en", help="English translated text")
-    parser.add_argument("--file", default="odyssey_evolution.json", help="Target JSON file (default: odyssey_evolution.json)")
+    parser.add_argument(
+        "--file",
+        default="odyssey_evolution.json",
+        help="Target JSON file (default: odyssey_evolution.json)",
+    )
     parser.add_argument("--regex", help="Regular expression pattern")
     parser.add_argument("--repl", help="Regular expression replacement template with {1}, {2}, etc.")
     parser.add_argument("--batch", type=Path, help="Path to JSON file with {zh: en} batch pairs")
@@ -153,14 +149,18 @@ def main() -> int:
             cnt = apply_batch(args.batch, args.file)
             print(f"Successfully applied {cnt} batch translations.")
         elif args.regex and args.repl:
-            apply_regex_rule(args.regex, args.repl, args.file if "regex" in args.file else "translation_regexs.json")
+            apply_regex_rule(
+                args.regex,
+                args.repl,
+                args.file if "regex" in args.file else "translation_regexs.json",
+            )
         elif args.zh and args.en:
             apply_exact_translation(args.zh, args.en, args.file)
         else:
             parser.print_help()
             return 1
-    except Exception as e:
-        print(f"ERROR: {e}", file=sys.stderr)
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     return 0
 
