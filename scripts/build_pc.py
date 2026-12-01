@@ -9,6 +9,7 @@ Rebuilds:
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -122,17 +123,21 @@ def main() -> int:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("build/pc-42"),
-        help="Path to output release artifacts directory (default: build/pc-42)",
+        default=None,
+        help="Path to output release artifacts directory (default: build/pc-<version> or build/patched_files)",
     )
     parser.add_argument("--skip-bundle", action="store_true", help="Skip rebuilding data.unity3d")
     parser.add_argument("--skip-metadata", action="store_true", help="Skip rebuilding global-metadata.dat")
 
     args = parser.parse_args()
+    output_dir = args.output_dir
+    if output_dir is None:
+        ver_match = re.search(r"(\d+(?:\.\d+)+)", args.pc_dir.name)
+        output_dir = Path(f"build/pc-{ver_match.group(1).replace('.', '')}") if ver_match else Path("build/patched_files")
     return build_pc(
         pc_dir=args.pc_dir,
         data_dir=args.data_dir,
-        output_dir=args.output_dir,
+        output_dir=output_dir,
         skip_bundle=args.skip_bundle,
         skip_metadata=args.skip_metadata,
     )

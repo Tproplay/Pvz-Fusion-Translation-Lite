@@ -11,6 +11,7 @@ Pipeline:
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -44,7 +45,8 @@ def build_android(
     py_exe = sys.executable
     scripts_dir = Path(__file__).resolve().parent
 
-    version_tag = "4.2" if "4.2" in base_apk.name else ("4.1" if "4.1" in base_apk.name else "4.0.5")
+    ver_match = re.search(r"(\d+(?:\.\d+)+)", base_apk.name)
+    version_tag = ver_match.group(1) if ver_match else "custom"
     version_slug = version_tag.replace(".", "")
     android_output = output_dir / f"android-{version_slug}"
     android_output.mkdir(parents=True, exist_ok=True)
