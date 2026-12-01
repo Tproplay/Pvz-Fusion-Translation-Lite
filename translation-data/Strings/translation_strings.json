@@ -9709,5 +9709,6 @@
     "当前攻击力：{0}": "Attack Power：{0}",
     "独立伤害增幅：{0:F0}%\n": "Independent Damage Buff：{0:F0}%\n",
     "磁力数量：{0}\n": "Magnetic Links：{0}\n",
-    "-------Version-4.2": "Version-4.2------"
+    "-------Version-4.2": "Version-4.2------",
+    "永动机：\n◆<nobr><color=red>究极魅惑菇</color></nobr>：可以手动消耗铁器解锁第3级充能，持续5分钟。充能不会低于2级\n◆<nobr><color=red>究极魅惑南瓜</color></nobr>：解锁第3级充能，充能不会低于2级": "Perpetual Motion：\n◆<nobr><color=red>Charmatron</color></nobr>: Can manually consume metal items to unlock Tier 3 Charge for 5 min. Charge will not drop below Tier 2\n◆<nobr><color=red>Pumpkaptivator</color></nobr>: Unlocks Tier 3 Charge; Charge will not drop below Tier 2"
 }
