@@ -2,7 +2,7 @@
     "advancedBuffs": {
         "0": {
             "name": "Call to Arms",
-            "desc": "Enchantress-shroom Subspecies Unlocked | Empress-shroom & Enchantress-shroom: Summon Interval 30s → 10s",
+            "desc": "<color=red>Enchantress-shroom</color> Subspecies Unlocked | <color=red>Empress-shroom</color> & <color=red>Enchantress-shroom</color>: Summon Interval 30s → 10s",
             "source": {
                 "name": "",
                 "desc": "撒豆成兵：\n<nobr>·解锁<color=red>魅后菇</color></nobr>\n◆<color=red>魅帝菇</color>：召唤间隔从30秒降至10秒\n◆<color=red>魅后菇</color>：共享以上效果"
@@ -10,7 +10,7 @@
         },
         "1": {
             "name": "Elite Corps",
-            "desc": "Empress-shroom & Enchantress-shroom: Can now summon Odyssey Zombies",
+            "desc": "<color=red>Empress-shroom</color> & <color=red>Enchantress-shroom</color>: Can now summon Odyssey Zombies",
             "source": {
                 "name": "",
                 "desc": "精兵强将：\n◆<color=red>魅帝菇</color>：能召唤发怒的樱桃机枪读报僵尸、机枪黑橄榄僵尸、黑橄榄高坚果僵尸、特种武装巨人\n◆<color=red>魅后菇</color>：能召唤发怒的樱桃机枪读报僵尸"
@@ -18,7 +18,7 @@
         },
         "2": {
             "name": "Overclock",
-            "desc": "Gatling Frenzy-shroom Subspecies Unlocked | Gatling Doom: No more rest after firing an Ultimate Doom Shell | Effects also apply to SP variants",
+            "desc": "<color=red>Gatling Frenzy-shroom</color> Subspecies Unlocked | <color=red>Gatling Doom</color>: No more rest after firing an Ultimate Doom Shell | Effects also apply to SP variants",
             "source": {
                 "name": "",
                 "desc": "枕戈待旦：\n<nobr>·解锁<color=red>毁灭机枪胆小菇</color></nobr>\n◆<color=red>毁灭菇机枪射手</color>：发射大型子弹后不会休息\n◆<color=red>毁灭机枪胆小菇</color>：共享以上效果\n◆进阶形态共享以上效果"
@@ -26,7 +26,7 @@
         },
         "3": {
             "name": "Overkill",
-            "desc": "Gatling Doom: Now fires an Ultimate Doom Shell every round instead of every 4th round | Gatling Frenzy-shroom: Now fires an Ultimate Doom Shell every 4 attacks | Effects also apply to SP variants",
+            "desc": "<color=red>Gatling Doom</color>: Now fires an Ultimate Doom Shell every round instead of every 4th round | <color=red>Gatling Frenzy-shroom</color>: Now fires an Ultimate Doom Shell every 4 attacks | Effects also apply to SP variants",
             "source": {
                 "name": "",
                 "desc": "核能威慑：\n◆<color=red>毁灭菇机枪射手</color>：每第4发就能发射大型子弹\n◆<color=red>毁灭机枪胆小菇</color>：共享以上效果\n◆进阶形态共享以上效果"
@@ -34,7 +34,7 @@
         },
         "4": {
             "name": "Photosynthesis",
-            "desc": "Twin Solar-nut: Click Cost 500 → 200 Sun | Twin Inferno-nut: Healing amount ×2 | Effects also apply to SP variants",
+            "desc": "<color=red>Twin Solar-nut</color>: Click Cost 500 → 200 Sun | <color=red>Twin Inferno-nut</color>: Healing amount ×2 | Effects also apply to SP variants",
             "source": {
                 "name": "",
                 "desc": "妙手回春：\n◆<color=red>阳光帝果</color>：点击消耗的阳光降低至200\n◆<color=red>火焰帝果</color>：回血量翻倍\n◆进阶形态共享以上效果"
@@ -42,7 +42,7 @@
         },
         "5": {
             "name": "Hematopoiesis",
-            "desc": "Twin Inferno-nut Subspecies Unlocked | Twin Solar-nut: Toughness reduces by 10 for each hit instead of 50 | Twin Inferno-nut: Click cost 500 → 200 HP | Effects also apply to SP variants",
+            "desc": "<color=red>Twin Inferno-nut</color> Subspecies Unlocked | <color=red>Twin Solar-nut</color>: Toughness reduces by 10 for each hit instead of 50 | <color=red>Twin Inferno-nut</color>: Click cost 500 → 200 HP | Effects also apply to SP variants",
             "source": {
                 "name": "",
                 "desc": "无关痛痒：\n<nobr>·解锁<color=red>火焰帝果</color></nobr>\n◆<color=red>阳光帝果</color>：固定受伤降低至10点\n◆<color=red>火焰帝果</color>：点击消耗的血量降低至200\n◆进阶形态共享以上效果"
@@ -50,7 +50,7 @@
         },
         "6": {
             "name": "Path of Pain",
-            "desc": "Obsidian Spike-nut Subspecies Unlocked | Obsidian Spikerock & Spike-nut: Damage multiplied by 5",
+            "desc": "<color=red>Obsidian Spike-nut</color> Subspecies Unlocked | <color=red>Obsidian Spikerock</color> & <color=red>Spike-nut</color>: Damage multiplied by 5",
             "source": {
                 "name": "",
                 "desc": "尸愁之路：\n<nobr>·解锁<color=red>玄钢地刺坚果</color></nobr>\n◆<color=red>玄钢地刺王</color>：攻击伤害×5\n◆<color=red>玄钢地刺坚果</color>：啃咬反伤×5"
@@ -58,7 +58,7 @@
         },
         "7": {
             "name": "Skin of Steel",
-            "desc": "Obsidian Spikerock & Spike-nut: Gains 95% DMG Reduction",
+            "desc": "<color=red>Obsidian Spikerock</color> & <color=red>Spike-nut</color>: Gains 95% DMG Reduction",
             "source": {
                 "name": "",
                 "desc": "百炼成钢：\n◆<color=red>玄钢地刺王</color>：受伤降低95%\n◆<color=red>玄钢地刺坚果</color>：共享以上效果"
@@ -66,7 +66,7 @@
         },
         "8": {
             "name": "Piercing Flame",
-            "desc": "Phoenix Drone Subspecies Unlocked | Phoenix Threepeater & Phoenix Drone: Shots can now pierce infinitely and cause Enflamed explosions upon impact | Effects also apply to SP variants",
+            "desc": "<color=red>Phoenix Drone</color> Subspecies Unlocked | <color=red>Phoenix Threepeater</color> & <color=red>Phoenix Drone</color>: Shots can now pierce infinitely and cause Enflamed explosions upon impact | Effects also apply to SP variants",
             "source": {
                 "name": "",
                 "desc": "百步穿杨：\n<nobr>·解锁<color=red>飞火三线射手</color></nobr>\n◆<color=red>浴火三线射手</color>：子弹能无限穿透，并造成等量红温爆炸伤害\n◆<color=red>飞火三线射手</color>：共享以上效果\n◆进阶形态共享以上效果"
@@ -82,7 +82,7 @@
         },
         "10": {
             "name": "Shattershot",
-            "desc": "Gatling Icicle-shroom & Sunburst-shroom: Icicles now pierce infinitely and split into two diagonal icicles upon impact the first five times | Effects also apply to SP variants",
+            "desc": "<color=red>Gatling Icicle-shroom</color> & Sunburst-shroom: Icicles now pierce infinitely and split into two diagonal icicles upon impact the first five times | Effects also apply to SP variants",
             "source": {
                 "name": "",
                 "desc": "势如破竹：\n◆<color=red>寒冰机枪小喷菇</color>：子弹能无限穿透，横向子弹前5次命中时会上下斜向分裂\n◆<color=red>阳光机枪小喷菇</color>：共享以上效果\n◆进阶形态共享以上效果"
@@ -90,7 +90,7 @@
         },
         "11": {
             "name": "Icebreaker",
-            "desc": "Gatling Sunburst-shroom Subspecies Unlocked | Gatling Icicle-shroom: Damage to Frozen/Chill-immune zombies 4× → 12× | Effects also apply to SP variants",
+            "desc": "<color=red>Gatling Sunburst-shroom</color> Subspecies Unlocked | <color=red>Gatling Icicle-shroom</color>: Damage to Frozen/Chill-immune zombies 4× → 12× | Effects also apply to SP variants",
             "source": {
                 "name": "",
                 "desc": "冻彻心扉：\n<nobr>·解锁<color=red>阳光机枪小喷菇</color></nobr>\n◆<color=red>寒冰机枪小喷菇</color>：子弹对处于冻结或免疫寒冷的单位造成的伤害再×3\n◆进阶形态共享以上效果"
@@ -114,7 +114,7 @@
         },
         "14": {
             "name": "Smart Shield",
-            "desc": "Aegis Umbrella Subspecies Unlocked | Midas Umbrella & Aegis Umbrella: Activates Ultimate automatically if zombies are near",
+            "desc": "<color=red>Aegis Umbrella</color> Subspecies Unlocked | <color=red>Midas Umbrella</color> & <color=red>Aegis Umbrella</color>: Activates Ultimate automatically if zombies are near",
             "source": {
                 "name": "",
                 "desc": "人工智能：\n<nobr>·解锁<color=red>红宝石伞</color></nobr>\n◆<color=red>绿宝石伞</color>：僵尸靠近时会免费释放大招\n◆<color=red>红宝石伞</color>：共享以上效果"
@@ -122,7 +122,7 @@
         },
         "15": {
             "name": "Home Run",
-            "desc": "Midas Umbrella: Damage Boost 100% → 300%",
+            "desc": "<color=red>Midas Umbrella</color>: Damage Boost 100% → 300%",
             "source": {
                 "name": "",
                 "desc": "弹射起步：\n<color=red>绿宝石伞</color>：对投手子弹的伤害增幅从100%增加到300%"
@@ -130,7 +130,7 @@
         },
         "16": {
             "name": "Drone Master",
-            "desc": "Aristocattail: Drone Attack Damage ×3 | Thunder Bunnyon: Summoned Drone is no longer nerfed and fires 60 shots normally",
+            "desc": "<color=red>Aristocattail</color>: Drone Attack Damage ×3 | <color=red>Thunder Bunnyon</color>: Summoned Drone is no longer nerfed and fires 60 shots normally",
             "source": {
                 "name": "",
                 "desc": "我是梦珞：\n◆<color=red>魔法猫尾草</color>：魔法浮游炮伤害×3\n◆<color=red>魔法兔耳葱</color>：协助召唤的浮游炮会发射60发子弹"
@@ -138,7 +138,7 @@
         },
         "17": {
             "name": "Needlework",
-            "desc": "Thunder Bunnyon Subspecies Unlocked | Aristocattail: Regular Attack Damage ×5 | Thunder Bunnyon: Attack Damage ×3",
+            "desc": "<color=red>Thunder Bunnyon</color> Subspecies Unlocked | <color=red>Aristocattail</color>: Regular Attack Damage ×5 | <color=red>Thunder Bunnyon</color>: Attack Damage ×3",
             "source": {
                 "name": "",
                 "desc": "我也是梦珞：\n<nobr>·解锁<color=red>魔法兔耳葱</color></nobr>\n◆<color=red>魔法猫尾草</color>：追踪子弹伤害×5\n◆<color=red>魔法兔耳葱</color>：魔法闪电伤害×3"
@@ -146,7 +146,7 @@
         },
         "18": {
             "name": "Controlled Fusion",
-            "desc": "Avarice-shroom Subspecies Unlocked | Calamity-shroom: All Doom-shroom explosions are now craterless",
+            "desc": "<color=red>Avarice-shroom</color> Subspecies Unlocked | <color=red>Calamity-shroom</color>: All <color=red>Doom-shroom</color> explosions are now craterless",
             "source": {
                 "name": "",
                 "desc": "可控核聚变：\n<nobr>·解锁<color=red>贪欲菇</color></nobr>\n◆所有毁灭菇爆炸不留坑洞"
@@ -154,7 +154,7 @@
         },
         "19": {
             "name": "War Machine",
-            "desc": "Calamity-shroom: Now spawns 3 extra Hypnotized Armored Gargantuars and Zombonis when it explodes",
+            "desc": "<color=red>Calamity-shroom</color>: Now spawns 3 extra Hypnotized Armored Gargantuars and Zombonis when it explodes",
             "source": {
                 "name": "",
                 "desc": "人多势众：\n<color=red>幻灭菇</color>：爆炸时召唤3个魅惑武装巨人和额外的魅惑雪橇车僵尸"
@@ -162,7 +162,7 @@
         },
         "20": {
             "name": "Numismatic Engine",
-            "desc": "Tycoonwood & Magnate Plantern: 1% Damage increase to Coin projectiles/lasers for every 1000 Coins you have",
+            "desc": "<color=red>Tycoonwood</color> & <color=red>Magnate Plantern</color>: 1% Damage increase to Coin projectiles/lasers for every 1000 Coins you have",
             "source": {
                 "name": "",
                 "desc": "大富翁：\n◆<color=red>摇钱三线火炬</color>：每持有1000金钱，使增幅的攻击载体的伤害增加1%\n◆<color=red>摇钱三线路灯花</color>：共享以上效果"
@@ -170,7 +170,7 @@
         },
         "21": {
             "name": "Golden Rain",
-            "desc": "Magnate Plantern Subspecies Unlocked | Tycoonwood: Coin projectiles now deal splash damage",
+            "desc": "<color=red>Magnate Plantern</color> Subspecies Unlocked | <color=red>Tycoonwood</color>: Coin projectiles now deal splash damage",
             "source": {
                 "name": "",
                 "desc": "好运连连：\n<nobr>·解锁<color=red>摇钱三线路灯花</color></nobr>\n◆<color=red>摇钱三线火炬</color>：钱币子弹能造成火焰豌豆一样的溅射伤害"
@@ -178,7 +178,7 @@
         },
         "22": {
             "name": "Crystal Dynamo",
-            "desc": "Boreas Umbrella Subspecies Unlocked | Pharos Umbrella: Energy Limit ×10, Recovery Speed ×20, Healing Speed ×2 | Boreas Umbrella: Damage in Scatter Mode increases linearly up to ×4, Damage in Focus Mode ×4",
+            "desc": "<color=red>Boreas Umbrella</color> Subspecies Unlocked | <color=red>Pharos Umbrella</color>: Energy Limit ×10, Recovery Speed ×20, Healing Speed ×2 | <color=red>Boreas Umbrella</color>: Damage in Scatter Mode increases linearly up to ×4, Damage in Focus Mode ×4",
             "source": {
                 "name": "",
                 "desc": "量子护盾：\n<nobr>·解锁<color=red>寒晶仙萤伞</color></nobr>\n◆<color=red>流光仙萤伞</color>：能量上限和回能速度大幅增加，治疗频率翻倍\n◆<color=red>寒晶仙萤伞</color>：各阶段伤害会提升至最高4倍"
@@ -186,7 +186,7 @@
         },
         "23": {
             "name": "Energy Focus",
-            "desc": "Pharos Umbrella: Normal Attack Damage ×3, Explosion Damage ×10, Attack Interval → 2s | Boreas Umbrella: Cryo-beam in Focus Mode now applies Freeze for 1s",
+            "desc": "<color=red>Pharos Umbrella</color>: Normal Attack Damage ×3, Explosion Damage ×10, Attack Interval → 2s | <color=red>Boreas Umbrella</color>: Cryo-beam in Focus Mode now applies Freeze for 1s",
             "source": {
                 "name": "",
                 "desc": "高能射线：\n◆<color=red>流光仙萤伞</color>：激光伤害、爆炸伤害及频率大幅提升\n◆<color=red>寒晶仙萤伞</color>：聚焦阶段的光束会施加1秒冻结"
@@ -194,7 +194,7 @@
         },
         "24": {
             "name": "Deadeye",
-            "desc": "Buck-shroom Squad:  Expected Sniper headshot frequency increased to once every 5s | Buck-strike Squadron: Attack damage ×3",
+            "desc": "<color=red>Buck-shroom Squad</color>:  Expected Sniper headshot frequency increased to once every 5s | <color=red>Buck-strike Squadron</color>: Attack damage ×3",
             "source": {
                 "name": "",
                 "desc": "枪枪爆头：\n◆<color=red>铁豆小队</color>：狙击爆头频率的期望提升至5秒1次\n◆<color=red>铁豆突击队</color>：伤害x3"
@@ -202,7 +202,7 @@
         },
         "25": {
             "name": "Shell Shock",
-            "desc": "Buck-strike Squadron Subspecies Unlocked | Buck-shroom Squad: Flak cannon knockback ×2, attack damage ×3 | Buck-strike Squadron: Attack damage ×3",
+            "desc": "<color=red>Buck-strike Squadron</color> Subspecies Unlocked | <color=red>Buck-shroom Squad</color>: Flak cannon knockback ×2, attack damage ×3 | <color=red>Buck-strike Squadron</color>: Attack damage ×3",
             "source": {
                 "name": "",
                 "desc": "开炮：\n<nobr>·解锁<color=red>铁豆突击队</color></nobr>\n◆<color=red>铁豆小队</color>：防空炮的击退幅度翻倍，伤害x3\n◆<color=red>铁豆突击队</color>：伤害x3"
@@ -210,7 +210,7 @@
         },
         "26": {
             "name": "Flux Drive",
-            "desc": "Dyson Magnet Subspecies Unlocked | Tesla Magnet: Attack Range ×2 | Dyson Magnet: Metal Production CD halved",
+            "desc": "<color=red>Dyson Magnet</color> Subspecies Unlocked | <color=red>Tesla Magnet</color>: Attack Range ×2 | <color=red>Dyson Magnet</color>: Metal Production CD halved",
             "source": {
                 "name": "",
                 "desc": "电磁涡轮：\n<nobr>·解锁<color=red>磁力菇后</color></nobr>\n◆<color=red>磁力菇王</color>：铁器吸取半径翻倍\n◆<color=red>磁力菇后</color>：铁器生产时间减半"
@@ -218,7 +218,7 @@
         },
         "27": {
             "name": "Magnetomania",
-            "desc": "Tesla Magnet: Absorbs 3 Metal Objects at once, damage to Giga Trident-nut Zombies or Giga Football-nut Zombies ×3 | Dyson Magnet: Heal amount ×3, extra Metal Object production limit (3 + (n/m)/4) → (3 + (n/m)/3)",
+            "desc": "<color=red>Tesla Magnet</color>: Absorbs 3 Metal Objects at once, damage to Giga Trident-nut Zombies or Giga <color=red>Football-nut</color> Zombies ×3 | <color=red>Dyson Magnet</color>: Heal amount ×3, extra Metal Object production limit (3 + (n/m)/4) → (3 + (n/m)/3)",
             "source": {
                 "name": "",
                 "desc": "万磁王：\n◆<color=red>磁力菇王</color>：一次能吸3个铁器，对黑橄榄、三叉戟橄榄的辐射伤害×3\n◆<color=red>磁力菇后</color>：对磁力植物的治疗量×3，额外生产的铁器数量上限提升"
@@ -226,7 +226,7 @@
         },
         "28": {
             "name": "Certain Doom",
-            "desc": "Wicked Undertater Subspecies Unlocked | Grim Arbiter & Wicked Undertater: Seed packet drop is now guaranteed",
+            "desc": "<color=red>Wicked Undertater</color> Subspecies Unlocked | <color=red>Grim Arbiter</color> & <color=red>Wicked Undertater</color>: Seed packet drop is now guaranteed",
             "source": {
                 "name": "",
                 "desc": "罪恶之力：\n<nobr>·解锁<color=red>死神土豆雷</color></nobr>\n◆<color=red>死神大嘴花</color>：杀死植物后一定掉落卡牌\n◆<color=red>死神土豆雷</color>：共享以上效果"
@@ -234,7 +234,7 @@
         },
         "29": {
             "name": "Eldritch Link",
-            "desc": "Grim Arbiter & Wicked Undertater: Zombie Soul damage transfer ×2",
+            "desc": "<color=red>Grim Arbiter</color> & <color=red>Wicked Undertater</color>: Zombie Soul damage transfer ×2",
             "source": {
                 "name": "",
                 "desc": "深度定制：\n◆<color=red>死神大嘴花</color>：召唤的巫毒虚影的伤害转移比例×2\n◆<color=red>死神土豆雷</color>：共享以上效果"
@@ -242,7 +242,7 @@
         },
         "30": {
             "name": "Lingering Fallout",
-            "desc": "Big Bang Cherry & Big Crunch Squash: Particle Soup initial duration increased from 7s to 10s",
+            "desc": "<color=red>Big Bang Cherry</color> & <color=red>Big Crunch Squash</color>: Particle Soup initial duration increased from 7s to 10s",
             "source": {
                 "name": "",
                 "desc": "核能射线：\n◆<color=red>核爆樱桃</color>：核能辐射区域的持续时间增加3秒\n◆<color=red>核爆窝瓜</color>：共享以上效果"
@@ -250,7 +250,7 @@
         },
         "31": {
             "name": "Chain Reaction",
-            "desc": "Big Crunch Squash Subspecies Unlocked | Big Bang Cherry & Big Crunch Squash: Explosive and doom projectiles have a small chance of transforming into Cosmic Debris with 12× damage when they hit zombies",
+            "desc": "<color=red>Big Crunch Squash</color> Subspecies Unlocked | <color=red>Big Bang Cherry</color> & <color=red>Big Crunch Squash</color>: Explosive and doom projectiles have a small chance of transforming into Cosmic Debris with 12× damage when they hit zombies",
             "source": {
                 "name": "",
                 "desc": "链式反应：\n<nobr>·解锁<color=red>核爆窝瓜</color></nobr>\n◆爆炸樱桃、毁灭菇子弹及其变种子弹击中僵尸时有小概率变成12倍伤害的核能爆破子弹"
@@ -258,7 +258,7 @@
         },
         "32": {
             "name": "Stickier Butter",
-            "desc": "Cornposter Pot Subspecies Unlocked | Cornveyor Weed & Cornposter Pot: Cornveyor and Cornposter's Butter stun duration ×3",
+            "desc": "<color=red>Cornposter Pot</color> Subspecies Unlocked | <color=red>Cornveyor Weed</color> & <color=red>Cornposter Pot</color>: Cornveyor and Cornposter's Butter stun duration ×3",
             "source": {
                 "name": "",
                 "desc": "尸稠之路：\n<nobr>·解锁<color=red>窝油帝盆</color></nobr>\n◆<color=red>窝油帝刺</color>：攻击的定身时间x3\n◆<color=red>窝油帝盆</color>：共享以上效果"
@@ -266,7 +266,7 @@
         },
         "33": {
             "name": "Slide Show",
-            "desc": "Cornveyor Weed: Now makes zombies on it to continuously slide to the right | Cornposter Pot: Butter Chance for the plant above 50% → 100%",
+            "desc": "<color=red>Cornveyor Weed</color>: Now makes zombies on it to continuously slide to the right | <color=red>Cornposter Pot</color>: Butter Chance for the plant above 50% → 100%",
             "source": {
                 "name": "",
                 "desc": "滑滑梯：\n◆<color=red>窝油帝刺</color>：使接触的僵尸持续向右滑动\n◆<color=red>窝油帝盆</color>：本格的玉米投手类植物必定投出特殊子弹"
@@ -274,7 +274,7 @@
         },
         "34": {
             "name": "Magnetic Resonance",
-            "desc": "Omni Pumpkin: On entry, grants all connected Magnetic Plants a Shield equal to 30 × number of Magnetic Plants | Quasar: On entry, resets and grants them an Attack buff of 0.5% × number of Magnetic Plants instead",
+            "desc": "<color=red>Omni Pumpkin</color>: On entry, grants all connected Magnetic Plants a Shield equal to 30 × number of Magnetic Plants | <color=red>Quasar</color>: On entry, resets and grants them an Attack buff of 0.5% × number of Magnetic Plants instead",
             "source": {
                 "name": "",
                 "desc": "磁力护盾：\n◆<color=red>多功能南瓜</color>：出场时，使磁力系统中的植物获得磁力计数30倍的护盾\n◆<color=red>多功能杨桃</color>：出场时，使磁力系统中的植物拥有磁力计数0.5%的攻击力加成"
@@ -282,7 +282,7 @@
         },
         "35": {
             "name": "Dual Polarity",
-            "desc": "Omni Pumpkin & Quasar: Now counts twice towards the number of Magnetic Plants",
+            "desc": "<color=red>Omni Pumpkin</color> & <color=red>Quasar</color>: Now counts twice towards the number of Magnetic Plants",
             "source": {
                 "name": "",
                 "desc": "磁能科技：\n◆<color=red>多功能南瓜</color>：被计入磁力植物数量时，额外计入一次\n◆<color=red>多功能杨桃</color>：共享以上效果"
@@ -290,7 +290,7 @@
         },
         "36": {
             "name": "Explosive Breath",
-            "desc": "Pyroboros Pot Subspecies Unlocked | Dragonbreath Torcher: Explosion Frequency ×2",
+            "desc": "<color=red>Pyroboros Pot</color> Subspecies Unlocked | <color=red>Dragonbreath Torcher</color>: Explosion Frequency ×2",
             "source": {
                 "name": "",
                 "desc": "爆裂连珠：\n<nobr>·解锁<color=red>烈焰盘龙盆</color></nobr>\n◆<color=red>烈焰竹龙</color>：吐息的爆炸频率翻倍\n◆<color=red>烈焰盘龙盆</color>：提供的速度加成时间翻倍"
@@ -298,7 +298,7 @@
         },
         "37": {
             "name": "Heat Momentum",
-            "desc": "Dragonbreath Torcher: Each zombie hit by Dragonbreath Torcher's fire breath increases the damage of the next hit of that same attack by 1%, stacking up to 400%",
+            "desc": "<color=red>Dragonbreath Torcher</color>: Each zombie hit by <color=red>Dragonbreath Torcher</color>'s fire breath increases the damage of the next hit of that same attack by 1%, stacking up to 400%",
             "source": {
                 "name": "",
                 "desc": "烈火锋芒：\n◆<color=red>烈焰竹龙</color>：一轮吐息中，每命中一个僵尸，下一段伤害增加1%，最高增加400%\n◆<color=red>烈焰盘龙盆</color>：每4秒会释放樱桃炸弹和火爆辣椒效果"
@@ -306,7 +306,7 @@
         },
         "38": {
             "name": "Cold Front",
-            "desc": "Oblivion-shroom Subspecies Unlocked | Avalanche-shroom: +100 Initial Energy | Oblivion-shroom: Damage ×2",
+            "desc": "<color=red>Oblivion-shroom</color> Subspecies Unlocked | <color=red>Avalanche-shroom</color>: +100 Initial Energy | <color=red>Oblivion-shroom</color>: Damage ×2",
             "source": {
                 "name": "",
                 "desc": "悬冰百丈：\n<nobr>·解锁<color=red>寂灭寒冰菇</color></nobr>\n◆<color=red>冷寂寒冰菇</color>：额外计入100层极寒之力\n◆<color=red>寂灭寒冰菇</color>：攻击力+100%"
@@ -314,7 +314,7 @@
         },
         "39": {
             "name": "Frozen Horizon",
-            "desc": "Avalanche-shroom: Attack Radius ×2 | Oblivion-shroom: Attack Interval halved",
+            "desc": "<color=red>Avalanche-shroom</color>: Attack Radius ×2 | <color=red>Oblivion-shroom</color>: Attack Interval halved",
             "source": {
                 "name": "",
                 "desc": "冰封千里：\n◆<color=red>冷寂寒冰菇</color>：索敌半径翻倍\n◆<color=red>寂灭寒冰菇</color>：协同攻击间隔减半"
@@ -322,7 +322,7 @@
         },
         "40": {
             "name": "Arcane Prowess",
-            "desc": "Mesmer Cattail: Ability CD Halved, Ability radius +0.5 tiles",
+            "desc": "Mesmer <color=red>Cattail</color>: Ability CD Halved, Ability radius +0.5 tiles",
             "source": {
                 "name": "",
                 "desc": "泳池派对：\n<color=red>魔法猫娘·炫彩</color>：炫彩魔法冷却时间减半，作用半径增加0.5格"
@@ -330,7 +330,7 @@
         },
         "41": {
             "name": "Lovebite",
-            "desc": "Mesmer Cattail: Hypnotized zombies spawned by her ability deal an additional 30% true damage that ignores damage reduction when biting",
+            "desc": "Mesmer <color=red>Cattail</color>: Hypnotized zombies spawned by her ability deal an additional 30% true damage that ignores damage reduction when biting",
             "source": {
                 "name": "",
                 "desc": "爱与记忆：\n<color=red>魔法猫娘·炫彩</color>：炫彩魔法魅惑的僵尸，会在啃咬时追加30%无视减伤的伤害"
@@ -338,7 +338,7 @@
         },
         "42": {
             "name": "Weathering Gale",
-            "desc": "Quetzalcoatl Blover: Dizzy effect damage bonus 20% → 40%, and attacks reduce DR value by 10",
+            "desc": "<color=red>Quetzalcoatl Blover</color>: Dizzy effect damage bonus 20% → 40%, and attacks reduce DR value by 10",
             "source": {
                 "name": "",
                 "desc": "风蚀空旅：\n<color=red>风神三叶草</color>：施加的易伤效果翻倍，且会削减10点护甲"
@@ -346,7 +346,7 @@
         },
         "43": {
             "name": "Swift Winds",
-            "desc": "Quetzalcoatl Blover: Blover spawning CD 10s → 3s",
+            "desc": "<color=red>Quetzalcoatl Blover</color>: <color=red>Blover</color> spawning CD 10s → 3s",
             "source": {
                 "name": "",
                 "desc": "飓风相生：\n<color=red>风神三叶草</color>：生成三叶草的速度提高到三秒一次"
@@ -354,7 +354,7 @@
         },
         "44": {
             "name": "Hat Trick",
-            "desc": "SP Cryomancer Pea: Everytime Cryomancer Pea's projectile ricochets, its damage increases by 10%. At Level 2, ricochet amount ×3",
+            "desc": "<color=red>SP Cryomancer Pea</color>: Everytime <color=red>Cryomancer Pea</color>'s projectile ricochets, its damage increases by 10%. At Level 2, ricochet amount ×3",
             "source": {
                 "name": "",
                 "desc": "举世无双：\n<color=red>魔法寒冰射手</color>：子弹每次弹射后，伤害额外增加10%\n魔力2级时，弹射次数×3"
@@ -362,7 +362,7 @@
         },
         "45": {
             "name": "Spellbound",
-            "desc": "SP Cryomancer Pea: Cryomancer Pea's projectiles now prioritize targetting bosses with the highest HP when ricocheting. At Level 2, zombies hit by ricocheting projectiles take +10% extra damage",
+            "desc": "<color=red>SP Cryomancer Pea</color>: <color=red>Cryomancer Pea</color>'s projectiles now prioritize targetting bosses with the highest HP when ricocheting. At Level 2, zombies hit by ricocheting projectiles take +10% extra damage",
             "source": {
                 "name": "",
                 "desc": "聪明绝顶：\n<color=red>魔法寒冰射手</color>：子弹优先弹射韧性最高的BOSS类僵尸\n魔力2级时，被子弹弹射过的僵尸，受到的伤害增加10%"
@@ -370,7 +370,7 @@
         },
         "46": {
             "name": "Salvage Scavenger",
-            "desc": "Ender Pumpkin Chest: Can store metal objects dropped and uses them to heal Giga Mecha-nuts; prioritizing the one with the lowest HP first",
+            "desc": "<color=red>Ender Pumpkin Chest</color>: Can store metal objects dropped and uses them to heal Giga Mecha-nuts; prioritizing the one with the lowest HP first",
             "source": {
                 "name": "",
                 "desc": "自动化升级：\n<color=red>末影南瓜箱子</color>：能存储铁器掉落物，并优先对血量最低的超级机械坚果使用"
@@ -658,7 +658,7 @@
         },
         "3000": {
             "name": "Eternal Bulwark",
-            "desc": "When Zombizilla and Obsidian Tall-nut (or their subspecies) are both present, Zombizilla/Garlizilla no longer has a maximum Toughness cap, and Obsidian Tall-nut/Obsidian Mine gains a 90% damage reduction",
+            "desc": "When Zombizilla and <color=red>Obsidian Tall-nut</color> (or their subspecies) are both present, Zombizilla/<color=red>Garlizilla</color> no longer has a maximum Toughness cap, and <color=red>Obsidian Tall-nut</color>/<color=red>Obsidian Mine</color> gains a 90% damage reduction",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【我是传奇】</color>：\n<color=red>究极樱桃战神</color>和<color=red>究极黑曜石高坚果</color>同时在场时：前者不再有血量上限，后者额外获得90%减伤\n<color=red>究极毒蒜战神、究极黑曜石土豆坚果</color>共享以上效果"
@@ -666,7 +666,7 @@
         },
         "3001": {
             "name": "Astral Convergence",
-            "desc": "If there are at least 6 Magnetars and 6 Helios Cabbages on the field, the Mini Sun summoned by the Helios Cabbage will never disappear, and will keep summoning Helios Meteors, while Magnetars can consume sun for more damage but can only attacks its lane",
+            "desc": "If there are at least 6 <color=red>Magnetars</color> and 6 <color=red>Helios Cabbages</color> on the field, the Mini Sun summoned by the <color=red>Helios Cabbage</color> will never disappear, and will keep summoning Helios Meteors, while <color=red>Magnetars</color> can consume sun for more damage but can only attacks its lane",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【星神合一】</color>：\n场上<color=red>究极杨桃大帝</color>和<color=red>究极太阳神卷心菜</color>数量均不小于6时：前者的子弹将如后者般金光闪闪；后者召唤的太阳恒存；且二者会合力召唤太阳神流星"
@@ -674,7 +674,7 @@
         },
         "3002": {
             "name": "Total Firepower",
-            "desc": "Gatling Cherrybomber now spreads its shots evenly across three lanes with sine and cosine trajectories, Jalapeno blasts Infernal Squashwoods acquire properties of Cherry Bomb explosions, and explosive cherries deal more damage proportionate to number of Gatling Cherrybombers after passing through Infernal Squashwoods",
+            "desc": "<color=red>Gatling Cherrybomber</color> now spreads its shots evenly across three lanes with sine and cosine trajectories, <color=red>Jalapeno</color> blasts Infernal Squashwoods acquire properties of <color=red>Cherry Bomb</color> explosions, and explosive cherries deal more damage proportionate to number of Gatling Cherrybombers after passing through Infernal Squashwoods",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【火力全开】</color>：\n<color=red>究极樱桃射手</color>攻击时上下两行会有爆炸樱桃子弹协同射击；<color=red>究极火爆窝炬</color>的辣椒火焰将附带樱桃爆炸的属性；爆炸樱桃子弹会促进且按前者数量增伤后者的火焰"
@@ -682,7 +682,7 @@
         },
         "3003": {
             "name": "Celestial Beacon",
-            "desc": "When there are at least 6 Magnetars and 6 Selene Cabbages on the field, Selene's summoned Mini Moon will not disappear and each Selene provides massive Lumos levels, while Magnetars deal extra damage to the zombie with the highest amount of HP",
+            "desc": "When there are at least 6 <color=red>Magnetars</color> and 6 <color=red>Selene Cabbages</color> on the field, Selene's summoned Mini Moon will not disappear and each Selene provides massive Lumos levels, while <color=red>Magnetars</color> deal extra damage to the zombie with the highest amount of HP",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【星月护符】</color>：\n场上<color=red>究极杨桃大帝</color>和<color=red>究极月亮神卷心菜</color>数量均不小于6时：前者的子弹会额外伤害场上韧性最高的僵尸；后者会大量提升全场光照，且召唤的月亮恒存"
@@ -690,7 +690,7 @@
         },
         "3004": {
             "name": "Event Horizon",
-            "desc": "Hail melons from Maelonstrom's Nebula Rifts now deal 6× damage and create Singularities, and Cosmo-pult always lob Ultimate Black Holes. When an Ultimate Black Hole collapses, it also detonates all Singularities to further increase its own damage",
+            "desc": "Hail melons from Maelonstrom's Nebula Rifts now deal 6× damage and create Singularities, and <color=red>Cosmo-pult</color> always lob Ultimate Black Holes. When an Ultimate Black Hole collapses, it also detonates all Singularities to further increase its own damage",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【永寂新星】</color>：\n<color=red>究极冰神西瓜</color>的星云的子弹伤害x6，且会生成黑洞扭曲；<color=red>究极超时空玉米</color>一定投出究极黑洞；究极黑洞坍缩时会引爆所有黑洞扭曲以增加自身坍缩伤害"
@@ -698,7 +698,7 @@
         },
         "3005": {
             "name": "Heaven's Wrath",
-            "desc": "Click on a reloaded Vulcannon while holding an Epic Twin Inferno-nut with the Glove to make all reloaded Vulcannon on the field perform a synergized attack towards the sky. Every 8th Inferno Shell shot calls down an Inferno Meteor dealing 80× damage, decimating all zombies on the screen",
+            "desc": "Click on a reloaded <color=red>Vulcannon</color> while holding an Epic <color=red>Twin Inferno-nut</color> with the Glove to make all reloaded <color=red>Vulcannon</color> on the field perform a synergized attack towards the sky. Every 8th Inferno Shell shot calls down an Inferno Meteor dealing 80× damage, decimating all zombies on the screen",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【力量会给予希望】</color>：\n手套抓取<color=red>究极火焰帝果</color>给予<color=red>究极爆破加农炮</color>时，全场的后者会进行连携攻击，每8发炮弹形成一颗爆破陨石降落，对全场僵尸造成毁灭性打击"
@@ -706,7 +706,7 @@
         },
         "3006": {
             "name": "Bullet Hell",
-            "desc": "When Cherrybomber Drone is placed above Epic Gatling Frenzy-shroom, the more they attack, the more bullets they fire in the next volley. This bonus decays after they stop attacking. (WARNING: Will lead to cancerous amounts of projectiles!!)",
+            "desc": "When <color=red>Cherrybomber Drone</color> is placed above Epic <color=red>Gatling Frenzy-shroom</color>, the more they attack, the more bullets they fire in the next volley. This bonus decays after they stop attacking. (WARNING: Will lead to cancerous amounts of projectiles!!)",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【无限火力】</color>：\n<color=red>究极浮空樱桃射手</color>与<color=red>究极毁灭胆小菇</color>协同攻击时，发射的子弹数会疯狂增长。停止攻击后该增幅会逐渐衰减"
@@ -714,7 +714,7 @@
         },
         "3007": {
             "name": "Ultranova",
-            "desc": "Photon Splitter can lock onto any Atomheart Plantern ahead (click to select) to charge it. When energy exceeds 10k, its brightness increases, dealing heavy damage and slowing zombies in its radius. At 100k, collapses into a black hole and explodes, devastating all zombies on screen. (WARNING: Contains flashing lights)",
+            "desc": "<color=red>Photon Splitter</color> can lock onto any <color=red>Atomheart Plantern</color> ahead (click to select) to charge it. When energy exceeds 10k, its brightness increases, dealing heavy damage and slowing zombies in its radius. At 100k, collapses into a black hole and explodes, devastating all zombies on screen. (WARNING: Contains flashing lights)",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【超新星爆发】</color>：\n<color=red>究极流光射手</color>可为任意行的<color=red>究极路灯花</color>输送光能。后者光能较高时进入超频攻击状态，最终在耀眼的光芒中爆发，对全场僵尸造成毁灭性打击"
@@ -722,7 +722,7 @@
         },
         "3008": {
             "name": "Little Miracle",
-            "desc": "When Litter-pult and SP Gatling Icicle-shroom are planted on the same tile, the latter's projectiles split one additional time. Both plants' normal and special projectiles inherit some properties from each other's shots. (WARNING: Will cause lag)",
+            "desc": "When <color=red>Litter-pult</color> and <color=red>SP Gatling Icicle-shroom</color> are planted on the same tile, the latter's projectiles split one additional time. Both plants' normal and special projectiles inherit some properties from each other's shots. (WARNING: Will cause lag)",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【小小作战】</color>：\n<color=red>究极小投手</color>与<color=red>究极寒冰小喷菇</color>被密植在同一格时。前者的子弹会额外分裂一次；二者的普通子弹和特殊子弹将会获得对方子弹的部分特点"
@@ -730,7 +730,7 @@
         },
         "3009": {
             "name": "Elemental Fury",
-            "desc": "Doominator now spawns Obsidian Tall-nut Iceclaw Zombies, Napalm-shroom's main projectile will split into an additional Obsidian Melon; dealing AoE damage equal to the melon's original attack power which increases by 100% for each ice, snow and fire plant present on the lawn, and a synergy between the Enflamed and Chill debuffs is unlocked",
+            "desc": "<color=red>Doominator</color> now spawns <color=red>Obsidian Tall-nut</color> Iceclaw Zombies, <color=red>Napalm-shroom</color>'s main projectile will split into an additional Obsidian Melon; dealing AoE damage equal to the melon's original attack power which increases by 100% for each ice, snow and fire plant present on the lawn, and a synergy between the Enflamed and Chill debuffs is unlocked",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【元素反应】</color>：\n<color=red>究极大喷菇</color>能生成黑曜石雪爪僵尸；<color=red>究极火神弹弹菇</color>主子弹额外分裂一个伤害受冰火植物数量增幅的黑曜石瓜；寒冷和红温状态相遇时会产生黑曜爆炸"
@@ -738,7 +738,7 @@
         },
         "3010": {
             "name": "Omnicidal Inferno",
-            "desc": "Infernal Sparkwood now ignites the lawn instead of a single lane on spawning Spicy plant. SP Phoenix Threepeater and Drone projectiles splits into all lanes on passing through Infernal Sparkwood",
+            "desc": "<color=red>Infernal Sparkwood</color> now ignites the lawn instead of a single lane on spawning Spicy plant. <color=red>SP Phoenix Threepeater</color> and Drone projectiles splits into all lanes on passing through <color=red>Infernal Sparkwood</color>",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【星火燎原】</color>：\n<color=red>究极火爆星炬</color>释放一行辣椒火焰升级为每行释放；<color=red>究极浴火射手、究极飞火射手</color>的子弹被前者影响后会分裂为每行各一发"
@@ -930,7 +930,7 @@
         },
         "7000": {
             "name": "SP Evolution",
-            "desc": "Unlock SP Gatling Doom and SP Gatling Frenzy-shroom\nUse Doom-shroom to upgrade",
+            "desc": "Unlock <color=red>SP Gatling Doom</color> and <color=red>SP Gatling Frenzy-shroom</color>\nUse <color=red>Doom-shroom</color> to upgrade",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极毁灭菇射手</color>\n毁灭菇机枪射手+毁灭菇</nobr>\n<nobr>解锁<color=red>究极毁灭胆小菇</color>\n毁灭机枪胆小菇+毁灭菇</nobr>\n继承原转换配方"
@@ -938,7 +938,7 @@
         },
         "7001": {
             "name": "SP Evolution",
-            "desc": "Unlock SP Twin Solar-nut and SP Twin Inferno-nut\nUse Wall-nut to upgrade",
+            "desc": "Unlock <color=red>SP Twin Solar-nut</color> and <color=red>SP Twin Inferno-nut</color>\nUse <color=red>Wall-nut</color> to upgrade",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极阳光帝果</color>\n阳光帝果+坚果</nobr>\n<nobr>解锁<color=red>究极火焰帝果</color>\n火焰帝果+坚果</nobr>\n继承原转换配方"
@@ -946,7 +946,7 @@
         },
         "7002": {
             "name": "SP Evolution",
-            "desc": "Unlock SP Phoenix Threepeater and SP Phoenix Drone\nUse Jalapeno to upgrade",
+            "desc": "Unlock <color=red>SP Phoenix Threepeater</color> and <color=red>SP Phoenix Drone</color>\nUse <color=red>Jalapeno</color> to upgrade",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极浴火射手</color>\n浴火三线射手+火爆辣椒</nobr>\n<nobr>解锁<color=red>究极飞火射手</color></nobr>\n继承原转换配方"
@@ -954,7 +954,7 @@
         },
         "7003": {
             "name": "SP Evolution",
-            "desc": "Unlock SP Gatling Icicle-shroom and SP Gatling Sunburst-shroom\nUse Peashooter to upgrade",
+            "desc": "Unlock <color=red>SP Gatling Icicle-shroom</color> and <color=red>SP Gatling Sunburst-shroom</color>\nUse <color=red>Peashooter</color> to upgrade",
             "source": {
                 "name": "",
                 "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极寒冰小喷菇</color>\n寒冰机枪小喷菇+豌豆射手</nobr>\n<nobr>解锁<color=red>究极阳光小喷菇</color>\n阳光机枪小喷菇+豌豆射手</nobr>\n继承原转换配方"
@@ -1860,7 +1860,7 @@
     "ultimateBuffs": {
         "0": {
             "name": "Bloodlust",
-            "desc": "Zombizilla & Garlizilla: HP Recovery ×3",
+            "desc": "Zombizilla & <color=red>Garlizilla</color>: HP Recovery ×3",
             "source": {
                 "name": "",
                 "desc": "嗜血如命：\n◆<nobr><color=red>究极樱桃战神</color></nobr>：回血量x3\n◆<nobr><color=red>究极毒蒜战神</color></nobr>：共享以上效果"
@@ -1868,7 +1868,7 @@
         },
         "1": {
             "name": "Voracity",
-            "desc": "Zombizilla & Garlizilla: Devour CD reduced to 15s",
+            "desc": "Zombizilla & <color=red>Garlizilla</color>: Devour CD reduced to 15s",
             "source": {
                 "name": "",
                 "desc": "极速吞噬：\n◆<nobr><color=red>究极樱桃战神</color></nobr>：吞噬冷却降低为15秒\n◆<nobr><color=red>究极毒蒜战神</color></nobr>：共享以上效果"
@@ -1884,7 +1884,7 @@
         },
         "3": {
             "name": "Rapid Reload",
-            "desc": "Gatling Cherrybomber & Cherrybomber Drone: Attack Speed +100%",
+            "desc": "<color=red>Gatling Cherrybomber</color> & <color=red>Cherrybomber Drone</color>: Attack Speed +100%",
             "source": {
                 "name": "",
                 "desc": "快速填装：\n◆<nobr><color=red>究极樱桃射手</color></nobr>：攻击速度+100%\n◆<nobr><color=red>究极浮空樱桃射手</color></nobr>：共享以上效果"
@@ -1892,7 +1892,7 @@
         },
         "4": {
             "name": "Absolute Zero",
-            "desc": "Doominator: Attack speed ×3; Thornminator attack damage ×3; Iceclaw Zombie attack damage ×3",
+            "desc": "<color=red>Doominator</color>: Attack speed ×3; <color=red>Thornminator</color> attack damage ×3; Iceclaw Zombie attack damage ×3",
             "source": {
                 "name": "",
                 "desc": "凛风刺骨：\n◆<nobr><color=red>究极大喷菇</color></nobr>：烟雾炮子的伤害频率x3\n◆<nobr><color=red>究极仙人掌</color></nobr>：子弹命中后造成的伤害x3\n◆雪爪僵尸伤害x3"
@@ -1908,7 +1908,7 @@
         },
         "6": {
             "name": "Efficiency",
-            "desc": "Infernal Squashwood & Sparkwood: Projectiles required to spawn a Spicy plant are halved",
+            "desc": "<color=red>Infernal Squashwood</color> & <color=red>Sparkwood</color>: Projectiles required to spawn a Spicy plant are halved",
             "source": {
                 "name": "",
                 "desc": "事半功倍：\n◆<nobr><color=red>究极火爆窝炬</color></nobr>：生产火爆植物所需的子弹数减半\n◆<nobr><color=red>究极火爆星炬</color></nobr>：共享以上效果"
@@ -1916,7 +1916,7 @@
         },
         "7": {
             "name": "Overheat",
-            "desc": "Infernal Squashwood & Sparkwood: Ignites the lane immediately when spawning a Spicy plant is not possible",
+            "desc": "<color=red>Infernal Squashwood</color> & <color=red>Sparkwood</color>: Ignites the lane immediately when spawning a Spicy plant is not possible",
             "source": {
                 "name": "",
                 "desc": "窝红温了：\n◆<nobr><color=red>究极火爆窝炬</color></nobr>：生产对应火爆植物失败时将会直接释放火爆辣椒效果\n◆<nobr><color=red>究极火爆星炬</color></nobr>：共享以上效果"
@@ -1924,7 +1924,7 @@
         },
         "8": {
             "name": "Meteor Storm",
-            "desc": "Magnetar: Attack Interval 1s → 0.5s | Pulsar: Storage Limit ×2, Attraction Range greatly increased",
+            "desc": "<color=red>Magnetar</color>: Attack Interval 1s → 0.5s | <color=red>Pulsar</color>: Storage Limit ×2, Attraction Range greatly increased",
             "source": {
                 "name": "",
                 "desc": "流星雨：\n◆<nobr><color=red>究极杨桃大帝</color></nobr>：攻击间隔降低至0.5秒\n◆<nobr><color=red>究极五叶草</color></nobr>：对星星子弹的吸引范围和吸附容量大幅增加"
@@ -1932,7 +1932,7 @@
         },
         "9": {
             "name": "Syzygy",
-            "desc": "Magnetar: Lv1: Base damage ×2 and damage cap (300) increased to 3000; Lv2: Base damage ×3, damage cap removed | Pulsar: +10% Attraction Efficiency and Damage Bonus for each different type of projectiles pulled in",
+            "desc": "<color=red>Magnetar</color>: Lv1: Base damage ×2 and damage cap (300) increased to 3000; Lv2: Base damage ×3, damage cap removed | <color=red>Pulsar</color>: +10% Attraction Efficiency and Damage Bonus for each different type of projectiles pulled in",
             "source": {
                 "name": "",
                 "desc": "众星之力：\n◆<nobr><color=red>究极杨桃大帝</color></nobr>：子弹发射时伤害x2，伤害上限x10\n<color=#FF7400>升级</color>：上述效果变为子弹发射时伤害x3且无伤害上限\n◆<nobr><color=red>究极五叶草</color></nobr>：根据吸附的子弹种类数量，提高吸附效率和伤害增幅"
@@ -1940,7 +1940,7 @@
         },
         "10": {
             "name": "Final Countdown",
-            "desc": "Shroomageddon: Explosion damage on death increased by 1M | Atomheart Plantern: Lumos boost on death ×3",
+            "desc": "<color=red>Shroomageddon</color>: Explosion damage on death increased by 1M | <color=red>Atomheart Plantern</color>: Lumos boost on death ×3",
             "source": {
                 "name": "",
                 "desc": "万籁俱寂：\n◆<nobr><color=red>究极忧郁菇</color></nobr>：亡语追加100万灰烬伤害\n◆<nobr><color=red>究极路灯花</color></nobr>：亡语提供的光照等级x3"
@@ -1948,7 +1948,7 @@
         },
         "11": {
             "name": "Volatile Barrier",
-            "desc": "Shroomageddon: Becomes immune to damage, but dies instantly after blocking too many hits | Atomheart Plantern: Attack damage ×3",
+            "desc": "<color=red>Shroomageddon</color>: Becomes immune to damage, but dies instantly after blocking too many hits | <color=red>Atomheart Plantern</color>: Attack damage ×3",
             "source": {
                 "name": "",
                 "desc": "以爆制爆：\n◆<nobr><color=red>究极忧郁菇</color></nobr>：能免疫伤害，但频繁免疫会使自身立即死亡\n◆<nobr><color=red>究极路灯花</color></nobr>：伤害x3"
@@ -1956,7 +1956,7 @@
         },
         "12": {
             "name": "Perfect Pitch",
-            "desc": "Wither-pult & Rot-pult: Spread-fire is now guaranteed",
+            "desc": "<color=red>Wither-pult</color> & Rot-pult: Spread-fire is now guaranteed",
             "source": {
                 "name": "",
                 "desc": "见者有份：\n◆<nobr><color=red>究极投手</color></nobr>：散射概率提升至100%\n◆<nobr><color=red>究极小投手</color></nobr>：共享以上效果"
@@ -1972,7 +1972,7 @@
         },
         "14": {
             "name": "Ground Zero",
-            "desc": "Cob-literator: Main Blast damage ×4 | Panmelonium: Damage ×4",
+            "desc": "<color=red>Cob-literator</color>: Main Blast damage ×4 | <color=red>Panmelonium</color>: Damage ×4",
             "source": {
                 "name": "",
                 "desc": "中心爆破：\n◆<nobr><color=red>究极冷寂加农炮</color></nobr>：主炮的中心点爆炸伤害x4\n◆<nobr><color=red>究极冷寂榴弹炮</color></nobr>：共享以上效果"
@@ -1980,7 +1980,7 @@
         },
         "15": {
             "name": "Artillery Battery",
-            "desc": "Cob-literator & Panmelonium: Reload Time 36s → 12s",
+            "desc": "<color=red>Cob-literator</color> & <color=red>Panmelonium</color>: Reload Time 36s → 12s",
             "source": {
                 "name": "",
                 "desc": "兵贵神速：\n◆<nobr><color=red>究极冷寂加农炮</color></nobr>：装填时间降为1/3倍\n◆<nobr><color=red>究极冷寂榴弹炮</color></nobr>：共享以上效果"
@@ -1988,7 +1988,7 @@
         },
         "16": {
             "name": "Eon Shell",
-            "desc": "Obsidian Tall-Nut & Obsidian Mine: Max HP Cap ×3",
+            "desc": "Obsidian Tall-Nut & <color=red>Obsidian Mine</color>: Max HP Cap ×3",
             "source": {
                 "name": "",
                 "desc": "世纪之盾：\n◆<nobr><color=red>究极黑曜石高坚果</color></nobr>：韧性增加2倍\n◆<nobr><color=red>究极黑曜石土豆坚果</color></nobr>：共享以上效果"
@@ -1996,7 +1996,7 @@
         },
         "17": {
             "name": "Guardian Shield",
-            "desc": "Obsidian Tall-nut & Obsidian Mine: Can now absorb the damage directed to the plants directly to its left and right",
+            "desc": "<color=red>Obsidian Tall-nut</color> & <color=red>Obsidian Mine</color>: Can now absorb the damage directed to the plants directly to its left and right",
             "source": {
                 "name": "",
                 "desc": "两肋插刀：\n◆<nobr><color=red>究极黑曜石高坚果</color></nobr>：会为本格及左右两格植物承伤\n◆<nobr><color=red>究极黑曜石土豆坚果</color></nobr>：共享以上效果"
@@ -2012,7 +2012,7 @@
         },
         "19": {
             "name": "Ceaseless Rhythm",
-            "desc": "Charmatron: Attack Interval → 1s, Charge Level will not drop below 2 and can be fed metal to reach Charge Level 3 for 5 mins | Pumpkaptivator: Charge Level 3 unlocked",
+            "desc": "<color=red>Charmatron</color>: Attack Interval → 1s, Charge Level will not drop below 2 and can be fed metal to reach Charge Level 3 for 5 mins | <color=red>Pumpkaptivator</color>: Charge Level 3 unlocked",
             "source": {
                 "name": "",
                 "desc": "永动机：\n◆<nobr><color=red>究极魅惑菇</color></nobr>：充能不会低于2级，可以手动消耗铁器充能至第3级，持续5分钟\n◆<nobr><color=red>究极魅惑南瓜</color></nobr>：解锁第3级充能"
@@ -2020,7 +2020,7 @@
         },
         "20": {
             "name": "Heavy Ordinance",
-            "desc": "Apeacalypse Minigun & Railgun: Attack Power ×3",
+            "desc": "<color=red>Apeacalypse Minigun</color> & Railgun: Attack Power ×3",
             "source": {
                 "name": "",
                 "desc": "阻冲之：\n◆<nobr><color=red>究极机枪炮台</color></nobr>：子弹和冷焰伤害x3\n◆<nobr><color=red>究极激光炮台</color></nobr>：激光伤害x3"
@@ -2028,7 +2028,7 @@
         },
         "21": {
             "name": "Desperation Drive",
-            "desc": "Apeacalypse Minigun: Lv1: Doing Ultimate move refunds 50k energy; Lv2: Ultimate also deals 20% bonus damage that ignores DR | Apeacalypse Railgun: Lv1: Defense increases as HP decreases. Below 500 HP, becomes immune to damage under 1k; Lv2: Below 500 HP, base damage ×2",
+            "desc": "<color=red>Apeacalypse Minigun</color>: Lv1: Doing Ultimate move refunds 50k energy; Lv2: Ultimate also deals 20% bonus damage that ignores DR | <color=red>Apeacalypse Railgun</color>: Lv1: Defense increases as HP decreases. Below 500 HP, becomes immune to damage under 1k; Lv2: Below 500 HP, base damage ×2",
             "source": {
                 "name": "",
                 "desc": "狂战士：\n◆<nobr><color=red>究极机枪炮台</color></nobr>：开大时返还5万能量\n<color=#FF7400>升级</color>：冷焰将附带原伤害20%的无视减伤的伤害\n◆<nobr><color=red>究极激光炮台</color></nobr>：随着血量逐渐降至500，防御力会提高\n<color=#FF7400>升级</color>：血量危急时，伤害x2"
@@ -2036,7 +2036,7 @@
         },
         "22": {
             "name": "Perihelion Surge",
-            "desc": "Helios Cabbage: When Sun exceeds 15k, each of Helios Cabbage's attacks consumes 0.5% of the excess to boost projectile damage by 20 per 1 Sun spent | Selene Cabbage: Damage increased by 3× per Lumos Level",
+            "desc": "<color=red>Helios Cabbage</color>: When Sun exceeds 15k, each of <color=red>Helios Cabbage</color>'s attacks consumes 0.5% of the excess to boost projectile damage by 20 per 1 Sun spent | <color=red>Selene Cabbage</color>: Damage increased by 3× per Lumos Level",
             "source": {
                 "name": "",
                 "desc": "金光闪闪：\n◆<nobr><color=red>究极太阳神卷心菜</color></nobr>：子弹发射时，消耗超过15000部分的阳光的1/200，伤害增加消耗阳光数的20倍\n◆<nobr><color=red>究极月亮神卷心菜</color></nobr>：子弹受到的光照等级增伤×3"
@@ -2044,7 +2044,7 @@
         },
         "23": {
             "name": "Zenith Radiance",
-            "desc": "Helios Cabbage: Mini Sun deals 3× damage | Selene Cabbage: Mini Moon heals 3×",
+            "desc": "<color=red>Helios Cabbage</color>: Mini Sun deals 3× damage | <color=red>Selene Cabbage</color>: Mini Moon heals 3×",
             "source": {
                 "name": "",
                 "desc": "人造太阳：\n◆<nobr><color=red>究极太阳神卷心菜</color></nobr>：召唤的太阳伤害x3\n◆<nobr><color=red>究极月亮神卷心菜</color></nobr>：召唤的月亮治疗×3"
@@ -2052,7 +2052,7 @@
         },
         "24": {
             "name": "Trinity Strike",
-            "desc": "Laser & Blast Pumpkin: Wingmen Amount 1 → 3",
+            "desc": "Laser & <color=red>Blast Pumpkin</color>: Wingmen Amount 1 → 3",
             "source": {
                 "name": "",
                 "desc": "三位一体：\n◆<nobr><color=red>究极激光南瓜</color></nobr>：僚机增加至3个\n◆<nobr><color=red>究极磁爆南瓜</color></nobr>：共享以上效果"
@@ -2060,7 +2060,7 @@
         },
         "25": {
             "name": "Air Supremacy",
-            "desc": "Laser Pumpkin: Wingmen and Drone DMG ×3",
+            "desc": "<color=red>Laser Pumpkin</color>: Wingmen and Drone DMG ×3",
             "source": {
                 "name": "",
                 "desc": "镭射激光：\n◆<nobr><color=red>究极激光南瓜</color></nobr>：僚机伤害×3\n◆激光无人机伤害×3"
@@ -2068,7 +2068,7 @@
         },
         "26": {
             "name": "Overcharge",
-            "desc": "Napalm-shroom & Magma-shroom: Charging speed and max charge ×3",
+            "desc": "<color=red>Napalm-shroom</color> & <color=red>Magma-shroom</color>: Charging speed and max charge ×3",
             "source": {
                 "name": "",
                 "desc": "气定神闲：\n◆<nobr><color=red>究极火神弹弹菇</color></nobr>：蓄力收益和上限×3\n◆<nobr><color=red>究极火神黏黏菇</color></nobr>：共享以上效果"
@@ -2076,7 +2076,7 @@
         },
         "27": {
             "name": "Scorched Earth",
-            "desc": "Napalm-shroom: Inferno now lasts 5s (twice as long) | Magma-shroom: Magma Butter Damage ×3",
+            "desc": "<color=red>Napalm-shroom</color>: Inferno now lasts 5s (twice as long) | <color=red>Magma-shroom</color>: Magma Butter Damage ×3",
             "source": {
                 "name": "",
                 "desc": "僵尸试图在火海中游泳：\n◆<nobr><color=red>究极火神弹弹菇</color></nobr>：火海持续时间提升至5秒\n◆<nobr><color=red>究极火神黏黏菇</color></nobr>：子弹及其产生的火焰伤害×3"
@@ -2084,7 +2084,7 @@
         },
         "28": {
             "name": "Treasure Hoard",
-            "desc": "Kelptain Goldbeard & Sea-greed Zombox: Gain 1% Attack Speed for every 1000 points owned",
+            "desc": "<color=red>Kelptain Goldbeard</color> & <color=red>Sea-greed Zombox</color>: Gain 1% Attack Speed for every 1000 points owned",
             "source": {
                 "name": "",
                 "desc": "厚积薄发：\n◆<nobr><color=red>究极贪欲水草</color></nobr>：每拥有1000积分，速度增加1%\n◆<nobr><color=red>究极贪欲盒草</color></nobr>：共享以上效果"
@@ -2092,7 +2092,7 @@
         },
         "29": {
             "name": "Gamble of Bounty",
-            "desc": "Kelptain Goldbeard & Sea-greed Zombox: Point reward cap from defeating Gilded zombies is doubled | Using a Plant Giftbox/Zombie Giftbox on an empty tile has a chance to spawn a seed packet for Kelptain Goldbeard/Sea-greed Zombox, respectively",
+            "desc": "<color=red>Kelptain Goldbeard</color> & <color=red>Sea-greed Zombox</color>: Point reward cap from defeating Gilded zombies is doubled | Using a <color=red>Plant Giftbox</color>/<color=red>Zombie Giftbox</color> on an empty tile has a chance to spawn a seed packet for <color=red>Kelptain Goldbeard</color>/<color=red>Sea-greed Zombox</color>, respectively",
             "source": {
                 "name": "",
                 "desc": "匣中惊喜：\n◆<nobr><color=red>究极贪欲水草</color></nobr>：子弹在每轮关卡可获得的积分上限翻倍\n◆<nobr><color=red>究极贪欲盒草</color></nobr>：共享以上效果\n◆种植惊喜礼盒或模仿者、僵尸盲盒时，有概率生成这两种植物的卡牌"
@@ -2100,7 +2100,7 @@
         },
         "30": {
             "name": "Accretion Disk",
-            "desc": "Cosmo-pult: Ultimate Black Hole's damage conversion from projectiles 60% → 80% | Astro-nut: Gains 33% Damage Reduction when its Black Hole is active",
+            "desc": "<color=red>Cosmo-pult</color>: Ultimate Black Hole's damage conversion from projectiles 60% → 80% | <color=red>Astro-nut</color>: Gains 33% Damage Reduction when its Black Hole is active",
             "source": {
                 "name": "",
                 "desc": "无尽贪婪：\n◆<nobr><color=red>究极超时空玉米</color></nobr>：黑洞吸收子弹伤害的转化率提升至80%\n◆<nobr><color=red>究极超时空坚果</color></nobr>：开启黑洞时获得33%减伤"
@@ -2108,7 +2108,7 @@
         },
         "31": {
             "name": "Temporal Dilation",
-            "desc": "Cosmo-pult & Astro-nut: Ultimate Black Hole's duration and maximum duration ×2 and its damage increases by 2% every second it remains active",
+            "desc": "<color=red>Cosmo-pult</color> & <color=red>Astro-nut</color>: Ultimate Black Hole's duration and maximum duration ×2 and its damage increases by 2% every second it remains active",
             "source": {
                 "name": "",
                 "desc": "万劫不复：\n◆<nobr><color=red>究极超时空玉米</color></nobr>：黑洞的持续时间和存在时间上限翻倍，且每存在1秒，伤害增加2%\n◆<nobr><color=red>究极超时空坚果</color></nobr>：共享以上效果"
@@ -2116,7 +2116,7 @@
         },
         "32": {
             "name": "Enduring Edge",
-            "desc": "Lifereaver Spruce: Boreal reaper saws now last for 15s | Soulrender Bamboo: Now receives only 1/3 incoming damage",
+            "desc": "<color=red>Lifereaver Spruce</color>: Boreal reaper saws now last for 15s | <color=red>Soulrender Bamboo</color>: Now receives only 1/3 incoming damage",
             "source": {
                 "name": "",
                 "desc": "延时飞刃：\n◆<nobr><color=red>究极云杉</color></nobr>：子弹的存在时间x3\n◆<nobr><color=red>究极冬笋路障</color></nobr>：受到的伤害降低至1/3"
@@ -2124,7 +2124,7 @@
         },
         "33": {
             "name": "Perennial Vitality",
-            "desc": "Lifereaver Spruce: Healing is no longer split among plants | Soulrender Bamboo: HP and Shield recovery ×2",
+            "desc": "<color=red>Lifereaver Spruce</color>: Healing is no longer split among plants | <color=red>Soulrender Bamboo</color>: HP and Shield recovery ×2",
             "source": {
                 "name": "",
                 "desc": "生机永驻：\n◆<nobr><color=red>究极云杉</color></nobr>：治疗效果不再衰减\n◆<nobr><color=red>究极冬笋路障</color></nobr>：回血量和回盾量翻倍"
@@ -2132,7 +2132,7 @@
         },
         "34": {
             "name": "Ravenous Reach",
-            "desc": "Tyrannoflora Lux: Attack effect range ×2 (currently bugged and does nothing)",
+            "desc": "<color=red>Tyrannoflora Lux</color>: Attack effect range ×2 (currently bugged and does nothing)",
             "source": {
                 "name": "",
                 "desc": "深渊巨口：\n<nobr><color=red>究极灯笼巨嘴花</color></nobr>：攻击范围增加"
@@ -2140,7 +2140,7 @@
         },
         "35": {
             "name": "Luminous Feast",
-            "desc": "Tyrannoflora Lux: Provides 2 Lumos Level to a 5×5 area during digestion",
+            "desc": "<color=red>Tyrannoflora Lux</color>: Provides 2 Lumos Level to a 5×5 area during digestion",
             "source": {
                 "name": "",
                 "desc": "光芒四射：\n<nobr><color=red>究极灯笼巨嘴花</color></nobr>：咀嚼期间为5x5范围提供2级光照"
@@ -2148,7 +2148,7 @@
         },
         "36": {
             "name": "Volcanic Havoc",
-            "desc": "Vulcannon: Volcanic Bombs Damage ×3 | Kaledera Eruptor: Pyro Cabbages Damage ×3",
+            "desc": "<color=red>Vulcannon</color>: Volcanic Bombs Damage ×3 | <color=red>Kaledera Eruptor</color>: Pyro Cabbages Damage ×3",
             "source": {
                 "name": "",
                 "desc": "爆米花：\n◆<nobr><color=red>究极爆破加农炮</color></nobr>：爆破爆米花伤害x3\n◆<nobr><color=red>究极爆破迫击炮</color></nobr>：爆破卷心菜伤害×3"
@@ -2156,7 +2156,7 @@
         },
         "37": {
             "name": "Critical Mass",
-            "desc": "Vulcannon: Now triggers Thermonuclear Detonations when main blasts strike Cherry Bombs or Jalapenos | Kaledera Eruptor: 10% chance to trigger Cherry Bomb and Jalapeno effects at the barrel position and ignore the target limit of 10",
+            "desc": "<color=red>Vulcannon</color>: Now triggers Thermonuclear Detonations when main blasts strike Cherry Bombs or Jalapenos | <color=red>Kaledera Eruptor</color>: 10% chance to trigger <color=red>Cherry Bomb</color> and <color=red>Jalapeno</color> effects at the barrel position and ignore the target limit of 10",
             "source": {
                 "name": "",
                 "desc": "超载：\n◆<nobr><color=red>究极爆破加农炮</color></nobr>：炮弹击中樱桃炸弹或火爆辣椒时会释放威力巨大的核爆\n◆<nobr><color=red>究极爆破迫击炮</color></nobr>：攻击时有10%概率爆发炮口焰，并无上限投射子弹"
@@ -2164,7 +2164,7 @@
         },
         "38": {
             "name": "Combustion Cycle",
-            "desc": "Princess Solarnova: When a solar shot hits a zombie, it cause nearby projectiles to explode as well",
+            "desc": "<color=red>Princess Solarnova</color>: When a solar shot hits a zombie, it cause nearby projectiles to explode as well",
             "source": {
                 "name": "",
                 "desc": "连锁反应：\n<nobr><color=red>究极向日葵</color></nobr>：赤阳子弹命中僵尸后会根据自身攻击力引爆周围子弹"
@@ -2172,7 +2172,7 @@
         },
         "39": {
             "name": "Power Bank",
-            "desc": "Princess Solarnova: Energy cap ×3, Sun production amount after storage overflow ×3",
+            "desc": "<color=red>Princess Solarnova</color>: Energy cap ×3, Sun production amount after storage overflow ×3",
             "source": {
                 "name": "",
                 "desc": "大容量：\n<nobr><color=red>究极向日葵</color></nobr>：存储能量上限x3，存储溢出后的阳光产量x3"
@@ -2180,7 +2180,7 @@
         },
         "40": {
             "name": "Target Lock",
-            "desc": "Maelonstrom: Nebula Rift now focuses on the zombie with the least HP for the first half of the barrage | Fungularity: Now only creates one set of portals, but they spawn ×10 ice particle streams",
+            "desc": "Maelonstrom: Nebula Rift now focuses on the zombie with the least HP for the first half of the barrage | <color=red>Fungularity</color>: Now only creates one set of portals, but they spawn ×10 ice particle streams",
             "source": {
                 "name": "",
                 "desc": "集中轰炸：\n◆<nobr><color=red>究极冰神西瓜</color></nobr>：召唤的星云命中效率大幅提高\n◆<nobr><color=red>究极冰神毁灭菇</color></nobr>：创建的传送门收束至一列，生成的时空冰流总数翻倍"
@@ -2188,7 +2188,7 @@
         },
         "41": {
             "name": "Concentration",
-            "desc": "Maelonstrom: Cryo-melon damage ×6, but with decreased splash radius | Maelonstrom & Fungularity: Zombies immune to Chronoshift will still take damage equal to (Elapsed Time)% of their HP",
+            "desc": "Maelonstrom: Cryo-melon damage ×6, but with decreased splash radius | Maelonstrom & <color=red>Fungularity</color>: Zombies immune to Chronoshift will still take damage equal to (Elapsed Time)% of their HP",
             "source": {
                 "name": "",
                 "desc": "聚精会神：\n◆<nobr><color=red>究极冰神西瓜</color></nobr>：投掷子弹伤害×6，溅射范围减半\n◆boss和领袖僵尸在免疫传送状态时，仍会受到（传送状态时间）%血量的伤害"
@@ -2196,7 +2196,7 @@
         },
         "42": {
             "name": "Heat Wave",
-            "desc": "Prometheus Liontail: Heatbeam damage frequency ×2 | Deucalion-shroom: Damage bonus provided by Total Growth Stages ×3",
+            "desc": "<color=red>Prometheus Liontail</color>: Heatbeam damage frequency ×2 | <color=red>Deucalion-shroom</color>: Damage bonus provided by Total Growth Stages ×3",
             "source": {
                 "name": "",
                 "desc": "炙热射线：\n◆<nobr><color=red>究极爆焱猫尾草</color></nobr>：射线的伤害频率×2\n◆<nobr><color=red>究极爆焱海蘑菇</color></nobr>：总充能提供的伤害加成x3"
@@ -2204,7 +2204,7 @@
         },
         "43": {
             "name": "Holy Fire",
-            "desc": "Prometheus Liontail & Deucalion-shroom: Regular shots' damage ×3",
+            "desc": "<color=red>Prometheus Liontail</color> & <color=red>Deucalion-shroom</color>: Regular shots' damage ×3",
             "source": {
                 "name": "",
                 "desc": "三昧真火：\n◆<nobr><color=red>究极爆焱猫尾草</color></nobr>：子弹伤害×3\n◆<nobr><color=red>究极爆焱海蘑菇</color></nobr>：共享以上效果"
@@ -2212,7 +2212,7 @@
         },
         "44": {
             "name": "Feeding Frenzy",
-            "desc": "Scylla Leviathan: Tangler minions can drown up to 3 zombies (or deal ×3 damage), and each zombie drowned rewards 10 energy stacks",
+            "desc": "<color=red>Scylla Leviathan</color>: Tangler minions can drown up to 3 zombies (or deal ×3 damage), and each zombie drowned rewards 10 energy stacks",
             "source": {
                 "name": "",
                 "desc": "深海恐惧：\n<nobr><color=red>究极海妖菇</color></nobr>：眷族可以进行3次抓取，且每溺死一只僵尸，为本体提供10点充能"
@@ -2220,7 +2220,7 @@
         },
         "45": {
             "name": "Swarm Attack",
-            "desc": "Scylla Leviathan: Fires 3 base attack projectiles at once",
+            "desc": "<color=red>Scylla Leviathan</color>: Fires 3 base attack projectiles at once",
             "source": {
                 "name": "",
                 "desc": "群体出动：\n<nobr><color=red>究极海妖菇</color></nobr>：一次可以发射3个海蘑菇子弹"
@@ -2228,7 +2228,7 @@
         },
         "46": {
             "name": "Trophy Hunter",
-            "desc": "Cryolina Reaper & Habanero Weeper: Soul charge cap increased to 10, now gains 1 soul charge whenever a Mini-boss dies",
+            "desc": "<color=red>Cryolina Reaper</color> & <color=red>Habanero Weeper</color>: Soul charge cap increased to 10, now gains 1 soul charge whenever a Mini-boss dies",
             "source": {
                 "name": "",
                 "desc": "斩将祭旗：\n◆<nobr><color=red>究极黑曜石辣椒菇</color></nobr>：每击杀1只领袖僵尸就恢复1层充能，充能上限提高到10层\n◆<nobr><color=red>究极黑曜石小辣椒菇</color></nobr>：共享以上效果"
@@ -2236,7 +2236,7 @@
         },
         "47": {
             "name": "Soul Curtain",
-            "desc": "Cryolina Reaper & Habanero Weeper: When using a soul charge, also grants 1s of invincibility to all plants",
+            "desc": "<color=red>Cryolina Reaper</color> & <color=red>Habanero Weeper</color>: When using a soul charge, also grants 1s of invincibility to all plants",
             "source": {
                 "name": "",
                 "desc": "黑曜护体：\n◆<nobr><color=red>究极黑曜石辣椒菇</color></nobr>：为植物回血时附带1秒无敌\n◆<nobr><color=red>究极黑曜石小辣椒菇</color></nobr>：共享以上效果"
@@ -2244,7 +2244,7 @@
         },
         "48": {
             "name": "Lumos Capacitor",
-            "desc": "Photon Splitter: Lv1: Lumos energy cap increase from 1000 to 2000; Lv2: Lumos energy cap further increased to 10k | Axion Orbiter: Projectile damage radius +50%",
+            "desc": "<color=red>Photon Splitter</color>: Lv1: Lumos energy cap increase from 1000 to 2000; Lv2: Lumos energy cap further increased to 10k | <color=red>Axion Orbiter</color>: Projectile damage radius +50%",
             "source": {
                 "name": "",
                 "desc": "蓄能帆：\n◆<nobr><color=red>究极流光射手</color></nobr>：所有植物的光能上限增加到2000\n<color=#FF7400>升级</color>：光能上限→10000\n◆<nobr><color=red>究极影蚀射手</color></nobr>：毒蚀子弹伤害半径+50%"
@@ -2252,7 +2252,7 @@
         },
         "49": {
             "name": "Energy Discharge",
-            "desc": "Photon Splitter: Boosts Transfer efficiency by 50%, and by 250% if target's energy < 1000 | Axion Orbiter: Now fires 2 extra projectiles each attack",
+            "desc": "<color=red>Photon Splitter</color>: Boosts Transfer efficiency by 50%, and by 250% if target's energy < 1000 | <color=red>Axion Orbiter</color>: Now fires 2 extra projectiles each attack",
             "source": {
                 "name": "",
                 "desc": "能源补偿：\n◆<nobr><color=red>究极流光射手</color></nobr>：光能输送效率提高50%，对光能小于1000的目标额外提高250%\n◆<nobr><color=red>究极影蚀射手</color></nobr>：攻击时后脑勺额外发射2发子弹"
@@ -2260,7 +2260,7 @@
         },
         "50": {
             "name": "Battle Tempo",
-            "desc": "Buckshot Commando: All Commandos Ultimate Trigger chances ×3, Peatato Commando now shoots explosive potatoes | Synchronizer Snipea: All Snipeas now fire an extra shot after a Headshot",
+            "desc": "<color=red>Buckshot Commando</color>: All Commandos Ultimate Trigger chances ×3, <color=red>Peatato Commando</color> now shoots explosive potatoes | <color=red>Synchronizer Snipea</color>: All Snipeas now fire an extra shot after a Headshot",
             "source": {
                 "name": "",
                 "desc": "极速爆发：\n◆<nobr><color=red>究极黑橄榄机枪射手</color></nobr>：释放大招的概率x3。超级机枪射手大都共享此效果，且土豆超级机枪射手子弹变为爆破土豆\n◆<nobr><color=red>究极超时空狙击射手</color></nobr>：爆头后立即追加一次普通射击。锁定型狙击射手共享此效果"
@@ -2268,7 +2268,7 @@
         },
         "51": {
             "name": "Focused Fire",
-            "desc": "Buckshot Commando: All Commandos Ultimate Damage ×2 and no longer spread, Melancholy Commando's projectiles now seek zombies | Synchronizer Snipea: All Snipeas required shots before triggering Headshot -3",
+            "desc": "<color=red>Buckshot Commando</color>: All Commandos Ultimate Damage ×2 and no longer spread, <color=red>Melancholy Commando</color>'s projectiles now seek zombies | <color=red>Synchronizer Snipea</color>: All Snipeas required shots before triggering Headshot -3",
             "source": {
                 "name": "",
                 "desc": "精准射击：\n◆<nobr><color=red>究极流光射手</color></nobr>：大招子弹伤害x2，散布收束。超级机枪射手大都共享此效果，且超级机枪忧郁菇子弹可以追踪\n◆<nobr><color=red>究极影蚀射手</color></nobr>：爆头所需射击次数减半。锁定型狙击射手共享此效果"
@@ -2276,7 +2276,7 @@
         },
         "52": {
             "name": "Obsidian Formation",
-            "desc": "Obsidian Jugger-nut: While on the lawn, all Obsidian plants take reduced final damage based on the number of different Obsidian plants present",
+            "desc": "<color=red>Obsidian Jugger-nut</color>: While on the lawn, all Obsidian plants take reduced final damage based on the number of different Obsidian plants present",
             "source": {
                 "name": "",
                 "desc": "玄锁连营：\n<nobr><color=red>究极堡垒坚果</color></nobr>：在场时根据场上黑曜石植物的种类数，使所有黑曜石植物受到的最终伤害降低"
@@ -2284,7 +2284,7 @@
         },
         "53": {
             "name": "Frostfire Tempering",
-            "desc": "Obsidian Jugger-nut: Tempering Damage ×2",
+            "desc": "<color=red>Obsidian Jugger-nut</color>: Tempering Damage ×2",
             "source": {
                 "name": "",
                 "desc": "冰淬火炼：\n<nobr><color=red>究极堡垒坚果</color></nobr>：淬炼伤害翻倍"
@@ -2292,7 +2292,7 @@
         },
         "54": {
             "name": "Rejuvenating Essence",
-            "desc": "Firnessence Panacea: Essence increases plants' max HP by 0.2% of their base Toughness for the current round",
+            "desc": "<color=red>Firnessence Panacea</color>: Essence increases plants' max HP by 0.2% of their base Toughness for the current round",
             "source": {
                 "name": "",
                 "desc": "坚毅灵光：\n<nobr><color=red>究极小松炉</color></nobr>：精华落地时，可使植物的韧性增加基础值的0.2%（每轮刷新）"
@@ -2300,7 +2300,7 @@
         },
         "55": {
             "name": "Flowing Lifeblood",
-            "desc": "Firnessence Panacea: Essence Healing & Shield power ×2 | Number of Freeze & Glaciation removals ×3 | Automatic Essence recovery speed ×2",
+            "desc": "<color=red>Firnessence Panacea</color>: Essence Healing & Shield power ×2 | Number of Freeze & Glaciation removals ×3 | Automatic Essence recovery speed ×2",
             "source": {
                 "name": "",
                 "desc": "生机翻涌：\n<nobr><color=red>究极小松炉</color></nobr>：精华提供的血量与护盾量翻倍，解冻数量提升至3株，且精华自动储备速度翻倍"
@@ -3456,7 +3456,7 @@
     "unlocks": {
         "0": {
             "name": "",
-            "desc": "Unlock Zombizilla: Chompzilla + Cherry Chomper\nand its Subspecies Garlizilla\nConversion: Cherry Bomb <-> Garlic",
+            "desc": "Unlock Zombizilla: <color=red>Chompzilla</color> + <color=red>Cherry Chomper</color>\nand its Subspecies <color=red>Garlizilla</color>\nConversion: <color=red>Cherry Bomb</color> <-> <color=red>Garlic</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极樱桃战神</color>\n超级大嘴花+樱桃大嘴花</nobr>\n<nobr>解锁<color=red>究极毒蒜战神</color></nobr>\n樱桃炸弹←→大蒜"
@@ -3464,7 +3464,7 @@
         },
         "1": {
             "name": "",
-            "desc": "Unlock Gatling Cherrybomber: Gatling Cherry + Explode-o-shooter\nand its Subspecies Cherrybomber Drone\nConversion: Shovel <-> Blover",
+            "desc": "Unlock <color=red>Gatling Cherrybomber</color>: <color=red>Gatling Cherry</color> + <color=red>Explode-o-shooter</color>\nand its Subspecies <color=red>Cherrybomber Drone</color>\nConversion: Shovel <-> <color=red>Blover</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极樱桃射手</color></nobr>\n樱桃机枪射手+超级樱桃射手\n<nobr>解锁<color=red>究极浮空樱桃射手</color></nobr>\n铲除←→三叶草"
@@ -3472,7 +3472,7 @@
         },
         "2": {
             "name": "",
-            "desc": "Unlock Doominator: Glacier-shroom + Cryonic-shroom\nand its Subspecies Thornminator\nConversion: Fume-shroom <-> Cactus",
+            "desc": "Unlock <color=red>Doominator</color>: <color=red>Glacier-shroom</color> + <color=red>Cryonic-shroom</color>\nand its Subspecies <color=red>Thornminator</color>\nConversion: <color=red>Fume-shroom</color> <-> <color=red>Cactus</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极大喷菇</color>\n超级大喷菇+寒冰魅惑菇</nobr>\n<nobr>解锁<color=red>究极仙人掌</color></nobr>\n大喷菇←→仙人掌"
@@ -3480,7 +3480,7 @@
         },
         "3": {
             "name": "",
-            "desc": "Unlock Infernal Squashwood: Spicy Squash + Infernowood\nand its Subspecies Infernal Sparkwood\nConversion: Squash <-> Starfruit",
+            "desc": "Unlock <color=red>Infernal Squashwood</color>: <color=red>Spicy Squash</color> + <color=red>Infernowood</color>\nand its Subspecies <color=red>Infernal Sparkwood</color>\nConversion: <color=red>Squash</color> <-> <color=red>Starfruit</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极火爆窝炬</color>\n超级火炬树桩+火爆窝瓜</nobr>\n<nobr>解锁<color=red>究极火爆星炬</color></nobr>\n窝瓜←→杨桃"
@@ -3488,7 +3488,7 @@
         },
         "4": {
             "name": "",
-            "desc": "Unlock Magnetar: Stardrop + Magnet Cactus\nand its Subspecies Pulsar\nConversion: Starfruit <-> Blover",
+            "desc": "Unlock <color=red>Magnetar</color>: <color=red>Stardrop</color> + <color=red>Magnet Cactus</color>\nand its Subspecies <color=red>Pulsar</color>\nConversion: <color=red>Starfruit</color> <-> <color=red>Blover</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极杨桃大帝</color>\n超级杨桃+磁力仙人掌</nobr>\n<nobr>解锁<color=red>究极五叶草</color></nobr>\n杨桃←→三叶草"
@@ -3496,7 +3496,7 @@
         },
         "5": {
             "name": "",
-            "desc": "Unlock Shroomageddon: Glacier-shroom + Frost Gloom-shroom\nand its Subspecies Atomheart Plantern\nConversion: Gloom-shroom <-> Plantern",
+            "desc": "Unlock <color=red>Shroomageddon</color>: <color=red>Glacier-shroom</color> + <color=red>Frost Gloom-shroom</color>\nand its Subspecies <color=red>Atomheart Plantern</color>\nConversion: <color=red>Gloom-shroom</color> <-> <color=red>Plantern</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极忧郁菇</color>\n超级大喷菇+寒冰忧郁菇</nobr>\n<nobr>解锁<color=red>究极路灯花</color></nobr>\n忧郁菇←→路灯花"
@@ -3504,7 +3504,7 @@
         },
         "6": {
             "name": "",
-            "desc": "Unlock Wither-pult: Salad-pult + Garlic-pult\nand its Subspecies Litter-pult\nConversion: ×3 + Melon-pult <-> Puff-shroom",
+            "desc": "Unlock <color=red>Wither-pult</color>: <color=red>Salad-pult</color> + <color=red>Garlic-pult</color>\nand its Subspecies <color=red>Litter-pult</color>\nConversion: ×3 + <color=red>Melon-pult</color> <-> <color=red>Puff-shroom</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极投手</color>\n超级投手+蒜西瓜投手</nobr>\n<nobr>解锁<color=red>究极小投手</color></nobr>\n西瓜投手←→小喷菇"
@@ -3512,7 +3512,7 @@
         },
         "7": {
             "name": "",
-            "desc": "Unlock Cob-literator: Cryo Cannon + Demise-shroom\nand its Subspecies Panmelonium\nConversion: Kernel-pult <-> Melon-pult",
+            "desc": "Unlock <color=red>Cob-literator</color>: <color=red>Cryo Cannon</color> + <color=red>Demise-shroom</color>\nand its Subspecies <color=red>Panmelonium</color>\nConversion: <color=red>Kernel-pult</color> <-> <color=red>Melon-pult</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极冷寂加农炮</color>\n寒冰加农炮+寒冰毁灭菇</nobr>\n<nobr>解锁<color=red>究极冷寂榴弹炮</color></nobr>\n玉米投手←→西瓜投手"
@@ -3520,7 +3520,7 @@
         },
         "8": {
             "name": "",
-            "desc": "Unlock Obsidian Tall-nut: Frost Tall-nut + Flame Tall-nut\nand its Subspecies Obsidian Mine\nConversion: Tall-nut <-> Potato Mine",
+            "desc": "Unlock <color=red>Obsidian Tall-nut</color>: <color=red>Frost Tall-nut</color> + <color=red>Flame Tall-nut</color>\nand its Subspecies <color=red>Obsidian Mine</color>\nConversion: <color=red>Tall-nut</color> <-> <color=red>Potato Mine</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极黑曜石高坚果</color>\n寒冰高坚果+火焰高坚果</nobr>\n<nobr>解锁<color=red>究极黑曜石土豆坚果</color></nobr>\n高坚果←→土豆雷"
@@ -3528,7 +3528,7 @@
         },
         "9": {
             "name": "",
-            "desc": "Unlock Charmatron: Charm-shroom + Hypno Magnet\nand its Subspecies Pumpkaptivator\nConversion: Shovel <-> Glove the Charmatron onto a Pumpkin",
+            "desc": "Unlock <color=red>Charmatron</color>: <color=red>Charm-shroom</color> + <color=red>Hypno Magnet</color>\nand its Subspecies <color=red>Pumpkaptivator</color>\nConversion: Shovel <-> Glove the <color=red>Charmatron</color> onto a <color=red>Pumpkin</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极魅惑菇</color>\n超级魅惑菇+魅惑磁力菇</nobr>\n<nobr>解锁<color=red>究极魅惑南瓜</color></nobr>\n铲除←→南瓜"
@@ -3536,7 +3536,7 @@
         },
         "10": {
             "name": "",
-            "desc": "Unlock Apeacalypse Minigun: Titan Pea Turret + Spicicle\nand its Subspecies Apeacalypse Railgun\nConversion: Peashooter <-> Snipea",
+            "desc": "Unlock <color=red>Apeacalypse Minigun</color>: <color=red>Titan Pea Turret</color> + <color=red>Spicicle</color>\nand its Subspecies <color=red>Apeacalypse Railgun</color>\nConversion: <color=red>Peashooter</color> <-> <color=red>Snipea</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极机枪炮台</color></nobr>\n机枪豌豆炮台+黑曜石辣椒菇\n<nobr>解锁<color=red>究极激光炮台</color></nobr>\n豌豆射手←→狙击射手"
@@ -3544,7 +3544,7 @@
         },
         "11": {
             "name": "",
-            "desc": "Unlock Helios Cabbage: Solar-pult + Golden Cabbage\nand its Subspecies Selene Cabbage\nConversion: Sunflower <-> Plantern",
+            "desc": "Unlock <color=red>Helios Cabbage</color>: <color=red>Solar-pult</color> + <color=red>Golden Cabbage</color>\nand its Subspecies <color=red>Selene Cabbage</color>\nConversion: <color=red>Sunflower</color> <-> <color=red>Plantern</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极太阳神卷心菜</color>\n阳光卷心菜+金卷心菜</nobr>\n<nobr>解锁<color=red>究极月亮神卷心菜</color></nobr>\n向日葵←→路灯花"
@@ -3552,7 +3552,7 @@
         },
         "12": {
             "name": "",
-            "desc": "Unlock Laser Pumpkin: Pumpkarrier + Magnet Blover\nand its Subspecies Blast Pumpkin\nConversion: Cactus <-> Cherry Bomb",
+            "desc": "Unlock <color=red>Laser Pumpkin</color>: <color=red>Pumpkarrier</color> + <color=red>Magnet Blover</color>\nand its Subspecies <color=red>Blast Pumpkin</color>\nConversion: <color=red>Cactus</color> <-> <color=red>Cherry Bomb</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极激光南瓜</color>\n超级南瓜+磁力三叶草</nobr>\n<nobr>解锁<color=red>究极磁爆南瓜</color></nobr>\n仙人掌←→樱桃炸弹"
@@ -3560,7 +3560,7 @@
         },
         "13": {
             "name": "",
-            "desc": "Unlock Napalm-shroom: Summer Melon + Football-shroom\nand its Subspecies Magma-shroom\nConversion: Kernel-pult <-> Melon-pult",
+            "desc": "Unlock <color=red>Napalm-shroom</color>: <color=red>Summer Melon</color> + <color=red>Football-shroom</color>\nand its Subspecies <color=red>Magma-shroom</color>\nConversion: <color=red>Kernel-pult</color> <-> <color=red>Melon-pult</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极火神弹弹菇</color>\n火瓜+橄榄大喷菇</nobr>\n<nobr>解锁<color=red>究极火神黏黏菇</color></nobr>\n<nobr>西瓜投手←→玉米投手</nobr>"
@@ -3568,7 +3568,7 @@
         },
         "14": {
             "name": "",
-            "desc": "Unlock Kelptain Goldbeard: Twin Marigold > Hydra Kelp\nand its Subspecies Sea-greed Zombox\nConversion: Plant Giftbox <-> Zombie Giftbox",
+            "desc": "Unlock <color=red>Kelptain Goldbeard</color>: <color=red>Twin Marigold</color> > <color=red>Hydra Kelp</color>\nand its Subspecies <color=red>Sea-greed Zombox</color>\nConversion: <color=red>Plant Giftbox</color> <-> <color=red>Zombie Giftbox</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极贪欲水草</color>\n超级水草+双子金盏花</nobr>\n<nobr>解锁<color=red>究极贪欲盒草</color></nobr>\n惊喜礼盒←→僵尸盲盒"
@@ -3576,7 +3576,7 @@
         },
         "15": {
             "name": "",
-            "desc": "Unlock Cosmo-pult: Baby Corn ×3 + Portal-pult\nand its Subspecies Astro-nut\nConversion: Kernel-pult <-> Wall-nut",
+            "desc": "Unlock <color=red>Cosmo-pult</color>: <color=red>Baby Corn</color> ×3 + <color=red>Portal-pult</color>\nand its Subspecies <color=red>Astro-nut</color>\nConversion: <color=red>Kernel-pult</color> <-> <color=red>Wall-nut</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极超时空玉米</color></nobr>\n玉米小投手×3+超时空玉米投手\n<nobr>解锁<color=red>究极超时空坚果</color></nobr>\n玉米投手←→坚果"
@@ -3584,7 +3584,7 @@
         },
         "16": {
             "name": "",
-            "desc": "Unlock Lifereaver Spruce: Spruce Supershooter + Snowbloom Spruce\nand its Subspecies Soulrender Bamboo\nConversion: Spruce Sharpshooter <-> Bamblock",
+            "desc": "Unlock <color=red>Lifereaver Spruce</color>: <color=red>Spruce Supershooter</color> + <color=red>Snowbloom Spruce</color>\nand its Subspecies <color=red>Soulrender Bamboo</color>\nConversion: <color=red>Spruce Sharpshooter</color> <-> <color=red>Bamblock</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极云杉</color>\n超级云杉+莲花云杉</nobr>\n<nobr>解锁<color=red>究极冬笋路障</color></nobr>\n<nobr>云杉弓手←→冬笋路障</nobr>"
@@ -3592,7 +3592,7 @@
         },
         "17": {
             "name": "",
-            "desc": "Unlock Tyrannoflora Lux: Lumos Angler > Chomper Maw",
+            "desc": "Unlock <color=red>Tyrannoflora Lux</color>: <color=red>Lumos Angler</color> > <color=red>Chomper Maw</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极灯笼巨嘴花</color>\n巨嘴花+灯笼大嘴花</nobr>"
@@ -3600,7 +3600,7 @@
         },
         "18": {
             "name": "",
-            "desc": "Unlock Vulcannon: Pyro Cannon + Pepper Popper\nand its Subspecies Kaledera Eruptor\nConversion: Kernel-pult <-> Cabbage-pult",
+            "desc": "Unlock <color=red>Vulcannon</color>: <color=red>Pyro Cannon</color> + <color=red>Pepper Popper</color>\nand its Subspecies <color=red>Kaledera Eruptor</color>\nConversion: <color=red>Kernel-pult</color> <-> <color=red>Cabbage-pult</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极爆破加农炮</color>\n火焰加农炮+樱桃辣椒</nobr>\n<nobr>解锁<color=red>究极爆破迫击炮</color></nobr>\n玉米投手←→卷心菜投手"
@@ -3608,7 +3608,7 @@
         },
         "19": {
             "name": "",
-            "desc": "Unlock Princess Solarnova: Torchflower + Golden Sunflower",
+            "desc": "Unlock <color=red>Princess Solarnova</color>: <color=red>Torchflower</color> + <color=red>Golden Sunflower</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极向日葵</color>\n火炬向日葵+金向日葵</nobr>"
@@ -3616,7 +3616,7 @@
         },
         "20": {
             "name": "",
-            "desc": "Unlock Maelonstrom: Winter Melon + Rift-pult\nand its Subspecies Fungularity\nConversion: Melon-pult <-> Doom-shroom",
+            "desc": "Unlock Maelonstrom: <color=red>Winter Melon</color> + <color=red>Rift-pult</color>\nand its Subspecies <color=red>Fungularity</color>\nConversion: <color=red>Melon-pult</color> <-> <color=red>Doom-shroom</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极冰神西瓜</color>\n冰瓜+超时空西瓜投手</nobr>\n<nobr>解锁<color=red>究极冰神毁灭菇</color></nobr>\n西瓜投手←→毁灭菇"
@@ -3624,7 +3624,7 @@
         },
         "21": {
             "name": "",
-            "desc": "Unlock Prometheus Liontail: Flame Cattail + Pepper Popper\nand its Subspecies Deucalion-shroom\nConversion: Cattail <-> Sea-shroom",
+            "desc": "Unlock <color=red>Prometheus Liontail</color>: <color=red>Flame Cattail</color> + <color=red>Pepper Popper</color>\nand its Subspecies <color=red>Deucalion-shroom</color>\nConversion: <color=red>Cattail</color> <-> <color=red>Sea-shroom</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极爆焱猫尾草</color>\n火焰猫尾草+樱桃辣椒</nobr>\n<nobr>解锁<color=red>究极爆焱海蘑菇</color></nobr>\n猫尾草←→海蘑菇"
@@ -3632,7 +3632,7 @@
         },
         "22": {
             "name": "",
-            "desc": "Unlock Scylla Leviathan: Minnow-shroom + Kraken-shroom",
+            "desc": "Unlock <color=red>Scylla Leviathan</color>: <color=red>Minnow-shroom</color> + <color=red>Kraken-shroom</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极海妖菇</color>\n海妖菇+海蘑菇群</nobr>"
@@ -3640,7 +3640,7 @@
         },
         "23": {
             "name": "",
-            "desc": "Unlock Cryolina Reaper: Spicicle + Spicicle\nand its Subspecies Habanero Weeper\nConversion: ×3 + Jicamagic <-> Puff-shroom",
+            "desc": "Unlock <color=red>Cryolina Reaper</color>: <color=red>Spicicle</color> + <color=red>Spicicle</color>\nand its Subspecies <color=red>Habanero Weeper</color>\nConversion: ×3 + <color=red>Jicamagic</color> <-> <color=red>Puff-shroom</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极黑曜石辣椒菇</color>\n黑曜石辣椒菇x2</nobr>\n<nobr>解锁<color=red>究极黑曜石小辣椒菇</color></nobr>\n融合洋芋←→小喷菇"
@@ -3648,7 +3648,7 @@
         },
         "24": {
             "name": "",
-            "desc": "Unlock Photon Splitter: Split Beam + Chrono Pea\nand its Subspecies Axion Orbiter\nConversion: Plantern <-> Garlic",
+            "desc": "Unlock <color=red>Photon Splitter</color>: <color=red>Split Beam</color> + <color=red>Chrono Pea</color>\nand its Subspecies <color=red>Axion Orbiter</color>\nConversion: <color=red>Plantern</color> <-> <color=red>Garlic</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极流光射手   </color></nobr>\n流光中继射手+超时空豌豆射手\n<nobr>解锁<color=red>究极影蚀射手   </color></nobr>\n路灯花←→大蒜"
@@ -3656,7 +3656,7 @@
         },
         "25": {
             "name": "",
-            "desc": "Unlock Buckshot Commando: Football Gatling + Buckshooter\nand its Subspecies Synchronizer Snipea\nConversion: Football Helmet <-> Chrono Core",
+            "desc": "Unlock <color=red>Buckshot Commando</color>: <color=red>Football Gatling</color> + <color=red>Buckshooter</color>\nand its Subspecies <color=red>Synchronizer Snipea</color>\nConversion: <color=red>Football Helmet</color> <-> <color=red>Chrono Core</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极黑橄榄机枪射手</color></nobr>\n橄榄机枪射手+铁桶豌豆射手\n<nobr>解锁<color=red>究极超时空狙击射手</color></nobr>\n橄榄帽←→时空碎片"
@@ -3664,7 +3664,7 @@
         },
         "26": {
             "name": "",
-            "desc": "Unlock Obsidian Jugger-nut: Spicicle > Jugger-nut",
+            "desc": "Unlock <color=red>Obsidian Jugger-nut</color>: <color=red>Spicicle</color> > <color=red>Jugger-nut</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极堡垒坚果</color>\n堡垒坚果+黑曜石辣椒菇</nobr>"
@@ -3672,7 +3672,7 @@
         },
         "27": {
             "name": "",
-            "desc": "Unlock Firnessence Panacea: Firnurse + Aloe Nivea",
+            "desc": "Unlock <color=red>Firnessence Panacea</color>: <color=red>Firnurse</color> + <color=red>Aloe Nivea</color>",
             "source": {
                 "name": "",
                 "desc": "<nobr>解锁<color=red>究极小松炉</color>\n超级小松炉+雪棘芦荟</nobr>"
