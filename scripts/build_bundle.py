@@ -242,6 +242,67 @@ def render_regex_template(
     return result
 
 
+def normalize_almanac_text(text: Any) -> str:
+    """Normalize line endings and horizontal whitespace for exact almanac source matching."""
+    if not isinstance(text, str):
+        return ""
+    return re.sub(r"[ \t]+", " ", text.replace("\r\n", "\n").replace("\r", "\n")).strip()
+
+
+def _patch_almanac_text_asset(
+    tree: dict[str, Any],
+    list_key: str,
+    id_key: str,
+    fields: tuple[str, ...],
+    trans_by_id: dict[Any, dict[str, Any]],
+) -> tuple[int, int, list[dict[str, Any]]]:
+    """Patch almanac entries per field only when the game's Chinese text matches `source`."""
+    entries_updated = 0
+    fields_updated = 0
+    stale_fields: list[dict[str, Any]] = []
+
+    for item in tree.get(list_key, []):
+        item_id = item.get(id_key)
+        t = trans_by_id.get(item_id)
+        if not t:
+            continue
+
+        source = t.get("source")
+        entry_touched = False
+
+        for k in fields:
+            trans_val = t.get(k)
+            if not isinstance(trans_val, str):
+                continue
+
+            game_val = item.get(k, "")
+            expected_cn = source.get(k) if isinstance(source, dict) else None
+
+            if not isinstance(expected_cn, str) or normalize_almanac_text(game_val) != normalize_almanac_text(expected_cn):
+                stale_fields.append({
+                    "id": item_id,
+                    "name": t.get("name") or item.get("name", ""),
+                    "field": k,
+                    "old_cn": expected_cn,
+                    "new_cn": game_val,
+                })
+                continue
+
+            val = clean_size_tags(trans_val)
+            if k == "cost" and val:
+                val = val.lstrip("\r\n")
+                if not val.endswith("\n"):
+                    val = val + "\n"
+            item[k] = val
+            fields_updated += 1
+            entry_touched = True
+
+        if entry_touched:
+            entries_updated += 1
+
+    return entries_updated, fields_updated, stale_fields
+
+
 def patch_text_assets(
     env: UnityPy.Environment,
     data_dir: Path,
@@ -306,43 +367,44 @@ def patch_text_assets(
             continue
         name = obj.peek_name()
 
-        if name == "LawnStrings":
+        if name in ("LawnStrings", "ZombieStrings"):
             data = obj.read()
             tree = json.loads(data.m_Script)
-            updated = 0
-            for plant in tree.get("plants", []):
-                t = trans_plants_by_id.get(plant.get("seedType"))
-                if t:
-                    record = dict(t)
-                    for k in ("introduce", "info", "cost", "description"):
-                        if k in record and isinstance(record[k], str):
-                            record[k] = clean_size_tags(record[k])
-                    if "cost" in record and isinstance(record["cost"], str) and record["cost"]:
-                        record["cost"] = record["cost"].lstrip("\r\n")
-                        if not record["cost"].endswith("\n"):
-                            record["cost"] = record["cost"] + "\n"
-                    plant.update(record)
-                    updated += 1
+            if name == "LawnStrings":
+                list_key, id_key, fields, trans_by_id = (
+                    "plants",
+                    "seedType",
+                    ("name", "introduce", "info", "cost"),
+                    trans_plants_by_id,
+                )
+            else:
+                list_key, id_key, fields, trans_by_id = (
+                    "zombies",
+                    "theZombieType",
+                    ("name", "introduce", "info"),
+                    trans_zombies_by_id,
+                )
+            updated, fields_updated, stale_fields = _patch_almanac_text_asset(
+                tree, list_key, id_key, fields, trans_by_id
+            )
             data.m_Script = json.dumps(tree, ensure_ascii=False, indent=4)
             data.save()
-            stats["patched_assets"].append({"name": name, "plants_updated": updated})
-
-        elif name == "ZombieStrings":
-            data = obj.read()
-            tree = json.loads(data.m_Script)
-            updated = 0
-            for zombie in tree.get("zombies", []):
-                t = trans_zombies_by_id.get(zombie.get("theZombieType"))
-                if t:
-                    record = dict(t)
-                    for k in ("introduce", "info", "description"):
-                        if k in record and isinstance(record[k], str):
-                            record[k] = clean_size_tags(record[k])
-                    zombie.update(record)
-                    updated += 1
-            data.m_Script = json.dumps(tree, ensure_ascii=False, indent=4)
-            data.save()
-            stats["patched_assets"].append({"name": name, "zombies_updated": updated})
+            if stale_fields:
+                print(
+                    f"WARNING: {name} has {len(stale_fields)} stale/modified field(s) "
+                    f"(left in Chinese; see bundle-report.json):"
+                )
+                for sf in stale_fields[:10]:
+                    print(f"  - [{sf['id']}] {sf['name']}.{sf['field']}")
+                if len(stale_fields) > 10:
+                    print(f"  ... and {len(stale_fields) - 10} more")
+            stats["patched_assets"].append({
+                "name": name,
+                f"{list_key}_updated": updated,
+                "fields_updated": fields_updated,
+                "stale_count": len(stale_fields),
+                "stale_fields": stale_fields,
+            })
 
         elif name == "DetailStrings":
             data = obj.read()
