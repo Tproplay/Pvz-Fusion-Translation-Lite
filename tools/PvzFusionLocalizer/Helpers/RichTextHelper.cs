@@ -18,10 +18,10 @@ public static partial class RichTextHelper
     public static string GetUnityText(DependencyObject obj) => (string)obj.GetValue(UnityTextProperty);
     public static void SetUnityText(DependencyObject obj, string value) => obj.SetValue(UnityTextProperty, value);
 
-    [GeneratedRegex(@"<(/?)(color|b|i|size)(?:=([^>]+))?>", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"<(/?)(color|b|i|u|size|align)(?:=([^>]+))?>", RegexOptions.IgnoreCase)]
     private static partial Regex TagRegex();
 
-    [GeneratedRegex(@"(\{\d+\}|\$\d+|<color=[^>]+>|</color>|<b>|</b>|<i>|</i>|\\n)", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"(\{\d+\}|\$\d+|<color=[^>]+>|</color>|<b>|</b>|<i>|</i>|<u>|</u>|<size=[^>]+>|</size>|<align=[^>]+>|\\n)", RegexOptions.IgnoreCase)]
     private static partial Regex TokenRegex();
 
     public static List<string> ExtractInsertableTokens(string source, string english)

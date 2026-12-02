@@ -11,4 +11,10 @@ public sealed class AppSettings
     public bool IsLightTheme { get; set; } = false;
     public bool AutoScrollLog { get; set; } = true;
     public bool IsGlossaryOpen { get; set; } = true;
+    public int PageSize { get; set; } = 100;
+    public bool ShowKeyColumn { get; set; } = true;
+    public bool ShowChineseColumn { get; set; } = true;
+    public bool ShowEnglishColumn { get; set; } = true;
+    public bool ShowTargetColumn { get; set; } = true;
+    public bool ShowWarningColumn { get; set; } = true;
 }

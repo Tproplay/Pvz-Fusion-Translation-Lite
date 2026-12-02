@@ -10,6 +10,9 @@
         WindowStartupLocation="CenterScreen"
         PreviewKeyDown="OnWindowPreviewKeyDown"
         Closing="OnWindowClosing">
+    <Window.Resources>
+        <helpers:BindingProxy x:Key="VmProxy" Data="{Binding}"/>
+    </Window.Resources>
     <Window.InputBindings>
         <KeyBinding Key="S" Modifiers="Control" Command="{x:Static ApplicationCommands.Save}"/>
     </Window.InputBindings>
@@ -24,7 +27,8 @@
                 Background="{DynamicResource HeaderBgBrush}"
                 BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,0,0,1"
-                Padding="16,0">
+                Padding="16,0"
+                Visibility="{Binding IsChromeVisible, Converter={StaticResource BoolToVis}}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -54,7 +58,7 @@
                 </StackPanel>
 
                 <!-- Repository Selector Bar -->
-                <Grid Grid.Column="1" VerticalAlignment="Center" Margin="0,0,18,0" MaxWidth="540" HorizontalAlignment="Left">
+                <Grid Grid.Column="1" VerticalAlignment="Center" Margin="0,0,18,0" MaxWidth="500" HorizontalAlignment="Left">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
@@ -63,7 +67,7 @@
                     <TextBox Grid.Column="0"
                              Text="{Binding RepoRoot, Mode=OneWay}"
                              IsReadOnly="True"
-                             MinWidth="220"
+                             MinWidth="200"
                              helpers:TextBoxPlaceholder.Text="Select PvZ Fusion localization repo root..."
                              FontSize="12"
                              Margin="0,0,6,0"/>
@@ -73,17 +77,22 @@
                     </Button>
                 </Grid>
 
-                <!-- Locale Switcher & Save Actions -->
+                <!-- Locale Switcher, Window Modes & Save Actions -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="Locale" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                    <ComboBox Width="185"
+                    <ComboBox Width="175"
                               ItemsSource="{Binding Locales}"
                               SelectedItem="{Binding SelectedLocale}"
                               DisplayMemberPath="DisplayLabel"
                               Margin="0,0,8,0"/>
-                    <Button Content="+ New Locale" Style="{StaticResource AccentButton}" Click="OnNewLocaleClick" Margin="0,0,12,0"/>
+                    <Button Content="+ New Locale" Style="{StaticResource AccentButton}" Click="OnNewLocaleClick" Margin="0,0,10,0"/>
 
-                    <Border Width="1" Height="24" Background="{DynamicResource BorderBrush}" Margin="0,0,12,0"/>
+                    <Border Width="1" Height="24" Background="{DynamicResource BorderBrush}" Margin="0,0,10,0"/>
+
+                    <Button Content="Zen" Click="OnToggleZenModeClick" Margin="0,0,6,0" ToolTip="Toggle distraction-free Zen Mode (F10 or Ctrl+Shift+Z)"/>
+                    <Button Click="OnToggleFullscreenClick" Margin="0,0,10,0" ToolTip="Toggle Fullscreen / Windowed mode (F11)">
+                        <TextBlock x:Name="FullscreenBtnText" Text="Fullscreen"/>
+                    </Button>
 
                     <Button Content="Save Table" Click="OnSaveClick" Margin="0,0,6,0" ToolTip="Save active table (Ctrl+S)"/>
                     <Button Style="{StaticResource PrimaryButton}" Click="OnSaveAllClick" ToolTip="Save all modified tables (Ctrl+Shift+S)">
@@ -105,7 +114,8 @@
                 Background="{DynamicResource HeaderBgBrush}"
                 BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,1,0,0"
-                Padding="16,0">
+                Padding="16,0"
+                Visibility="{Binding IsChromeVisible, Converter={StaticResource BoolToVis}}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -118,7 +128,7 @@
                 </StackPanel>
                 <TextBlock Grid.Column="1" Text="{Binding SummaryStats}" FontSize="12" FontWeight="SemiBold"
                            Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center" Margin="16,0"/>
-                <TextBlock Grid.Column="2" Text="Ctrl+S Save · Ctrl+F Search · Ctrl+H Replace · Ctrl+G Glossary · Alt+↓ Next Untranslated"
+                <TextBlock Grid.Column="2" Text="Ctrl+1..4 Tabs · Ctrl+S Save · F10 Zen · F11 Fullscreen · Alt+↓ Next Untranslated"
                            FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
             </Grid>
         </Border>
@@ -126,15 +136,17 @@
         <!-- MAIN WORKSPACE: LEFT NAVIGATION RAIL + CONTENT STAGE -->
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="212"/>
+                <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
             <!-- LEFT NAVIGATION RAIL -->
             <Border Grid.Column="0"
+                    Width="212"
                     Background="{DynamicResource RailBgBrush}"
                     BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="0,0,1,0">
+                    BorderThickness="0,0,1,0"
+                    Visibility="{Binding IsChromeVisible, Converter={StaticResource BoolToVis}}">
                 <DockPanel>
                     <!-- Bottom Theme Switcher & Locale Progress Summary -->
                     <StackPanel DockPanel.Dock="Bottom" Margin="10,0,10,12">
@@ -247,8 +259,12 @@
                     </Grid.RowDefinitions>
 
                     <!-- Page Header -->
-                    <DockPanel Grid.Row="0" Margin="0,0,0,14">
-                        <StackPanel>
+                    <Grid Grid.Row="0" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
                             <TextBlock Text="Localization Overview" FontSize="21" FontWeight="Bold"/>
                             <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,2,0,0">
                                 <Run Text="Active Locale:"/>
@@ -257,10 +273,8 @@
                                 <Run Text="{Binding SelectedLocale.GameVersion, Mode=OneWay, FallbackValue='4.2'}"/>
                             </TextBlock>
                         </StackPanel>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Content="Open Editor →" Style="{StaticResource PrimaryButton}" Click="OnGoToEditorClick"/>
-                        </StackPanel>
-                    </DockPanel>
+                        <Button Grid.Column="1" Content="Open Editor →" Style="{StaticResource PrimaryButton}" Click="OnGoToEditorClick" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
 
                     <!-- 4 KPI Cards -->
                     <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,14">
@@ -446,15 +460,17 @@
                 </Grid>
 
                 <!-- ========================================================= -->
-                <!-- SECTION 2: STRING TABLES PRO EDITOR + GLOSSARY DRAWER     -->
+                <!-- SECTION 2: STRING TABLES PRO EDITOR + ZEN MODE            -->
                 <!-- ========================================================= -->
                 <Grid Visibility="{Binding ActiveSection, Converter={StaticResource EqToVis}, ConverterParameter=Editor}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="262" MinWidth="205"/>
-                        <ColumnDefinition Width="10"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
+                    <!-- NORMAL WORKBENCH LAYOUT -->
+                    <Grid Visibility="{Binding IsZenMode, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="262" MinWidth="205"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
                     <!-- Left Table Sidebar -->
                     <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="10">
@@ -506,14 +522,15 @@
 
                     <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch"/>
 
-                    <!-- Center Workspace: Filters + Find/Replace + DataGrid + Multi-line & Live Preview -->
+                    <!-- Center Workspace: Filters + Find/Replace + DataGrid + Pagination + Multi-line & Live Preview -->
                     <Grid Grid.Column="2">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
                             <RowDefinition Height="8"/>
-                            <RowDefinition Height="240" MinHeight="160"/>
+                            <RowDefinition Height="245" MinHeight="165"/>
                         </Grid.RowDefinitions>
 
                         <!-- Filter & Action Toolbar -->
@@ -532,7 +549,28 @@
                                         <ToggleButton Content="Warnings" IsChecked="{Binding OnlyWarnings}" Style="{StaticResource WarningChipToggle}" Margin="0,0,4,0"/>
                                         <ToggleButton Content="Modified" IsChecked="{Binding OnlyModified}" Style="{StaticResource FilterChipToggle}" Margin="0,0,4,0"/>
                                         <ToggleButton Content="Protected" IsChecked="{Binding OnlyProtected}" Style="{StaticResource FilterChipToggle}" Margin="0,0,4,0"/>
-                                        <ToggleButton Content="Glossary" IsChecked="{Binding IsGlossaryOpen}" Style="{StaticResource AccentChipToggle}" ToolTip="Toggle Plant &amp; Zombie Glossary Panel (Ctrl+G)"/>
+                                        <ToggleButton Content="Glossary" IsChecked="{Binding IsGlossaryOpen}" Style="{StaticResource AccentChipToggle}" Margin="0,0,4,0" ToolTip="Toggle Plant &amp; Zombie Glossary Panel (Ctrl+G)"/>
+                                        <ToggleButton x:Name="ColumnsToggleBtn" Content="Columns ▾" IsChecked="{Binding IsColumnMenuOpen}" Style="{StaticResource FilterChipToggle}" ToolTip="Show/hide table columns"/>
+                                        <Popup PlacementTarget="{Binding ElementName=ColumnsToggleBtn}"
+                                               Placement="Bottom"
+                                               IsOpen="{Binding IsColumnMenuOpen, Mode=TwoWay}"
+                                               StaysOpen="False"
+                                               AllowsTransparency="True">
+                                            <Border Background="{DynamicResource ElevatedBgBrush}"
+                                                    BorderBrush="{DynamicResource BorderStrongBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="8"
+                                                    Padding="12,10">
+                                                <StackPanel>
+                                                    <TextBlock Text="Visible Columns" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                                                    <CheckBox Content="Key" IsChecked="{Binding ShowKeyColumn}" Margin="0,0,0,6"/>
+                                                    <CheckBox Content="Source (Chinese)" IsChecked="{Binding ShowChineseColumn}" Margin="0,0,0,6"/>
+                                                    <CheckBox Content="English Reference" IsChecked="{Binding ShowEnglishColumn}" Margin="0,0,0,6"/>
+                                                    <CheckBox Content="Target Translation" IsChecked="{Binding ShowTargetColumn}" Margin="0,0,0,6"/>
+                                                    <CheckBox Content="Warning" IsChecked="{Binding ShowWarningColumn}"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </Popup>
                                     </StackPanel>
 
                                     <Grid Margin="0,0,8,0">
@@ -557,7 +595,8 @@
                                         <Button Content="Next Untranslated" Click="OnNextUntranslatedClick" Padding="8,4" FontSize="11.5" Margin="0,0,5,0" ToolTip="Alt+Down or F3"/>
                                         <Button Content="Next Warning" Click="OnNextWarningClick" Padding="8,4" FontSize="11.5" Margin="0,0,5,0" ToolTip="Alt+W"/>
                                         <Button Content="Find &amp; Replace" Click="OnToggleFindReplaceClick" Padding="8,4" FontSize="11.5" Margin="0,0,5,0" ToolTip="Ctrl+H"/>
-                                        <Button Content="+ Add Entry" Click="OnAddEntryClick" IsEnabled="{Binding CanAddEntry}" Padding="8,4" FontSize="11.5"/>
+                                        <Button Content="+ Add Entry" Click="OnAddEntryClick" IsEnabled="{Binding CanAddEntry}" Padding="8,4" FontSize="11.5" Margin="0,0,5,0"/>
+                                        <Button Content="Zen Mode" Style="{StaticResource AccentButton}" Click="OnToggleZenModeClick" Padding="9,4" FontSize="11.5" ToolTip="Distraction-free Zen Mode (F10 or Ctrl+Shift+Z)"/>
                                     </StackPanel>
 
                                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -590,7 +629,7 @@
                             </DockPanel>
                         </Border>
 
-                        <!-- Main Translation DataGrid -->
+                        <!-- Main Translation DataGrid (Status column removed; selectable column visibility) -->
                         <Border Grid.Row="2" CornerRadius="10" ClipToBounds="True" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                             <DataGrid x:Name="EntriesGrid"
                                       ItemsSource="{Binding EntriesView}"
@@ -601,23 +640,8 @@
                                       BorderThickness="0"
                                       SelectionMode="Single">
                                 <DataGrid.Columns>
-                                    <DataGridTemplateColumn Header="Status" Width="94" IsReadOnly="True" SortMemberPath="StatusLabel">
-                                        <DataGridTemplateColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Border CornerRadius="10" Padding="7,2" HorizontalAlignment="Left"
-                                                        Background="{DynamicResource ElevatedBgBrush}"
-                                                        BorderBrush="{Binding StatusLabel, Converter={StaticResource StatusToBrush}}"
-                                                        BorderThickness="1">
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Ellipse Width="6" Height="6" Fill="{Binding StatusLabel, Converter={StaticResource StatusToBrush}}" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                                                        <TextBlock Text="{Binding StatusLabel}" FontSize="10.5" FontWeight="SemiBold"/>
-                                                    </StackPanel>
-                                                </Border>
-                                            </DataTemplate>
-                                        </DataGridTemplateColumn.CellTemplate>
-                                    </DataGridTemplateColumn>
-
-                                    <DataGridTextColumn Header="Key" Binding="{Binding Key}" IsReadOnly="True" Width="140">
+                                    <DataGridTextColumn Header="Key" Binding="{Binding Key}" IsReadOnly="True" Width="140"
+                                                        Visibility="{Binding Data.ShowKeyColumn, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}">
                                         <DataGridTextColumn.ElementStyle>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="FontFamily" Value="Cascadia Code, Consolas, monospace"/>
@@ -629,7 +653,8 @@
                                         </DataGridTextColumn.ElementStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Header="Source (Chinese)" Binding="{Binding SourceChinese}" IsReadOnly="True" Width="1.1*">
+                                    <DataGridTextColumn Header="Source (Chinese)" Binding="{Binding SourceChinese}" IsReadOnly="True" Width="1.1*"
+                                                        Visibility="{Binding Data.ShowChineseColumn, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}">
                                         <DataGridTextColumn.ElementStyle>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="TextWrapping" Value="Wrap"/>
@@ -638,7 +663,8 @@
                                         </DataGridTextColumn.ElementStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Header="English Reference" Binding="{Binding EnglishReference}" IsReadOnly="True" Width="1.1*">
+                                    <DataGridTextColumn Header="English Reference" Binding="{Binding EnglishReference}" IsReadOnly="True" Width="1.1*"
+                                                        Visibility="{Binding Data.ShowEnglishColumn, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}">
                                         <DataGridTextColumn.ElementStyle>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="TextWrapping" Value="Wrap"/>
@@ -648,7 +674,8 @@
                                         </DataGridTextColumn.ElementStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Header="Target Translation" Binding="{Binding TargetText, UpdateSourceTrigger=PropertyChanged}" Width="1.4*">
+                                    <DataGridTextColumn Header="Target Translation" Binding="{Binding TargetText, UpdateSourceTrigger=PropertyChanged}" Width="1.4*"
+                                                        Visibility="{Binding Data.ShowTargetColumn, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}">
                                         <DataGridTextColumn.ElementStyle>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="TextWrapping" Value="Wrap"/>
@@ -658,7 +685,8 @@
                                         </DataGridTextColumn.ElementStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Header="Warning" Binding="{Binding Warning}" IsReadOnly="True" Width="185">
+                                    <DataGridTextColumn Header="Warning" Binding="{Binding Warning}" IsReadOnly="True" Width="195"
+                                                        Visibility="{Binding Data.ShowWarningColumn, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}">
                                         <DataGridTextColumn.ElementStyle>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
@@ -672,10 +700,31 @@
                             </DataGrid>
                         </Border>
 
-                        <GridSplitter Grid.Row="3" Height="6" HorizontalAlignment="Stretch"/>
+                        <!-- Pagination Bar -->
+                        <Border Grid.Row="3" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,5" Margin="0,6,0,0">
+                            <DockPanel>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="|◀" Click="OnFirstPageClick" IsEnabled="{Binding CanGoPrevPage}" Padding="7,3" FontSize="11" Margin="0,0,4,0" ToolTip="First Page"/>
+                                    <Button Content="◀ Prev" Click="OnPrevPageClick" IsEnabled="{Binding CanGoPrevPage}" Padding="9,3" FontSize="11" Margin="0,0,8,0" ToolTip="Previous Page (Alt+Left)"/>
+                                    <TextBlock Text="{Binding PageStatusLabel}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <Button Content="Next ▶" Click="OnNextPageClick" IsEnabled="{Binding CanGoNextPage}" Padding="9,3" FontSize="11" Margin="0,0,4,0" ToolTip="Next Page (Alt+Right)"/>
+                                    <Button Content="▶|" Click="OnLastPageClick" IsEnabled="{Binding CanGoNextPage}" Padding="7,3" FontSize="11" ToolTip="Last Page"/>
+                                </StackPanel>
 
-                        <!-- Multi-line Detail Editor + Unity Rich-Text Preview + Regex Tester -->
-                        <Border Grid.Row="4" Style="{StaticResource CardBorder}" Padding="12">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Rows per page:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <ComboBox Width="105"
+                                              ItemsSource="{Binding PageSizeOptions}"
+                                              SelectedItem="{Binding SelectedPageSizeOption}"
+                                              FontSize="11.5"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <GridSplitter Grid.Row="4" Height="6" HorizontalAlignment="Stretch"/>
+
+                        <!-- Multi-line Detail Editor + Standard / Almanac Card Preview + Regex Tester -->
+                        <Border Grid.Row="5" Style="{StaticResource CardBorder}" Padding="12">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
@@ -720,12 +769,12 @@
                                     </ItemsControl>
                                 </StackPanel>
 
-                                <!-- Split: Target Multi-line Box vs Live Preview / Regex Tester -->
+                                <!-- Split: Target Multi-line Box vs Live Preview / Almanac Card / Regex Tester -->
                                 <Grid Grid.Row="2">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1.35*"/>
+                                        <ColumnDefinition Width="1.25*"/>
                                         <ColumnDefinition Width="12"/>
-                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="1.15*"/>
                                     </Grid.ColumnDefinitions>
 
                                     <!-- Target Multi-line Editor + Warning Banner -->
@@ -752,11 +801,11 @@
                                                  helpers:TextBoxPlaceholder.Text="Select an entry to edit its multi-line translation..."/>
                                     </DockPanel>
 
-                                    <!-- Right Side: Live Unity Rich-Text Preview OR Live Regex Tester -->
+                                    <!-- Right Side: Standard Rich Text OR Suburban Almanac Card OR Regex Tester -->
                                     <Border Grid.Column="2" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10">
                                         <Grid>
-                                            <!-- Rich Text Preview (Normal Tables) -->
-                                            <DockPanel Visibility="{Binding IsRegexTableSelected, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                                            <!-- 1. Standard Rich Text Preview -->
+                                            <DockPanel Visibility="{Binding IsStandardPreviewVisible, Converter={StaticResource BoolToVis}}">
                                                 <TextBlock DockPanel.Dock="Top" Text="UNITY RICH-TEXT PREVIEW" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,6"/>
                                                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                                                     <TextBlock helpers:RichTextHelper.UnityText="{Binding SelectedEntry.TargetText}"
@@ -767,7 +816,34 @@
                                                 </ScrollViewer>
                                             </DockPanel>
 
-                                            <!-- Live Regex Tester (RegexDict Table) -->
+                                            <!-- 2. Dedicated Suburban Almanac Card Preview -->
+                                            <DockPanel Visibility="{Binding IsAlmanacTableSelected, Converter={StaticResource BoolToVis}}">
+                                                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                                                    <TextBlock Text="ALMANAC CARD PREVIEW" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}"/>
+                                                    <Border DockPanel.Dock="Right" Background="{DynamicResource PrimarySoftBrush}" CornerRadius="5" Padding="6,1">
+                                                        <TextBlock Text="{Binding AlmanacActiveField, StringFormat=Editing: {0}}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                                    </Border>
+                                                </DockPanel>
+                                                <Border Background="#F3E2BA" BorderBrush="#8A5A2B" BorderThickness="2" CornerRadius="8" Padding="12">
+                                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                        <StackPanel>
+                                                            <Border Background="#6E421B" CornerRadius="5" Padding="9,4" Margin="0,0,0,8">
+                                                                <DockPanel>
+                                                                    <TextBlock DockPanel.Dock="Right" Text="{Binding AlmanacPreviewType, StringFormat=[{0}]}" Foreground="#FDE68A" FontSize="11" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                                                    <TextBlock Text="{Binding AlmanacPreviewTitle}" Foreground="#FFFBEB" FontSize="14.5" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                                                                </DockPanel>
+                                                            </Border>
+                                                            <TextBlock helpers:RichTextHelper.UnityText="{Binding AlmanacPreviewInfo}"
+                                                                       TextWrapping="Wrap" FontSize="12.5" LineHeight="18" Foreground="#2B1808" Margin="0,0,0,8"/>
+                                                            <Border Height="1" Background="#C7A972" Margin="0,0,0,8"/>
+                                                            <TextBlock helpers:RichTextHelper.UnityText="{Binding AlmanacPreviewIntroduce}"
+                                                                       TextWrapping="Wrap" FontSize="12" LineHeight="17" Foreground="#3B230E"/>
+                                                        </StackPanel>
+                                                    </ScrollViewer>
+                                                </Border>
+                                            </DockPanel>
+
+                                            <!-- 3. Live Regex Tester -->
                                             <DockPanel Visibility="{Binding IsRegexTableSelected, Converter={StaticResource BoolToVis}}">
                                                 <TextBlock DockPanel.Dock="Top" Text="LIVE REGEX RULE TESTER" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" Margin="0,0,0,6"/>
                                                 <TextBox DockPanel.Dock="Top"
@@ -872,6 +948,215 @@
                             </ListBox>
                         </DockPanel>
                     </Border>
+                    </Grid>
+
+                    <!-- ZEN MODE STUDIO OVERLAY -->
+                    <Grid Visibility="{Binding IsZenMode, Converter={StaticResource BoolToVis}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Slim Zen Header Bar -->
+                        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Padding="14,10" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
+                                        <TextBlock Text="ZEN MODE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}"/>
+                                    </Border>
+                                    <TextBlock Text="{Binding SelectedTable.ShortName}" FontSize="15" FontWeight="Bold" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding SelectedEntry.Key}" FontFamily="Cascadia Code, Consolas, monospace" FontSize="12"
+                                               Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" MaxWidth="260" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+                                    <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="6" Padding="8,2">
+                                        <TextBlock Text="{Binding ZenProgressLabel}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="◀ Prev" Click="OnPrevEntryClick" Margin="0,0,5,0" ToolTip="Previous Entry (Alt+Left)"/>
+                                    <Button Content="Next ▶" Click="OnNextEntryClick" Margin="0,0,8,0" ToolTip="Next Entry (Alt+Right)"/>
+                                    <Button Content="Next Untranslated" Click="OnNextUntranslatedClick" Margin="0,0,5,0" ToolTip="F3 or Alt+Down"/>
+                                    <Button Content="Next Warning" Click="OnNextWarningClick" Margin="0,0,10,0" ToolTip="Alt+W"/>
+                                    <Button Content="Save (Ctrl+S)" Style="{StaticResource PrimaryButton}" Click="OnSaveClick" Margin="0,0,8,0"/>
+                                    <Button Content="{Binding ThemeToggleLabel}" Style="{StaticResource GhostButton}" Click="OnToggleThemeClick" Margin="0,0,6,0"/>
+                                    <Button Content="Fullscreen (F11)" Style="{StaticResource GhostButton}" Click="OnToggleFullscreenClick" Margin="0,0,6,0"/>
+                                    <Button Content="Exit Zen (Esc)" Style="{StaticResource AccentButton}" Click="OnToggleZenModeClick"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Zen Two-Column Translation Workspace -->
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="1.25*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Left: Source & English Reference + Quick Tokens -->
+                            <Grid Grid.Column="0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="1*"/>
+                                    <RowDefinition Height="12"/>
+                                    <RowDefinition Height="1*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Style="{StaticResource CardBorder}">
+                                    <DockPanel>
+                                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                            <TextBlock Text="SOURCE (CHINESE)" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
+                                            <Button DockPanel.Dock="Right" Content="Copy ZH" Click="OnCopySourceClick" Padding="8,2" FontSize="11"/>
+                                        </DockPanel>
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                            <TextBox Text="{Binding SelectedEntry.SourceChinese, Mode=OneWay}"
+                                                     IsReadOnly="True"
+                                                     BorderThickness="0"
+                                                     Background="Transparent"
+                                                     TextWrapping="Wrap"
+                                                     VerticalContentAlignment="Top"
+                                                     FontSize="14"/>
+                                        </ScrollViewer>
+                                    </DockPanel>
+                                </Border>
+
+                                <Border Grid.Row="2" Style="{StaticResource CardBorder}">
+                                    <DockPanel>
+                                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                            <TextBlock Text="ENGLISH REFERENCE" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource InfoBrush}"/>
+                                            <Button DockPanel.Dock="Right" Content="Copy EN" Click="OnCopyEnglishClick" Padding="8,2" FontSize="11"/>
+                                        </DockPanel>
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                            <TextBox Text="{Binding SelectedEntry.EnglishReference, Mode=OneWay}"
+                                                     IsReadOnly="True"
+                                                     BorderThickness="0"
+                                                     Background="Transparent"
+                                                     TextWrapping="Wrap"
+                                                     VerticalContentAlignment="Top"
+                                                     FontSize="14"/>
+                                        </ScrollViewer>
+                                    </DockPanel>
+                                </Border>
+
+                                <Border Grid.Row="3" Style="{StaticResource CardBorder}" Margin="0,12,0,0"
+                                        Visibility="{Binding InsertableTokens.Count, Converter={StaticResource IntPosToVis}}">
+                                    <StackPanel>
+                                        <TextBlock Text="QUICK-INSERT TOKENS" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,6"/>
+                                        <ItemsControl ItemsSource="{Binding InsertableTokens}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="{Binding}" Style="{StaticResource TokenChipButton}" Click="OnInsertTokenClick"/>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- Right: Target Editor + Live Preview / Almanac Card -->
+                            <Grid Grid.Column="2">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="1.15*"/>
+                                    <RowDefinition Height="12"/>
+                                    <RowDefinition Height="1*"/>
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Style="{StaticResource CardBorder}">
+                                    <DockPanel>
+                                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="TARGET TRANSLATION" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,10,0"/>
+                                                <TextBlock Text="{Binding SelectedEntry.LengthSummary}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                                            </StackPanel>
+                                            <Button DockPanel.Dock="Right" Content="Revert Entry" Click="OnRevertEntryClick" Padding="9,3" FontSize="11"/>
+                                        </DockPanel>
+
+                                        <Border DockPanel.Dock="Bottom"
+                                                Background="{DynamicResource WarningSoftBrush}"
+                                                BorderBrush="{DynamicResource WarningBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="6"
+                                                Padding="10,5"
+                                                Margin="0,8,0,0"
+                                                Visibility="{Binding SelectedEntry.HasWarning, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
+                                            <TextBlock Text="{Binding SelectedEntry.Warning}" Foreground="{DynamicResource WarningTextBrush}" FontSize="12" TextWrapping="Wrap"/>
+                                        </Border>
+
+                                        <TextBox x:Name="ZenTargetEditorBox"
+                                                 Text="{Binding SelectedEntry.TargetText, UpdateSourceTrigger=PropertyChanged}"
+                                                 AcceptsReturn="True"
+                                                 TextWrapping="Wrap"
+                                                 VerticalContentAlignment="Top"
+                                                 VerticalScrollBarVisibility="Auto"
+                                                 FontFamily="Cascadia Code, Consolas, monospace"
+                                                 FontSize="14.5"
+                                                 helpers:TextBoxPlaceholder.Text="Write your translation here..."/>
+                                    </DockPanel>
+                                </Border>
+
+                                <Border Grid.Row="2" Style="{StaticResource CardBorder}">
+                                    <Grid>
+                                        <DockPanel Visibility="{Binding IsStandardPreviewVisible, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock DockPanel.Dock="Top" Text="UNITY RICH-TEXT PREVIEW" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                <TextBlock helpers:RichTextHelper.UnityText="{Binding SelectedEntry.TargetText}"
+                                                           TextWrapping="Wrap" FontSize="14" LineHeight="21" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            </ScrollViewer>
+                                        </DockPanel>
+
+                                        <DockPanel Visibility="{Binding IsAlmanacTableSelected, Converter={StaticResource BoolToVis}}">
+                                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                                <TextBlock Text="ALMANAC CARD PREVIEW" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}"/>
+                                                <Border DockPanel.Dock="Right" Background="{DynamicResource PrimarySoftBrush}" CornerRadius="5" Padding="7,1">
+                                                    <TextBlock Text="{Binding AlmanacActiveField, StringFormat=Editing: {0}}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                                </Border>
+                                            </DockPanel>
+                                            <Border Background="#F3E2BA" BorderBrush="#8A5A2B" BorderThickness="2" CornerRadius="8" Padding="14">
+                                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                    <StackPanel>
+                                                        <Border Background="#6E421B" CornerRadius="5" Padding="10,5" Margin="0,0,0,10">
+                                                            <DockPanel>
+                                                                <TextBlock DockPanel.Dock="Right" Text="{Binding AlmanacPreviewType, StringFormat=[{0}]}" Foreground="#FDE68A" FontSize="11.5" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                                                <TextBlock Text="{Binding AlmanacPreviewTitle}" Foreground="#FFFBEB" FontSize="15.5" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                                                            </DockPanel>
+                                                        </Border>
+                                                        <TextBlock helpers:RichTextHelper.UnityText="{Binding AlmanacPreviewInfo}"
+                                                                   TextWrapping="Wrap" FontSize="13" LineHeight="19" Foreground="#2B1808" Margin="0,0,0,10"/>
+                                                        <Border Height="1" Background="#C7A972" Margin="0,0,0,10"/>
+                                                        <TextBlock helpers:RichTextHelper.UnityText="{Binding AlmanacPreviewIntroduce}"
+                                                                   TextWrapping="Wrap" FontSize="12.5" LineHeight="18" Foreground="#3B230E"/>
+                                                    </StackPanel>
+                                                </ScrollViewer>
+                                            </Border>
+                                        </DockPanel>
+
+                                        <DockPanel Visibility="{Binding IsRegexTableSelected, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock DockPanel.Dock="Top" Text="LIVE REGEX RULE TESTER" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" Margin="0,0,0,8"/>
+                                            <TextBox DockPanel.Dock="Top"
+                                                     Text="{Binding RegexTestInput, UpdateSourceTrigger=PropertyChanged}"
+                                                     helpers:TextBoxPlaceholder.Text="Paste sample Chinese string to test..."
+                                                     Margin="0,0,0,8" FontSize="12.5"/>
+                                            <Border Background="{DynamicResource InputBgBrush}" CornerRadius="6" Padding="10">
+                                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                    <TextBlock Text="{Binding RegexTestResult}" TextWrapping="Wrap" FontFamily="Cascadia Code, Consolas, monospace" FontSize="12.5" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                                </ScrollViewer>
+                                            </Border>
+                                        </DockPanel>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Grid>
                 </Grid>
 
                 <!-- ========================================================= -->

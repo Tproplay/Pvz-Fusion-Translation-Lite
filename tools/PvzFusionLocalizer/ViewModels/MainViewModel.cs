@@ -16,6 +16,11 @@ using PvzFusionLocalizer.Services;
 
 namespace PvzFusionLocalizer.ViewModels;
 
+public sealed record PageSizeOption(int Size, string Label)
+{
+    public override string ToString() => Label;
+}
+
 public sealed class MainViewModel : INotifyPropertyChanged
 {
     private readonly record struct EntryStatSnapshot(bool IsUntranslated, bool HasWarning, bool IsModified);
@@ -37,10 +42,22 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private readonly DispatcherTimer _textureSearchDebounce;
     private DateTime _buildStartUtc;
 
-    // Pre-compiled search regex for instant filtering across 13,000+ rows
+    // Pre-compiled search regex + pagination across filtered rows
     private Regex? _compiledSearchRegex;
     private bool _searchRegexInvalid;
-    private int _filteredVisibleCount;
+    private List<TranslationEntry> _filteredEntries = new();
+    private PageSizeOption _selectedPageSizeOption;
+    private int _currentPage = 1;
+    private int _totalPages = 1;
+    private bool _isZenMode;
+    private bool _isColumnMenuOpen;
+
+    // Column visibility (persisted)
+    private bool _showKeyColumn = true;
+    private bool _showChineseColumn = true;
+    private bool _showEnglishColumn = true;
+    private bool _showTargetColumn = true;
+    private bool _showWarningColumn = true;
 
     // O(1) cached locale-wide KPIs
     private int _overallTotalCount;
@@ -136,6 +153,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public IReadOnlyList<string> TextureFilterModes { get; } = new[] { "All", "Localized", "Fallback" };
     public IReadOnlyList<string> TextureZoomModes { get; } = new[] { "Fit", "100%", "200%" };
     public IReadOnlyList<string> GlossaryCategories { get; } = new[] { "All", "Plant", "Zombie" };
+    public IReadOnlyList<PageSizeOption> PageSizeOptions { get; } = new PageSizeOption[]
+    {
+        new(50, "50 rows"),
+        new(100, "100 rows"),
+        new(250, "250 rows"),
+        new(500, "500 rows"),
+        new(0, "All rows")
+    };
 
     public MainViewModel()
     {
@@ -147,12 +172,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _isLightTheme = _settings.IsLightTheme;
         _autoScrollLog = _settings.AutoScrollLog;
         _isGlossaryOpen = _settings.IsGlossaryOpen;
+        _showKeyColumn = _settings.ShowKeyColumn;
+        _showChineseColumn = _settings.ShowChineseColumn;
+        _showEnglishColumn = _settings.ShowEnglishColumn;
+        _showTargetColumn = _settings.ShowTargetColumn;
+        _showWarningColumn = _settings.ShowWarningColumn;
+        _selectedPageSizeOption = PageSizeOptions.FirstOrDefault(o => o.Size == _settings.PageSize) ?? PageSizeOptions[1];
 
         TablesView = CollectionViewSource.GetDefaultView(Tables);
         TablesView.Filter = FilterTable;
 
         EntriesView = CollectionViewSource.GetDefaultView(Entries);
-        EntriesView.Filter = FilterEntry;
 
         TexturesView = CollectionViewSource.GetDefaultView(Textures);
         TexturesView.Filter = FilterTexture;
@@ -275,14 +305,19 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             if (_selectedTable == value) return;
             _selectedTable = value;
+            _currentPage = 1;
             OnPropertyChanged();
             OnPropertyChanged(nameof(IsRegexTableSelected));
+            OnPropertyChanged(nameof(IsAlmanacTableSelected));
+            OnPropertyChanged(nameof(IsStandardPreviewVisible));
             OnPropertyChanged(nameof(CanAddEntry));
             LoadSelectedTableEntries();
         }
     }
 
     public bool IsRegexTableSelected => SelectedTable?.Kind == TableKind.RegexDict;
+    public bool IsAlmanacTableSelected => SelectedTable?.Kind is TableKind.AlmanacPlants or TableKind.AlmanacZombies;
+    public bool IsStandardPreviewVisible => !IsRegexTableSelected && !IsAlmanacTableSelected;
     public bool CanAddEntry => SelectedTable?.SupportsAddEntry == true && SelectedLocale != null;
 
     public TranslationEntry? SelectedEntry
@@ -293,12 +328,141 @@ public sealed class MainViewModel : INotifyPropertyChanged
             if (_selectedEntry == value) return;
             _selectedEntry = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(ZenProgressLabel));
             RefreshInsertableTokens();
             EvaluateRegexTest();
+            NotifyAlmanacPreview();
             if (_glossaryAutoMatch)
             {
                 GlossaryView.Refresh();
             }
+        }
+    }
+
+    // --- Zen Mode & Column Visibility ---
+
+    public bool IsZenMode
+    {
+        get => _isZenMode;
+        set
+        {
+            if (_isZenMode == value) return;
+            _isZenMode = value;
+            if (value && ActiveSection != "Editor")
+            {
+                ActiveSection = "Editor";
+            }
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsChromeVisible));
+        }
+    }
+
+    public bool IsChromeVisible => !IsZenMode;
+
+    public bool IsColumnMenuOpen
+    {
+        get => _isColumnMenuOpen;
+        set { _isColumnMenuOpen = value; OnPropertyChanged(); }
+    }
+
+    public bool ShowKeyColumn
+    {
+        get => _showKeyColumn;
+        set { if (_showKeyColumn == value) return; _showKeyColumn = value; OnPropertyChanged(); PersistSettings(); }
+    }
+
+    public bool ShowChineseColumn
+    {
+        get => _showChineseColumn;
+        set { if (_showChineseColumn == value) return; _showChineseColumn = value; OnPropertyChanged(); PersistSettings(); }
+    }
+
+    public bool ShowEnglishColumn
+    {
+        get => _showEnglishColumn;
+        set { if (_showEnglishColumn == value) return; _showEnglishColumn = value; OnPropertyChanged(); PersistSettings(); }
+    }
+
+    public bool ShowTargetColumn
+    {
+        get => _showTargetColumn;
+        set { if (_showTargetColumn == value) return; _showTargetColumn = value; OnPropertyChanged(); PersistSettings(); }
+    }
+
+    public bool ShowWarningColumn
+    {
+        get => _showWarningColumn;
+        set { if (_showWarningColumn == value) return; _showWarningColumn = value; OnPropertyChanged(); PersistSettings(); }
+    }
+
+    // --- Pagination ---
+
+    public PageSizeOption SelectedPageSizeOption
+    {
+        get => _selectedPageSizeOption;
+        set
+        {
+            if (value == null || _selectedPageSizeOption == value) return;
+            _selectedPageSizeOption = value;
+            _currentPage = 1;
+            OnPropertyChanged();
+            ApplyPagination();
+            PersistSettings();
+        }
+    }
+
+    public int CurrentPage
+    {
+        get => _currentPage;
+        set
+        {
+            int clamped = Math.Clamp(value, 1, Math.Max(1, _totalPages));
+            if (_currentPage == clamped) return;
+            _currentPage = clamped;
+            OnPropertyChanged();
+            ApplyPagination();
+        }
+    }
+
+    public int TotalPages => _totalPages;
+    public bool CanGoPrevPage => _currentPage > 1;
+    public bool CanGoNextPage => _currentPage < _totalPages;
+
+    public string PageStatusLabel
+    {
+        get
+        {
+            if (_filteredEntries.Count == 0) return "0 / 0";
+            if (_selectedPageSizeOption.Size <= 0) return $"1–{_filteredEntries.Count:N0} of {_filteredEntries.Count:N0}";
+            int start = (_currentPage - 1) * _selectedPageSizeOption.Size + 1;
+            int end = Math.Min(_filteredEntries.Count, _currentPage * _selectedPageSizeOption.Size);
+            return $"Page {_currentPage}/{_totalPages} ({start:N0}–{end:N0} of {_filteredEntries.Count:N0})";
+        }
+    }
+
+    public string ZenProgressLabel
+    {
+        get
+        {
+            if (_filteredEntries.Count == 0 || SelectedEntry == null) return "0 / 0";
+            int idx = _filteredEntries.IndexOf(SelectedEntry);
+            return idx >= 0 ? $"Entry {idx + 1:N0} of {_filteredEntries.Count:N0}" : $"0 of {_filteredEntries.Count:N0}";
+        }
+    }
+
+    // --- Live Almanac Card Preview ---
+
+    public string AlmanacPreviewTitle => GetAlmanacField("name", fallbackField: "type", fallbackToEnglish: true);
+    public string AlmanacPreviewType => GetAlmanacField("type", fallbackField: "name", fallbackToEnglish: true);
+    public string AlmanacPreviewInfo => GetAlmanacField("info", fallbackToEnglish: true);
+    public string AlmanacPreviewIntroduce => GetAlmanacField("introduce", fallbackToEnglish: true);
+    public string AlmanacActiveField
+    {
+        get
+        {
+            if (SelectedEntry == null || !IsAlmanacTableSelected) return string.Empty;
+            int dot = SelectedEntry.Key.LastIndexOf('.');
+            return dot > 0 ? SelectedEntry.Key[(dot + 1)..] : string.Empty;
         }
     }
 
@@ -638,10 +802,16 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public int TotalTextureCount => Textures.Count;
     public string TextureCoverageLabel => $"{_localizedTextureCount:N0} / {Textures.Count:N0}";
 
-    public string FilteredCountLabel =>
-        _filteredVisibleCount == Entries.Count
-            ? $"{Entries.Count:N0} entries"
-            : $"Showing {_filteredVisibleCount:N0} of {Entries.Count:N0}";
+    public string FilteredCountLabel
+    {
+        get
+        {
+            int total = SelectedTable != null && _tableCache.TryGetValue(SelectedTable.Id, out var all) ? all.Count : 0;
+            return _filteredEntries.Count == total
+                ? $"{total:N0} entries"
+                : $"Matched {_filteredEntries.Count:N0} of {total:N0}";
+        }
+    }
 
     public string SummaryStats
     {
@@ -700,8 +870,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public void SaveCurrentTable()
     {
         if (_repo == null || SelectedLocale == null || SelectedTable == null) return;
-        _repo.SaveTable(SelectedLocale.Code, SelectedTable, Entries);
-        RecalculateTableStats(SelectedTable, Entries);
+        if (!_tableCache.TryGetValue(SelectedTable.Id, out var allEntries)) return;
+        _repo.SaveTable(SelectedLocale.Code, SelectedTable, allEntries);
+        RecalculateTableStats(SelectedTable, allEntries);
         RecalculateOverallStats();
         StatusMessage = $"Saved {SelectedTable.RelativePath} ({SelectedLocale.Code})";
     }
@@ -745,27 +916,47 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
         if (!string.IsNullOrEmpty(selectKey))
         {
-            var match = Entries.FirstOrDefault(e => e.Key == selectKey);
+            var match = _filteredEntries.FirstOrDefault(e => e.Key == selectKey);
             if (match != null)
             {
-                SelectedEntry = match;
+                SelectEntryJumpingToPage(match);
             }
         }
+    }
+
+    public void FirstPage() => CurrentPage = 1;
+    public void PrevPage() => CurrentPage = _currentPage - 1;
+    public void NextPage() => CurrentPage = _currentPage + 1;
+    public void LastPage() => CurrentPage = _totalPages;
+
+    public void SelectPreviousEntry()
+    {
+        if (_filteredEntries.Count == 0) return;
+        int idx = SelectedEntry != null ? _filteredEntries.IndexOf(SelectedEntry) : 0;
+        int prev = idx > 0 ? idx - 1 : _filteredEntries.Count - 1;
+        SelectEntryJumpingToPage(_filteredEntries[prev]);
+    }
+
+    public void SelectNextEntry()
+    {
+        if (_filteredEntries.Count == 0) return;
+        int idx = SelectedEntry != null ? _filteredEntries.IndexOf(SelectedEntry) : -1;
+        int next = (idx + 1) % _filteredEntries.Count;
+        SelectEntryJumpingToPage(_filteredEntries[next]);
     }
 
     // --- Productivity & Batch Actions ---
 
     public void SelectNextUntranslated()
     {
-        var visible = EntriesView.Cast<TranslationEntry>().ToList();
-        if (visible.Count == 0) return;
-        int start = SelectedEntry != null ? visible.IndexOf(SelectedEntry) : -1;
-        for (int offset = 1; offset <= visible.Count; offset++)
+        if (_filteredEntries.Count == 0) return;
+        int start = SelectedEntry != null ? _filteredEntries.IndexOf(SelectedEntry) : -1;
+        for (int offset = 1; offset <= _filteredEntries.Count; offset++)
         {
-            var candidate = visible[(start + offset) % visible.Count];
+            var candidate = _filteredEntries[(start + offset) % _filteredEntries.Count];
             if (candidate.IsUntranslated)
             {
-                SelectedEntry = candidate;
+                SelectEntryJumpingToPage(candidate);
                 return;
             }
         }
@@ -774,15 +965,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public void SelectNextWarning()
     {
-        var visible = EntriesView.Cast<TranslationEntry>().ToList();
-        if (visible.Count == 0) return;
-        int start = SelectedEntry != null ? visible.IndexOf(SelectedEntry) : -1;
-        for (int offset = 1; offset <= visible.Count; offset++)
+        if (_filteredEntries.Count == 0) return;
+        int start = SelectedEntry != null ? _filteredEntries.IndexOf(SelectedEntry) : -1;
+        for (int offset = 1; offset <= _filteredEntries.Count; offset++)
         {
-            var candidate = visible[(start + offset) % visible.Count];
+            var candidate = _filteredEntries[(start + offset) % _filteredEntries.Count];
             if (candidate.HasWarning)
             {
-                SelectedEntry = candidate;
+                SelectEntryJumpingToPage(candidate);
                 return;
             }
         }
@@ -815,9 +1005,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public void RevertCurrentTable()
     {
-        if (SelectedTable == null) return;
+        if (SelectedTable == null || !_tableCache.TryGetValue(SelectedTable.Id, out var allEntries)) return;
         int count = 0;
-        foreach (var entry in Entries)
+        foreach (var entry in allEntries)
         {
             if (entry.IsModified)
             {
@@ -825,13 +1015,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 count++;
             }
         }
+        RefreshEntriesView();
         StatusMessage = count > 0 ? $"Reverted {count} unsaved change(s) in {SelectedTable.ShortName}." : "No unsaved changes to revert.";
     }
 
     public int FillEmptyVisibleFromEnglish()
     {
         int count = 0;
-        foreach (var entry in EntriesView.Cast<TranslationEntry>().ToList())
+        foreach (var entry in _filteredEntries.ToList())
         {
             if (entry.IsProtected) continue;
             if (string.IsNullOrWhiteSpace(entry.TargetText) && !string.IsNullOrWhiteSpace(entry.EnglishReference))
@@ -840,6 +1031,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 count++;
             }
         }
+        RefreshEntriesView();
         StatusMessage = $"Copied English reference into {count} empty row(s).";
         return count;
     }
@@ -847,7 +1039,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public int TrimVisibleWhitespace()
     {
         int count = 0;
-        foreach (var entry in EntriesView.Cast<TranslationEntry>().ToList())
+        foreach (var entry in _filteredEntries.ToList())
         {
             if (entry.IsProtected || string.IsNullOrEmpty(entry.TargetText)) continue;
             var trimmed = entry.TargetText.Trim();
@@ -857,6 +1049,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 count++;
             }
         }
+        RefreshEntriesView();
         StatusMessage = $"Trimmed whitespace on {count} row(s).";
         return count;
     }
@@ -865,7 +1058,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         if (SelectedTable == null || !SelectedTable.SupportsAddEntry || SelectedLocale == null) return false;
         if (string.IsNullOrWhiteSpace(key)) return false;
-        if (Entries.Any(e => e.Key == key))
+        if (!_tableCache.TryGetValue(SelectedTable.Id, out var list)) return false;
+        if (list.Any(e => e.Key == key))
         {
             StatusMessage = $"Entry '{key}' already exists in {SelectedTable.ShortName}.";
             return false;
@@ -885,12 +1079,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         var snap = new EntryStatSnapshot(entry.IsUntranslated, entry.HasWarning, entry.IsModified);
         _entrySnapshots[entry] = snap;
         AttachEntryListener(entry, SelectedTable);
-
-        Entries.Add(entry);
-        if (_tableCache.TryGetValue(SelectedTable.Id, out var list))
-        {
-            list.Add(entry);
-        }
+        list.Add(entry);
 
         SelectedTable.TotalCount++;
         _overallTotalCount++;
@@ -898,26 +1087,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         if (snap.HasWarning) { SelectedTable.WarningCount++; _overallWarningCount++; }
         if (snap.IsModified) { SelectedTable.ModifiedCount++; _totalUnsavedCount++; }
 
-        // If added to PlantType.json or ZombieType.json, add to live Glossary too
-        if (SelectedTable.Id is "almanac_plant_types" or "almanac_zombie_types")
-        {
-            var isPlant = SelectedTable.Id == "almanac_plant_types";
-            var g = new GlossaryEntry
-            {
-                Category = isPlant ? "Plant" : "Zombie",
-                SourceChinese = entry.Key,
-                EnglishReference = entry.EnglishReference,
-                TargetName = entry.TargetText
-            };
-            _glossarySyncMap[entry] = g;
-            GlossaryEntries.Add(g);
-            if (isPlant) _glossaryPlantCount++; else _glossaryZombieCount++;
-            OnPropertyChanged(nameof(GlossarySummaryLabel));
-        }
-
         NotifyAggregateStats();
         RefreshEntriesView();
-        SelectedEntry = entry;
+        SelectEntryJumpingToPage(entry);
         StatusMessage = $"Added new entry '{key}' to {SelectedTable.ShortName}.";
         return true;
     }
@@ -956,7 +1128,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
         int rowsChanged = 0;
         int totalHits = 0;
-        foreach (var entry in EntriesView.Cast<TranslationEntry>().ToList())
+        foreach (var entry in _filteredEntries.ToList())
         {
             if (entry.IsProtected) continue;
             string replaced;
@@ -978,21 +1150,22 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 totalHits += hits;
             }
         }
+        RefreshEntriesView();
         StatusMessage = $"Replaced {totalHits} occurrence(s) across {rowsChanged} row(s).";
         return totalHits;
     }
 
     public void ExportCurrentTableToCsv(string filePath)
     {
-        if (SelectedTable == null) return;
-        CsvExchangeService.Export(filePath, Entries);
-        StatusMessage = $"Exported {Entries.Count:N0} rows to {Path.GetFileName(filePath)}";
+        if (SelectedTable == null || !_tableCache.TryGetValue(SelectedTable.Id, out var allEntries)) return;
+        CsvExchangeService.Export(filePath, allEntries);
+        StatusMessage = $"Exported {allEntries.Count:N0} rows to {Path.GetFileName(filePath)}";
     }
 
     public int ImportCsvToCurrentTable(string filePath, bool overwriteExisting)
     {
-        if (SelectedTable == null) return 0;
-        int updated = CsvExchangeService.Import(filePath, Entries, overwriteExisting);
+        if (SelectedTable == null || !_tableCache.TryGetValue(SelectedTable.Id, out var allEntries)) return 0;
+        int updated = CsvExchangeService.Import(filePath, allEntries, overwriteExisting);
         RefreshEntriesView();
         StatusMessage = $"Imported {updated:N0} updated translation(s) from {Path.GetFileName(filePath)}";
         return updated;
@@ -1314,41 +1487,40 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _glossaryPlantCount = 0;
         _glossaryZombieCount = 0;
 
-        if (_tableCache.TryGetValue("almanac_plant_types", out var plantEntries))
+        void AddGlossaryFromAlmanac(string tableId, string category, ref int counter)
         {
-            foreach (var entry in plantEntries)
+            if (!_tableCache.TryGetValue(tableId, out var entries)) return;
+            var byId = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
+            foreach (var entry in entries)
             {
-                if (string.IsNullOrWhiteSpace(entry.Key)) continue;
+                if (entry.Key.EndsWith(".type", StringComparison.Ordinal))
+                {
+                    byId[entry.Key[..^5]] = entry;
+                }
+                else if (entry.Key.EndsWith(".name", StringComparison.Ordinal))
+                {
+                    byId.TryAdd(entry.Key[..^5], entry);
+                }
+            }
+
+            foreach (var entry in byId.Values)
+            {
+                if (string.IsNullOrWhiteSpace(entry.EnglishReference) && string.IsNullOrWhiteSpace(entry.SourceChinese)) continue;
                 var g = new GlossaryEntry
                 {
-                    Category = "Plant",
-                    SourceChinese = entry.Key,
+                    Category = category,
+                    SourceChinese = entry.SourceChinese,
                     EnglishReference = entry.EnglishReference,
                     TargetName = entry.TargetText
                 };
                 _glossarySyncMap[entry] = g;
                 items.Add(g);
-                _glossaryPlantCount++;
+                counter++;
             }
         }
 
-        if (_tableCache.TryGetValue("almanac_zombie_types", out var zombieEntries))
-        {
-            foreach (var entry in zombieEntries)
-            {
-                if (string.IsNullOrWhiteSpace(entry.Key)) continue;
-                var g = new GlossaryEntry
-                {
-                    Category = "Zombie",
-                    SourceChinese = entry.Key,
-                    EnglishReference = entry.EnglishReference,
-                    TargetName = entry.TargetText
-                };
-                _glossarySyncMap[entry] = g;
-                items.Add(g);
-                _glossaryZombieCount++;
-            }
-        }
+        AddGlossaryFromAlmanac("almanac_plants", "Plant", ref _glossaryPlantCount);
+        AddGlossaryFromAlmanac("almanac_zombies", "Zombie", ref _glossaryZombieCount);
 
         GlossaryEntries.ReplaceAll(items);
         OnPropertyChanged(nameof(GlossarySummaryLabel));
@@ -1362,7 +1534,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
             if (SelectedLocale != null)
             {
-                entry.Warning = TranslationLinter.Validate(entry, table.Kind, SelectedLocale.Code);
+                var lintKind = entry.Key.EndsWith(".type", StringComparison.Ordinal) ? TableKind.FlatDict : table.Kind;
+                entry.Warning = TranslationLinter.Validate(entry, lintKind, SelectedLocale.Code);
             }
 
             // O(1) incremental KPI update — no 13,000-row scan on keystroke
@@ -1390,6 +1563,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             if (ReferenceEquals(entry, SelectedEntry))
             {
                 EvaluateRegexTest();
+                NotifyAlmanacPreview();
             }
         };
     }
@@ -1398,10 +1572,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         if (_repo == null || SelectedLocale == null || SelectedTable == null)
         {
+            _filteredEntries = new List<TranslationEntry>();
             Entries.ReplaceAll(Array.Empty<TranslationEntry>());
-            _filteredVisibleCount = 0;
+            _currentPage = 1;
+            _totalPages = 1;
             NotifyAggregateStats();
-            OnPropertyChanged(nameof(FilteredCountLabel));
+            NotifyPaginationState();
+            NotifyAlmanacPreview();
             return;
         }
 
@@ -1418,10 +1595,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
             RecalculateOverallStats();
         }
 
-        // Single Reset notification makes loading 13,000+ rows instantaneous
-        Entries.ReplaceAll(list);
         RefreshEntriesView();
-        SelectedEntry = EntriesView.Cast<TranslationEntry>().FirstOrDefault() ?? Entries.FirstOrDefault();
+        SelectedEntry = _filteredEntries.FirstOrDefault();
+        NotifyAlmanacPreview();
         OnPropertyChanged(nameof(SummaryStats));
         StatusMessage = $"Viewing {SelectedTable.DisplayName}";
     }
@@ -1501,9 +1677,96 @@ public sealed class MainViewModel : INotifyPropertyChanged
             }
         }
 
-        _filteredVisibleCount = 0;
-        EntriesView.Refresh();
+        if (SelectedTable != null && _tableCache.TryGetValue(SelectedTable.Id, out var sourceList))
+        {
+            var matched = new List<TranslationEntry>(sourceList.Count);
+            foreach (var e in sourceList)
+            {
+                if (FilterEntry(e)) matched.Add(e);
+            }
+            _filteredEntries = matched;
+        }
+        else
+        {
+            _filteredEntries = new List<TranslationEntry>();
+        }
+
+        _currentPage = 1;
+        ApplyPagination();
+    }
+
+    private void ApplyPagination()
+    {
+        int size = _selectedPageSizeOption.Size;
+        if (size <= 0 || _filteredEntries.Count <= size)
+        {
+            _totalPages = 1;
+            _currentPage = 1;
+            Entries.ReplaceAll(_filteredEntries);
+        }
+        else
+        {
+            _totalPages = Math.Max(1, (_filteredEntries.Count + size - 1) / size);
+            _currentPage = Math.Clamp(_currentPage, 1, _totalPages);
+            int skip = (_currentPage - 1) * size;
+            int take = Math.Min(size, _filteredEntries.Count - skip);
+            Entries.ReplaceAll(_filteredEntries.GetRange(skip, take));
+        }
+        NotifyPaginationState();
+    }
+
+    private void NotifyPaginationState()
+    {
+        OnPropertyChanged(nameof(CurrentPage));
+        OnPropertyChanged(nameof(TotalPages));
+        OnPropertyChanged(nameof(CanGoPrevPage));
+        OnPropertyChanged(nameof(CanGoNextPage));
+        OnPropertyChanged(nameof(PageStatusLabel));
         OnPropertyChanged(nameof(FilteredCountLabel));
+        OnPropertyChanged(nameof(ZenProgressLabel));
+    }
+
+    private void SelectEntryJumpingToPage(TranslationEntry candidate)
+    {
+        int idx = _filteredEntries.IndexOf(candidate);
+        if (idx >= 0 && _selectedPageSizeOption.Size > 0)
+        {
+            int targetPage = (idx / _selectedPageSizeOption.Size) + 1;
+            if (targetPage != _currentPage)
+            {
+                _currentPage = targetPage;
+                ApplyPagination();
+            }
+        }
+        SelectedEntry = candidate;
+    }
+
+    private void NotifyAlmanacPreview()
+    {
+        OnPropertyChanged(nameof(AlmanacPreviewTitle));
+        OnPropertyChanged(nameof(AlmanacPreviewType));
+        OnPropertyChanged(nameof(AlmanacPreviewInfo));
+        OnPropertyChanged(nameof(AlmanacPreviewIntroduce));
+        OnPropertyChanged(nameof(AlmanacActiveField));
+    }
+
+    private string GetAlmanacField(string field, string? fallbackField = null, bool fallbackToEnglish = false)
+    {
+        if (!IsAlmanacTableSelected || SelectedTable == null || SelectedEntry == null) return string.Empty;
+        if (!_tableCache.TryGetValue(SelectedTable.Id, out var list)) return string.Empty;
+
+        int dot = SelectedEntry.Key.LastIndexOf('.');
+        if (dot <= 0) return string.Empty;
+        string id = SelectedEntry.Key[..dot];
+
+        var match = list.FirstOrDefault(e => e.Key == $"{id}.{field}");
+        if (match == null && fallbackField != null)
+        {
+            match = list.FirstOrDefault(e => e.Key == $"{id}.{fallbackField}");
+        }
+        if (match == null) return string.Empty;
+        if (!string.IsNullOrWhiteSpace(match.TargetText)) return match.TargetText;
+        return fallbackToEnglish ? match.EnglishReference : string.Empty;
     }
 
     private bool FilterTable(object obj)
@@ -1553,7 +1816,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
             }
         }
 
-        _filteredVisibleCount++;
         return true;
     }
 
@@ -1817,6 +2079,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.IsLightTheme = IsLightTheme;
         _settings.AutoScrollLog = AutoScrollLog;
         _settings.IsGlossaryOpen = IsGlossaryOpen;
+        _settings.PageSize = SelectedPageSizeOption.Size;
+        _settings.ShowKeyColumn = ShowKeyColumn;
+        _settings.ShowChineseColumn = ShowChineseColumn;
+        _settings.ShowEnglishColumn = ShowEnglishColumn;
+        _settings.ShowTargetColumn = ShowTargetColumn;
+        _settings.ShowWarningColumn = ShowWarningColumn;
         SettingsService.Save(_settings);
     }
 

@@ -171,11 +171,9 @@ public sealed class LocaleRepository
             new() { Id = "strings_inlevel", ShortName = "In-Level Overrides", DisplayName = "In-Level Overrides (in_level_overrides.json)", Category = "Strings", RelativePath = "Strings/in_level_overrides.json", Kind = TableKind.FlatDict },
             new() { Id = "strings_android", ShortName = "Android Metadata", DisplayName = "Android Metadata (android_metadata_strings.json)", Category = "Strings", RelativePath = "Strings/android_metadata_strings.json", Kind = TableKind.FlatDict },
             new() { Id = "strings_changelog", ShortName = "Changelog", DisplayName = "Changelog (changelog.txt)", Category = "Strings", RelativePath = "Strings/changelog.txt", Kind = TableKind.PlainText, DumpRelativePath = "changelog.txt" },
-            new() { Id = "almanac_plants", ShortName = "Plants Almanac", DisplayName = "Plants Almanac (LawnStringsTranslate.json)", Category = "Almanac", RelativePath = "Almanac/LawnStringsTranslate.json", Kind = TableKind.AlmanacPlants, DumpRelativePath = "LawnStrings.json" },
-            new() { Id = "almanac_zombies", ShortName = "Zombies Almanac", DisplayName = "Zombies Almanac (ZombieStringsTranslate.json)", Category = "Almanac", RelativePath = "Almanac/ZombieStringsTranslate.json", Kind = TableKind.AlmanacZombies, DumpRelativePath = "ZombieStrings.json" },
+            new() { Id = "almanac_plants", ShortName = "Plants Almanac & Names", DisplayName = "Plants Almanac & Names (LawnStrings + PlantType)", Category = "Almanac", RelativePath = "Almanac/LawnStringsTranslate.json", Kind = TableKind.AlmanacPlants, DumpRelativePath = "LawnStrings.json" },
+            new() { Id = "almanac_zombies", ShortName = "Zombies Almanac & Names", DisplayName = "Zombies Almanac & Names (ZombieStrings + ZombieType)", Category = "Almanac", RelativePath = "Almanac/ZombieStringsTranslate.json", Kind = TableKind.AlmanacZombies, DumpRelativePath = "ZombieStrings.json" },
             new() { Id = "almanac_details", ShortName = "Detail Strings", DisplayName = "Detail Strings (DetailStringsTranslate.json)", Category = "Almanac", RelativePath = "Almanac/DetailStringsTranslate.json", Kind = TableKind.FlatDict },
-            new() { Id = "almanac_plant_types", ShortName = "Plant Names", DisplayName = "Plant Names (PlantType.json)", Category = "Almanac", RelativePath = "Almanac/PlantType.json", Kind = TableKind.FlatDict },
-            new() { Id = "almanac_zombie_types", ShortName = "Zombie Names", DisplayName = "Zombie Names (ZombieType.json)", Category = "Almanac", RelativePath = "Almanac/ZombieType.json", Kind = TableKind.FlatDict },
         };
 
         var enumsDir = Path.Combine(LocalizationRoot, localeCode, "Enums");
@@ -229,11 +227,24 @@ public sealed class LocaleRepository
             ? Path.Combine(DumpsDir, table.DumpRelativePath.Replace('/', Path.DirectorySeparatorChar))
             : null;
 
+        var enTypePath = table.Kind switch
+        {
+            TableKind.AlmanacPlants => Path.Combine(LocalizationRoot, "en", "Almanac", "PlantType.json"),
+            TableKind.AlmanacZombies => Path.Combine(LocalizationRoot, "en", "Almanac", "ZombieType.json"),
+            _ => null
+        };
+        var tgtTypePath = table.Kind switch
+        {
+            TableKind.AlmanacPlants => Path.Combine(LocalizationRoot, localeCode, "Almanac", "PlantType.json"),
+            TableKind.AlmanacZombies => Path.Combine(LocalizationRoot, localeCode, "Almanac", "ZombieType.json"),
+            _ => null
+        };
+
         return table.Kind switch
         {
             TableKind.FlatDict or TableKind.RegexDict => LoadFlatDictEntries(enPath, targetPath, protectedKeys, table.Kind, localeCode),
-            TableKind.AlmanacPlants => LoadAlmanacEntries(dumpPath, enPath, targetPath, "plants", "seedType", localeCode),
-            TableKind.AlmanacZombies => LoadAlmanacEntries(dumpPath, enPath, targetPath, "zombies", "theZombieType", localeCode),
+            TableKind.AlmanacPlants => LoadAlmanacEntries(dumpPath, enPath, targetPath, enTypePath, tgtTypePath, "plants", "seedType", localeCode),
+            TableKind.AlmanacZombies => LoadAlmanacEntries(dumpPath, enPath, targetPath, enTypePath, tgtTypePath, "zombies", "theZombieType", localeCode),
             TableKind.TravelBuffs => LoadTravelBuffEntries(dumpPath, enPath, targetPath, localeCode),
             TableKind.PlainText => LoadPlainTextEntry(dumpPath, enPath, targetPath),
             _ => new List<TranslationEntry>()
@@ -244,6 +255,18 @@ public sealed class LocaleRepository
     {
         var enPath = Path.Combine(LocalizationRoot, "en", table.RelativePath.Replace('/', Path.DirectorySeparatorChar));
         var targetPath = Path.Combine(LocalizationRoot, localeCode, table.RelativePath.Replace('/', Path.DirectorySeparatorChar));
+        var enTypePath = table.Kind switch
+        {
+            TableKind.AlmanacPlants => Path.Combine(LocalizationRoot, "en", "Almanac", "PlantType.json"),
+            TableKind.AlmanacZombies => Path.Combine(LocalizationRoot, "en", "Almanac", "ZombieType.json"),
+            _ => null
+        };
+        var tgtTypePath = table.Kind switch
+        {
+            TableKind.AlmanacPlants => Path.Combine(LocalizationRoot, localeCode, "Almanac", "PlantType.json"),
+            TableKind.AlmanacZombies => Path.Combine(LocalizationRoot, localeCode, "Almanac", "ZombieType.json"),
+            _ => null
+        };
         switch (table.Kind)
         {
             case TableKind.FlatDict:
@@ -251,10 +274,10 @@ public sealed class LocaleRepository
                 SaveFlatDictEntries(targetPath, entries);
                 break;
             case TableKind.AlmanacPlants:
-                SaveAlmanacEntries(enPath, targetPath, entries, "plants", "seedType");
+                SaveAlmanacEntries(enPath, targetPath, enTypePath, tgtTypePath, entries, "plants", "seedType");
                 break;
             case TableKind.AlmanacZombies:
-                SaveAlmanacEntries(enPath, targetPath, entries, "zombies", "theZombieType");
+                SaveAlmanacEntries(enPath, targetPath, enTypePath, tgtTypePath, entries, "zombies", "theZombieType");
                 break;
             case TableKind.TravelBuffs:
                 SaveTravelBuffEntries(enPath, targetPath, entries);
@@ -345,18 +368,45 @@ public sealed class LocaleRepository
         WriteTextAtomic(targetPath, JsonSerializer.Serialize(dict, JsonWriteOptions));
     }
 
-    private static List<TranslationEntry> LoadAlmanacEntries(string? dumpPath, string enPath, string targetPath, string arrayKey, string idKey, string localeCode)
+    private static List<TranslationEntry> LoadAlmanacEntries(
+        string? dumpPath,
+        string enPath,
+        string targetPath,
+        string? enTypePath,
+        string? tgtTypePath,
+        string arrayKey,
+        string idKey,
+        string localeCode)
     {
         var dumpMap = ReadAlmanacMap(dumpPath, arrayKey, idKey);
         var enMap = ReadAlmanacMap(enPath, arrayKey, idKey);
-        var tgtMap = ReadAlmanacMap(File.Exists(targetPath) ? targetPath : enPath, arrayKey, idKey);
+        var tgtMap = File.Exists(targetPath) ? ReadAlmanacMap(targetPath, arrayKey, idKey) : new Dictionary<string, JsonObject>();
+        var enTypes = enTypePath != null ? ReadFlatDict(enTypePath) : new Dictionary<string, string>();
+        var tgtTypes = tgtTypePath != null && File.Exists(tgtTypePath) ? ReadFlatDict(tgtTypePath) : new Dictionary<string, string>();
 
-        var list = new List<TranslationEntry>(enMap.Count * 3);
+        var seenTypeIds = new HashSet<string>(StringComparer.Ordinal);
+        var list = new List<TranslationEntry>(enMap.Count * 4);
         foreach (var id in enMap.Keys)
         {
             dumpMap.TryGetValue(id, out var srcObj);
             enMap.TryGetValue(id, out var enObj);
             tgtMap.TryGetValue(id, out var tgtObj);
+
+            if (enTypes.TryGetValue(id, out var enTypeVal) || tgtTypes.ContainsKey(id))
+            {
+                seenTypeIds.Add(id);
+                tgtTypes.TryGetValue(id, out var tgtTypeVal);
+                var srcTypeVal = srcObj?["name"]?.GetValue<string>() ?? enTypeVal ?? id;
+                var typeEntry = new TranslationEntry
+                {
+                    Key = $"{id}.type",
+                    SourceChinese = srcTypeVal,
+                    EnglishReference = enTypeVal ?? string.Empty
+                };
+                typeEntry.SetTargetSilently(tgtTypeVal ?? string.Empty);
+                typeEntry.Warning = TranslationLinter.Validate(typeEntry, TableKind.FlatDict, localeCode);
+                list.Add(typeEntry);
+            }
 
             foreach (var field in new[] { "name", "info", "introduce" })
             {
@@ -379,39 +429,86 @@ public sealed class LocaleRepository
                 list.Add(entry);
             }
         }
+
+        foreach (var id in enTypes.Keys.Concat(tgtTypes.Keys).Distinct(StringComparer.Ordinal))
+        {
+            if (!seenTypeIds.Add(id)) continue;
+            enTypes.TryGetValue(id, out var enTypeVal);
+            tgtTypes.TryGetValue(id, out var tgtTypeVal);
+            var typeEntry = new TranslationEntry
+            {
+                Key = $"{id}.type",
+                SourceChinese = enTypeVal ?? id,
+                EnglishReference = enTypeVal ?? string.Empty
+            };
+            typeEntry.SetTargetSilently(tgtTypeVal ?? string.Empty);
+            typeEntry.Warning = TranslationLinter.Validate(typeEntry, TableKind.FlatDict, localeCode);
+            list.Add(typeEntry);
+        }
+
         return list;
     }
 
-    private static void SaveAlmanacEntries(string enPath, string targetPath, IReadOnlyList<TranslationEntry> entries, string arrayKey, string idKey)
+    private static void SaveAlmanacEntries(
+        string enPath,
+        string targetPath,
+        string? enTypePath,
+        string? tgtTypePath,
+        IReadOnlyList<TranslationEntry> entries,
+        string arrayKey,
+        string idKey)
     {
         var templatePath = File.Exists(targetPath) ? targetPath : enPath;
-        if (!File.Exists(templatePath)) return;
-        var root = JsonNode.Parse(File.ReadAllText(templatePath, Encoding.UTF8))?.AsObject();
-        var arr = root?[arrayKey]?.AsArray();
-        if (root == null || arr == null) return;
-
-        var lookup = new Dictionary<string, JsonObject>(StringComparer.Ordinal);
-        foreach (var item in arr)
+        if (File.Exists(templatePath))
         {
-            if (item is JsonObject obj && obj[idKey] != null)
+            var root = JsonNode.Parse(File.ReadAllText(templatePath, Encoding.UTF8))?.AsObject();
+            var arr = root?[arrayKey]?.AsArray();
+            if (root != null && arr != null)
             {
-                lookup[obj[idKey]!.ToString()] = obj;
+                var lookup = new Dictionary<string, JsonObject>(StringComparer.Ordinal);
+                foreach (var item in arr)
+                {
+                    if (item is JsonObject obj && obj[idKey] != null)
+                    {
+                        lookup[obj[idKey]!.ToString()] = obj;
+                    }
+                }
+
+                foreach (var entry in entries)
+                {
+                    var dot = entry.Key.LastIndexOf('.');
+                    if (dot <= 0) continue;
+                    var id = entry.Key[..dot];
+                    var field = entry.Key[(dot + 1)..];
+                    if (field == "type") continue;
+                    if (lookup.TryGetValue(id, out var obj))
+                    {
+                        obj[field] = entry.TargetText;
+                    }
+                }
+
+                WriteTextAtomic(targetPath, root.ToJsonString(JsonWriteOptions));
             }
         }
 
-        foreach (var entry in entries)
+        if (tgtTypePath != null)
         {
-            var dot = entry.Key.LastIndexOf('.');
-            if (dot <= 0) continue;
-            var id = entry.Key[..dot];
-            var field = entry.Key[(dot + 1)..];
-            if (lookup.TryGetValue(id, out var obj))
+            var typeDict = File.Exists(tgtTypePath)
+                ? ReadFlatDict(tgtTypePath)
+                : (enTypePath != null ? ReadFlatDict(enTypePath) : new Dictionary<string, string>());
+            bool anyTypeWritten = false;
+            foreach (var entry in entries)
             {
-                obj[field] = entry.TargetText;
+                if (!entry.Key.EndsWith(".type", StringComparison.Ordinal)) continue;
+                var id = entry.Key[..^5];
+                typeDict[id] = entry.TargetText;
+                anyTypeWritten = true;
+            }
+            if (anyTypeWritten)
+            {
+                WriteTextAtomic(tgtTypePath, JsonSerializer.Serialize(typeDict, JsonWriteOptions));
             }
         }
-
-        WriteTextAtomic(targetPath, root.ToJsonString(JsonWriteOptions));
     }
 
     private static List<TranslationEntry> LoadTravelBuffEntries(string? dumpPath, string enPath, string targetPath, string localeCode)

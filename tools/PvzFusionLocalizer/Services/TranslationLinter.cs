@@ -48,8 +48,14 @@ public static partial class TranslationLinter
             }
         }
 
-        var openTags = OpenTagRegex().Matches(entry.TargetText).Select(m => m.Groups[1].Value.ToLowerInvariant()).ToList();
-        var closeTags = CloseTagRegex().Matches(entry.TargetText).Select(m => m.Groups[1].Value.ToLowerInvariant()).ToList();
+        var openTags = OpenTagRegex().Matches(entry.TargetText)
+            .Select(m => m.Groups[1].Value.ToLowerInvariant())
+            .Where(t => t != "align")
+            .ToList();
+        var closeTags = CloseTagRegex().Matches(entry.TargetText)
+            .Select(m => m.Groups[1].Value.ToLowerInvariant())
+            .Where(t => t != "align")
+            .ToList();
         if (openTags.Count != closeTags.Count)
         {
             warnings.Add($"Unbalanced rich-text tags ({openTags.Count} open, {closeTags.Count} close).");

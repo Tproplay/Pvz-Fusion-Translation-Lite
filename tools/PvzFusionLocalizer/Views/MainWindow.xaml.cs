@@ -13,6 +13,10 @@ namespace PvzFusionLocalizer.Views;
 public partial class MainWindow : Window
 {
     private MainViewModel Vm => (MainViewModel)DataContext;
+    private bool _isFullscreen;
+    private WindowStyle _savedWindowStyle = WindowStyle.SingleBorderWindow;
+    private ResizeMode _savedResizeMode = ResizeMode.CanResize;
+    private WindowState _savedWindowState = WindowState.Normal;
 
     public MainWindow()
     {
@@ -63,21 +67,84 @@ public partial class MainWindow : Window
     private void OnWindowPreviewKeyDown(object sender, KeyEventArgs e)
     {
         var mods = Keyboard.Modifiers;
+        var key = e.Key == Key.System ? e.SystemKey : e.Key;
 
-        if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.S)
+        if (key == Key.F11)
+        {
+            ToggleFullscreen();
+            e.Handled = true;
+        }
+        else if (key == Key.F10 || (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.Z))
+        {
+            Vm.IsZenMode = !Vm.IsZenMode;
+            if (Vm.IsZenMode)
+            {
+                Dispatcher.BeginInvoke(() => ZenTargetEditorBox.Focus());
+            }
+            e.Handled = true;
+        }
+        else if (key == Key.Escape)
+        {
+            if (Vm.IsColumnMenuOpen)
+            {
+                Vm.IsColumnMenuOpen = false;
+                e.Handled = true;
+            }
+            else if (Vm.IsZenMode)
+            {
+                Vm.IsZenMode = false;
+                e.Handled = true;
+            }
+            else if (_isFullscreen)
+            {
+                ToggleFullscreen();
+                e.Handled = true;
+            }
+            else if (Vm.IsFindReplaceOpen)
+            {
+                Vm.IsFindReplaceOpen = false;
+                e.Handled = true;
+            }
+        }
+        else if (mods == ModifierKeys.Control && (key == Key.D1 || key == Key.NumPad1))
+        {
+            Vm.IsZenMode = false;
+            Vm.ActiveSection = "Dashboard";
+            e.Handled = true;
+        }
+        else if (mods == ModifierKeys.Control && (key == Key.D2 || key == Key.NumPad2))
+        {
+            Vm.ActiveSection = "Editor";
+            e.Handled = true;
+        }
+        else if (mods == ModifierKeys.Control && (key == Key.D3 || key == Key.NumPad3))
+        {
+            Vm.IsZenMode = false;
+            Vm.ActiveSection = "Assets";
+            e.Handled = true;
+        }
+        else if (mods == ModifierKeys.Control && (key == Key.D4 || key == Key.NumPad4))
+        {
+            Vm.IsZenMode = false;
+            Vm.ActiveSection = "Build";
+            e.Handled = true;
+        }
+        else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.S)
         {
             Vm.SaveAllModifiedTables();
             e.Handled = true;
         }
-        else if (mods == ModifierKeys.Control && e.Key == Key.F)
+        else if (mods == ModifierKeys.Control && key == Key.F)
         {
+            Vm.IsZenMode = false;
             Vm.ActiveSection = "Editor";
             EntrySearchBox.Focus();
             EntrySearchBox.SelectAll();
             e.Handled = true;
         }
-        else if (mods == ModifierKeys.Control && e.Key == Key.H)
+        else if (mods == ModifierKeys.Control && key == Key.H)
         {
+            Vm.IsZenMode = false;
             Vm.ActiveSection = "Editor";
             Vm.IsFindReplaceOpen = !Vm.IsFindReplaceOpen;
             if (Vm.IsFindReplaceOpen)
@@ -86,7 +153,7 @@ public partial class MainWindow : Window
             }
             e.Handled = true;
         }
-        else if (mods == ModifierKeys.Control && e.Key == Key.G)
+        else if (mods == ModifierKeys.Control && key == Key.G)
         {
             Vm.ActiveSection = "Editor";
             Vm.IsGlossaryOpen = !Vm.IsGlossaryOpen;
@@ -96,7 +163,7 @@ public partial class MainWindow : Window
             }
             e.Handled = true;
         }
-        else if ((mods == ModifierKeys.Alt && (e.Key == Key.Down || e.SystemKey == Key.Down)) || e.Key == Key.F3)
+        else if ((mods == ModifierKeys.Alt && key == Key.Down) || key == Key.F3)
         {
             if (Vm.ActiveSection == "Editor")
             {
@@ -104,7 +171,7 @@ public partial class MainWindow : Window
                 e.Handled = true;
             }
         }
-        else if (mods == ModifierKeys.Alt && (e.Key == Key.W || e.SystemKey == Key.W))
+        else if (mods == ModifierKeys.Alt && key == Key.W)
         {
             if (Vm.ActiveSection == "Editor")
             {
@@ -112,7 +179,25 @@ public partial class MainWindow : Window
                 e.Handled = true;
             }
         }
-        else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.E)
+        else if ((mods == ModifierKeys.Alt && key == Key.Left) || (mods == ModifierKeys.Control && key == Key.PageUp))
+        {
+            if (Vm.ActiveSection == "Editor")
+            {
+                if (Vm.IsZenMode) Vm.SelectPreviousEntry();
+                else Vm.PrevPage();
+                e.Handled = true;
+            }
+        }
+        else if ((mods == ModifierKeys.Alt && key == Key.Right) || (mods == ModifierKeys.Control && key == Key.PageDown))
+        {
+            if (Vm.ActiveSection == "Editor")
+            {
+                if (Vm.IsZenMode) Vm.SelectNextEntry();
+                else Vm.NextPage();
+                e.Handled = true;
+            }
+        }
+        else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.E)
         {
             if (Vm.ActiveSection == "Editor")
             {
@@ -120,7 +205,7 @@ public partial class MainWindow : Window
                 e.Handled = true;
             }
         }
-        else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.C)
+        else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.C)
         {
             if (Vm.ActiveSection == "Editor")
             {
@@ -128,7 +213,7 @@ public partial class MainWindow : Window
                 e.Handled = true;
             }
         }
-        else if (mods == ModifierKeys.Control && e.Key == Key.R)
+        else if (mods == ModifierKeys.Control && key == Key.R)
         {
             if (Vm.ActiveSection == "Editor")
             {
@@ -136,6 +221,31 @@ public partial class MainWindow : Window
                 e.Handled = true;
             }
         }
+    }
+
+    public void ToggleFullscreen()
+    {
+        if (!_isFullscreen)
+        {
+            _savedWindowStyle = WindowStyle;
+            _savedResizeMode = ResizeMode;
+            _savedWindowState = WindowState;
+            WindowStyle = WindowStyle.None;
+            ResizeMode = ResizeMode.NoResize;
+            WindowState = WindowState.Normal;
+            WindowState = WindowState.Maximized;
+            _isFullscreen = true;
+            Vm.StatusMessage = "Fullscreen enabled (press F11 or Esc to restore windowed mode)";
+        }
+        else
+        {
+            WindowStyle = _savedWindowStyle;
+            ResizeMode = _savedResizeMode;
+            WindowState = _savedWindowState == WindowState.Maximized ? WindowState.Maximized : WindowState.Normal;
+            _isFullscreen = false;
+            Vm.StatusMessage = "Windowed mode restored";
+        }
+        FullscreenBtnText.Text = _isFullscreen ? "Windowed" : "Fullscreen";
     }
 
     // --- Header & Navigation ---
@@ -172,6 +282,23 @@ public partial class MainWindow : Window
     private void OnSaveAllClick(object sender, RoutedEventArgs e) => Vm.SaveAllModifiedTables();
     private void OnToggleThemeClick(object sender, RoutedEventArgs e) => Vm.IsLightTheme = !Vm.IsLightTheme;
     private void OnGoToEditorClick(object sender, RoutedEventArgs e) => Vm.ActiveSection = "Editor";
+    private void OnToggleFullscreenClick(object sender, RoutedEventArgs e) => ToggleFullscreen();
+
+    private void OnToggleZenModeClick(object sender, RoutedEventArgs e)
+    {
+        Vm.IsZenMode = !Vm.IsZenMode;
+        if (Vm.IsZenMode)
+        {
+            Dispatcher.BeginInvoke(() => ZenTargetEditorBox.Focus());
+        }
+    }
+
+    private void OnPrevEntryClick(object sender, RoutedEventArgs e) => Vm.SelectPreviousEntry();
+    private void OnNextEntryClick(object sender, RoutedEventArgs e) => Vm.SelectNextEntry();
+    private void OnFirstPageClick(object sender, RoutedEventArgs e) => Vm.FirstPage();
+    private void OnPrevPageClick(object sender, RoutedEventArgs e) => Vm.PrevPage();
+    private void OnNextPageClick(object sender, RoutedEventArgs e) => Vm.NextPage();
+    private void OnLastPageClick(object sender, RoutedEventArgs e) => Vm.LastPage();
 
     // --- Dashboard ---
 
@@ -334,16 +461,17 @@ public partial class MainWindow : Window
             return;
         }
 
-        string current = TargetEditorBox.Text ?? string.Empty;
-        int selStart = TargetEditorBox.SelectionStart;
-        int selLen = TargetEditorBox.SelectionLength;
+        var box = Vm.IsZenMode ? ZenTargetEditorBox : TargetEditorBox;
+        string current = box.Text ?? string.Empty;
+        int selStart = box.SelectionStart;
+        int selLen = box.SelectionLength;
         if (selStart < 0 || selStart > current.Length) selStart = current.Length;
         if (selLen < 0 || selStart + selLen > current.Length) selLen = 0;
 
         string updated = current.Remove(selStart, selLen).Insert(selStart, textToInsert);
         Vm.SelectedEntry.TargetText = updated;
-        TargetEditorBox.Focus();
-        TargetEditorBox.CaretIndex = selStart + textToInsert.Length;
+        box.Focus();
+        box.CaretIndex = selStart + textToInsert.Length;
     }
 
     // --- Assets & Font ---

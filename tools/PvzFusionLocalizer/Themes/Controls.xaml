@@ -391,15 +391,18 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="7">
+                            CornerRadius="7"
+                            Padding="{TemplateBinding Padding}">
                         <Grid>
                             <ScrollViewer x:Name="PART_ContentHost"
-                                          Margin="{TemplateBinding Padding}"
+                                          Margin="0"
+                                          Padding="0"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                           Focusable="False"/>
                             <TextBlock x:Name="PlaceholderText"
                                        Text="{Binding Path=(helpers:TextBoxPlaceholder.Text), RelativeSource={RelativeSource TemplatedParent}}"
-                                       Margin="{TemplateBinding Padding}"
+                                       Margin="2,0,0,0"
+                                       Padding="0"
                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                        Foreground="{DynamicResource TextMutedBrush}"
                                        IsHitTestVisible="False"
