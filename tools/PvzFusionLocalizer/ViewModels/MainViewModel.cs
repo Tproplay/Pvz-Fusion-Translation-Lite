@@ -27,6 +27,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private LocaleRepository? _repo;
     private readonly BuildRunnerService _builder = new();
+    private readonly RepoSyncService _repoSync = new();
     private CancellationTokenSource? _buildCts;
     private readonly Dictionary<string, List<TranslationEntry>> _tableCache = new(StringComparer.Ordinal);
     private readonly Dictionary<TranslationEntry, EntryStatSnapshot> _entrySnapshots = new(ReferenceEqualityComparer.Instance);
@@ -77,6 +78,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _isLightTheme;
     private bool _isSidebarCollapsed;
     private bool _autoScrollLog = true;
+    private bool _autoCheckTranslationUpdates = true;
+    private bool _skipRepoSetupPrompt;
+    private bool _isCheckingUpdates;
+    private bool _isDownloadingUpdates;
+    private bool _hasTranslationUpdate;
+    private bool _updateBannerDismissed;
+    private string _translationUpdateSummary = "Check GitHub for the latest translation commits.";
 
     private string _repoRoot = string.Empty;
     private LocaleManifest? _selectedLocale;
@@ -195,6 +203,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _isLightTheme = _settings.IsLightTheme;
         _isSidebarCollapsed = _settings.IsSidebarCollapsed;
         _autoScrollLog = _settings.AutoScrollLog;
+        _autoCheckTranslationUpdates = _settings.AutoCheckTranslationUpdates;
+        _skipRepoSetupPrompt = _settings.SkipRepoSetupPrompt;
         _isGlossaryOpen = _settings.IsGlossaryOpen;
         _showKeyColumn = _settings.ShowKeyColumn;
         _showChineseColumn = _settings.ShowChineseColumn;
@@ -319,6 +329,85 @@ public sealed class MainViewModel : INotifyPropertyChanged
     // --- Repository & Locale ---
 
     public bool HasRepo => _repo != null;
+    public bool IsMissingRepo => _repo == null;
+
+    public bool AutoCheckTranslationUpdates
+    {
+        get => _autoCheckTranslationUpdates;
+        set
+        {
+            if (_autoCheckTranslationUpdates == value) return;
+            _autoCheckTranslationUpdates = value;
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
+
+    public bool SkipRepoSetupPrompt
+    {
+        get => _skipRepoSetupPrompt;
+        set
+        {
+            if (_skipRepoSetupPrompt == value) return;
+            _skipRepoSetupPrompt = value;
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
+
+    public bool IsCheckingUpdates
+    {
+        get => _isCheckingUpdates;
+        private set
+        {
+            if (_isCheckingUpdates == value) return;
+            _isCheckingUpdates = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CanCheckUpdates));
+            OnPropertyChanged(nameof(CanDownloadUpdates));
+        }
+    }
+
+    public bool IsDownloadingUpdates
+    {
+        get => _isDownloadingUpdates;
+        private set
+        {
+            if (_isDownloadingUpdates == value) return;
+            _isDownloadingUpdates = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CanCheckUpdates));
+            OnPropertyChanged(nameof(CanDownloadUpdates));
+        }
+    }
+
+    public bool HasTranslationUpdate
+    {
+        get => _hasTranslationUpdate;
+        private set
+        {
+            if (_hasTranslationUpdate == value) return;
+            _hasTranslationUpdate = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ShowUpdateBanner));
+            OnPropertyChanged(nameof(CanDownloadUpdates));
+        }
+    }
+
+    public bool ShowUpdateBanner => HasTranslationUpdate && !_updateBannerDismissed;
+    public bool CanCheckUpdates => HasRepo && !IsCheckingUpdates && !IsDownloadingUpdates;
+    public bool CanDownloadUpdates => HasRepo && !IsCheckingUpdates && !IsDownloadingUpdates;
+
+    public string TranslationUpdateSummary
+    {
+        get => _translationUpdateSummary;
+        private set
+        {
+            if (_translationUpdateSummary == value) return;
+            _translationUpdateSummary = value;
+            OnPropertyChanged();
+        }
+    }
 
     public string RepoRoot
     {
@@ -328,6 +417,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
             _repoRoot = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasRepo));
+            OnPropertyChanged(nameof(IsMissingRepo));
+            OnPropertyChanged(nameof(CanCheckUpdates));
+            OnPropertyChanged(nameof(CanDownloadUpdates));
             OnPropertyChanged(nameof(McpConfigJson));
         }
     }
@@ -1108,7 +1200,96 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _selectedLocale = null;
         SelectedLocale = target;
         OnPropertyChanged(nameof(CanStartBuild));
+        OnPropertyChanged(nameof(HasRepo));
+        OnPropertyChanged(nameof(IsMissingRepo));
+        OnPropertyChanged(nameof(CanCheckUpdates));
+        OnPropertyChanged(nameof(CanDownloadUpdates));
+        HasTranslationUpdate = false;
+        _updateBannerDismissed = false;
+        TranslationUpdateSummary = "Check GitHub for the latest translation commits.";
         PersistSettings();
+    }
+
+    public void DismissUpdateBanner()
+    {
+        _updateBannerDismissed = true;
+        OnPropertyChanged(nameof(ShowUpdateBanner));
+    }
+
+    public async Task<TranslationUpdateStatus> CheckForTranslationUpdatesAsync(bool manual = false)
+    {
+        if (!HasRepo || string.IsNullOrWhiteSpace(RepoRoot))
+        {
+            return new TranslationUpdateStatus(false, false, false, false, string.Empty, string.Empty, 0,
+                "No repository loaded.", "Open or clone a repository first.");
+        }
+
+        IsCheckingUpdates = true;
+        if (manual) StatusMessage = "Checking GitHub for updated translations...";
+        try
+        {
+            var status = await _repoSync.CheckForUpdatesAsync(RepoRoot);
+            if (status.Checked)
+            {
+                _updateBannerDismissed = false;
+                HasTranslationUpdate = status.UpdateAvailable;
+                TranslationUpdateSummary = status.Summary;
+                OnPropertyChanged(nameof(ShowUpdateBanner));
+                if (manual) StatusMessage = status.Summary;
+            }
+            else
+            {
+                TranslationUpdateSummary = string.IsNullOrEmpty(status.ErrorMessage)
+                    ? status.Summary
+                    : $"{status.Summary} ({status.ErrorMessage})";
+                if (manual) StatusMessage = TranslationUpdateSummary;
+            }
+            return status;
+        }
+        finally
+        {
+            IsCheckingUpdates = false;
+        }
+    }
+
+    public async Task<RepoSyncResult> DownloadTranslationUpdatesAsync(bool stashIfDirty)
+    {
+        if (!HasRepo || string.IsNullOrWhiteSpace(RepoRoot))
+        {
+            return new RepoSyncResult(false, "Open or clone a repository first.");
+        }
+
+        IsDownloadingUpdates = true;
+        StatusMessage = "Downloading latest translation updates...";
+        try
+        {
+            var res = await _repoSync.DownloadUpdatesAsync(
+                RepoRoot,
+                stashIfDirty,
+                msg => Application.Current?.Dispatcher.Invoke(() =>
+                {
+                    TranslationUpdateSummary = msg;
+                    StatusMessage = msg;
+                }));
+
+            if (res.Success)
+            {
+                HasTranslationUpdate = false;
+                _updateBannerDismissed = false;
+                ReloadLocaleFromDisk();
+                TranslationUpdateSummary = res.Message;
+                StatusMessage = res.Message;
+            }
+            else
+            {
+                StatusMessage = res.Message;
+            }
+            return res;
+        }
+        finally
+        {
+            IsDownloadingUpdates = false;
+        }
     }
 
     public void CreateNewLocale(string code, string name, string nativeName, bool seedFromEnglish, string gameVersion = "4.2")
@@ -2421,6 +2602,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.IsLightTheme = IsLightTheme;
         _settings.IsSidebarCollapsed = IsSidebarCollapsed;
         _settings.AutoScrollLog = AutoScrollLog;
+        _settings.AutoCheckTranslationUpdates = AutoCheckTranslationUpdates;
+        _settings.SkipRepoSetupPrompt = SkipRepoSetupPrompt;
         _settings.IsGlossaryOpen = IsGlossaryOpen;
         _settings.BuildStrings = BuildStrings;
         _settings.BuildTextures = BuildTextures;

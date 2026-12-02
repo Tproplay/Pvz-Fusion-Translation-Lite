@@ -44,6 +44,8 @@ public partial class MainWindow : Window
             ClampWindowToWorkArea();
         };
 
+        Loaded += OnMainWindowLoaded;
+
         vm.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(MainViewModel.SelectedEntry) && vm.SelectedEntry != null)
@@ -293,6 +295,108 @@ public partial class MainWindow : Window
     }
 
     // --- Header & Navigation ---
+
+    private async void OnMainWindowLoaded(object sender, RoutedEventArgs e)
+    {
+        if (!Vm.HasRepo && !Vm.SkipRepoSetupPrompt)
+        {
+            OpenRepoSetupDialog(openedOnStartup: true);
+        }
+
+        if (Vm.HasRepo && Vm.AutoCheckTranslationUpdates)
+        {
+            await Vm.CheckForTranslationUpdatesAsync(manual: false);
+        }
+    }
+
+    private void OpenRepoSetupDialog(bool openedOnStartup)
+    {
+        var dlg = new RepoSetupDialog(openedOnStartup, Vm.SkipRepoSetupPrompt, Vm.PcDir, !Vm.IsLightTheme)
+        {
+            Owner = this
+        };
+        bool? result = dlg.ShowDialog();
+        if (openedOnStartup)
+        {
+            Vm.SkipRepoSetupPrompt = dlg.SkipStartupPromptRequested;
+        }
+
+        if (result == true && !string.IsNullOrWhiteSpace(dlg.ResultRepoRoot))
+        {
+            if (!string.IsNullOrWhiteSpace(dlg.ResultPcDir))
+            {
+                Vm.PcDir = dlg.ResultPcDir;
+            }
+            Vm.LoadRepository(dlg.ResultRepoRoot);
+            if (Vm.AutoCheckTranslationUpdates)
+            {
+                _ = Vm.CheckForTranslationUpdatesAsync(manual: false);
+            }
+        }
+    }
+
+    private void OnOpenRepoSetupClick(object sender, RoutedEventArgs e) => OpenRepoSetupDialog(openedOnStartup: false);
+
+    private async void OnCheckUpdatesClick(object sender, RoutedEventArgs e)
+    {
+        var status = await Vm.CheckForTranslationUpdatesAsync(manual: true);
+        if (!status.Checked && !string.IsNullOrWhiteSpace(status.ErrorMessage))
+        {
+            MessageBox.Show(this, status.ErrorMessage, "Check Translation Updates", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    private async void OnDownloadUpdatesClick(object sender, RoutedEventArgs e)
+    {
+        if (!Vm.HasRepo)
+        {
+            OpenRepoSetupDialog(openedOnStartup: false);
+            return;
+        }
+
+        if (Vm.HasAnyUnsavedChanges)
+        {
+            var choice = MessageBox.Show(
+                this,
+                $"You have {Vm.TotalUnsavedCount} unsaved edit(s) in memory.\n\nSave them to disk before downloading updated translations? (Choose No to discard in-memory edits, or Cancel to abort.)",
+                "Unsaved Changes",
+                MessageBoxButton.YesNoCancel,
+                MessageBoxImage.Warning);
+            if (choice == MessageBoxResult.Cancel) return;
+            if (choice == MessageBoxResult.Yes)
+            {
+                Vm.SaveAllModifiedTables();
+            }
+        }
+
+        var res = await Vm.DownloadTranslationUpdatesAsync(stashIfDirty: false);
+        if (!res.Success && res.Message.Contains("Local modified files", StringComparison.OrdinalIgnoreCase))
+        {
+            var stashChoice = MessageBox.Show(
+                this,
+                "Your Git repository has local uncommitted edits.\n\nTemporarily stash your local edits, pull the latest translations, and re-apply your edits?",
+                "Local Modifications Detected",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+            if (stashChoice == MessageBoxResult.Yes)
+            {
+                res = await Vm.DownloadTranslationUpdatesAsync(stashIfDirty: true);
+            }
+            else
+            {
+                return;
+            }
+        }
+
+        MessageBox.Show(
+            this,
+            res.Message,
+            res.Success ? "Translations Updated" : "Update Failed",
+            MessageBoxButton.OK,
+            res.Success ? MessageBoxImage.Information : MessageBoxImage.Warning);
+    }
+
+    private void OnDismissUpdateBannerClick(object sender, RoutedEventArgs e) => Vm.DismissUpdateBanner();
 
     private void OnBrowseRepoClick(object sender, RoutedEventArgs e)
     {

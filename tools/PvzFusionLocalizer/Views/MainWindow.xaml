@@ -104,7 +104,7 @@
                 </StackPanel>
                 <TextBlock Grid.Column="1" Text="{Binding SummaryStats}" FontSize="12" FontWeight="SemiBold"
                            Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center" Margin="16,0"/>
-                <TextBlock Grid.Column="2" Text="Ctrl+1..6 Tabs · Ctrl+S Save · F10 Zen · F11 Fullscreen · Alt+↓ Next Untranslated"
+                <TextBlock Grid.Column="2" Text="Ctrl+1..7 Tabs · Ctrl+S Save · F10 Zen · F11 Fullscreen · Alt+↓ Next Untranslated"
                            FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
             </Grid>
         </Border>
@@ -290,11 +290,13 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
                     <!-- Page Header -->
-                    <Grid Grid.Row="0" Margin="0,0,0,14">
+                    <Grid Grid.Row="0" Margin="0,0,0,12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
@@ -309,12 +311,63 @@
                             </TextBlock>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button Content="Check Updates"
+                                    Click="OnCheckUpdatesClick"
+                                    IsEnabled="{Binding CanCheckUpdates}"
+                                    Margin="0,0,8,0"
+                                    ToolTip="Check GitHub for newly updated translation files"/>
                             <Button Content="Open Editor →" Style="{StaticResource PrimaryButton}" Click="OnGoToEditorClick"/>
                         </StackPanel>
                     </Grid>
 
+                    <!-- Optional Onboarding Banner when no repository is loaded -->
+                    <Border Grid.Row="1"
+                            Background="{DynamicResource InfoSoftBrush}"
+                            BorderBrush="{DynamicResource InfoBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="12,10"
+                            Margin="0,0,0,12"
+                            Visibility="{Binding IsMissingRepo, Converter={StaticResource BoolToVis}}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="Browse Existing..." Click="OnBrowseRepoClick" Margin="0,0,8,0" Padding="11,5"/>
+                                <Button Content="Setup / Clone Repo..." Style="{StaticResource PrimaryButton}" Click="OnOpenRepoSetupClick" Padding="12,5"/>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                                <TextBlock Text="No Localization Repository Connected (Optional)" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource InfoBrush}"/>
+                                <TextBlock Text="Clone the GitHub translation repository, download a ZIP pack (no Git needed), or browse to an existing folder."
+                                           FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- New Translation Update Available Banner -->
+                    <Border Grid.Row="2"
+                            Background="{DynamicResource PrimarySoftBrush}"
+                            BorderBrush="{DynamicResource PrimaryBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="12,9"
+                            Margin="0,0,0,12"
+                            Visibility="{Binding ShowUpdateBanner, Converter={StaticResource BoolToVis}}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="Dismiss" Click="OnDismissUpdateBannerClick" Margin="0,0,8,0" Padding="10,4"/>
+                                <Button Content="Download Updates" Style="{StaticResource PrimaryButton}"
+                                        Click="OnDownloadUpdatesClick"
+                                        IsEnabled="{Binding CanDownloadUpdates}"
+                                        Padding="12,4"/>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                                <TextBlock Text="Updated Translations Available" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                <TextBlock Text="{Binding TranslationUpdateSummary}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
                     <!-- 4 KPI Cards -->
-                    <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,14">
+                    <UniformGrid Grid.Row="3" Columns="4" Margin="0,0,0,14">
                         <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0">
                             <StackPanel>
                                 <TextBlock Text="OVERALL COMPLETION" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
@@ -357,7 +410,7 @@
                     </UniformGrid>
 
                     <!-- Dashboard Main Grid: Per-Table Progress + Global Search / Locale Metadata -->
-                    <Grid Grid.Row="2">
+                    <Grid Grid.Row="4">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="1.45*"/>
                             <ColumnDefinition Width="14"/>
@@ -1769,18 +1822,33 @@
                                     <TextBlock Text="Repository &amp; Language Pack" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
 
                                     <TextBlock Text="Localization Repository Root" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                                    <Grid Margin="0,0,0,12">
+                                    <Grid Margin="0,0,0,10">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBox Grid.Column="0" Text="{Binding RepoRoot, Mode=OneWay}" IsReadOnly="True" helpers:TextBoxPlaceholder.Text="Select PvZ Fusion localization repository root..." Margin="0,0,8,0"/>
-                                        <Button Grid.Column="1" Content="Browse..." Click="OnBrowseRepoClick" Margin="0,0,6,0"/>
-                                        <Button Grid.Column="2" Content="Open Folder" Click="OnOpenRepoExplorerClick" Margin="0,0,6,0"/>
-                                        <Button Grid.Column="3" Content="Reload Disk" Click="OnReloadLocaleClick" ToolTip="Reload translation files from disk (useful after AI/MCP edits)"/>
+                                        <Button Grid.Column="1" Content="Setup / Clone..." Style="{StaticResource AccentButton}" Click="OnOpenRepoSetupClick" Margin="0,0,6,0" ToolTip="Clone repository from GitHub, download ZIP pack, or set up Python environment"/>
+                                        <Button Grid.Column="2" Content="Browse..." Click="OnBrowseRepoClick" Margin="0,0,6,0"/>
+                                        <Button Grid.Column="3" Content="Open Folder" Click="OnOpenRepoExplorerClick" Margin="0,0,6,0"/>
+                                        <Button Grid.Column="4" Content="Reload Disk" Click="OnReloadLocaleClick" ToolTip="Reload translation files from disk (useful after AI/MCP edits)"/>
                                     </Grid>
+
+                                    <Border Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,12">
+                                        <DockPanel>
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Content="Check Updates" Click="OnCheckUpdatesClick" IsEnabled="{Binding CanCheckUpdates}" Margin="0,0,6,0" Padding="10,4" FontSize="11.5"/>
+                                                <Button Content="Download Updates" Style="{StaticResource PrimaryButton}" Click="OnDownloadUpdatesClick" IsEnabled="{Binding CanDownloadUpdates}" Padding="10,4" FontSize="11.5"/>
+                                            </StackPanel>
+                                            <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                                                <TextBlock Text="Translation Sync (GitHub)" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                <TextBlock Text="{Binding TranslationUpdateSummary}" FontSize="11.5" Foreground="{DynamicResource PrimaryTextBrush}" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
 
                                     <TextBlock Text="Active Language / Locale" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                                     <StackPanel Orientation="Horizontal">
@@ -1851,7 +1919,7 @@
                                     <TextBlock Text="Appearance &amp; Window" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
                                     <TextBlock Text="Choose between Midnight Botanical Dark and Studio Daylight Light themes, or toggle Fullscreen."
                                                FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                                         <Button Style="{StaticResource AccentButton}" Click="OnToggleThemeClick" Margin="0,0,10,0">
                                             <StackPanel Orientation="Horizontal">
                                                 <Path Data="M 8,2 A 6,6 0 1 0 14,8 A 4.5,4.5 0 1 1 8,2 Z"
@@ -1859,8 +1927,10 @@
                                                 <TextBlock Text="{Binding ThemeToggleLabel}" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Content="Toggle Fullscreen (F11)" Click="OnToggleFullscreenClick"/>
+                                        <Button Content="Toggle Fullscreen (F11)" Click="OnToggleFullscreenClick" Margin="0,0,10,0"/>
+                                        <Button Content="Repo Setup Wizard..." Click="OnOpenRepoSetupClick"/>
                                     </StackPanel>
+                                    <CheckBox Content="Check GitHub for new translation updates on startup" IsChecked="{Binding AutoCheckTranslationUpdates}"/>
                                 </StackPanel>
                             </Border>
 

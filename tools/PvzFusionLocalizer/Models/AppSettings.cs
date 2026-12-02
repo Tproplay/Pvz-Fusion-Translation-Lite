@@ -28,4 +28,6 @@ public sealed class AppSettings
     public bool EnableTagAutocomplete { get; set; } = true;
     public bool ShowEntryInspector { get; set; } = true;
     public bool ShowInspectorPreview { get; set; } = true;
+    public bool AutoCheckTranslationUpdates { get; set; } = true;
+    public bool SkipRepoSetupPrompt { get; set; } = false;
 }

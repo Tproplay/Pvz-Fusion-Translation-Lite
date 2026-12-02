@@ -27,9 +27,17 @@ A dedicated **Windows (.NET 10 WPF)** desktop workbench and stdio **MCP server**
    - Extract the ZIP into any folder (or directly inside your cloned repository folder).
    - Double-click `PvzFusionLocalizer.exe`.
 
-4. **Point to Your Repository**
+4. **Connect or Clone Your Repository (Optional Setup Wizard)**
    - If launched inside the repository folder, Localizer auto-detects `localization/` and `scripts/`.
-   - Otherwise, open **Settings (`Ctrl+7`)**, click **Browse...** under **Repository Root**, and select your cloned `Pvz-Fusion-Translation-Lite` folder.
+   - If no repository is found (or if you click **Setup / Clone...** in **Locales (`Ctrl+5`)** or **Settings (`Ctrl+7`)**), the optional **Repository Setup Wizard** lets you:
+     - **Clone via Git** (official repo or your GitHub fork, optionally auto-adding `upstream`).
+     - **Download Translation Pack (ZIP)** directly from GitHub if you don't have Git installed.
+     - **Open Existing Folder** or **Skip for Now**.
+   - Optionally configure a Python virtual environment (`.venv`) and PC game directory during setup.
+
+5. **Check & Download Updated Translations**
+   - Localizer automatically checks GitHub for newer translations on startup (toggleable in **Settings**) and shows a notification banner on the **Dashboard** whenever new commits are available.
+   - Click **Check Updates** or **Download Updates** in the **Dashboard** or **Locales (`Ctrl+5`)** to pull the latest translations safely (supporting both Git auto-stash/merge and non-Git ZIP sync).
 
 5. **Select or Create a Locale**
    - Open **Locales (`Ctrl+5`)** to switch between existing language packs (e.g., `en`) or click **+ New Locale** to bootstrap a new language pack under `localization/<code>/`.
