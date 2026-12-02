@@ -3,24 +3,20 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:helpers="clr-namespace:PvzFusionLocalizer.Helpers"
         Title="Repository Setup (Optional)"
-        Height="615" Width="650"
-        MinHeight="540" MinWidth="560"
+        Height="640" Width="660"
+        MinHeight="460" MinWidth="540"
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource AppBgBrush}"
         Foreground="{DynamicResource TextPrimaryBrush}">
     <Grid Margin="22">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
             <DockPanel>
                 <Border x:Name="GitBadge" DockPanel.Dock="Right" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="8,3" VerticalAlignment="Center">
                     <TextBlock x:Name="GitBadgeText" Text="Checking Git..." FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"/>
@@ -31,84 +27,86 @@
                        Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"/>
         </StackPanel>
 
-        <!-- Mode Selector -->
-        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="12" Margin="0,0,0,12">
+        <!-- Scrollable Form Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
             <StackPanel>
-                <TextBlock Text="Setup Method" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
-
-                <RadioButton x:Name="CloneGitRadio" GroupName="SetupMode" IsChecked="True" Margin="0,0,0,7" Checked="OnModeChanged">
+                <!-- Mode Selector -->
+                <Border Style="{StaticResource CardBorder}" Padding="12" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="Clone via Git (Recommended for Translators &amp; PRs)" FontWeight="SemiBold" FontSize="12.5"/>
-                        <TextBlock Text="Clones the repository with full Git history so you can pull updates and submit Pull Requests." FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
-                    </StackPanel>
-                </RadioButton>
+                        <TextBlock Text="Setup Method" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
 
-                <RadioButton x:Name="DownloadZipRadio" GroupName="SetupMode" Margin="0,0,0,7" Checked="OnModeChanged">
+                        <RadioButton x:Name="CloneGitRadio" GroupName="SetupMode" IsChecked="True" Margin="0,0,0,8" Checked="OnModeChanged" Foreground="{DynamicResource TextPrimaryBrush}">
+                            <StackPanel>
+                                <TextBlock Text="Clone via Git (Recommended for Translators &amp; PRs)" FontWeight="SemiBold" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Clones the repository with full Git history so you can pull updates and submit Pull Requests." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="DownloadZipRadio" GroupName="SetupMode" Margin="0,0,0,8" Checked="OnModeChanged" Foreground="{DynamicResource TextPrimaryBrush}">
+                            <StackPanel>
+                                <TextBlock Text="Download Translation Pack (ZIP — No Git Required)" FontWeight="SemiBold" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Downloads the latest main snapshot directly from GitHub without needing Git installed." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="ExistingFolderRadio" GroupName="SetupMode" Checked="OnModeChanged" Foreground="{DynamicResource TextPrimaryBrush}">
+                            <StackPanel>
+                                <TextBlock Text="Open Existing Repository Folder" FontWeight="SemiBold" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Select a folder you already cloned or extracted on this PC." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+                </Border>
+
+                <!-- Git URL + Destination Folder -->
+                <StackPanel Margin="0,0,0,12">
+                    <StackPanel x:Name="GitUrlPanel" Margin="0,0,0,10">
+                        <TextBlock Text="Git Repository URL (official repo or your GitHub fork)" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBox x:Name="RepoUrlBox" helpers:TextBoxPlaceholder.Text="https://github.com/Tproplay/Pvz-Fusion-Translation-Lite.git" Margin="0,0,0,6"/>
+                        <CheckBox x:Name="AddUpstreamCheck" IsChecked="True" Content="Automatically configure 'upstream' remote to Tproplay/Pvz-Fusion-Translation-Lite (if using a fork)"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="TargetDirLabel" Text="Destination Folder" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TargetDirBox" Grid.Column="0" helpers:TextBoxPlaceholder.Text="Choose folder path..." Margin="0,0,8,0"/>
+                        <Button x:Name="BrowseFolderBtn" Grid.Column="1" Content="Browse..." Click="OnBrowseFolderClick" Padding="12,5"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Optional Environment Setup -->
+                <Border x:Name="OptionalEnvCard" Style="{StaticResource CardBorder}" Padding="12" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="Download Translation Pack (ZIP — No Git Required)" FontWeight="SemiBold" FontSize="12.5"/>
-                        <TextBlock Text="Downloads the latest main snapshot directly from GitHub without needing Git installed." FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                        <TextBlock Text="Optional Environment Setup" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                        <CheckBox x:Name="SetupPythonCheck" IsChecked="False" Margin="0,0,0,8"
+                                  Content="Initialize Python virtual environment (.venv) for PC &amp; Android game building"/>
+                        <TextBlock Text="Optional: PC Game Directory (folder containing PlantsVsZombiesRH.exe)" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="PcDirBox" Grid.Column="0" helpers:TextBoxPlaceholder.Text="Leave blank to skip or configure later in Build &amp; Audit" Margin="0,0,8,0"/>
+                            <Button Grid.Column="1" Content="Browse..." Click="OnBrowsePcDirClick" Padding="12,5"/>
+                        </Grid>
                     </StackPanel>
-                </RadioButton>
+                </Border>
 
-                <RadioButton x:Name="ExistingFolderRadio" GroupName="SetupMode" Checked="OnModeChanged">
+                <!-- Progress & Status -->
+                <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,4">
                     <StackPanel>
-                        <TextBlock Text="Open Existing Repository Folder" FontWeight="SemiBold" FontSize="12.5"/>
-                        <TextBlock Text="Select a folder you already cloned or extracted on this PC." FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                        <TextBlock x:Name="StatusText" Text="Ready. Choose a setup option above or skip to browse later." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                        <ProgressBar x:Name="ProgressBar" Height="5" Margin="0,7,0,0" IsIndeterminate="True" Visibility="Collapsed"/>
                     </StackPanel>
-                </RadioButton>
+                </Border>
             </StackPanel>
-        </Border>
+        </ScrollViewer>
 
-        <!-- Git URL + Destination Folder -->
-        <StackPanel Grid.Row="2" Margin="0,0,0,12">
-            <StackPanel x:Name="GitUrlPanel" Margin="0,0,0,10">
-                <TextBlock Text="Git Repository URL (official repo or your GitHub fork)" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                <TextBox x:Name="RepoUrlBox" helpers:TextBoxPlaceholder.Text="https://github.com/Tproplay/Pvz-Fusion-Translation-Lite.git" Margin="0,0,0,6"/>
-                <CheckBox x:Name="AddUpstreamCheck" IsChecked="True" Content="Automatically configure 'upstream' remote to Tproplay/Pvz-Fusion-Translation-Lite (if using a fork)"/>
-            </StackPanel>
-
-            <TextBlock x:Name="TargetDirLabel" Text="Destination Folder" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBox x:Name="TargetDirBox" Grid.Column="0" helpers:TextBoxPlaceholder.Text="Choose folder path..." Margin="0,0,8,0"/>
-                <Button x:Name="BrowseFolderBtn" Grid.Column="1" Content="Browse..." Click="OnBrowseFolderClick" Padding="12,5"/>
-            </Grid>
-        </StackPanel>
-
-        <!-- Optional Environment Setup -->
-        <Border Grid.Row="3" x:Name="OptionalEnvCard" Style="{StaticResource CardBorder}" Padding="12" Margin="0,0,0,12">
-            <StackPanel>
-                <TextBlock Text="Optional Environment Setup" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
-                <CheckBox x:Name="SetupPythonCheck" IsChecked="False" Margin="0,0,0,8"
-                          Content="Initialize Python virtual environment (.venv) for PC &amp; Android game building"/>
-                <TextBlock Text="Optional: PC Game Directory (folder containing PlantsVsZombiesRH.exe)" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBox x:Name="PcDirBox" Grid.Column="0" helpers:TextBoxPlaceholder.Text="Leave blank to skip or configure later in Build &amp; Audit" Margin="0,0,8,0"/>
-                    <Button Grid.Column="1" Content="Browse..." Click="OnBrowsePcDirClick" Padding="12,5"/>
-                </Grid>
-            </StackPanel>
-        </Border>
-
-        <!-- Progress & Status -->
-        <Border Grid.Row="4" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,12">
-            <StackPanel>
-                <TextBlock x:Name="StatusText" Text="Ready. Choose a setup option above or skip to browse later." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
-                <ProgressBar x:Name="ProgressBar" Height="5" Margin="0,7,0,0" IsIndeterminate="True" Visibility="Collapsed"/>
-            </StackPanel>
-        </Border>
-
-        <!-- Spacer -->
-        <Border Grid.Row="5"/>
-
-        <!-- Bottom Actions -->
-        <DockPanel Grid.Row="6">
+        <!-- Bottom Actions (Pinned) -->
+        <DockPanel Grid.Row="2" Margin="0,12,0,0">
             <CheckBox x:Name="DontAskCheck" DockPanel.Dock="Left" VerticalAlignment="Center"
                       Content="Don't ask automatically on startup"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
