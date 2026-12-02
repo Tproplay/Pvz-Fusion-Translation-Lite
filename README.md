@@ -111,7 +111,8 @@ python scripts/tools/convert_custom_level.py level.json --in-place --backup
 
 ## Documentation & Reference Links
 
-- [PvZ Fusion Localizer v2.0 & MCP Guide](docs/LOCALIZER.md)
+- [PvZ Fusion Localizer v2.0 & Setup Guide](docs/LOCALIZER.md)
+- [Contributing Guide (Translators & Developers)](CONTRIBUTING.md)
 - [Dev Tools Release Notes & Checksums](docs/release-notes/DEV-TOOLS.md)
 - [Architecture & Developer Guide (Build Commands & Repo Structure)](docs/ARCHITECTURE.md)
 - [Custom Level Port Converter Guide](docs/CUSTOM-LEVEL-CONVERTER.md)
