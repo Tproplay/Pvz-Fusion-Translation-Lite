@@ -31,7 +31,9 @@ from lib.common import (  # noqa: E402
     normalize_almanac_text,
     read_json,
     read_json_optional,
+    read_json_with_english_fallback,
     resolve_data_file,
+    resolve_english_base_dir,
     sha256_bytes as sha256,
     translate_regex_group,
     write_json_atomic,
@@ -120,11 +122,9 @@ RegexEntry = tuple[str, str, re.Pattern[str], tuple[str, ...]]
 def load_protected_shooting_group_names(strings_dir: Path | None = None) -> frozenset[str]:
     """Load protected Shooting_* group names from *strings_dir* with module fallback."""
     if strings_dir is not None:
-        path = resolve_data_file(strings_dir, "shooting_group_names.json")
-        if path.is_file():
-            data = read_json(path)
-            if isinstance(data, list):
-                return frozenset(str(x) for x in data)
+        data = read_json_with_english_fallback(strings_dir, "shooting_group_names.json", default=None, warn=False)
+        if isinstance(data, list):
+            return frozenset(str(x) for x in data)
     return ROUGE_SHOOTING_GROUP_NAMES
 
 
@@ -168,14 +168,13 @@ def load_modifier_sources(
     ambiguous_title_translations: dict[str, set[str]] = {}
     dumps_dir = find_dumps_dir(strings_dir)
     source_path = dumps_dir / "travel_buffs.json"
-    translated_path = resolve_data_file(strings_dir, "travel_buffs.json")
     if not source_path.exists():
         raise FileNotFoundError(f"missing travel modifier source dump: {source_path}")
-    if not translated_path.exists():
-        raise FileNotFoundError(f"missing travel modifier translation: {translated_path}")
 
     source_payload = read_json(source_path)
-    translated_payload = read_json(translated_path)
+    translated_payload = read_json_with_english_fallback(strings_dir, "travel_buffs.json", default=None, warn=False)
+    if not isinstance(translated_payload, dict):
+        raise FileNotFoundError(f"missing travel modifier translation: {resolve_data_file(strings_dir, 'travel_buffs.json')}")
     for section, records in source_payload.items():
         if section == "investmentBuffs" or not isinstance(records, dict):
             continue
@@ -202,12 +201,13 @@ def load_modifier_sources(
                         title_translations[source_title] = translated_name
                     exact_title_translations[description] = translated_name
 
-    in_level_path = resolve_data_file(strings_dir, "in_level_overrides.json")
-    in_level_data = read_json_optional(in_level_path, default=METADATA_IN_LEVEL_OVERRIDES)
+    in_level_data = read_json_with_english_fallback(
+        strings_dir, "in_level_overrides.json", default=METADATA_IN_LEVEL_OVERRIDES, warn=False
+    )
     in_level_set = set(in_level_data.keys()) if isinstance(in_level_data, dict) else set()
 
     for extra_name in ("odyssey_evolution.json", "translation_strings.json"):
-        extra_payload = read_json_optional(resolve_data_file(strings_dir, extra_name), default=None)
+        extra_payload = read_json_with_english_fallback(strings_dir, extra_name, default=None, warn=False)
         if not isinstance(extra_payload, dict):
             continue
         for source, target in extra_payload.items():
@@ -239,8 +239,8 @@ def load_modifier_sources(
                     if source_title not in ambiguous_title_translations:
                         title_translations.setdefault(source_title, target_title)
 
-    android_confirmed = read_json_optional(resolve_data_file(strings_dir, "android_metadata_strings.json"), default={})
-    titles_info = read_json_optional(resolve_data_file(strings_dir, "android_modifier_titles.json"), default={})
+    android_confirmed = read_json_with_english_fallback(strings_dir, "android_metadata_strings.json", default={}, warn=False)
+    titles_info = read_json_with_english_fallback(strings_dir, "android_modifier_titles.json", default={}, warn=False)
     android_39_titles = set(titles_info.get("titles", [])) if isinstance(titles_info, dict) else set()
     android_39_translations = (
         titles_info.get("translations", {}) if isinstance(titles_info, dict) else {}
@@ -369,17 +369,17 @@ def load_pc_translations(
     counts: dict[str, int] = {}
 
     for filename in EXACT_FILES:
-        path = resolve_data_file(strings_dir, filename)
-        if not path.exists():
+        payload = read_json_with_english_fallback(strings_dir, filename, default=None, warn=False)
+        if payload is None:
             continue
-        payload = read_json(path)
         if not isinstance(payload, dict):
-            raise ValueError(f"{path} must contain a JSON object")
+            raise ValueError(f"{filename} must contain a JSON object")
         added = 0
         for source, translated in payload.items():
             if (
                 isinstance(source, str)
                 and isinstance(translated, str)
+                and translated.strip()
                 and (CJK_RE.search(source) or NON_CJK_UI_SYMBOL_RE.search(source))
                 and not source.startswith("-------")
             ):
@@ -390,11 +390,10 @@ def load_pc_translations(
     dumps_dir = find_dumps_dir(strings_dir)
     for filename in STRUCTURED_PAIR_FILES:
         source_path = dumps_dir / filename
-        translated_path = resolve_data_file(strings_dir, filename)
-        if not source_path.exists() or not translated_path.exists():
+        translated_payload = read_json_with_english_fallback(strings_dir, filename, default=None, warn=False)
+        if not source_path.exists() or translated_payload is None:
             continue
         source_payload = read_json(source_path)
-        translated_payload = read_json(translated_path)
         added = 0
         if filename == "travel_buffs.json" and isinstance(source_payload, dict) and isinstance(translated_payload, dict):
             for section, source_records in source_payload.items():
@@ -443,20 +442,19 @@ def load_pc_translations(
     counts.update(almanac_counts)
 
     for filename in REGEX_FILES:
-        path = resolve_data_file(strings_dir, filename)
-        if not path.exists():
+        payload = read_json_with_english_fallback(strings_dir, filename, default=None, warn=False)
+        if payload is None:
             continue
-        payload = read_json(path)
         if not isinstance(payload, dict):
-            raise ValueError(f"{path} must contain a JSON object")
+            raise ValueError(f"{filename} must contain a JSON object")
         compiled = compile_regex_rules(payload, flags=re.DOTALL, source_label=filename)
         regex_entries.extend(compiled)
         counts[filename] = len(compiled)
 
     pc_exact_sources = set(exact)
 
-    android_confirmed = read_json_optional(resolve_data_file(strings_dir, "android_metadata_strings.json"), default={})
-    overrides_raw = read_json_optional(resolve_data_file(strings_dir, "android_required_overrides.json"), default=[])
+    android_confirmed = read_json_with_english_fallback(strings_dir, "android_metadata_strings.json", default={}, warn=False)
+    overrides_raw = read_json_with_english_fallback(strings_dir, "android_required_overrides.json", default=[], warn=False)
     android_overrides = set(overrides_raw) if isinstance(overrides_raw, (list, set)) else set()
 
     fallback_added = 0
@@ -895,8 +893,8 @@ def main() -> int:
         if len(stale_travel_buffs) > 10:
             print(f"  ... and {len(stale_travel_buffs) - 10} more")
     protected_names = load_protected_shooting_group_names(args.strings_dir)
-    in_level_overrides = read_json_optional(
-        resolve_data_file(args.strings_dir, "in_level_overrides.json"), default=METADATA_IN_LEVEL_OVERRIDES
+    in_level_overrides = read_json_with_english_fallback(
+        args.strings_dir, "in_level_overrides.json", default=METADATA_IN_LEVEL_OVERRIDES, warn=False
     )
     if isinstance(in_level_overrides, dict):
         exact.update(in_level_overrides)
@@ -1056,19 +1054,24 @@ def main() -> int:
             )
 
     enums_dir = args.strings_dir.parent / "Enums"
+    en_enums_dir = resolve_english_base_dir(enums_dir)
     all_enum_fields: dict[int, tuple[str, str]] = {}
     synergy_fields: dict[int, tuple[str, str]] = {}
     invest_fields: dict[int, tuple[str, str]] = {}
-    if enums_dir.is_dir():
-        for enum_file in sorted(enums_dir.glob("*.json")):
-            enum_data = read_json(enum_file)
-            if enum_data:
-                fields = resolve_contiguous_enum_fields(base, enum_data, enum_file.stem)
-                all_enum_fields.update(fields)
-                if enum_file.stem == "SynergyType":
-                    synergy_fields = fields
-                elif enum_file.stem == "InvestBuff":
-                    invest_fields = fields
+    enum_names: list[str] = sorted({
+        *(p.name for p in enums_dir.glob("*.json") if enums_dir.is_dir()),
+        *(p.name for p in en_enums_dir.glob("*.json") if en_enums_dir is not None and en_enums_dir.is_dir()),
+    })
+    for enum_name in enum_names:
+        enum_stem = Path(enum_name).stem
+        enum_data = read_json_with_english_fallback(enums_dir, enum_name, default=None, warn=False)
+        if enum_data:
+            fields = resolve_contiguous_enum_fields(base, enum_data, enum_stem)
+            all_enum_fields.update(fields)
+            if enum_stem == "SynergyType":
+                synergy_fields = fields
+            elif enum_stem == "InvestBuff":
+                invest_fields = fields
 
     definition_patched_base, display_enum_changes = translate_validated_enum_fields(
         base, all_enum_fields, "display enum"

@@ -6,6 +6,7 @@ import py_compile
 import re
 import struct
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -20,8 +21,11 @@ from lib.common import (  # noqa: E402
     compile_regex_rules,
     csharp_format,
     extract_version_tag,
+    merge_with_english_fallback,
     normalize_almanac_text,
+    read_json_with_english_fallback,
     render_regex_template,
+    resolve_english_base_dir,
     translate_regex_group,
     version_to_slug,
 )
@@ -275,6 +279,49 @@ class TestMetadataRoundTripAndRules(unittest.TestCase):
                 {"desc": "任意"}, {"name": "NoSource", "desc": "Test"}
             )
         )
+
+    def test_english_fallback_merge_and_read(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "localization"
+            en_strings = root / "en" / "Strings" / "core"
+            fa_strings = root / "fa" / "Strings" / "core"
+            en_almanac = root / "en" / "Almanac"
+            fa_almanac = root / "fa" / "Almanac"
+            for d in (en_strings, fa_strings, en_almanac, fa_almanac):
+                d.mkdir(parents=True, exist_ok=True)
+
+            (en_strings / "translation_strings.json").write_text(
+                '{"开始": "Start", "设置": "Settings"}', encoding="utf-8"
+            )
+            (fa_strings / "translation_strings.json").write_text(
+                '{"开始": "شروع", "设置": ""}', encoding="utf-8"
+            )
+            (en_almanac / "LawnStringsTranslate.json").write_text(
+                '{"plants": [{"seedType": 0, "name": "Peashooter", "info": "Shoots peas"}]}',
+                encoding="utf-8",
+            )
+            (fa_almanac / "LawnStringsTranslate.json").write_text(
+                '{"plants": [{"seedType": 0, "name": "نخودفرنگی", "info": ""}]}',
+                encoding="utf-8",
+            )
+
+            self.assertEqual(resolve_english_base_dir(root / "fa" / "Strings"), root / "en" / "Strings")
+            self.assertIsNone(resolve_english_base_dir(root / "en" / "Strings"))
+
+            merged_strings = read_json_with_english_fallback(root / "fa" / "Strings", "translation_strings.json")
+            self.assertEqual(merged_strings, {"开始": "شروع", "设置": "Settings"})
+
+            merged_almanac = read_json_with_english_fallback(fa_almanac, "LawnStringsTranslate.json")
+            self.assertEqual(
+                merged_almanac["plants"][0],
+                {"seedType": 0, "name": "نخودفرنگی", "info": "Shoots peas"},
+            )
+
+            nested = merge_with_english_fallback(
+                {"section": {"0": {"name": "Buff A", "desc": "English desc"}}},
+                {"section": {"0": {"name": "باف الف", "desc": ""}}},
+            )
+            self.assertEqual(nested["section"]["0"], {"name": "باف الف", "desc": "English desc"})
 
 
 class TestAllScriptsCompile(unittest.TestCase):

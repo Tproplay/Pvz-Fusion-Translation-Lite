@@ -65,7 +65,127 @@ def resolve_locale_font(data_dir: Path) -> Path:
         ttfs = sorted(fonts_dir.glob("*.ttf"))
         if ttfs:
             return ttfs[0]
+    en_base = resolve_english_base_dir(data_dir)
+    if en_base is not None:
+        return resolve_locale_font(en_base)
     return default_ttf
+
+
+def resolve_english_base_dir(base_dir: Path) -> Path | None:
+    """Return the corresponding ``localization/en/...`` path when *base_dir* is under a non-English locale."""
+    parts = base_dir.parts
+    for idx, part in enumerate(parts):
+        if part.lower() == LOCALIZATION_ROOT_NAME and idx + 1 < len(parts):
+            locale_name = parts[idx + 1]
+            if locale_name.lower() == DEFAULT_LOCALE:
+                return None
+            candidate = Path(*parts[: idx + 1], DEFAULT_LOCALE, *parts[idx + 2 :])
+            return candidate if candidate.exists() else None
+    return None
+
+
+def _merge_almanac_list(
+    en_items: list[Any], local_items: list[Any], id_key: str
+) -> list[Any]:
+    """Merge Almanac plant/zombie entries by *id_key*, falling back per-field to English when empty."""
+    merged_by_id: dict[Any, dict[str, Any]] = {}
+    ordered_ids: list[Any] = []
+    for item in en_items:
+        if isinstance(item, dict) and id_key in item:
+            item_id = item[id_key]
+            merged_by_id[item_id] = dict(item)
+            ordered_ids.append(item_id)
+
+    for item in local_items:
+        if not isinstance(item, dict) or id_key not in item:
+            continue
+        item_id = item[id_key]
+        if item_id not in merged_by_id:
+            merged_by_id[item_id] = dict(item)
+            ordered_ids.append(item_id)
+            continue
+        base_item = merged_by_id[item_id]
+        for key, val in item.items():
+            if isinstance(val, str):
+                if val.strip():
+                    base_item[key] = val
+            elif val is not None:
+                base_item[key] = val
+
+    return [merged_by_id[item_id] for item_id in ordered_ids]
+
+
+def merge_with_english_fallback(en_payload: Any, local_payload: Any) -> Any:
+    """Overlay non-empty values from *local_payload* onto *en_payload*."""
+    if local_payload is None:
+        return en_payload
+    if en_payload is None:
+        return local_payload
+
+    if isinstance(en_payload, dict) and isinstance(local_payload, dict):
+        if isinstance(en_payload.get("plants"), list) and isinstance(local_payload.get("plants"), list):
+            merged = dict(en_payload)
+            merged["plants"] = _merge_almanac_list(en_payload["plants"], local_payload["plants"], "seedType")
+            return merged
+        if isinstance(en_payload.get("zombies"), list) and isinstance(local_payload.get("zombies"), list):
+            merged = dict(en_payload)
+            merged["zombies"] = _merge_almanac_list(en_payload["zombies"], local_payload["zombies"], "theZombieType")
+            return merged
+        if isinstance(en_payload.get("topics"), list) and isinstance(local_payload.get("topics"), list):
+            en_topics = en_payload["topics"]
+            local_topics = local_payload["topics"]
+            merged_topics: list[Any] = []
+            for idx in range(max(len(en_topics), len(local_topics))):
+                en_t = en_topics[idx] if idx < len(en_topics) else {}
+                loc_t = local_topics[idx] if idx < len(local_topics) else {}
+                if isinstance(en_t, dict) and isinstance(loc_t, dict):
+                    merged_t = dict(en_t)
+                    for k, v in loc_t.items():
+                        if isinstance(v, str) and v.strip():
+                            merged_t[k] = v
+                    merged_topics.append(merged_t)
+                else:
+                    merged_topics.append(loc_t or en_t)
+            merged = dict(en_payload)
+            merged["topics"] = merged_topics
+            return merged
+
+        merged_dict = dict(en_payload)
+        for key, val in local_payload.items():
+            if isinstance(val, dict) and isinstance(merged_dict.get(key), dict):
+                merged_dict[key] = merge_with_english_fallback(merged_dict[key], val)
+            elif isinstance(val, str):
+                if val.strip():
+                    merged_dict[key] = val
+            elif val is not None:
+                merged_dict[key] = val
+        return merged_dict
+
+    return local_payload
+
+
+def read_json_with_english_fallback(
+    base_dir: Path,
+    filename: str,
+    *,
+    default: Any = None,
+    warn: bool = True,
+) -> Any:
+    """Read *filename* under *base_dir* and fill any missing or empty entries from ``localization/en``."""
+    local_path = resolve_data_file(base_dir, filename)
+    en_base = resolve_english_base_dir(base_dir)
+    en_path = resolve_data_file(en_base, filename) if en_base is not None else None
+
+    en_data = read_json_optional(en_path, default=None, warn=False) if en_path is not None and en_path.is_file() else None
+    local_data = read_json_optional(local_path, default=None, warn=warn) if local_path.is_file() else None
+
+    if en_data is not None and local_data is not None:
+        return merge_with_english_fallback(en_data, local_data)
+    if local_data is not None:
+        return local_data
+    if en_data is not None:
+        return en_data
+    return default
 
 
 def resolve_data_file(base_dir: Path, filename: str) -> Path:
@@ -181,11 +301,10 @@ def load_almanac_name_map(
     )
     for dump_name, trans_name, list_key, id_key in specs:
         dump_path = dumps_dir / dump_name
-        trans_path = almanac_dir / trans_name
-        if not (dump_path.is_file() and trans_path.is_file()):
+        trans_data = read_json_with_english_fallback(almanac_dir, trans_name, default=None, warn=False)
+        if not dump_path.is_file() or trans_data is None:
             continue
         dump_data = read_json_optional(dump_path)
-        trans_data = read_json_optional(trans_path)
         if not (isinstance(dump_data, dict) and isinstance(trans_data, dict)):
             continue
         trans_by_id = {

@@ -37,8 +37,10 @@ from lib.common import (  # noqa: E402
     normalize_almanac_text,
     read_json,
     read_json_optional,
+    read_json_with_english_fallback,
     render_regex_template,
     resolve_data_file,
+    resolve_english_base_dir,
     resolve_locale_font,
     write_json_atomic,
 )
@@ -98,18 +100,18 @@ def discover_ui_script_ids(env: UnityPy.Environment) -> tuple[set[int], set[int]
 def _load_extra_string_maps(strings_dir: Path, filenames: tuple[str, ...]) -> dict[str, str]:
     merged: dict[str, str] = {}
     for filename in filenames:
-        payload = read_json_optional(resolve_data_file(strings_dir, filename), default=None)
+        payload = read_json_with_english_fallback(strings_dir, filename, default=None, warn=False)
         if isinstance(payload, dict):
-            merged.update({k: v for k, v in payload.items() if isinstance(k, str) and isinstance(v, str)})
+            merged.update({k: v for k, v in payload.items() if isinstance(k, str) and isinstance(v, str) and v.strip()})
     return merged
 
 
 def _load_compiled_regex_pairs(strings_dir: Path, filenames: tuple[str, ...]) -> list[RegexPair]:
     regex_map: dict[str, str] = {}
     for filename in filenames:
-        payload = read_json_optional(resolve_data_file(strings_dir, filename), default=None)
+        payload = read_json_with_english_fallback(strings_dir, filename, default=None, warn=False)
         if isinstance(payload, dict):
-            regex_map.update(payload)
+            regex_map.update({k: v for k, v in payload.items() if isinstance(k, str) and isinstance(v, str) and v.strip()})
     compiled = compile_regex_rules(regex_map, source_label=", ".join(filenames))
     return [(pattern, repl) for _raw, repl, pattern, _runs in compiled]
 
@@ -216,11 +218,15 @@ def patch_text_assets(
     almanac_dir = data_dir / "Almanac"
     strings_dir = data_dir / "Strings"
 
-    lawn_trans = read_json(almanac_dir / "LawnStringsTranslate.json")
-    zombie_trans = read_json(almanac_dir / "ZombieStringsTranslate.json")
-    detail_trans = read_json(almanac_dir / "DetailStringsTranslate.json")
+    lawn_trans = read_json_with_english_fallback(almanac_dir, "LawnStringsTranslate.json", default={"plants": []})
+    zombie_trans = read_json_with_english_fallback(almanac_dir, "ZombieStringsTranslate.json", default={"zombies": []})
+    detail_trans = read_json_with_english_fallback(almanac_dir, "DetailStringsTranslate.json", default={})
 
-    exact_strings: dict[str, str] = read_json(resolve_data_file(strings_dir, "translation_strings.json"))
+    exact_strings: dict[str, str] = {
+        k: v
+        for k, v in (read_json_with_english_fallback(strings_dir, "translation_strings.json", default={}) or {}).items()
+        if isinstance(k, str) and isinstance(v, str) and v.strip()
+    }
     exact_strings.update(
         _load_extra_string_maps(
             strings_dir, ("odyssey_evolution.json", "travel_buffs.json", "abyss_buffs.json")
@@ -228,10 +234,10 @@ def patch_text_assets(
     )
     compiled_regexs = _load_compiled_regex_pairs(strings_dir, ("translation_regexs.json",))
 
-    almanac_type_map = read_json_optional(resolve_data_file(strings_dir, "almanac_type_map.json"), default={}) or {}
-    custom_iz_level_map = read_json_optional(resolve_data_file(strings_dir, "custom_iz_level_map.json"), default={}) or {}
-    tips_iz = read_json_optional(resolve_data_file(strings_dir, "tips_iz.json"), default={}) or {}
-    tips_fs = read_json_optional(resolve_data_file(strings_dir, "tips_fs.json"), default={}) or {}
+    almanac_type_map = read_json_with_english_fallback(strings_dir, "almanac_type_map.json", default={}, warn=False) or {}
+    custom_iz_level_map = read_json_with_english_fallback(strings_dir, "custom_iz_level_map.json", default={}, warn=False) or {}
+    tips_iz = read_json_with_english_fallback(strings_dir, "tips_iz.json", default={}, warn=False) or {}
+    tips_fs = read_json_with_english_fallback(strings_dir, "tips_fs.json", default={}, warn=False) or {}
 
     trans_plants_by_id = {p["seedType"]: p for p in lawn_trans["plants"]}
     trans_zombies_by_id = {z["theZombieType"]: z for z in zombie_trans["zombies"]}
@@ -375,10 +381,9 @@ def patch_text_assets(
             stats["patched_assets"].append({"name": name, "talents_updated": updated})
 
         elif name == "LevelCreatorHelp":
-            help_trans_path = resolve_data_file(almanac_dir, "LevelCreatorHelpTranslate.json")
-            if help_trans_path.is_file():
+            help_json = read_json_with_english_fallback(almanac_dir, "LevelCreatorHelpTranslate.json", default=None, warn=False)
+            if isinstance(help_json, dict):
                 data = obj.read()
-                help_json = read_json(help_trans_path)
                 data.m_Script = json.dumps(help_json, ensure_ascii=False, indent=2)
                 data.save()
                 stats["patched_assets"].append(
@@ -476,7 +481,7 @@ def _patch_parallel_universe_monos(
     stats: dict[str, Any],
 ) -> None:
     """Patch Parallel Universe (NewPVZ) MonoBehaviour strings from JSON."""
-    pu_map = read_json_optional(resolve_data_file(data_dir / "Strings", "parallel_universe_monos.json"), default=None)
+    pu_map = read_json_with_english_fallback(data_dir / "Strings", "parallel_universe_monos.json", default=None, warn=False)
     if not isinstance(pu_map, dict) or not pu_map:
         return
 
@@ -687,14 +692,18 @@ def patch_ui_strings(
     dumps_dir = find_dumps_dir(strings_dir)
     almanac_dir = data_dir / "Almanac"
 
-    exact_map: dict[str, str] = read_json(resolve_data_file(strings_dir, "translation_strings.json"))
+    exact_map: dict[str, str] = {
+        k: v
+        for k, v in (read_json_with_english_fallback(strings_dir, "translation_strings.json", default={}) or {}).items()
+        if isinstance(k, str) and isinstance(v, str) and v.strip()
+    }
     almanac_names, _ = load_almanac_name_map(dumps_dir, almanac_dir, cjk_only=False)
     for cn, en in almanac_names.items():
         exact_map.setdefault(cn, en)
 
-    runtime_backing = read_json_optional(resolve_data_file(strings_dir, "runtime_backing_strings.json"), default={}) or {}
+    runtime_backing = read_json_with_english_fallback(strings_dir, "runtime_backing_strings.json", default={}, warn=False) or {}
     protected_names = frozenset(
-        read_json_optional(resolve_data_file(strings_dir, "shooting_group_names.json"), default=[]) or []
+        read_json_with_english_fallback(strings_dir, "shooting_group_names.json", default=[], warn=False) or []
     )
     exact_map.update(
         _load_extra_string_maps(
@@ -707,10 +716,16 @@ def patch_ui_strings(
 
     cn_changelog_path = dumps_dir / "changelog.txt"
     en_changelog_path = resolve_data_file(strings_dir, "changelog.txt")
-    if cn_changelog_path.is_file() and en_changelog_path.is_file():
+    en_changelog = en_changelog_path.read_text(encoding="utf-8-sig") if en_changelog_path.is_file() else ""
+    if not en_changelog.strip():
+        en_strings_dir = resolve_english_base_dir(strings_dir)
+        if en_strings_dir is not None:
+            fallback_changelog_path = resolve_data_file(en_strings_dir, "changelog.txt")
+            if fallback_changelog_path.is_file():
+                en_changelog = fallback_changelog_path.read_text(encoding="utf-8-sig")
+    if cn_changelog_path.is_file() and en_changelog.strip():
         cn_changelog = cn_changelog_path.read_text(encoding="utf-8-sig")
-        en_changelog = en_changelog_path.read_text(encoding="utf-8-sig")
-        if cn_changelog.strip() and en_changelog.strip():
+        if cn_changelog.strip():
             exact_map[cn_changelog] = en_changelog
 
     compiled_regexs = _load_compiled_regex_pairs(
@@ -942,6 +957,13 @@ def patch_textures(
     }
     texture_files: dict[str, Path] = {}
     if include_base_textures:
+        en_base = resolve_english_base_dir(data_dir)
+        if en_base is not None:
+            en_textures_dir = en_base / "Textures"
+            if en_textures_dir.is_dir():
+                for ext in ("*.png", "*.jpg"):
+                    for p in en_textures_dir.rglob(ext):
+                        texture_files[p.stem] = p
         textures_dir = data_dir / "Textures"
         if textures_dir.is_dir():
             for ext in ("*.png", "*.jpg"):
