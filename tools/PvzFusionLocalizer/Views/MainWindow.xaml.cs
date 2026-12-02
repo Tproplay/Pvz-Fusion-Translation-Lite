@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using Microsoft.Win32;
 using PvzFusionLocalizer.Helpers;
 using PvzFusionLocalizer.Models;
@@ -414,6 +415,35 @@ public partial class MainWindow : Window
     private void OnCopyEnglishClick(object sender, RoutedEventArgs e) => Vm.CopyEnglishToSelected();
     private void OnCopySourceClick(object sender, RoutedEventArgs e) => Vm.CopySourceToSelected();
     private void OnRevertEntryClick(object sender, RoutedEventArgs e) => Vm.RevertSelectedEntry();
+
+    private void OnEntriesGridPreviewRightClick(object sender, MouseButtonEventArgs e)
+    {
+        var dep = e.OriginalSource as DependencyObject;
+        while (dep != null && dep is not DataGridRow)
+        {
+            dep = VisualTreeHelper.GetParent(dep);
+        }
+        if (dep is DataGridRow row)
+        {
+            row.IsSelected = true;
+            if (row.Item is TranslationEntry entry)
+            {
+                Vm.SelectedEntry = entry;
+            }
+        }
+    }
+
+    private void CopyTextToClipboard(string? text, string label)
+    {
+        if (Vm.SelectedEntry == null) return;
+        Clipboard.SetText(text ?? string.Empty);
+        Vm.StatusMessage = $"Copied {label} to clipboard ({Vm.SelectedEntry.Key}).";
+    }
+
+    private void OnCopyRowChineseClick(object sender, RoutedEventArgs e) => CopyTextToClipboard(Vm.SelectedEntry?.SourceChinese, "Source (Chinese)");
+    private void OnCopyRowEnglishClick(object sender, RoutedEventArgs e) => CopyTextToClipboard(Vm.SelectedEntry?.EnglishReference, "English Reference");
+    private void OnCopyRowTargetClick(object sender, RoutedEventArgs e) => CopyTextToClipboard(Vm.SelectedEntry?.TargetText, "Target Translation");
+    private void OnCopyRowKeyClick(object sender, RoutedEventArgs e) => CopyTextToClipboard(Vm.SelectedEntry?.Key, "Key");
 
     private void OnRevertTableClick(object sender, RoutedEventArgs e)
     {

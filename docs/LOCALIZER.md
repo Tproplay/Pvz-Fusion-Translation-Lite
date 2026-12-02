@@ -33,12 +33,12 @@ Go to the persistent **[Dev Tools Release](https://github.com/Tproplay/Pvz-Fusio
   - Dedicated **Suburban Almanac Card Preview** when editing `Plants Almanac & Names` or `Zombies Almanac & Names`.
   - Embedded **Live Regex Rule Tester** when editing `translation_regexs.json` to test sample Chinese strings against patterns and `{1}`/`$1` replacements.
   - Typing `<` in the target editor opens tag autocomplete suggestions; typing `>` auto-inserts matching closing tags (configurable in Settings).
+- **Right-Click Copy Menu**: Right-click any row in the table to copy its **Source (Chinese)**, **English Reference**, **Target Translation**, or **Key** directly to the clipboard.
 - **Plant & Zombie Glossary (`Ctrl+G`)**: Live dictionary synced with Almanac plant/zombie names, supporting search, category filtering, **In Entry** auto-matching, and one-click cursor insertion.
 - **Zen Mode (`F10` / `Ctrl+Shift+Z`)**: Distraction-free two-column editing view with fixed proportional cards (`Source`, `English Reference`, `Target Translation`, and `Live Preview`) and quick entry stepping (`Alt+Left` / `Alt+Right`).
 - **Built-in Translation Linter**: Checks `{0}` / `{1}` placeholder parity, 1-based regex capture bounds, Unity rich-text tag balance, protected enum identifiers (`shooting_group_names.json`), and remaining CJK characters for non-CJK locales.
 
-### 3. Assets & Font Manager (`Ctrl+3`)
-- **Live `.ttf` Font Previewer**: Renders the active locale's TrueType font (`Fonts/`) with editable sample text and smooth size slider, or swap in a new `.ttf`.
+### 3. UI Textures Inspector (`Ctrl+3`)
 - **UI Texture Inspector**: Alpha checkerboard side-by-side comparison between English reference sprites and localized overrides (`Textures/`):
   - `Ctrl + Scroll` to zoom, **Right Mouse Button (`RMB`) drag** to pan, **Reset Fit** to re-center.
   - Drag-and-drop PNG/JPG onto the Target panel, **Copy from EN**, **Reset Override**, and automatic dimension mismatch warnings.
@@ -51,8 +51,9 @@ Go to the persistent **[Dev Tools Release](https://github.com/Tproplay/Pvz-Fusio
   - **Audios**
 - Includes live elapsed build timer, **CJK Audit** (`scripts/audit_remaining_cjk.py`), auto-scroll toggle, log copy, and log export.
 
-### 5. Multi-Locale Creation & Settings (`Ctrl+5`)
+### 5. Multi-Locale Creation, Font & Settings (`Ctrl+5`)
 - Click **+ New Locale** to bootstrap a new language folder under `localization/<code>/` with presets for common languages (optionally seeded from English or initialized with empty targets).
+- **Active Locale Font (`.ttf`)**: Preview glyph/diacritic coverage with an editable sample box and size slider, or swap in a new TrueType font for the locale.
 - App preferences (theme, page size, columns, build flags, repo path) persist in `%APPDATA%/PvzFusionLocalizer/settings.json`.
 
 ---

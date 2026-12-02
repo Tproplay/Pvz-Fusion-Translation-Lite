@@ -173,7 +173,7 @@ public static partial class RichTextHelper
                     {
                         if (sizeStack.Count > 0) sizeStack.Pop();
                     }
-                    else if (double.TryParse(arg, out double sz) && sz > 4 && sz < 60)
+                    else if (!compact && double.TryParse(arg, out double sz) && sz > 4 && sz < 60)
                     {
                         sizeStack.Push(Math.Clamp(sz * 0.65, 9, 24));
                     }

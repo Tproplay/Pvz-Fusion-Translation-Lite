@@ -13,5 +13,5 @@ Standalone Windows (`.NET 10` WPF) localization workbench and built-in stdio MCP
 
 | File | Size | SHA-256 |
 |---|---|---|
-| `PvzFusionLocalizer-v2.0-win-x64-standalone.zip` | 55.98 MB (58,701,566 bytes) | `27d7486b5c2bbd3c200d222ab8468ed52fefc03735220aa0dd58e51d9348cfa1` |
-| `PvzFusionLocalizer-v2.0-win-x64-net10.zip` | 0.16 MB (164,566 bytes) | `fae202150dcbbb3deabbe4db3296db09382013acd0076a32711d2618f27a2914` |
+| `PvzFusionLocalizer-v2.0-win-x64-standalone.zip` | 56.08 MB | `33c5c7c3a1d5f6f218d4ff92033bbe0bd41093491b621f4f1b820b7fb459af1c` |
+| `PvzFusionLocalizer-v2.0-win-x64-net10.zip` | 0.26 MB | `1f8d83d80ee59f4acfccd9a4c83b7c308d9a440f1df5bf1ce2ebfc3d69822123` |
