@@ -586,6 +586,19 @@
       }
     },
     {
+      "seedType": 210,
+      "name": "Artist Sunflower",
+      "introduce": "<align=left><size=36><color=black>Artist Sunflower graduated from the Department of Art at Sunshine University and is renowned throughout the abstract art field for her famous negative-space painting style. \"Blank space represents infinite possibilities,\" painter Sunflower said in an interview, \"Even if the essence seen through a painter's eyes remains unchanged, in the eyes of a thousand plants, there are a thousand tangled vines and budding flowers.\"</color>",
+      "info": "<size=36>Produces Sun and portraits of plants.\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Equips/Puts away her paintbrush when clicked on. When the brush is equiped. Clicking on another plant would draw that plant.\n<color=black>•</color> 5 seconds after being planted, creates a random mysterious plant in front of herself.(The random plant shares the same chance pool with the Plant Giftbox.) If the mysterious plant isn't drawn within 30 seconds. It'll disappear.\n<color=black>•</color> In Sandbox mode or Level Editor, the created plant would not be mysterious.</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>7.5s</color>",
+      "source": {
+        "name": "画家向日葵",
+        "introduce": "<color=#3D1400>画家向日葵毕业于阳光大学艺术系，因她著名的她留白画法闻名于整个抽象派艺术领域。“空白代表着无限的可能，”画家向日葵在访谈中说道，“即使画在画家眼中的本质不变，但一千株植物的眼中也有一千条花木蕾藤。”</color>",
+        "info": "能生产阳光和绘画植物，还会随机招揽前来约稿的植物。\n\n<color=#3D1400>阳光产量：</color><color=red>25×2/20秒</color>\n<color=#3D1400>特点：①</color><color=red>点击可以拿起/放下画笔，拿起时点击其他植物即可为其绘制画像</color>\n<color=#3D1400>②</color><color=red>出场5秒后，在前方一格招揽形象不明<sup>[1]</sup>的随机植物<sup>[2]</sup>，若30秒后未为该植物绘制画像，则其会被收回。揽客有90秒冷却</color>\n<color=#3D1400>[1]：</color><color=red>在[斗蛐蛐]和[自定义关卡]中会显示正常立绘</color>\n<color=#3D1400>[2]：</color><color=red>惊喜礼盒能开出的植物</color>",
+        "cost": "花费：<color=red>150</color>\n冷却时间：<color=red>7.5秒</color>"
+      }
+    },
+    {
       "seedType": 211,
       "name": "Coffee Bean",
       "introduce": "<align=left><size=36><color=black>\"Hey, guys, hey!\" says Coffee Bean. \"Hey! What's up? Who's that? Hey! Didja see that thing? What thing? Whoa! Lions!\" Yep, Coffee Bean sure does get excited.</color>",
@@ -1311,6 +1324,291 @@
         "introduce": "<color=#3D1400>他以中子星的密度构筑自己的装甲，以脉冲星的节奏号令围绕他的护卫，僵尸不过是些渺小的尘埃，最终只会随时光消散殆尽。他不会对此有何感想，在一颗星辰近乎永恒的岁月中，他已见过太多这样的尘埃。</color>",
         "info": "群星交汇，化冕成袍。\n谕令星卫，伺身破敌。\n\n<color=#3D1400>使用条件：</color><color=red>神秘模式</color>\n<color=#3D1400>伤害：</color><color=red>300×5/1秒</color>\n<color=#3D1400>特点：①</color><color=red>不论是否索敌，持续攻击</color>\n<color=#3D1400>②</color><color=red>子弹全场追踪优先对空，对空伤害×10</color>\n<color=#3D1400>③</color><color=red>每6秒召唤一颗卫星：\n·环绕在周围地表半径3格\n·接触僵尸时，每0.02秒造成击退和攻击力30%的伤害，再分裂出5发1倍攻击力的子弹\n·4秒后在正前方爆炸，伤害为该卫星由直接接触造成的总伤害</color>",
         "cost": ""
+      }
+    },
+    {
+      "seedType": 312,
+      "name": "Hurricane Dragon",
+      "introduce": "<align=left><size=36>An ancient story told of an old ill craftsman who poured his heart into what's suppose to be his last batch of New Year's firecrackers. But when he lit the fuse, the firework flew into the sky and turned into a creature of flames. Outshining the other firecrackers in the village and curing the old craftsman of his illness.",
+      "info": "<size=36>Scattering bullets condense waves of Dragon Flames when the dragon's spirit awakens.\n\n<color=#4A2900>Usage Condition: Harvest Mode | Legendary Odyssey Plant</color>\n<color=black>Damage: </color><color=#8B0000>Basic Mode: 300×10/0.33s\nDragon Mode: 1500×5/0.66s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Fires projectiles in a ±15° cone.\n<color=black>•</color> Click to switch attack modes:\n  · Basic Mode: Each attack gains 1 energy.\n  · Dragon Mode: Each attack drains 3 energy. Projeciles now deal massive damage with infinite pierce but only travel 5 tiles ahead.</color>",
+      "cost": "",
+      "source": {
+        "name": "飓风之龙",
+        "introduce": "<color=#3D1400>昔有老匠，入深山斫竹，备元日爆竹之需。自忖疾久，此殆毕生绝响，遂择千年老竹，填以丹砂，匠心独运。及岁除，燃其引，烬尽而竹寂。匠怅然，方阖目，竹忽冲霄而起，周身烈焰，长啸而去，其声若凤鸣，亦如龙啸。乡人莫不惊异，匠亦欣然色喜，疾遂愈。</color>",
+        "info": "散射子弹凝聚龙魂，觉醒状态下吐出穿透性的龙炎弹。\n\n<color=#3D1400>使用条件：</color><color=red>神秘模式</color>\n<color=#3D1400>伤害：</color><color=red>300×10/0.33秒\n1500×5/0.66秒（龙炎弹）</color>\n<color=#3D1400>特点：</color><color=red>点击可切换攻击模式。子弹均在±15°内散射</color>\n<color=#A86A44>散射模式：</color><color=red>每轮获取1能量</color>\n<color=#A86A44>龙炎模式：</color><color=red>每轮消耗3能量。子弹无限穿透，最多飞行5格</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 313,
+      "name": "Temporal Torch",
+      "introduce": "<align=left><size=36>Temporal Torch was proud of his tree hole. As it held a miniature parallel universe and could still fit many more things like books, food and dolls. Because this parallel universe actually overlapped with the space of its own universe in other dimensions, he had carefully chosen his location in order to keep this parallel universe.",
+      "info": "<size=36>Manipulating parallel spacetime, copies passing bullets onto every line.\n\n<color=#4A2900>Usage Condition: Harvest Mode | Legendary Odyssey Plant</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Copies plant projectiles into every lane. Erases some projectile properties.\n<color=black>•</color> Every row can only have one Temporal Torch. And all Temporal Torches must be on the same column.</color>",
+      "cost": "",
+      "source": {
+        "name": "平行时空树桩",
+        "introduce": "<color=#3D1400>平行时空树桩为自己的树洞感到骄傲。他的树洞已经承载了一个微型的平行宇宙，还能够继续装下许多东西，书籍、美食、玩偶，等等。因为这个微型宇宙只是在其他维度上和他所处的宇宙空间重合了，为了留下这个平行宇宙，他一直在认真选择自己的位置。</color>",
+        "info": "操纵平行时空，将穿过的子弹映射在每一行。\n\n<color=#3D1400>使用条件：</color><color=red>神秘模式</color>\n<color=#3D1400>特点：①</color><color=red>将接触的植物方子弹分裂为每行各一发</color>\n<color=#3D1400>②</color><color=red>每行只能种植一株，且所有平行时空树桩只能种植在同一列</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 314,
+      "name": "Dreadnought Cattail",
+      "introduce": "<align=left><size=36><color=black>Dreadnought Cattail always pauses for a quiet moment before opening fire. It isn't hesitation—he's simply waiting for the next missile to lock into launch position. Two slowly curving contrails in the sky almost always announce the bombardment before the alarm ever sounds.</color>",
+      "info": "<size=36>Manually targets a bombardment site to continuously launch twin cruise missiles.\n\n<color=#4A2900>Usage Condition: Mystery Mode</color>\n<color=black>Damage: </color><color=#8B0000>12000×2/6s (Ash)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Click to select a target location, then continuously fire missiles with a Doom-shroom blast radius (3.7 tiles).\n<color=black>•</color> Attack speed buffs do not increase firing rate; instead, they proportionally increase missile damage.</color>",
+      "source": {
+        "name": "无畏级香蒲",
+        "introduce": "<color=#3D1400>无畏级香蒲习惯在开火前保持片刻安静。那并不是犹豫，而是他在等待下一枚导弹进入发射位。天空中两道缓缓转向的尾烟，往往比警报更早宣告轰炸的到来。</color>",
+        "info": "手动指定轰炸地点，持续发射双联巡航导弹。\n\n<color=#3D1400>使用条件：</color><color=red>神秘模式</color>\n<color=#3D1400>伤害：</color><color=red>12000×2/6秒（灰烬）</color>\n<color=#3D1400>特点：①</color><color=red>点击选择一个位置，随后持续发射导弹轰炸，范围同毁灭菇（半径3.7格）</color>\n<color=#3D1400>②</color><color=red>获得的攻速加成不会加快攻速，而是等比例提升炮弹伤害</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 350,
+      "name": "Solar-shooter (TD)",
+      "introduce": "<align=left><size=36><color=black>\"Actually, the Sunflower behind me is my sister,\" Solar-shooter explained to everyone. \"We've been inseparable since birth. She loves producing Sun, and I destroy zombies on her behalf.\" But everyone knows the truth: the cheerful Pea brother is a total siscon. After all, every zombie that gets near his sister mysteriously ends up vaporized by sunlight.</color>",
+      "info": "<size=36>Solar-shooter can fire Sun shots that occasionally produce Sun.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Every third shot drops 5 Sun when hitting targets.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(80 Sun) Attack Damage & Speed +20%\n<color=black>• Elite Upgrade Path 1: </color>(200 Sun) Attack Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(200 Sun) Attack Speed +100%</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
+      "source": {
+        "name": "豌豆向日葵[塔防]",
+        "introduce": "<color=#3D1400>“其实背后的向日葵是我妹妹”豌豆向日葵对大家说 “我们从出生就在一起了，她喜欢产阳光，然后我就可以代表阳光消灭你” 不过大家都知道阳光开朗的豌豆哥哥是个不折不扣的妹控，毕竟所有想靠近他妹妹的僵尸都被阳光砸死了。”</color>",
+        "info": "发射命中时获得阳光的阳光子弹。\n\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>特性：</color><color=red>可转向</color>\n<color=#3D1400>特点：</color><color=red>每第3发子弹，在命中目标时掉落5阳光</color>\n\n<color=#3D1400>基础强化(80阳光)：</color><color=red>伤害、攻速+20%</color>\n<color=#3D1400>分支一(200阳光)：</color><color=red>伤害+200%</color>\n<color=#3D1400>分支二(200阳光)：</color><color=red>攻速+100%</color>",
+        "cost": "花费：<color=red>200</color>\n冷却时间：<color=red>7.5秒</color>"
+      }
+    },
+    {
+      "seedType": 351,
+      "name": "Sunrise-shroom (TD)",
+      "introduce": "<align=left><size=36><color=black>A seasoned sunlight banker, Sunrise-shroom offers high interest on your deposits.\"You chose a time deposit,\" he says sternly to a frustrated Twin Solar-nut. \"Withdrawals aren't allowed just yet.\"</color>",
+      "info": "<size=36>Sunrise-shroom takes in sun from around itself and gives it back later with some extra interest!\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Absorbs dropped Sun within a 5×5 area, multiplies their value by ×1.3, and stores them.\n<color=black>•</color> Releases as much Sun as possible in batches of 25 along with the next production.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(60 Sun) Sun Production Speed +50%\n<color=black>• Elite Upgrade Path 1: </color>(150 Sun) Sun Production Speed +200%\n<color=black>• Elite Upgrade Path 2: </color>(150 Sun) Sun Value Multiplier ×2</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
+      "source": {
+        "name": "阳光大蘑菇[塔防]",
+        "introduce": "<color=#3D1400>阳光大蘑菇是一名资历深厚的银行家，将阳光存入他的银行可以得到较高的利息，“我们的银行是定期存款，你还不能取出你的阳光”阳光大蘑菇对前来取出阳光的阳光帝果如此说道。</color>",
+        "info": "有远见的阳光生产者，吸收附近的阳光并增值储蓄，生产时批量提取。\n\n<color=#3D1400>阳光产量：</color><color=red>25/25秒</color>\n<color=#3D1400>特点：①</color><color=red>吸收5×5范围内的阳光，将其增幅30%并储存</color>\n<color=#3D1400>②</color><color=red>生产阳光时，以25为单位尽可能提取储存的阳光</color>\n\n<color=#3D1400>基础强化(60阳光)：</color><color=red>阳光产生速度+50%</color>\n<color=#3D1400>分支一(160阳光)：</color><color=red>阳光生产速度+200%</color>\n<color=#3D1400>分支二(160阳光)：</color><color=red>阳光增幅效果×2</color>",
+        "cost": "花费：<color=red>150</color>\n冷却时间：<color=red>7.5秒</color>"
+      }
+    },
+    {
+      "seedType": 352,
+      "name": "Explode-o-shooter (TD)",
+      "introduce": "<align=left><size=36><color=black>Meet Explode-o-shooter, the ultimate plant killer. He's more irritable than ever—who would've thought the warm and friendly Cherryshooter would swallow another special cherry? Don't push your luck with him. That cherry stuck in his throat might just be his next shot—his face is already turning red!</color>",
+      "info": "<size=36>Shoots out cherries that explode in an area on impact.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20/3s</color>\n<color=black>Special: </color><color=#8B0000>Immune to explosive cherries and deals AoE damage.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(160 Sun) Attack Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(400 Sun) Attack Damage +100%, Explosion Radius +50%\n<color=black>• Elite Upgrade Path 2: </color>(400 Sun) Attack Speed +200%</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>400</color>\nRecharge: <color=#8B0000>50s</color></size>",
+      "source": {
+        "name": "超级樱桃射手[塔防]",
+        "introduce": "<color=#3D1400>他现在超级暴躁，劝你最好别去招惹他，说不定他真会把卡喉咙里的樱桃射出来——看他脸憋的多红。</color>",
+        "info": "发射爆炸樱桃，产生小范围樱桃爆炸。\n\n<color=#3D1400>伤害：</color><color=red>20/3秒</color>\n<color=#3D1400>特性：</color><color=red>可转向</color>\n<color=#3D1400>特点：</color><color=red>发射爆炸樱桃，造成半径1格无衰减溅射</color>\n\n<color=#3D1400>基础强化(160阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(400阳光)：</color><color=red>樱桃爆炸伤害范围+50%，伤害+100%</color>\n<color=#3D1400>分支二(400阳光)：</color><color=red>攻速+200%</color>",
+        "cost": "花费：<color=red>400</color>\n冷却时间：<color=red>50秒</color>"
+      }
+    },
+    {
+      "seedType": 353,
+      "name": "Star-nut (TD)",
+      "introduce": "<align=left><size=36><color=black>Star-nut lives under a rock and rarely moves. It's not because he's lazy, but because he's got standards. He'll only act if invited by a certain square friend to jellyfishing… or to prank a cephalopodic neighbor.</color>",
+      "info": "<size=36>Star-nut releases 5 stars for each bit of damage it takes.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Fires five 10-damage stars in all directions when damaged.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(80 Sun) HP and Max Toughness +50%\n<color=black>• Elite Upgrade Path 1: </color>(200 Sun) HP +200%\n<color=black>• Elite Upgrade Path 2: </color>(200 Sun) Regen +100% (100 HP/3s)</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>30s</color></size>",
+      "source": {
+        "name": "杨桃坚果[塔防]",
+        "introduce": "<color=#3D1400>杨桃坚果住在坚硬的石头下面，平时懒洋洋的也不愿意动，僵尸来咬他、他也不愿意挪脚。能让他动起来的事情只有两件，一是好朋友约他去抓水母，二是好朋友约他去捉弄邻居。</color>",
+        "info": "形似杨桃的坚果，受到伤害就会发射星星。\n\n<color=#3D1400>韧性：</color><color=red>4000</color>\n<color=#3D1400>伤害：</color><color=red>10×5</color>\n<color=#3D1400>特点：</color><color=red>不会主动索敌。受击时向五个方向发射星星</color>\n\n<color=#3D1400>基础强化(80阳光)：</color><color=red>血量和韧性+2000</color>\n<color=#3D1400>分支一(200阳光)：</color><color=red>血量和韧性×3</color>\n<color=#3D1400>分支二(200阳光)：</color><color=red>生命恢复+100%（3秒回复100血量）</color>",
+        "cost": "花费：<color=red>200</color>\n冷却时间：<color=red>30秒</color>"
+      }
+    },
+    {
+      "seedType": 354,
+      "name": "Solar Mine (TD)",
+      "introduce": "<align=left><size=36><color=black>\"Stop at red lights, slow down at yellow lights, and obey traffic rules!\" Solar Mine frequently warns zombies. But to the zombies, all they see is the disgusting green hue before them. He clutches his green leaves and pouts, wishing for more sunshine. \"After all, sunshine is what fuels us all!\"</color>",
+      "info": "<size=36>Solar Mine produces Sun at a fast rate until it explodes into one last burst.\n\n<color=black>Damage: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>Drops 50 Sun on explosion.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(10 Sun) Explosion Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(25 Sun) Explosion Radius +50%\n<color=black>• Elite Upgrade Path 2: </color>(25 Sun) Explosion Damage +100%</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>50s</color></size>",
+      "source": {
+        "name": "阳光土豆雷[塔防]",
+        "introduce": "<color=#3D1400>平时阳光开朗，但接触后会暴露地雷系的本质。</color>",
+        "info": "爆炸时获得阳光的土豆雷。\n\n<color=#3D1400>伤害：</color><color=red>1000</color>\n<color=#3D1400>特性：</color><color=red>低矮</color>\n<color=#3D1400>特点：</color><color=red>爆炸时获得50阳光</color>\n\n<color=#3D1400>基础强化(10阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(25阳光)：</color><color=red>爆炸伤害范围+50%</color>\n<color=#3D1400>分支二(25阳光)：</color><color=red>伤害+100%</color>",
+        "cost": "花费：<color=red>25</color>\n冷却时间：<color=red>50秒</color>"
+      }
+    },
+    {
+      "seedType": 355,
+      "name": "Frost Gloom-shroom (TD)",
+      "introduce": "<align=left><size=36><color=black>Dreaming of a career as a physicist, the Frost Gloom-shroom dedicates his days to unraveling the complexities of the world, avoiding contact with other plants. \"Why do I have multiple strings of icicles sprouting from my head?\" he muses, the latest question occupying his thoughts. He's oddly adamant about calling them \"strings.\"</color>",
+      "info": "<size=36>Frost Gloom-shroom releases chilling fumes around that can freeze zombies.\n\n<color=black>Damage: </color><color=#8B0000>5/3.8s (Piercing)</color>\n<color=black>Special: </color><color=#8B0000>Attacks apply Chill.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(80 Sun) Attack Speed +50%\n<color=black>• Elite Upgrade Path 1: </color>(200 Sun) Attacks add 10 Cryo points\n<color=black>• Elite Upgrade Path 2: </color>(200 Sun) Chill Duration ×2</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
+      "source": {
+        "name": "寒冰忧郁菇[塔防]",
+        "introduce": "<color=#3D1400>寒冰忧郁菇的梦想是当一名物理学家，他整天沉迷于世界难题而不和任何植物接近。“为什么头上会长出好几串冰锥？”这是他最近研究的课题。他执意用“串”这个字。</color>",
+        "info": "向周围喷射施加寒冷状态的烟雾。\n\n<color=#3D1400>伤害：</color><color=red>5×4/3.8秒</color>\n<color=#3D1400>特点：</color><color=red>攻击时，向自身周围半径1.5格范围喷射四次烟雾，每次都会施加1秒寒冷状态</color>\n\n<color=#3D1400>基础强化(80阳光)：</color><color=red>攻速+50%</color>\n<color=#3D1400>分支一(200阳光)：</color><color=red>烟雾会赋予10点冻结值</color>\n<color=#3D1400>分支二(200阳光)：</color><color=red>烟雾施加的寒冷状态时间×2</color>",
+        "cost": "花费：<color=red>200</color>\n冷却时间：<color=red>7.5秒</color>"
+      }
+    },
+    {
+      "seedType": 356,
+      "name": "Cherry Chomper (TD)",
+      "introduce": "<align=left><size=36><color=black>Ever since her drink with Cherry Bomb, Chomper has been constantly \"buzzing.\" She turned into an absolute menace every meal. The sound of chewing transformed into explosive pops as plates and bowls flew everywhere, leaving everyone unwilling to dine with her. After a show of hands, Cherry Chomper ended up eating in the yard… at least she no longer has to buy new tableware.</color>",
+      "info": "<size=36>Cherry Chomper produces a cherry explosion upon eating a zombie.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=black>Special: </color><color=#8B0000>Creates a 3×3 Cherry explosion with 1000 damage in the tile directly ahead on successful biting.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(200 Sun) Explosion Damage +20%, Digestion Time -10s\n<color=black>• Elite Upgrade Path 1: </color>(500 Sun) Explosion Damage +100%\n<color=black>• Elite Upgrade Path 2: </color>(500 Sun) Digestion Time -50% (15s)</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>500</color>\nRecharge: <color=#8B0000>50s</color></size>",
+      "source": {
+        "name": "樱桃大嘴花[塔防]",
+        "introduce": "<color=#3D1400>​自从跟樱桃炸弹喝了次酒，大嘴花就老是“炸炸呼呼”的。“尝尝这个！”这是他的饭前新口头禅，咀嚼声变成了爆炸声，碟碗乱飞，没有人愿意和他一起吃饭。最后经过一次举手表决，樱桃大嘴花不得不去院子里吃饭。现在，他倒是在僵尸上找到了乐趣，“尝尝这个！”——至少不用再买新餐具了。</color>",
+        "info": "吞食僵尸时在前方释放樱桃炸弹效果。\n\n<color=#3D1400>伤害：</color><color=red>秒杀（吞食）</color>\n<color=#3D1400>消化时间：</color><color=red>40秒</color>\n<color=#3D1400>特性：</color><color=red>可转向</color>\n<color=#3D1400>特点：</color><color=red>吞食成功时，在前方1格释放伤害1000的樱桃炸弹效果</color>\n\n<color=#3D1400>基础强化(200阳光)：</color><color=red>爆炸伤害+20%，消化时间-10秒</color>\n<color=#3D1400>分支一(500阳光)：</color><color=red>樱桃爆炸伤害+100%</color>\n<color=#3D1400>分支二(500阳光)：</color><color=red>消化时间减半（15秒）</color>",
+        "cost": "花费：<color=red>500</color>\n冷却时间：<color=red>50秒</color>"
+      }
+    },
+    {
+      "seedType": 357,
+      "name": "Amp-nion (TD)",
+      "introduce": "<align=left><size=36><color=black>Amp-nion thought his moment had come — after all, who else had eaten lightning over a hundred times? Surely, he was destined to play the Frankenstein monster! But when he received the script, his dreams short-circuited. He wasn't a star. He wasn't even a sidekick. He was just Dr. Stanley's lightning rod...</color>",
+      "info": "<size=36>Amp-nion zaps approaching zombies with lightning rays!\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Attack Range: </color><color=#8B0000>5×5</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Idle Amp-nions in range will channel power to the attacking one, each boosting the damage by 150%.\n<color=black>•</color> Each shot can arc to other zombies to deal 1/3 the damage, up to a maximum of 3 zombies.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(120 Sun) Attack Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(300 Sun) Arcing now deals full damage\n<color=black>• Elite Upgrade Path 2: </color>(300 Sun) Attack Damage + 300% but no longer arcs</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>300</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
+      "source": {
+        "name": "闪电洋葱[塔防]",
+        "introduce": "<color=#3D1400>闪电洋葱曾参加过《科学怪人》的拍摄，他以为终于能得到主演了，毕竟吃闪电已经不下百次了。到了剧组拿到剧本才发现，他只是扮演斯坦博士的避雷针……</color>",
+        "info": "汇聚可传导的电流攻击附近的僵尸。\n\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>索敌范围：</color><color=red>5×5</color>\n<color=#3D1400>特点：</color><color=red>电流会对目标附近的至多5个僵尸造成1/3倍伤害的溅射。若未攻击且索敌范围内有正在攻击的闪电洋葱，会为其充能并使本次攻击伤害增加1.5倍</color>\n\n<color=#3D1400>基础强化(120阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(300阳光)：</color><color=red>溅射同样造成全额伤害</color>\n<color=#3D1400>分支二(300阳光)：</color><color=red>伤害+300%，但不再有溅射伤害</color>",
+        "cost": "花费：<color=red>300</color>\n冷却时间：<color=red>7.5秒</color>"
+      }
+    },
+    {
+      "seedType": 358,
+      "name": "Pea-shroom (TD)",
+      "introduce": "<align=left><size=36><color=black>\"Don't let my size fool you; even a small body can contain a lot of energy,\" Pea-shroom cautions those who underestimate him. \"We all began as tiny mushrooms, making progress a little at a time. With dedication to a sunny breakfast, you can become just like me.\"</color>",
+      "info": "<size=36>Pea-shroom shoots further than Puff-shroom.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>10/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Short plant, stackable.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(20 Sun) Attack Damage + 50%\n<color=black>• Elite Upgrade Path 1: </color>(50 Sun) Attack Damage +100%, now fires ignited small peas\n<color=black>• Elite Upgrade Path 2: </color>(50 Sun) Attack Damage +200%</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>50</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
+      "source": {
+        "name": "豌豆小喷菇[塔防]",
+        "introduce": "<color=#3D1400>​“小小的身体里蕴含着大大的能量”，任何轻视豌豆小喷菇的人都会被他的表现震惊。“其实我们都是从小喷菇来的，一天一点进步，坚持吃阳光早餐，你也可以像我这样。</color>",
+        "info": "发射小豌豆的远程小喷菇。\n\n<color=#3D1400>伤害：</color><color=red>10/1.5秒</color>\n<color=#3D1400>特性：</color><color=red>低矮，可密植，可转向</color>\n\n<color=#3D1400>基础强化(20阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(50阳光)：</color><color=red>伤害+100%，可以发射小火焰豌豆</color>\n<color=#3D1400>分支二(50阳光)：</color><color=red>伤害+200%</color>",
+        "cost": "花费：<color=red>50</color>\n冷却时间：<color=red>7.5秒</color>"
+      }
+    },
+    {
+      "seedType": 359,
+      "name": "Sun-shroom (TD)",
+      "introduce": "<align=left><size=36><color=black>Sun-shroom hates sun. He hates it so much that when it builds up in his system, he spits it out as fast as he can. He just won't abide it. To him, sun is crass.</color>",
+      "info": "<size=36>Sun-shrooms give small sun at first and normal sun later.\n\n<color=black>Sun Output: </color><color=#8B0000>5→15/25s</color>\n<color=black>Growth Time: </color><color=#8B0000>120s</color>\n<color=black>Special: </color><color=#8B0000>Short plant, stackable.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(10 Sun) Sun Production Time → 16.67s\n<color=black>• Elite Upgrade Path 1: </color>(25 Sun) Grows immediately and produces Sun\n<color=black>• Elite Upgrade Path 2: </color>(25 Sun) Now produces 2 Suns at once</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
+      "source": {
+        "name": "阳光菇[塔防]",
+        "introduce": "<color=#3D1400>​阳光菇总是悄悄地生长在阴暗的角落，但是却会默默地积攒阳光。“我知道我很弱小”阳光菇说“但是我的阳光是必不可少的，我是一切光辉之路的起点。” 没有人敢否定她的观点，黑夜有她，并且不止有她。</color>",
+        "info": "成长后可以生产更多阳光。\n\n<color=#3D1400>阳光产量：</color><color=red>5（15）/25秒</color>\n<color=#3D1400>成长时间：</color><color=red>120秒</color>\n<color=#3D1400>特性：</color><color=red>低矮，可密植</color>\n\n<color=#3D1400>基础强化(10阳光)：</color><color=red>阳光产量：5/16.67秒</color>\n<color=#3D1400>分支一(25阳光)：</color><color=red>立即长大并生产一次阳光</color>\n<color=#3D1400>分支二(25阳光)：</color><color=red>一次生产2个阳光</color>",
+        "cost": "花费：<color=red>25</color>\n冷却时间：<color=red>7.5秒</color>"
+      }
+    },
+    {
+      "seedType": 360,
+      "name": "Soot-shroom (TD)",
+      "introduce": "<align=left><size=36><color=black>Soot-shroom, the misanthropic workaholic, can't stand the sight of zombies—too much of a distraction. He's got a small stash of bullets, but they're more than lethal enough. \"Don't bother me unless it's urgent. If you want them dead, just shoot them yourself.\" Still, his sharp efficiency keeps everyone looking up to him.</color>",
+      "info": "<size=36>Soot-shroom sends a high damaging fume across the entire lane on click.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>1000/60s</color>\n<color=black>Special: </color><color=#8B0000>Click manually in the Upgrade Menu to attack all zombies in the row in front.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(200 Sun) Attack Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(500 Sun) Attack Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(500 Sun) Attack CD -50%</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>500</color>\nRecharge: <color=#8B0000>50s</color></size>",
+      "source": {
+        "name": "毁灭大喷菇[塔防]",
+        "introduce": "<color=#3D1400>厌世害俗的毁灭大喷菇非常讨厌看见僵尸，因为这会拖累他的下班时间。他准备的子弹不多，却足够致命。“没什么事不要喊我，真的是，子弹要用的话就自己发射吧”虽然如此，高效工作的他仍然被大家所敬畏。</color>",
+        "info": "需要手动攻击的强力大喷菇。\n\n<color=#3D1400>伤害：</color><color=red>1000/60秒</color>\n<color=#3D1400>特性：</color><color=red>可转向</color>\n<color=#3D1400>特点：</color><color=red>升级界面中点击射击，发射穿透前方一行的烟雾孢子</color>\n\n<color=#3D1400>基础强化(200阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(500阳光)：</color><color=red>伤害+200%</color>\n<color=#3D1400>分支二(500阳光)：</color><color=red>攻速+100%</color>",
+        "cost": "花费：<color=red>500</color>\n冷却时间：<color=red>50秒</color>"
+      }
+    },
+    {
+      "seedType": 361,
+      "name": "Grave Buster (TD)",
+      "introduce": "<align=left><size=36><color=black>Despite Grave Buster's fearsome appearance, he wants everyone to know that he loves kittens and spends his off hours volunteering at a local zombie rehabilitation center. \"It's just the right thing to do,\" he says.</color>",
+      "info": "<size=36>Plant Grave Busters on statues to remove the statues.\n\n<color=black>Special: </color><color=#8B0000>Can bust Statues.</color>\n<color=black>Sun Statue Mechanic: </color><color=#8B0000>\n<color=black>•</color> Statues block straight-shooting projectiles from plants and have 1000 HP each.\n<color=black>•</color> Statues can only be damaged by projectiles or Grave Busters.\n<color=black>•</color>Sunflower Statues drop 100 Sun when destroyed, Sun-shroom Statues drop 50.</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>0</color>\nRecharge: <color=#8B0000>50s</color></size>",
+      "source": {
+        "name": "墓碑吞噬者[塔防]",
+        "introduce": "<color=#3D1400>尽管墓碑吞噬者的外表十分吓人，但他想要所有人都知道，其实他喜欢小猫咪，而且他利用业余时间在一家僵尸康复中心做志愿者。“我只是在做正确的事，”他说。</color>",
+        "info": "能种植在墓碑上并将其吞噬。\n\n<color=#3D1400>特点：</color><color=red>能吞噬墓碑</color>\n<color=#3D1400>塔防墓碑：</color><color=red>血量800（黑夜为500），仅能被子弹伤害。消灭时若为白天关卡则掉落100阳光，黑夜关卡则掉落50阳光</color>",
+        "cost": "花费：<color=red>0</color>\n冷却时间：<color=red>50秒</color>"
+      }
+    },
+    {
+      "seedType": 362,
+      "name": "Gutsy-shroom (TD)",
+      "introduce": "<align=left><size=36><color=black>\"Courage fills me, no fear remains~ Whether it's spring, fall, winter, or summer~\" Gutsy-shroom no longer shrinks in the face of zombies. \"I used to tremble, but Senior Fume-shroom told me, 'If a zombie gets near, spray your spores. Hiding won't solve anything.'\"</color>",
+      "info": "<size=36>Gutsy-shroom can switch between a double spore shot or a quick short range fume based on its situation!\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20×2/1.5s (Long range); 20/1.5s (Short range, piercing)</color>\n<color=black>Special: </color><color=#8B0000>Shoots 2 spores at once. When zombies get within 4 tiles in range, sprays piercing fumes instead.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(80 Sun) Attack Damage & Speed +20%\n<color=black>• Elite Upgrade Path 1: </color>(200 Sun) Attack Damage +200%, now permanently shoots spores\n<color=black>• Elite Upgrade Path 2: </color>(200 Sun) Attack Damage +100%, range for spraying fumes ×2</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
+      "source": {
+        "name": "胆大菇[塔防]",
+        "introduce": "<color=#3D1400>​“我有勇气我都不怕～管他春秋冬夏～”胆大菇不再胆小了，见到僵尸也不会缩起来。“曾经我很害怕，但是大喷菇前辈说，如果有僵尸靠近你，拿你的孢子喷他就好了，缩头解决不了问题。</color>",
+        "info": "喷射近程的烟雾或发射远程的孢子。\n\n<color=#3D1400>伤害：</color><color=red>20/1.5秒（烟雾）\n20×2/1.5秒（孢子）</color>\n<color=#3D1400>特性：</color><color=red>可转向</color>\n<color=#3D1400>特点：①</color><color=red>烟雾射程4.5格，无限穿透</color>\n<color=#3D1400>②</color><color=red>射程内没有目标则改为发射孢子</color>\n\n<color=#3D1400>基础强化(80阳光)：</color><color=red>伤害、攻速+20%</color>\n<color=#3D1400>分支一(200阳光)：</color><color=red>伤害+200%，永远发射孢子</color>\n<color=#3D1400>分支二(200阳光)：</color><color=red>伤害+100%，烟雾射程翻倍</color>",
+        "cost": "花费：<color=red>200</color>\n冷却时间：<color=red>7.5秒</color>"
+      }
+    },
+    {
+      "seedType": 363,
+      "name": "Breeze Blover (TD)",
+      "introduce": "<align=left><size=36><color=black>Breeze Blover is a -4°C air conditioner. When his chilly breeze blows, it feels like stepping straight into winter. Even Snow Pea is frozen, the cold wind actually froze his own projectiles. What could possibly be colder than that? Answer: The atmosphere after Coldsnap Bean's told one of his totally tone deaf jokes.</color>",
+      "info": "<size=36>Breeze Blover chills zombies across the entire lawn for a limited time, and converts Snow Peas to Polar Peas!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Lasts for 10s before disappearing.\n<color=black>•</color> Deals 1 damage and applies 20 Cryo points to all zombies on the lawn. Can target air.\n<color=black>•</color> Converts all snow peas on screen to polar ice peas.</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>50s</color></size>",
+      "source": {
+        "name": "寒冰三叶草[塔防]",
+        "introduce": "<color=#3D1400>寒冰三叶草是-4℃的空调，迎风吹来，就像进了冬天一样。连寒冰射手都怔住了，这寒风竟然把他的子弹都冻结了，还有什么比它更冷呢？答曰：极寒冰豆的冷笑话。</color>",
+        "info": "持续刮起寒风，并强化寒冰豌豆。\n\n<color=#3D1400>特点：</color><color=red>存在的10秒内：\n·每1秒对全场僵尸造成1点伤害，施加寒冷状态，赋予20点冻结值，可对空\n·将场上的寒冰豌豆变为极冰豆，伤害和赋予的冻结值翻倍</color>",
+        "cost": "花费：<color=red>125</color>\n冷却时间：<color=red>50秒</color>"
+      }
+    },
+    {
+      "seedType": 364,
+      "name": "Death Star (TD)",
+      "introduce": "<align=left><size=36><color=black>\"I could destroy almost the entire planet if I wanted to,\" boasts Death Star, \"and they'd all blame it on the biggest star in the sky...\"</color>",
+      "info": "<size=36>Death Star transforms into a Doom Meteor and crashes into the ground.\n\n<color=black>Special: </color><color=#8B0000>Disappears after 3s and summons a Doom Meteor that deals 1800 area damage on impact and splits into 180 spore stars each dealing 20 damage.</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>175</color>\nRecharge: <color=#8B0000>90s</color></size>",
+      "source": {
+        "name": "毁灭杨桃[塔防]",
+        "introduce": "<color=#3D1400>“星辰，赐予我毁灭的力量！”毁灭杨桃念诵着可怕的咒语，召唤流星摧毁一切他讨厌的事物。不过为什么这颗流星是黑色的？“大概是经过大气层时摩擦燃烧导致的。”</color>",
+        "info": "会将自身化作毁灭流星砸向地面。\n\n<color=#3D1400>特点：</color><color=red>出场3秒后消失，召唤一个毁灭流星，坠落时造成1800范围伤害，分裂出180个伤害20的星星</color>",
+        "cost": "花费：<color=red>175</color>\n冷却时间：<color=red>90秒</color>"
+      }
+    },
+    {
+      "seedType": 365,
+      "name": "Drippy Pitcher (TD)",
+      "introduce": "<align=left><size=36><color=black>\"Coach, I want to play basketball.\" Drippy Pitcher has always dreamed of becoming a basketball star. He practices shooting day and night without rest. He has two advantages: first, he kind of looks like a basketball hoop; second, he has an endless supply of basketballs to practice with. For heaven's sake, don't ask what those balls are made of.</color>",
+      "info": "<size=36>Drippy Pitcher lobs droplet shells that bounce between the zombie and other Drippy Pitchers.\n\n<color=black>Damage: </color><color=#8B0000>40/3s</color>\n<color=black>Range: </color><color=#8B0000>Within 2 tiles in all four directions</color>\n<color=black>Special: </color><color=#8B0000>Projectiles rebound to nearby other Drippy Pitchers on hit, prompting them to immediately attack twice.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(120 Sun) Attack Damage & Speed +20%\n<color=black>• Elite Upgrade Path 1: </color>(300 Sun) Attack Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(300 Sun) Attack Speed +100%, projectiles can now rebound to self</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>300</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
+      "source": {
+        "name": "猪笼草迫击炮[塔防]",
+        "introduce": "<color=#3D1400>“教练，我想打篮球。”猪笼草迫击炮一直希望能成为篮球明星，他每天夜以继日地练习投篮。他有两个优势，一是长的很像篮筐，二是用来练习的篮球无穷无尽。看在上帝的面子上，别问这些球是什么做的。</color>",
+        "info": "发射会在僵尸和其他迫击炮之间来回弹射的液滴炮弹。\n\n<color=#3D1400>伤害：</color><color=red>40/3秒</color>\n<color=#3D1400>索敌范围：</color><color=red>上下左右2格以内</color>\n<color=#3D1400>特点：</color><color=red>子弹命中后会弹射到附近的猪笼草迫击炮中，使其立即攻击两次</color>\n\n<color=#3D1400>基础强化(120阳光)：</color><color=red>伤害、攻速+20%</color>\n<color=#3D1400>分支一(300阳光)：</color><color=red>伤害×3</color>\n<color=#3D1400>分支二(300阳光)：</color><color=red>射速+100%，子弹可以并优先弹给自己</color>",
+        "cost": "花费：<color=red>300</color>\n冷却时间：<color=red>7.5秒</color>"
+      }
+    },
+    {
+      "seedType": 366,
+      "name": "Lily Pad (TD)",
+      "introduce": "<align=left><size=36><color=black>Lily Pad never complains. Lily Pad never wants to know what's going on. Put a plant on top of Lily Pad, he won't say a thing. Does he have startling opinions or shocking secrets? Nobody knows. Lily Pad keeps it all inside.</color></size>",
+      "info": "<size=36>Lily Pads let you plant non-aquatic plants on top of them.\n\n<color=black>Special: </color><color=#8B0000>Short plant. Non-aquatic plants can be planted on it.</color></size>",
+      "cost": "<size=36>Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
+      "source": {
+        "name": "睡莲[塔防]",
+        "introduce": "<color=#3D1400>睡莲从不抱怨，也从来不想知道发生了什么。在他身上种植物，他也不会说什么。他是有什么惊人的想法或秘密吗？没人知道。睡莲总是静水流深。</color>",
+        "info": "睡莲是水生植物，上方可以种植非水生植物。\n\n<color=#3D1400>特性：</color><color=red>水生，低矮，载体</color>",
+        "cost": "花费：<color=red>25</color>\n冷却时间：<color=red>7.5秒</color>"
+      }
+    },
+    {
+      "seedType": 367,
+      "name": "Squash-nut (TD)",
+      "introduce": "<align=left><size=36><color=black>Dragged from a kids' playground by his stem and dumped on the lawn, Squash-nut was rejected for being a deformed rubber ball. Now, furious and bumpy, he bounces wildly, yelling: \"I'm gonna play all I want! ALL I WANT!\"</color>",
+      "info": "<size=36>Squash-nut jumps and crushes zombies who try and eat it.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>80/1.5s (Squash)</color>\n<color=black>Special: </color><color=#8B0000>Bounces in his tile when a zombie gets close, dealing splash damage on each landing. Does not block zombies while airborne.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(30 Sun) Attack Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(75 Sun) Heals 50% of damage dealt\n<color=black>• Elite Upgrade Path 2: </color>(75 Sun) Each target hit grants +50% extra damage</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>75</color>\nRecharge: <color=#8B0000>30s</color></size>",
+      "source": {
+        "name": "窝瓜坚果[塔防]",
+        "introduce": "<color=#3D1400>窝瓜坚果被人拽着蒂从儿童乐园里拖出来、丢到了草坪上。因为他是个残次品弹力球，浑身疙瘩让孩子们很不喜欢。窝瓜坚果非常不满，他不停地在草坪上蹦跳，大喊着：“我要玩个够！我要玩个够！”</color>",
+        "info": "学着窝瓜上蹿下跳的坚果。\n\n<color=#3D1400>韧性：</color><color=red>1000</color>\n<color=#3D1400>伤害：</color><color=red>80（压扁）/1.5秒</color>\n<color=#3D1400>特点：①</color><color=red>有僵尸接近时，持续在本格弹跳，落地时造成小范围伤害</color>\n<color=#3D1400>②</color><color=red>跳起时不会阻挡僵尸</color>\n\n<color=#3D1400>基础强化(30阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(75阳光)：</color><color=red>攻击时回复自身伤害50%的血量</color>\n<color=#3D1400>分支二(75阳光)：</color><color=red>攻击时每个目标使本次伤害额外+50%</color>",
+        "cost": "花费：<color=red>75</color>\n冷却时间：<color=red>30秒</color>"
+      }
+    },
+    {
+      "seedType": 368,
+      "name": "Threetato Mine (TD)",
+      "introduce": "<align=left><size=36><color=black>Threetato Mine loves playing tricks underground. It shoots out surprises not once, not twice, but thrice—like a cheeky prankster with a never-ending stash of boom. Watch your step, or you might get a triple whammy that’ll blow your boots off.\n\n- Written by Mrs. Draco</color>",
+      "info": "<size=36>Threetato Mine resurfaces after exploding and fires potatoes across three lanes.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> When armed, explodes on contact, dealing 5400 damage, knocks back for 1 tile and retreats into the ground.\n<color=black>•</color> Re-emerges 15s after exploding. Explodes and disappears immediately upon contact with vehicles.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(160 Sun) Projectile Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(400 Sun) Projectile Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(400 Sun) Now unleashes an Ultimate move every 60s, firing 250 shots straight ahead over 5s, plus 500 more in a 0-45° spread</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>400</color>\nRecharge: <color=#8B0000>30s</color></size>",
+      "source": {
+        "name": "三线土豆雷[塔防]",
+        "introduce": "<color=#3D1400>三线土豆雷喜欢在地下搞恶作剧。他发射的惊喜不是一个、两个，而是三个——就像个爆竹用之不尽的捣蛋鬼一样。走路小心点，否则你可能会受到三倍的爆炸，足以把你的脚炸飞。</color>",
+        "info": "出土后可以向三行发射子弹的土豆雷，爆炸后稍作休整便可重新出土。\n\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>特性：</color><color=red>低矮，可转向</color>\n<color=#3D1400>特点：</color><color=red>出土后接触僵尸时造成5400伤害的土豆雷爆炸并击退1格，然后入土15秒，接触载具时不会入土</color>\n\n<color=#3D1400>基础强化(160阳光)：</color><color=red>子弹伤害+50%</color>\n<color=#3D1400>分支一(400阳光)：</color><color=red>子弹伤害+200%</color>\n<color=#3D1400>分支二(400阳光)：</color><color=red>每60秒释放一次大招，5秒内对前方一行发射250发子弹，同时向0-45°的扇形散射500发子弹</color>",
+        "cost": "花费：<color=red>400</color>\n冷却时间：<color=red>30秒</color>"
       }
     },
     {
@@ -2610,84 +2908,6 @@
         "name": "究极浴火射手",
         "introduce": "<color=#3D1400>绝大部分植物已经不再记得那个天降烈火、璀璨燃烧的时代，即便记得，也只是当做神话一笑了之。但在今天，经历无穷烈火洗礼的究极浴火射手舒展双翼，狂风吹散蜕变的灰尘，焰光灼去蛰伏的外壳。“我将赐福所有拥有勇气的植物，点燃新时代的帷幕，拥抱烈焰吧。”</color>",
         "info": "凤凰展翼，复浴烈火。\n<color=blue>浴火三线射手进阶形态</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买词条\n*需要先集齐基础形态双词条</color>\n<color=#3D1400>融合配方：</color><color=red>浴火三线射手+火爆辣椒</color>\n<color=#3D1400>伤害：</color><color=red>180/1.5秒</color>\n<color=#3D1400>特点：①</color><color=red>每轮向全场每行发射一发浴火豌豆，可穿透2次，伤害后会施加红温状态</color>\n<color=#3D1400>②</color><color=red>出场和死亡时，在全场每行：释放火爆辣椒效果6次并发射浴火豌豆6发</color>\n<color=#3D1400>词条1：</color><color=red>怒火攻心：火焰豌豆类会施加红温状态，红温增伤幅度+100%</color>\n<color=#3D1400>词条2：</color><color=red>百步穿杨：浴火豌豆能无限穿透，且附带等量红温爆炸伤害</color>\n<color=#3D1400>连携词条：</color><color=red>星火燎原：究极火爆星炬释放的火爆辣椒效果升级为全场每行；究极浴火射手（或其亚种）的子弹被前者影响后分裂为每行各一发</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 5000,
-      "name": "SP Phoenix Drone",
-      "introduce": "<align=left><size=36><color=black>Perhaps... conquering the skies was never the limit. After becoming a legend, could there still be another transformation waiting? Once again, the phoenix passes through the flames. Its new feathers shimmer brilliantly, carrying a piercing gaze within. \"It is time... to find the paulownia that belongs to me.\"</color>",
-      "info": "<size=36>The phoenix raises its crown, its feathers glowing with vermilion radiance.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Phoenix Threepeater's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>180/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Phoenix Drone, inherits its other traits; Subspecies of SP Phoenix Threepeater.\n<color=black>•</color> Flying plant. Each cycle of attack fires a Phoenix Pea down every lane. Phoenix Peas pierce up to 2 targets and inflict Enflamed on hit.\n<color=black>•</color> Upon appearance and upon death, unleashes the Jalapeno effect 4 times in every lane and fires 6 Phoenix Peas.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Phoenix Drone Subspecies Unlocked | Phoenix Threepeater & Phoenix Drone: Shots can now pierce infinitely and cause Enflamed explosions upon impact | Effects also apply to SP variants\n2. Phoenix Threepeater & Phoenix Drone: Global enflamed damage bonus 50% → 150%, and regular ignited projectiles can now inflict the debuff  | Effects also apply to SP variants</color>\n\n<color=black>Infernal Sparkwood Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Phoenix Threepeater and Infernal Squashwood's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> Infernal Sparkwood now ignites the lawn instead of a single lane on spawning Spicy plant. SP Phoenix Threepeater and Drone projectiles splits into all lanes on passing through Infernal Sparkwood</color>",
-      "cost": "<size=36>Conversion Recipe: <color=#8B0000>Shovel <-> Blover</color></color>",
-      "source": {
-        "name": "究极飞火射手",
-        "introduce": "<color=#3D1400>或许……征服天空还不是极限，成为传说之后还会有新的蜕变吗？凤凰的身影又一次穿越了火光，新羽烁烁，其间有锐利的目光刺出。“是时候……去寻找属于我的那棵青桐了。”</color>",
-        "info": "凤凰扬冠，羽耀朱辉。\n<color=blue>浴火三线射手亚种进阶形态</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买词条\n*需要先集齐基础形态双词条</color>\n<color=#3D1400>转换配方：</color><color=red>铲除←→三叶草</color>\n<color=#3D1400>伤害：</color><color=red>180/3秒</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：①</color><color=red>每轮向全场每行发射一发浴火豌豆，可穿透2次，伤害后会施加红温状态</color>\n<color=#3D1400>②</color><color=red>出场和死亡时，在全场每行：释放火爆辣椒效果4次并发射浴火豌豆6发</color>\n<color=#3D1400>词条1：</color><color=red>怒火攻心：火焰豌豆类会施加红温状态，红温增伤幅度+100%</color>\n<color=#3D1400>词条2：</color><color=red>百步穿杨：浴火豌豆能无限穿透，且附带等量红温爆炸伤害</color>\n<color=#3D1400>连携词条：</color><color=red>星火燎原：究极火爆星炬释放的火爆辣椒效果升级为全场每行；究极浴火射手（或其亚种）的子弹被前者影响后分裂为每行各一发</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 5001,
-      "name": "SP Cryomancer Pea",
-      "introduce": "<align=left><size=36><color=black>We know very little about the Cryomancer Pea, other than the fact that she is a great mage with a vast following. Similarly, little is known about the projectiles she uses; only a few zombie scholars have studied them in depth, and they have concluded that the ricochet ability they possess defy all known laws of physics.</color>",
-      "info": "<size=36>Fires even stronger polar ice peas that ricochet.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | <color=blue>Replaces Cryomancer Pea when the <color=#001355>\"Coldsnap Blessing I\"</color> Modifier is active</color></color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Uses a Magic Leveling system based on the <color=#2B2B2B>\"Coldsnap Blessing\"</color> modifiers you have.\n<color=black>  •</color> Level 1: Active when the <color=#2B2B2B>\"Coldsnap Blessing I\"</color> modifier is enabled. Damage ×6, 6 Ricochets\n<color=black>  •</color> Level 2: Active when the <color=#2B2B2B>\"Coldsnap Blessing II\"</color> modifier is enabled. Damage ×10, 8 Ricochets</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. SP Cryomancer Pea: Everytime Cryomancer Pea's projectile ricochets, its damage increases by 10%. At Level 2, ricochet amount ×3\n2. SP Cryomancer Pea: Cryomancer Pea's projectiles now prioritize targetting bosses with the highest HP when ricocheting. At Level 2, zombies hit by ricocheting projectiles take +10% extra damage</color>",
-      "cost": "",
-      "source": {
-        "name": "究极魔法寒冰射手",
-        "introduce": "<color=#3D1400>对于究极魔法寒冰射手，我们所知甚少，只知道她是一位有着许多信徒的伟大魔法师。对于她所制的子弹，我们也所知甚少，只有几位僵尸学者对其进行了深入研究。而他们得出的结论是，那凌厉的锐角转弯完全不符合现有的物理定律。</color>",
-        "info": "发射能够“弹射”的极冰豆。\n<color=blue>魔法寒冰射手进阶形态</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式抽取词条</color>\n<color=#3D1400>融合配方：</color><color=red>寒冰射手+极寒冰豆</color>\n<color=#3D1400>伤害：</color><color=red>40/1.5秒</color>\n<color=#3D1400>特点：①</color><color=red>根据自身魔力等级，增添武装，强化极冰豆子弹\n等级1：伤害×6，弹射6次\n等级2：伤害×10，弹射8次</color>\n<color=#3D1400>②</color><color=red>极冰豆子弹：施加等级1寒冷状态，赋予20冻结值，对冻结的僵尸伤害×4</color>\n<color=#3D1400>词条1：</color><color=red>举世无双：子弹每次弹射后，伤害额外增加10%\n魔力2级时，弹射次数×3</color>\n<color=#3D1400>词条2：</color><color=red>聪明绝顶：子弹优先弹射血量最高的BOSS类僵尸\n魔力2级时，被子弹弹射过的僵尸，受到的伤害增加10%</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 5002,
-      "name": "Ender Pumpkin Chest",
-      "introduce": "<align=left><size=36><color=black>\"WARNING: Do NOT place an Ender Pumpkin Chest inside of another Ender Pumpkin Chest. Doing so could lead to unexpected recursive paradoxes or chaotic space-time anomalies.\"\nThat is what every Ender Pumpkin Chest always says. In reality, they just don't want to deal with the resulting nausea.</color>",
-      "info": "<size=36>Automatically stores nearby cards and shares storage across any location.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>16000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Anti-crush, damage received is capped at 1000 per hit.\n<color=black>•</color> Retains all features of Pumpkin Chest. Automatically stores plant cards within a 3.7-tile radius, gaining 1000 shield HP upon each storage and losing 1000 shield upon retrieval.\n<color=black>•</color> All Ender Pumpkin Chests share a single, independent storage space that can be accessed from each other.\n<color=black>•</color> Gains the ability to transform regular Pumpkins on its tile into Ender Pumpkins after obtaining both its Modifiers.\n<color=black>•</color> Spawns with a random Odyssey plant inside of it while playing Gacha modes.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Ender Pumpkin Chest: Can store metal objects dropped and uses them to heal Giga Mecha-nuts; prioritizing the one with the lowest HP first\n2. Ender Pumpkin Chest: The stack limit for each individual slot is now doubled for all Pumpkin Chests | Ender Pumpkin: Main ability enabled</color>",
-      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Pumpkin Chest + Chrono-nut</color>",
-      "source": {
-        "name": "末影南瓜箱子",
-        "introduce": "<color=#3D1400>“不要把末影南瓜箱子装进末影南瓜箱子里，这可能导致一些意料之外的嵌套悖论或是时空异常紊乱。”末影南瓜箱子们总是这样说。然而他们只是想避免因此导致的反胃。</color>",
-        "info": "将周围卡牌存入末影空间，可在任意位置共享存储。\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式</color>\n<color=#3D1400>融合配方：</color><color=red>南瓜箱子+超时空坚果</color>\n<color=#3D1400>韧性：</color><color=red>16000，限伤1000</color>\n<color=#3D1400>特点：①</color><color=red>能抵抗碾压</color>\n<color=#3D1400>②</color><color=red>拥有南瓜箱子的特点</color>\n<color=#3D1400>③</color><color=red>每1秒，存储半径3.7格的植物卡牌；若集齐[自动化升级]和[堆叠升级]词条，同时将本格的南瓜转化为末影南瓜</color>\n<color=#3D1400>④</color><color=red>存储时获得1/16倍韧性的护盾，取出时失去相应护盾</color>\n<color=#3D1400>⑤</color><color=red>所有末影南瓜箱子共同链接一个独立存在的末影空间进行存储</color>\n<color=#3D1400>⑥</color><color=red>在超级随机模式出场时，随机存储一个究极系列植物</color>\n<color=#3D1400>词条1：</color><color=red>自动化升级：能将铁器掉落物作为卡牌存储，并优先对血量最低的超级机械坚果使用</color>\n<color=#3D1400>词条2：</color><color=red>堆叠升级：单个槽位的堆叠上限翻倍</color>\n<color=#3D1400>末影南瓜：</color><color=red>每1秒，根据本格的主位植物，从末影空间内取出对应卡牌，种植在其他有主位空位的末影南瓜中</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 5003,
-      "name": "Sea-greed Zombox",
-      "introduce": "<align=left><size=36><color=black>Sea-greed Zombox has always believed that the mysterious treasure chest from the deepest vaults of Atlantis completely changed his life. This box, which happens to fit his body perfectly, can summon zombies buried beneath Atlantis, store excess hearts and vines, and most importantly, keep the seawater inside it from ever going bad. With it, he can finally set foot on the land he has always dreamed of.</color>",
-      "info": "<size=36>Sea-greed Zombox summons an undead crew on land, allowing plants to expand their full-field offensive coverage.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable with Kelptain Goldbeard</color>\n<color=black>Damage: </color><color=#8B0000>40×3/5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Kelptain Goldbeard. Does not block zombies.\n<color=black>•</color> Any Tingle Kelp generated while it is on the lawn bursts into Greed Kelp projectiles instead.\n<color=black>•</color> Before each attack, spawns a Gold-box Zombie. If it is defeated within 10s, it will burst into 3 Greed Kelp projectiles.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Gain 1% Attack Speed for every 1000 points owned\n2. Point reward cap from defeating Gilded zombies is doubled | Using a Zombie Giftbox has a chance to spawn a seed packet for Sea-greed Zombox</color>",
-      "cost": "<size=36>Conversion Recipe: <color=#8B0000>Plant Giftbox <-> Zombie Giftbox</color>",
-      "source": {
-        "name": "究极贪欲盒草",
-        "introduce": "<color=#3D1400>究极贪欲盒草一直认为，是来自亚特兰蒂斯宝库最深处的神秘宝盒彻底改变了他的植生。这个恰好适配他体型的盒子不仅能召唤出掩埋在亚特兰蒂斯的僵尸，装下多余的心脏和藤蔓，最重要的是它可以让盒中的海水永远不腐，有了它，究极贪欲盒草终于可以踏上一直憧憬的陆地。</color>",
-        "info": "在陆上招来乌合之众，可用于壮大战友的全覆盖打击规模。\n<color=blue>究极贪欲水草亚种</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买配方</color>\n<color=#3D1400>转换配方：</color><color=red>惊喜礼盒←→僵尸盲盒</color>\n<color=red>*旅行模式中，究极贪欲水草与究极贪欲盒草会随场景变化自动转换</color>\n<color=#3D1400>伤害：</color><color=red>40×3/5秒</color>\n<color=#3D1400>特点：①</color><color=red>不会阻挡僵尸</color>\n<color=#3D1400>②</color><color=red>在场时生成的水草苗，爆出的子弹变为贪欲水草子弹</color>\n<color=#3D1400>③</color><color=red>每轮攻击前，生成一个黄金套娃僵尸，若在10秒内将其消灭，会爆出3发贪欲水草子弹</color>\n<color=#3D1400>词条1：</color><color=red>厚积薄发：每拥有1000积分，获得1%速度加成</color>\n<color=#3D1400>词条2：</color><color=red>匣中惊喜：通过赏金状态获得的积分上限翻倍。种植僵尸盲盒时有概率生成究极贪欲盒草卡牌</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 5004,
-      "name": "Firnessence Panacea",
-      "introduce": "<align=left><size=36><color=black>The entrance to the ice sculpture exhibition has always displayed a sign saying \"Zombies Not Allowed.\" But after Firnessence Panacea attended one time, the sign was changed to \"Zombies and Firnaces Not Allowed.\"</color>",
-      "info": "<size=36>Firnessence Panacea rapidly thaws nearby plants while providing healing and the aura of the snowy plains.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Flying, has a 3×3 protection range. When planted or moved and its protection range overlaps with that of another Firnessence Panacea, drops itself as a seed packet.\n<color=black>•</color> For protected plants: reduces Freeze duration by 75%; when Glaciation is removed, it is always considered to have been removed by plants.\n<color=black>•</color> Essence Storage: Stores 1 Essence every 15s and 1 Essence when affected by Ice-shroom (up to 3).\n<color=black>•</color> Essence Usage: Automatically uses 1 Essence every 3s, If Essence storage is already full, or if a protected plant meets any of the following conditions, uses 1 stored Essence:\n-Frozen or Glaciated\n-HP below 1/3\n-Curse stacks exceed 2/3 of its HP\n<color=black>•</color> Essence Effects on discharge:\n-Immediately removes Freeze or Glaciation from 1 plant in range\n-Deals 500 damage to Ice blocks in range\n-Grants Snow plants in range 10 stacks of Ice Charge\n<color=black>•</color> Essence Effects on landing:\n-Restores 100 HP to all plants in range\n-Grants Snow plants in range 100 Shield</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Essence increases plants' max HP by 0.2% of their base Toughness for the current round\n2. Essence Healing & Shield power ×2 | Number of Freeze & Glaciation removals ×3 | Automatic Essence recovery speed ×2</color>",
-      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Firnurse + Aloe Nivea</color>",
-      "source": {
-        "name": "究极小松炉",
-        "introduce": "<color=#3D1400>冰雕展览会入口一直挂着”僵尸不得进入”的标语，而在究极小松炉参加过一次之后，后来的标语都变成了“僵尸和究极小松炉不得进入”。</color>",
-        "info": "极快地驱散周围植物的寒缚，并带来治疗和雪原的清冽。\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买配方</color>\n<color=#3D1400>融合配方：</color><color=red>超级小松炉+雪棘芦荟</color>\n<color=#3D1400>保护范围：</color><color=red>3×3</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：①</color><color=red>种植或移动时，若究极小松炉之间的保护范围重合，自身变为卡牌掉落</color>\n<color=#3D1400>②</color><color=red>使保护对象：受到的冻结时间减少75%；解除冰封状态时，均视为由植物方解除</color>\n<color=#3D1400>③</color><color=red>精华储备：每15秒储备1份；受到寒冰菇效果时储备1份。储备上限为3份</color>\n<color=#3D1400>④</color><color=red>精华投放：每3秒自动投放1份；若储备时已达上限，或保护对象有以下任一情况时，将储备精华投放1份：\n·处于冻结或冰封状态\n·血量低于1/3\n·诅咒层数高于2/3血量</color>\n<color=#3D1400>⑤</color><color=red>精华投放时在保护范围内：\n·立即解除一株植物的冻结或冰封状态\n·对冰块造成500伤害\n·为雪系植物提供10层充能\n精华落地时在保护范围内：\n·为所有植物回复100血量\n·为雪系植物提供100护盾</color>\n<color=#3D1400>词条1：</color><color=red>坚毅灵光：精华会使植物的韧性在本轮关卡增加基础的0.2%</color>\n<color=#3D1400>词条2：</color><color=red>生机翻涌：精华提供的血量与护盾量翻倍，解除冻结状态数量提升至3株；精华的自动储备速度翻倍</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 5005,
-      "name": "Pyroboros Pot",
-      "introduce": "<align=left><size=36><color=black>\"When I was little, I really looked forward to the New Year.\" Pyroboros Pot said slowly. He used to be notoriously mischievous, and New Year was the only time he wouldn't get scolded for causing trouble. Now that he's old, all he wants is to rest comfortably, chewing over memories of the past while watching the children happily play, as if every day were New Year.</color>",
-      "info": "<size=36>Pyroboros Pot helps plants eliminate zombies in a festive environment.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable with Dragonbreath Torcher</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Dragonbreath Torcher.\n<color=black>•</color> Cherry Bomb fusions and Jalapeno fusions on it gain 30% bonus attack damage.\n<color=black>•</color> When affected by Cherry Bomb/Jalapeno explosions, heals fusions above by 100 HP and grants straight-firing plants above a 10%/5% attack speed buff for 5s (stackable). This effect can trigger at most once every 0.2s.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Attack Speed Buff duration  ×2 | Pyroboros Pot Subspecies Unlocked\n2. Releases a Cherry Bomb and a Jalapeno effect every 4s</color>",
-      "cost": "<size=36>Conversion Recipe: <color=#8B0000>Shovel <-> Flower Pot</color>",
-      "source": {
-        "name": "烈焰盘龙盆",
-        "introduce": "<color=#3D1400>“在我小的时候，我可是很期待过年的。”烈焰盘龙盆慢慢地说，曾经的他可是出了名的调皮，只有过年时他才不会因为搞破坏被批评。如今，年老的他只想舒服地休息，一边咀嚼过去的时光，一边看着孩子们欢快地玩耍、就像每天都在过年一样。\n</color>",
-        "info": "在红红火火的氛围中，助力伙伴消灭僵尸。\n<color=blue>烈焰竹龙亚种</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式抽取词条</color>\n<color=#3D1400>转换配方：</color><color=red>铲除←→花盆</color>\n<color=#3D1400>特性：</color><color=red>低矮，载体，可种裸地</color>\n<color=#3D1400>特点：①</color><color=red>上方植物的融合配方每含有樱桃炸弹和火爆辣椒中的一种，就为其提供30%攻击力加成</color>\n<color=#3D1400>②</color><color=red>每0.2秒各限一次，受到[樱桃爆炸/火爆辣椒效果]时，为上方对应的融合植物回血100，并为其中的射手植物提供5秒[10%/5%]速度加成，该加成可叠加</color>\n<color=#3D1400>词条1：</color><color=red>爆裂连珠：解锁配方。速度加成持续时间翻倍</color>\n<color=#3D1400>词条2：</color><color=red>烈火锋芒：每4秒释放樱桃炸弹和火爆辣椒效果</color>",
         "cost": ""
       }
     },
@@ -9244,421 +9464,6 @@
       }
     },
     {
-      "seedType": 5006,
-      "name": "SP Calamity-shroom",
-      "introduce": "<align=left><size=36><color=black>Legend has it that when one's own reality is on the verge of collapse. A warm voice will echo in one's ear. If one can hold fast to oneself, one can bloom with a light of one's own; if one sinks into desire, one will distort into a runaway monster. She is both an invitation to salvation and a lure toward disillusionment; the choice has always rested solely in the listener's hands, yet those who survive are few and far between.</color>",
-      "info": "<size=36>Hypnotizes zombies and summons a temporary hypnotized Abyssal Garg to turn the tide of battle.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Calamity-shroom's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>7200 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Calamity-shroom, inherits its other traits.\n<color=black>•</color> Has the range of Doom-shroom. Hypnotizes Zombies if they are:\n· Below 75% HP, or Cursed.\n<color=black>•</color> Regardless of if they were hypnotized or not, all zombies in range are cursed (makes them explode upon death like Doom-shrooms)\n<color=black>•</color> Summons a hypnotized Abyssal Gargantuar. All plants are given a 90% damage reduction in the first 6 seconds. After which it turns into a hypnotized Armored Gargantuar.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. All Doom-shroom explosions are now craterless | Avarice-shroom Subspecies Unlocked\n2. The hypnotized Armored Gargantuar summons Imps with the same Toughness. The Imp will self-destruct based on its current HP when it attacks releasing a Doom-shroom effect. Abyssal Imps deal <color=#9F23BA>true damage</color>. When the hypnotized Armored Gargantuar attacks and every second its Imps acts, loses 10% of its Toughness.</color><size=36>",
-      "cost": "Promotion Recipe: <color=#8B0000>Doom-shroom > Calamity-shroom</color>",
-      "source": {
-        "name": "究极幻灭菇",
-        "introduce": "<color=#3D1400>传说当理智濒临崩溃之时，耳边便会响起一道温暖的声音。若能坚守自我，便能绽放出属于自己的光芒；若是沉溺于欲望，便会扭曲成失控的怪物。她既是通往救赎的邀请，也是走向幻灭的诱饵，选择从来只在听者自己手中，但幸存之人寥寥无几。</color>",
-        "info": "爆炸会魅惑受创的僵尸，并召唤巨人暂时护佑全场，继而使战局转危为安。\n<color=blue>幻灭菇进阶形态</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买词条\n*需要先集齐基础形态双词条</color>\n<color=#3D1400>融合配方：</color><color=red>幻灭菇+毁灭菇</color>\n<color=#3D1400>伤害：</color><color=red>7200（灰烬）</color>\n<color=#3D1400>特点：</color><color=red>释放毁灭菇效果后：\n·魅惑范围内血量（计入二类防具）不高于75%的僵尸\n·魅惑范围内处于幻灭状态的僵尸\n·不论魅惑成功与否，施加幻灭状态（死亡时释放不留坑洞的毁灭菇效果）\n·召唤一个魅惑的究极黑曜石巨人，6秒内为全场植物提供90%减伤，随后退化为武装巨人僵尸</color>\n<color=#3D1400>词条1：</color><color=red>可控核聚变：所有毁灭菇爆炸不留坑洞</color>\n<color=#3D1400>词条2：</color><color=red>自爆兵工厂：召唤物的锤击能召唤同韧性的小鬼僵尸，小鬼攻击时根据当前血量，自爆释放毁灭菇效果，黑曜石小鬼的自爆可以无视减伤\n巨人每次锤击、小鬼每秒行动，均使本体流失10%韧性的血量</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 5007,
-      "name": "SP Avarice-shroom",
-      "introduce": "<align=left><size=36><color=black>For those who once placed material wealth above all else, SP Avarice-shroom is the very embodiment of that cold desire. Should you crave money, she will return it tenfold; yet every loan comes with a price. And she will always collect her due in full...</color>",
-      "info": "<size=36>Turns Gilded zombies to gold and summons a mini-boss to fight, high risk high reward.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Calamity-shroom's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>7200 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Avarice-shroom, inherits its other traits; Subspecies of SP Calamity-shroom.\n<color=black>•</color> Has the range of Doom-shroom.\n<color=black>•</color> Inflicts Gilded to all zombies in range. Zombies below 75% HP in its range are turned into Silver Zombie Statues, and Gilded Zombies are turned into Golden Zombie Statues.\n<color=black>•</color> Buffs the next Mini-boss Zombie to appear with the Empowered buff(gives 100 DR). Defeating said Mini-boss Zombie grants 1000 points. Also summons an Empowered Abyssal Gargantuar that grants 2000 points upon defeat.\n<color=black>•</color> It can only be summoned once per round. This plant will not spawn from a Plant Giftbox.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Avarice-shroom Subspecies Unlocked\n2. Defeating the Empowered Mini-boss Zombie now grants 2000 points.</color><size=36>",
-      "cost": "<size=36>Conversion Recipe: <color=#8B0000>Hypno-shroom <-> Marigold</color>\nPromotion Recipe: <color=#8B0000>Doom-shroom > Avarice-shroom</color>",
-      "source": {
-        "name": "究极贪欲菇",
-        "introduce": "<color=#3D1400>对于那些曾将物质财富置于一切之上的人而言，究极贪欲菇便是这种冷漠欲望的具象化身。你若渴求金钱，究极贪欲菇便会十倍奉还；然而，每一笔借贷都伴随着代价，究极贪欲菇总会如数收回她应得的报偿……</color>",
-        "info": "爆炸会将受创的僵尸点尸成金，并为危机显现加码，从中谋取巨大利益。\n<color=blue>幻灭菇亚种进阶形态</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买词条\n*需要先集齐基础形态双词条</color>\n<color=#3D1400>融合配方：</color><color=red>贪欲菇+毁灭菇</color>\n<color=#3D1400>转换配方：</color><color=red>魅惑菇←→金盏花</color>\n<color=#3D1400>伤害：</color><color=red>7200（灰烬）</color>\n<color=#3D1400>特点：</color><color=red>释放毁灭菇效果后：\n·将范围内血量（计入二类防具）不高于75%的僵尸转化为银雕像\n·将范围内处于赏金状态的僵尸转化为金雕像\n·为范围内僵尸施加赏金状态\n·每旗限一次 。为下一位出场的领袖僵尸赋予“狂躁诅咒”，将其击杀可获得1000积分；且额外伴随一个拥有“狂躁诅咒”特性的究极黑曜石巨人，将其击杀时获得2000积分</color>\n<color=#3D1400>词条1：</color><color=red>可控核聚变：所有毁灭菇爆炸不留坑洞</color>\n<color=#3D1400>词条2：</color><color=red>自爆兵工厂：击败“狂躁诅咒”领袖获得的总积分增加1000 </color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 5008,
-      "name": "Gravi-nut",
-      "introduce": "<align=left><size=36><color=black>Gravi-nut has an extremely severe case of OCD. He absolutely cannot stand chaos, even in the heat of battle. He will instinctively pull bullets onto his magnetic field lines and arrange them neatly. Of course, zombies often complain that \"there is nothing more chaotic than his looks.\" At which point, they get to witness something even more chaotic: a furious Gravi-nut.</color>",
-      "info": "<size=36>Attracts surrounding bullets and then crushes them all together toward the zombies.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Attack Range: </color><color=#8B0000>5×5</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Attracts nearby plant straight-shooting projectiles in a 1.5 tile radius. Adds its own damage to the projectile's damage, but gets rid of the projectile's properites.\n<color=black>•</color> After attracting 10 projectiles, evenly distributes the projectiles among the zombies in range. Each dealing damage in a small area. Is airborne while distributing projectiles, so Gravi-nut doesn't block zombies during this small attack window.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Attack range increased to full-lane\n2. Now attracts 30 projectiles before attacking</color>",
-      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Squash-nut + Mag-nut</color>",
-      "source": {
-        "name": "磁能窝瓜坚果",
-        "introduce": "<color=#3D1400>磁能窝瓜坚果有极其严重的强迫症，他最见不得混乱，即使在战斗中也会不由分说地把子弹拉到自己的磁感线上排列整齐。当然，经常有僵尸吐槽“没有比他的长相更混乱的东西”，然后，他们就能看到更混乱的东西：暴怒的磁能窝瓜坚果。</color>",
-        "info": "吸引周遭子弹并赋予自身的重能，随后一齐向僵尸压去。\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式</color>\n<color=#3D1400>融合配方：</color><color=red>窝瓜坚果+磁力坚果</color>\n<color=#3D1400>韧性：</color><color=red>4000</color>\n<color=#3D1400>伤害：</color><color=red>1800（压扁）</color>\n<color=#3D1400>索敌范围：</color><color=red>5×5</color>\n<color=#3D1400>特点：①</color><color=red>吸引半径1.5格的横向平射子弹，使其伤害增加[自身伤害]，然后与自身化为一体（不保留子弹特性，且不攻击僵尸）</color>\n<color=#3D1400>②</color><color=red>吸附10颗子弹后，将其均匀向范围内每个僵尸压去，每颗均造成小范围压扁伤害，伤害可对空。此时自身不会阻挡僵尸</color>\n<color=#3D1400>词条1：</color><color=red>窝爱砸：索敌范围变为一整行</color>\n<color=#3D1400>词条2：</color><color=red>窝爱吸：吸附30发子弹后才会攻击</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 3000,
-      "name": "Placeholder Plant",
-      "introduce": "<align=left><size=36>",
-      "info": "<size=36>Information about this plant will be revealed in a future update.",
-      "cost": "",
-      "source": {
-        "name": "占位符",
-        "introduce": "<color=#3D1400></color>",
-        "info": "这株植物的信息将在未来的更新中揭晓",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 3500,
-      "name": "<color=red>Evil Peashooter</color>",
-      "introduce": "<align=left><size=36><color=black>He has never stopped firing. He no longer remembers when he began, nor how long his original gardener has been gone. The lawn has changed, the seasons have passed, and still he waits for the next target. Perhaps he has forgotten what he was supposed to protect. Perhaps the only thing left of his original purpose is the need to keep firing. The long years of waiting and firing have draped him in red, a color he now knows as \"curse.\"</color>",
-      "info": "<size=36>Evil Peashooter fires projectiles that greatly empower zombies.\n\n<color=#4A2900>Usage Condition: Survival Mode (Endless)</color>\n<color=black>Damage: </color><color=#8B0000>0/9s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles bounce back and forth along the lane and pierce Empowered zombies until they hit a target or are absorbed. On hit, grants the zombie the Empowered buff. Upon revival, immediately fires one projectile.</color>",
-      "cost": "",
-      "source": {
-        "name": "诅咒豌豆射手",
-        "introduce": "<color=#3D1400>他不知疲倦地攻击，不索求任何回报，人们说他分不清敌我，他也从不解释。他为当初种下自己的主人战斗，虽然对方已经很久没有回来，久到岁月为他披上红色的、名为“诅咒”的时光。</color>",
-        "info": "射出的子弹会大幅强化僵尸。\n\n<color=#3D1400>使用条件：</color><color=red>生存模式（无尽）</color>\n<color=#3D1400>伤害：</color><color=red>0/9秒</color>\n<color=#3D1400>特性：</color><color=red>诅咒</color>\n<color=#3D1400>特点：</color><color=red>子弹会在本行来回反弹并穿透“狂躁诅咒”的僵尸，直至命中或被吸收。命中时赋予僵尸“狂躁诅咒”特性。复活时，立即发射一发子弹</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 3501,
-      "name": "<color=red>Evil Sunflower</color>",
-      "introduce": "<align=left><size=36><color=black>No one remembers when Evil Sunflower first appeared on the lawn. She doesn't remember either. She was planted in the front line, where her bright smile were quickly replaced by horror. But over time, that fear began to fade. The sight of another Sunflower being torn apart became something she could watch without feeling anything at all. Somewhere along the way, that numbness became the first seed of her corruption.</color>",
-      "info": "<size=36>Evil Sunflower demands Sun without end. Fail to keep it satisfied, and disaster follows.\n\n<color=#4A2900>Usage Condition: Survival Mode (Endless)</color>\n<color=black>Special: </color><color=#8B0000>Absorbs and stores Sun produced within a 5×5 area. All Evil Sunflowers share the same storage pool, and each one consumes 5 Sun every second starting after being on the lawn for 25s. If the storage is insufficient for the cost, summons an Empowered Giga Gargantuar (summons a Trident Gargantuar on water lanes instead). This summon has a 6s cooldown. Upon revival, immediately summons one.</color>",
-      "cost": "",
-      "source": {
-        "name": "诅咒向日葵",
-        "introduce": "<color=#3D1400>诅咒向日葵到底是何时出现在草坪上，已经没有人记得，她自己也不记得了，而且她的脾气非常差、大家都不敢询问。当然，诅咒向日葵非常愿意解释她为何会诅咒缠身：“有个混蛋把我种到了最前线！”</color>",
-        "info": "无止境地索取阳光，若招待不周则会带来灾祸。\n\n<color=#3D1400>使用条件：</color><color=red>生存模式（无尽）</color>\n<color=#3D1400>特性：</color><color=red>诅咒</color>\n<color=#3D1400>特点：</color><color=red>吸收并存储5×5范围生产的阳光，所有诅咒向日葵共有存储量，且从25秒后，每1秒各消耗5点。若存储量不足以消耗，则召唤“狂躁诅咒”的红眼巨人僵尸（水路则为三叉戟巨人僵尸），该召唤有6秒冷却；复活时，立即召唤一次</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 3502,
-      "name": "<color=red>Evil Pumpkin</color>",
-      "introduce": "<align=left><size=36><color=black>He stood in the front yard, using his own body to shield plants from the zombies. Zombie bites, zombie crushing attacks, zombie ladders. He has lost count of how many ladders have been propped against him. The stench of rot they carried wore away his skin and ate away at his mind, until nothing remained but an empty shell.</color>",
-      "info": "<size=36>Evil Pumpkin spreads a cursed plague across the entire field, unless another plant is planted in it to contain the plague.\n\n<color=#4A2900>Usage Condition: Survival Mode (Endless)</color>\n<color=black>Special: </color><color=#8B0000>Does not block damage for plants inside its shell. Every 7.5s, distributes a total of 1000 Curse stacks evenly among all plants on the field matching the primary plant type inside itself. If there is no plant inside, distributes them evenly among all primary plants on the field. Upon revival, immediately applies the Curse stacks once to all primary plants on the field.</color>",
-      "cost": "",
-      "source": {
-        "name": "诅咒南瓜",
-        "introduce": "<color=#3D1400>他屹立于前院，用自己的身躯阻挡着僵尸。僵尸的啃咬、僵尸的碾压、僵尸的扶梯。他已经记不清自己身上架起过多少扶梯，那上面携带的腐烂味道磨损了他的表皮、侵蚀了他的神智，最终只剩下一具空壳。</color>",
-        "info": "向全场散布诅咒疫病，壳内的植物会将诅咒收束隔离。\n\n<color=#3D1400>使用条件：</color><color=red>生存模式（无尽）</color>\n<color=#3D1400>特性：</color><color=red>诅咒</color>\n<color=#3D1400>特点：</color><color=red>不会为壳内植物阻挡伤害。每7.5秒将总计1000诅咒层数：均分给场上所有与壳内相同的主位植物；若壳内没有植物，则均分给场上所有主位植物。复活时，立即对全场主位植物施加一次诅咒</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 4000,
-      "name": "Alpha Legionnaire",
-      "introduce": "<align=left><size=36><color=black>They are trapped in a battle whose ending was already decided, in a memory that cannot be escaped. Blizzard after blizzard erases every trace that they were ever here, while layer upon layer of ice seals away their unfinished vows. This place is the anchor of the story, and their eternal prison, like the endless blizzard and the ice that never melts.</color>",
-      "info": "<size=36>An echo of the past that haunts the quiet camp.\n\n<color=black>Toughness: </color><color=#8B0000>500</color>\n<color=black>Damage: </color><color=#8B0000>50×2/1.67s</color>\n<color=black>Special: </color><color=#8B0000>Pursues the enemy closest to the camp (left edge of the map) in his lane. Leaves the battlefield to rest after reaching the rightmost edge or when near death, then returns to battle after 30s</color>",
-      "cost": "",
-      "source": {
-        "name": "阿尔法小队队员",
-        "introduce": "<color=#3D1400>他们身处一场结局注定的战斗，他们身处一场无法避免的回忆。暴风雪一遍遍抹去他们来过的痕迹，冰层一层层封住他们未竟的誓言。这里是叙事的锚点，也是永远的囚笼，如同永不停歇的暴风雪，如同永不融化的冰层。</color>",
-        "info": "静谧营地旁涌现的残响。\n\n<color=#3D1400>韧性：</color><color=red>500</color>\n<color=#3D1400>伤害：</color><color=red>50×2/1.67秒</color>\n<color=#3D1400>特点：</color><color=red>追击本行最接近营地的敌人。移动至右侧底线、或濒死时离场休整，30秒后重返战场</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 4001,
-      "name": "Snowbeak (Friendly)",
-      "introduce": "<align=left><size=36><color=black>Snowbeaks were once thought to be extinct, until a population was discovered living in the tundra. The discovery baffled researchers, who had no idea how the dodo's descendants had survived in such an inhospitable environment. It was eventually found that this unusual branch of dodo bird had somehow evolved the ability to photosynthesise, using its tail to absorb and store sunlight. Professor Cherryz was particularly fascinated by the discovery, though he still hasn't quite gotten over being fooled by their supposed extinction.</color>",
-      "info": "<size=36>An ancient tundra creature known only from old records, friendly only because it was attacked by the Automata.\n\n<color=black>Toughness: </color><color=#8B0000>3000</color>\n<color=black>Damage: </color><color=#8B0000>200 (Non-bite)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Drops 50 Sun upon death or leaving the field.\n<color=black>•</color> Initially wanders between Columns 6 and 10. After being hit by an enemy projectile, switches to the plant side and stops wandering.</color>",
-      "cost": "",
-      "source": {
-        "name": "友善的雪行鸟",
-        "introduce": "<color=#3D1400>雪行鸟是一种非常狡猾的生物，它们出了名地喜欢捉弄它们见到的生物——比如偷走豌豆子弹、把僵尸困在某处，甚至劫持研究基地的机关设备。它们最恶作剧的一次是伪装成已经灭绝的样子；直到今天，究极Z教授还在为自己竟然被一群鸟给耍了而耿耿于怀。</color>",
-        "info": "只于笔记中记载的古老雪原生物，因同受机关袭击而友善。\n\n<color=#3D1400>韧性：</color><color=red>3000</color>\n<color=#3D1400>伤害：</color><color=red>200（非啃咬）</color>\n<color=#3D1400>特点：</color><color=red>死亡或离场时掉落50阳光</color>\n<color=#3D1400>激怒：</color><color=red>初始在第6至10列徘徊。被敌方子弹命中后，转变为植物方并不再徘徊</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 210,
-      "name": "Artist Sunflower",
-      "introduce": "<align=left><size=36><color=black>Artist Sunflower graduated from the Department of Art at Sunshine University and is renowned throughout the abstract art field for her famous negative-space painting style. \"Blank space represents infinite possibilities,\" painter Sunflower said in an interview, \"Even if the essence seen through a painter's eyes remains unchanged, in the eyes of a thousand plants, there are a thousand tangled vines and budding flowers.\"</color>",
-      "info": "<size=36>Produces Sun and portraits of plants.\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Equips/Puts away her paintbrush when clicked on. When the brush is equiped. Clicking on another plant would draw that plant.\n<color=black>•</color> 5 seconds after being planted, creates a random mysterious plant in front of herself.(The random plant shares the same chance pool with the Plant Giftbox.) If the mysterious plant isn't drawn within 30 seconds. It'll disappear.\n<color=black>•</color> In Sandbox mode or Level Editor, the created plant would not be mysterious.</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>7.5s</color>",
-      "source": {
-        "name": "画家向日葵",
-        "introduce": "<color=#3D1400>画家向日葵毕业于阳光大学艺术系，因她著名的她留白画法闻名于整个抽象派艺术领域。“空白代表着无限的可能，”画家向日葵在访谈中说道，“即使画在画家眼中的本质不变，但一千株植物的眼中也有一千条花木蕾藤。”</color>",
-        "info": "能生产阳光和绘画植物，还会随机招揽前来约稿的植物。\n\n<color=#3D1400>阳光产量：</color><color=red>25×2/20秒</color>\n<color=#3D1400>特点：①</color><color=red>点击可以拿起/放下画笔，拿起时点击其他植物即可为其绘制画像</color>\n<color=#3D1400>②</color><color=red>出场5秒后，在前方一格招揽形象不明<sup>[1]</sup>的随机植物<sup>[2]</sup>，若30秒后未为该植物绘制画像，则其会被收回。揽客有90秒冷却</color>\n<color=#3D1400>[1]：</color><color=red>在[斗蛐蛐]和[自定义关卡]中会显示正常立绘</color>\n<color=#3D1400>[2]：</color><color=red>惊喜礼盒能开出的植物</color>",
-        "cost": "花费：<color=red>150</color>\n冷却时间：<color=red>7.5秒</color>"
-      }
-    },
-    {
-      "seedType": 312,
-      "name": "Hurricane Dragon",
-      "introduce": "<align=left><size=36>An ancient story told of an old ill craftsman who poured his heart into what's suppose to be his last batch of New Year's firecrackers. But when he lit the fuse, the firework flew into the sky and turned into a creature of flames. Outshining the other firecrackers in the village and curing the old craftsman of his illness.",
-      "info": "<size=36>Scattering bullets condense waves of Dragon Flames when the dragon's spirit awakens.\n\n<color=#4A2900>Usage Condition: Harvest Mode | Legendary Odyssey Plant</color>\n<color=black>Damage: </color><color=#8B0000>Basic Mode: 300×10/0.33s\nDragon Mode: 1500×5/0.66s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Fires projectiles in a ±15° cone.\n<color=black>•</color> Click to switch attack modes:\n  · Basic Mode: Each attack gains 1 energy.\n  · Dragon Mode: Each attack drains 3 energy. Projeciles now deal massive damage with infinite pierce but only travel 5 tiles ahead.</color>",
-      "cost": "",
-      "source": {
-        "name": "飓风之龙",
-        "introduce": "<color=#3D1400>昔有老匠，入深山斫竹，备元日爆竹之需。自忖疾久，此殆毕生绝响，遂择千年老竹，填以丹砂，匠心独运。及岁除，燃其引，烬尽而竹寂。匠怅然，方阖目，竹忽冲霄而起，周身烈焰，长啸而去，其声若凤鸣，亦如龙啸。乡人莫不惊异，匠亦欣然色喜，疾遂愈。</color>",
-        "info": "散射子弹凝聚龙魂，觉醒状态下吐出穿透性的龙炎弹。\n\n<color=#3D1400>使用条件：</color><color=red>神秘模式</color>\n<color=#3D1400>伤害：</color><color=red>300×10/0.33秒\n1500×5/0.66秒（龙炎弹）</color>\n<color=#3D1400>特点：</color><color=red>点击可切换攻击模式。子弹均在±15°内散射</color>\n<color=#A86A44>散射模式：</color><color=red>每轮获取1能量</color>\n<color=#A86A44>龙炎模式：</color><color=red>每轮消耗3能量。子弹无限穿透，最多飞行5格</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 313,
-      "name": "Temporal Torch",
-      "introduce": "<align=left><size=36>Temporal Torch was proud of his tree hole. As it held a miniature parallel universe and could still fit many more things like books, food and dolls. Because this parallel universe actually overlapped with the space of its own universe in other dimensions, he had carefully chosen his location in order to keep this parallel universe.",
-      "info": "<size=36>Manipulating parallel spacetime, copies passing bullets onto every line.\n\n<color=#4A2900>Usage Condition: Harvest Mode | Legendary Odyssey Plant</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Copies plant projectiles into every lane. Erases some projectile properties.\n<color=black>•</color> Every row can only have one Temporal Torch. And all Temporal Torches must be on the same column.</color>",
-      "cost": "",
-      "source": {
-        "name": "平行时空树桩",
-        "introduce": "<color=#3D1400>平行时空树桩为自己的树洞感到骄傲。他的树洞已经承载了一个微型的平行宇宙，还能够继续装下许多东西，书籍、美食、玩偶，等等。因为这个微型宇宙只是在其他维度上和他所处的宇宙空间重合了，为了留下这个平行宇宙，他一直在认真选择自己的位置。</color>",
-        "info": "操纵平行时空，将穿过的子弹映射在每一行。\n\n<color=#3D1400>使用条件：</color><color=red>神秘模式</color>\n<color=#3D1400>特点：①</color><color=red>将接触的植物方子弹分裂为每行各一发</color>\n<color=#3D1400>②</color><color=red>每行只能种植一株，且所有平行时空树桩只能种植在同一列</color>",
-        "cost": ""
-      }
-    },
-    {
-      "seedType": 350,
-      "name": "Solar-shooter (TD)",
-      "introduce": "<align=left><size=36><color=black>\"Actually, the Sunflower behind me is my sister,\" Solar-shooter explained to everyone. \"We've been inseparable since birth. She loves producing Sun, and I destroy zombies on her behalf.\" But everyone knows the truth: the cheerful Pea brother is a total siscon. After all, every zombie that gets near his sister mysteriously ends up vaporized by sunlight.</color>",
-      "info": "<size=36>Solar-shooter can fire Sun shots that occasionally produce Sun.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Every third shot drops 5 Sun when hitting targets.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(80 Sun) Attack Damage & Speed +20%\n<color=black>• Elite Upgrade Path 1: </color>(200 Sun) Attack Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(200 Sun) Attack Speed +100%</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
-      "source": {
-        "name": "豌豆向日葵[塔防]",
-        "introduce": "<color=#3D1400>“其实背后的向日葵是我妹妹”豌豆向日葵对大家说 “我们从出生就在一起了，她喜欢产阳光，然后我就可以代表阳光消灭你” 不过大家都知道阳光开朗的豌豆哥哥是个不折不扣的妹控，毕竟所有想靠近他妹妹的僵尸都被阳光砸死了。”</color>",
-        "info": "发射命中时获得阳光的阳光子弹。\n\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>特性：</color><color=red>可转向</color>\n<color=#3D1400>特点：</color><color=red>每第3发子弹，在命中目标时掉落5阳光</color>\n\n<color=#3D1400>基础强化(80阳光)：</color><color=red>伤害、攻速+20%</color>\n<color=#3D1400>分支一(200阳光)：</color><color=red>伤害+200%</color>\n<color=#3D1400>分支二(200阳光)：</color><color=red>攻速+100%</color>",
-        "cost": "花费：<color=red>200</color>\n冷却时间：<color=red>7.5秒</color>"
-      }
-    },
-    {
-      "seedType": 351,
-      "name": "Sunrise-shroom (TD)",
-      "introduce": "<align=left><size=36><color=black>A seasoned sunlight banker, Sunrise-shroom offers high interest on your deposits.\"You chose a time deposit,\" he says sternly to a frustrated Twin Solar-nut. \"Withdrawals aren't allowed just yet.\"</color>",
-      "info": "<size=36>Sunrise-shroom takes in sun from around itself and gives it back later with some extra interest!\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Absorbs dropped Sun within a 5×5 area, multiplies their value by ×1.3, and stores them.\n<color=black>•</color> Releases as much Sun as possible in batches of 25 along with the next production.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(60 Sun) Sun Production Speed +50%\n<color=black>• Elite Upgrade Path 1: </color>(150 Sun) Sun Production Speed +200%\n<color=black>• Elite Upgrade Path 2: </color>(150 Sun) Sun Value Multiplier ×2</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
-      "source": {
-        "name": "阳光大蘑菇[塔防]",
-        "introduce": "<color=#3D1400>阳光大蘑菇是一名资历深厚的银行家，将阳光存入他的银行可以得到较高的利息，“我们的银行是定期存款，你还不能取出你的阳光”阳光大蘑菇对前来取出阳光的阳光帝果如此说道。</color>",
-        "info": "有远见的阳光生产者，吸收附近的阳光并增值储蓄，生产时批量提取。\n\n<color=#3D1400>阳光产量：</color><color=red>25/25秒</color>\n<color=#3D1400>特点：①</color><color=red>吸收5×5范围内的阳光，将其增幅30%并储存</color>\n<color=#3D1400>②</color><color=red>生产阳光时，以25为单位尽可能提取储存的阳光</color>\n\n<color=#3D1400>基础强化(60阳光)：</color><color=red>阳光产生速度+50%</color>\n<color=#3D1400>分支一(160阳光)：</color><color=red>阳光生产速度+200%</color>\n<color=#3D1400>分支二(160阳光)：</color><color=red>阳光增幅效果×2</color>",
-        "cost": "花费：<color=red>150</color>\n冷却时间：<color=red>7.5秒</color>"
-      }
-    },
-    {
-      "seedType": 352,
-      "name": "Explode-o-shooter (TD)",
-      "introduce": "<align=left><size=36><color=black>Meet Explode-o-shooter, the ultimate plant killer. He's more irritable than ever—who would've thought the warm and friendly Cherryshooter would swallow another special cherry? Don't push your luck with him. That cherry stuck in his throat might just be his next shot—his face is already turning red!</color>",
-      "info": "<size=36>Shoots out cherries that explode in an area on impact.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20/3s</color>\n<color=black>Special: </color><color=#8B0000>Immune to explosive cherries and deals AoE damage.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(160 Sun) Attack Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(400 Sun) Attack Damage +100%, Explosion Radius +50%\n<color=black>• Elite Upgrade Path 2: </color>(400 Sun) Attack Speed +200%</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>400</color>\nRecharge: <color=#8B0000>50s</color></size>",
-      "source": {
-        "name": "超级樱桃射手[塔防]",
-        "introduce": "<color=#3D1400>他现在超级暴躁，劝你最好别去招惹他，说不定他真会把卡喉咙里的樱桃射出来——看他脸憋的多红。</color>",
-        "info": "发射爆炸樱桃，产生小范围樱桃爆炸。\n\n<color=#3D1400>伤害：</color><color=red>20/3秒</color>\n<color=#3D1400>特性：</color><color=red>可转向</color>\n<color=#3D1400>特点：</color><color=red>发射爆炸樱桃，造成半径1格无衰减溅射</color>\n\n<color=#3D1400>基础强化(160阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(400阳光)：</color><color=red>樱桃爆炸伤害范围+50%，伤害+100%</color>\n<color=#3D1400>分支二(400阳光)：</color><color=red>攻速+200%</color>",
-        "cost": "花费：<color=red>400</color>\n冷却时间：<color=red>50秒</color>"
-      }
-    },
-    {
-      "seedType": 353,
-      "name": "Star-nut (TD)",
-      "introduce": "<align=left><size=36><color=black>Star-nut lives under a rock and rarely moves. It's not because he's lazy, but because he's got standards. He'll only act if invited by a certain square friend to jellyfishing… or to prank a cephalopodic neighbor.</color>",
-      "info": "<size=36>Star-nut releases 5 stars for each bit of damage it takes.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Fires five 10-damage stars in all directions when damaged.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(80 Sun) HP and Max Toughness +50%\n<color=black>• Elite Upgrade Path 1: </color>(200 Sun) HP +200%\n<color=black>• Elite Upgrade Path 2: </color>(200 Sun) Regen +100% (100 HP/3s)</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>30s</color></size>",
-      "source": {
-        "name": "杨桃坚果[塔防]",
-        "introduce": "<color=#3D1400>杨桃坚果住在坚硬的石头下面，平时懒洋洋的也不愿意动，僵尸来咬他、他也不愿意挪脚。能让他动起来的事情只有两件，一是好朋友约他去抓水母，二是好朋友约他去捉弄邻居。</color>",
-        "info": "形似杨桃的坚果，受到伤害就会发射星星。\n\n<color=#3D1400>韧性：</color><color=red>4000</color>\n<color=#3D1400>伤害：</color><color=red>10×5</color>\n<color=#3D1400>特点：</color><color=red>不会主动索敌。受击时向五个方向发射星星</color>\n\n<color=#3D1400>基础强化(80阳光)：</color><color=red>血量和韧性+2000</color>\n<color=#3D1400>分支一(200阳光)：</color><color=red>血量和韧性×3</color>\n<color=#3D1400>分支二(200阳光)：</color><color=red>生命恢复+100%（3秒回复100血量）</color>",
-        "cost": "花费：<color=red>200</color>\n冷却时间：<color=red>30秒</color>"
-      }
-    },
-    {
-      "seedType": 354,
-      "name": "Solar Mine (TD)",
-      "introduce": "<align=left><size=36><color=black>\"Stop at red lights, slow down at yellow lights, and obey traffic rules!\" Solar Mine frequently warns zombies. But to the zombies, all they see is the disgusting green hue before them. He clutches his green leaves and pouts, wishing for more sunshine. \"After all, sunshine is what fuels us all!\"</color>",
-      "info": "<size=36>Solar Mine produces Sun at a fast rate until it explodes into one last burst.\n\n<color=black>Damage: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>Drops 50 Sun on explosion.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(10 Sun) Explosion Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(25 Sun) Explosion Radius +50%\n<color=black>• Elite Upgrade Path 2: </color>(25 Sun) Explosion Damage +100%</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>50s</color></size>",
-      "source": {
-        "name": "阳光土豆雷[塔防]",
-        "introduce": "<color=#3D1400>平时阳光开朗，但接触后会暴露地雷系的本质。</color>",
-        "info": "爆炸时获得阳光的土豆雷。\n\n<color=#3D1400>伤害：</color><color=red>1000</color>\n<color=#3D1400>特性：</color><color=red>低矮</color>\n<color=#3D1400>特点：</color><color=red>爆炸时获得50阳光</color>\n\n<color=#3D1400>基础强化(10阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(25阳光)：</color><color=red>爆炸伤害范围+50%</color>\n<color=#3D1400>分支二(25阳光)：</color><color=red>伤害+100%</color>",
-        "cost": "花费：<color=red>25</color>\n冷却时间：<color=red>50秒</color>"
-      }
-    },
-    {
-      "seedType": 355,
-      "name": "Frost Gloom-shroom (TD)",
-      "introduce": "<align=left><size=36><color=black>Dreaming of a career as a physicist, the Frost Gloom-shroom dedicates his days to unraveling the complexities of the world, avoiding contact with other plants. \"Why do I have multiple strings of icicles sprouting from my head?\" he muses, the latest question occupying his thoughts. He's oddly adamant about calling them \"strings.\"</color>",
-      "info": "<size=36>Frost Gloom-shroom releases chilling fumes around that can freeze zombies.\n\n<color=black>Damage: </color><color=#8B0000>5/3.8s (Piercing)</color>\n<color=black>Special: </color><color=#8B0000>Attacks apply Chill.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(80 Sun) Attack Speed +50%\n<color=black>• Elite Upgrade Path 1: </color>(200 Sun) Attacks add 10 Cryo points\n<color=black>• Elite Upgrade Path 2: </color>(200 Sun) Chill Duration ×2</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
-      "source": {
-        "name": "寒冰忧郁菇[塔防]",
-        "introduce": "<color=#3D1400>寒冰忧郁菇的梦想是当一名物理学家，他整天沉迷于世界难题而不和任何植物接近。“为什么头上会长出好几串冰锥？”这是他最近研究的课题。他执意用“串”这个字。</color>",
-        "info": "向周围喷射施加寒冷状态的烟雾。\n\n<color=#3D1400>伤害：</color><color=red>5×4/3.8秒</color>\n<color=#3D1400>特点：</color><color=red>攻击时，向自身周围半径1.5格范围喷射四次烟雾，每次都会施加1秒寒冷状态</color>\n\n<color=#3D1400>基础强化(80阳光)：</color><color=red>攻速+50%</color>\n<color=#3D1400>分支一(200阳光)：</color><color=red>烟雾会赋予10点冻结值</color>\n<color=#3D1400>分支二(200阳光)：</color><color=red>烟雾施加的寒冷状态时间×2</color>",
-        "cost": "花费：<color=red>200</color>\n冷却时间：<color=red>7.5秒</color>"
-      }
-    },
-    {
-      "seedType": 356,
-      "name": "Cherry Chomper (TD)",
-      "introduce": "<align=left><size=36><color=black>Ever since her drink with Cherry Bomb, Chomper has been constantly \"buzzing.\" She turned into an absolute menace every meal. The sound of chewing transformed into explosive pops as plates and bowls flew everywhere, leaving everyone unwilling to dine with her. After a show of hands, Cherry Chomper ended up eating in the yard… at least she no longer has to buy new tableware.</color>",
-      "info": "<size=36>Cherry Chomper produces a cherry explosion upon eating a zombie.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=black>Special: </color><color=#8B0000>Creates a 3×3 Cherry explosion with 1000 damage in the tile directly ahead on successful biting.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(200 Sun) Explosion Damage +20%, Digestion Time -10s\n<color=black>• Elite Upgrade Path 1: </color>(500 Sun) Explosion Damage +100%\n<color=black>• Elite Upgrade Path 2: </color>(500 Sun) Digestion Time -50% (15s)</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>500</color>\nRecharge: <color=#8B0000>50s</color></size>",
-      "source": {
-        "name": "樱桃大嘴花[塔防]",
-        "introduce": "<color=#3D1400>​自从跟樱桃炸弹喝了次酒，大嘴花就老是“炸炸呼呼”的。“尝尝这个！”这是他的饭前新口头禅，咀嚼声变成了爆炸声，碟碗乱飞，没有人愿意和他一起吃饭。最后经过一次举手表决，樱桃大嘴花不得不去院子里吃饭。现在，他倒是在僵尸上找到了乐趣，“尝尝这个！”——至少不用再买新餐具了。</color>",
-        "info": "吞食僵尸时在前方释放樱桃炸弹效果。\n\n<color=#3D1400>伤害：</color><color=red>秒杀（吞食）</color>\n<color=#3D1400>消化时间：</color><color=red>40秒</color>\n<color=#3D1400>特性：</color><color=red>可转向</color>\n<color=#3D1400>特点：</color><color=red>吞食成功时，在前方1格释放伤害1000的樱桃炸弹效果</color>\n\n<color=#3D1400>基础强化(200阳光)：</color><color=red>爆炸伤害+20%，消化时间-10秒</color>\n<color=#3D1400>分支一(500阳光)：</color><color=red>樱桃爆炸伤害+100%</color>\n<color=#3D1400>分支二(500阳光)：</color><color=red>消化时间减半（15秒）</color>",
-        "cost": "花费：<color=red>500</color>\n冷却时间：<color=red>50秒</color>"
-      }
-    },
-    {
-      "seedType": 357,
-      "name": "Amp-nion (TD)",
-      "introduce": "<align=left><size=36><color=black>Amp-nion thought his moment had come — after all, who else had eaten lightning over a hundred times? Surely, he was destined to play the Frankenstein monster! But when he received the script, his dreams short-circuited. He wasn't a star. He wasn't even a sidekick. He was just Dr. Stanley's lightning rod...</color>",
-      "info": "<size=36>Amp-nion zaps approaching zombies with lightning rays!\n\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Attack Range: </color><color=#8B0000>5×5</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Idle Amp-nions in range will channel power to the attacking one, each boosting the damage by 150%.\n<color=black>•</color> Each shot can arc to other zombies to deal 1/3 the damage, up to a maximum of 3 zombies.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(120 Sun) Attack Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(300 Sun) Arcing now deals full damage\n<color=black>• Elite Upgrade Path 2: </color>(300 Sun) Attack Damage + 300% but no longer arcs</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>300</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
-      "source": {
-        "name": "闪电洋葱[塔防]",
-        "introduce": "<color=#3D1400>闪电洋葱曾参加过《科学怪人》的拍摄，他以为终于能得到主演了，毕竟吃闪电已经不下百次了。到了剧组拿到剧本才发现，他只是扮演斯坦博士的避雷针……</color>",
-        "info": "汇聚可传导的电流攻击附近的僵尸。\n\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>索敌范围：</color><color=red>5×5</color>\n<color=#3D1400>特点：</color><color=red>电流会对目标附近的至多5个僵尸造成1/3倍伤害的溅射。若未攻击且索敌范围内有正在攻击的闪电洋葱，会为其充能并使本次攻击伤害增加1.5倍</color>\n\n<color=#3D1400>基础强化(120阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(300阳光)：</color><color=red>溅射同样造成全额伤害</color>\n<color=#3D1400>分支二(300阳光)：</color><color=red>伤害+300%，但不再有溅射伤害</color>",
-        "cost": "花费：<color=red>300</color>\n冷却时间：<color=red>7.5秒</color>"
-      }
-    },
-    {
-      "seedType": 358,
-      "name": "Pea-shroom (TD)",
-      "introduce": "<align=left><size=36><color=black>\"Don't let my size fool you; even a small body can contain a lot of energy,\" Pea-shroom cautions those who underestimate him. \"We all began as tiny mushrooms, making progress a little at a time. With dedication to a sunny breakfast, you can become just like me.\"</color>",
-      "info": "<size=36>Pea-shroom shoots further than Puff-shroom.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>10/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Short plant, stackable.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(20 Sun) Attack Damage + 50%\n<color=black>• Elite Upgrade Path 1: </color>(50 Sun) Attack Damage +100%, now fires ignited small peas\n<color=black>• Elite Upgrade Path 2: </color>(50 Sun) Attack Damage +200%</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>50</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
-      "source": {
-        "name": "豌豆小喷菇[塔防]",
-        "introduce": "<color=#3D1400>​“小小的身体里蕴含着大大的能量”，任何轻视豌豆小喷菇的人都会被他的表现震惊。“其实我们都是从小喷菇来的，一天一点进步，坚持吃阳光早餐，你也可以像我这样。</color>",
-        "info": "发射小豌豆的远程小喷菇。\n\n<color=#3D1400>伤害：</color><color=red>10/1.5秒</color>\n<color=#3D1400>特性：</color><color=red>低矮，可密植，可转向</color>\n\n<color=#3D1400>基础强化(20阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(50阳光)：</color><color=red>伤害+100%，可以发射小火焰豌豆</color>\n<color=#3D1400>分支二(50阳光)：</color><color=red>伤害+200%</color>",
-        "cost": "花费：<color=red>50</color>\n冷却时间：<color=red>7.5秒</color>"
-      }
-    },
-    {
-      "seedType": 359,
-      "name": "Sun-shroom (TD)",
-      "introduce": "<align=left><size=36><color=black>Sun-shroom hates sun. He hates it so much that when it builds up in his system, he spits it out as fast as he can. He just won't abide it. To him, sun is crass.</color>",
-      "info": "<size=36>Sun-shrooms give small sun at first and normal sun later.\n\n<color=black>Sun Output: </color><color=#8B0000>5→15/25s</color>\n<color=black>Growth Time: </color><color=#8B0000>120s</color>\n<color=black>Special: </color><color=#8B0000>Short plant, stackable.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(10 Sun) Sun Production Time → 16.67s\n<color=black>• Elite Upgrade Path 1: </color>(25 Sun) Grows immediately and produces Sun\n<color=black>• Elite Upgrade Path 2: </color>(25 Sun) Now produces 2 Suns at once</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
-      "source": {
-        "name": "阳光菇[塔防]",
-        "introduce": "<color=#3D1400>​阳光菇总是悄悄地生长在阴暗的角落，但是却会默默地积攒阳光。“我知道我很弱小”阳光菇说“但是我的阳光是必不可少的，我是一切光辉之路的起点。” 没有人敢否定她的观点，黑夜有她，并且不止有她。</color>",
-        "info": "成长后可以生产更多阳光。\n\n<color=#3D1400>阳光产量：</color><color=red>5（15）/25秒</color>\n<color=#3D1400>成长时间：</color><color=red>120秒</color>\n<color=#3D1400>特性：</color><color=red>低矮，可密植</color>\n\n<color=#3D1400>基础强化(10阳光)：</color><color=red>阳光产量：5/16.67秒</color>\n<color=#3D1400>分支一(25阳光)：</color><color=red>立即长大并生产一次阳光</color>\n<color=#3D1400>分支二(25阳光)：</color><color=red>一次生产2个阳光</color>",
-        "cost": "花费：<color=red>25</color>\n冷却时间：<color=red>7.5秒</color>"
-      }
-    },
-    {
-      "seedType": 360,
-      "name": "Soot-shroom (TD)",
-      "introduce": "<align=left><size=36><color=black>Soot-shroom, the misanthropic workaholic, can't stand the sight of zombies—too much of a distraction. He's got a small stash of bullets, but they're more than lethal enough. \"Don't bother me unless it's urgent. If you want them dead, just shoot them yourself.\" Still, his sharp efficiency keeps everyone looking up to him.</color>",
-      "info": "<size=36>Soot-shroom sends a high damaging fume across the entire lane on click.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>1000/60s</color>\n<color=black>Special: </color><color=#8B0000>Click manually in the Upgrade Menu to attack all zombies in the row in front.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(200 Sun) Attack Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(500 Sun) Attack Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(500 Sun) Attack CD -50%</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>500</color>\nRecharge: <color=#8B0000>50s</color></size>",
-      "source": {
-        "name": "毁灭大喷菇[塔防]",
-        "introduce": "<color=#3D1400>厌世害俗的毁灭大喷菇非常讨厌看见僵尸，因为这会拖累他的下班时间。他准备的子弹不多，却足够致命。“没什么事不要喊我，真的是，子弹要用的话就自己发射吧”虽然如此，高效工作的他仍然被大家所敬畏。</color>",
-        "info": "需要手动攻击的强力大喷菇。\n\n<color=#3D1400>伤害：</color><color=red>1000/60秒</color>\n<color=#3D1400>特性：</color><color=red>可转向</color>\n<color=#3D1400>特点：</color><color=red>升级界面中点击射击，发射穿透前方一行的烟雾孢子</color>\n\n<color=#3D1400>基础强化(200阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(500阳光)：</color><color=red>伤害+200%</color>\n<color=#3D1400>分支二(500阳光)：</color><color=red>攻速+100%</color>",
-        "cost": "花费：<color=red>500</color>\n冷却时间：<color=red>50秒</color>"
-      }
-    },
-    {
-      "seedType": 361,
-      "name": "Grave Buster (TD)",
-      "introduce": "<align=left><size=36><color=black>Despite Grave Buster's fearsome appearance, he wants everyone to know that he loves kittens and spends his off hours volunteering at a local zombie rehabilitation center. \"It's just the right thing to do,\" he says.</color>",
-      "info": "<size=36>Plant Grave Busters on statues to remove the statues.\n\n<color=black>Special: </color><color=#8B0000>Can bust Statues.</color>\n<color=black>Sun Statue Mechanic: </color><color=#8B0000>\n<color=black>•</color> Statues block straight-shooting projectiles from plants and have 1000 HP each.\n<color=black>•</color> Statues can only be damaged by projectiles or Grave Busters.\n<color=black>•</color>Sunflower Statues drop 100 Sun when destroyed, Sun-shroom Statues drop 50.</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>0</color>\nRecharge: <color=#8B0000>50s</color></size>",
-      "source": {
-        "name": "墓碑吞噬者[塔防]",
-        "introduce": "<color=#3D1400>尽管墓碑吞噬者的外表十分吓人，但他想要所有人都知道，其实他喜欢小猫咪，而且他利用业余时间在一家僵尸康复中心做志愿者。“我只是在做正确的事，”他说。</color>",
-        "info": "能种植在墓碑上并将其吞噬。\n\n<color=#3D1400>特点：</color><color=red>能吞噬墓碑</color>\n<color=#3D1400>塔防墓碑：</color><color=red>血量800（黑夜为500），仅能被子弹伤害。消灭时若为白天关卡则掉落100阳光，黑夜关卡则掉落50阳光</color>",
-        "cost": "花费：<color=red>0</color>\n冷却时间：<color=red>50秒</color>"
-      }
-    },
-    {
-      "seedType": 362,
-      "name": "Gutsy-shroom (TD)",
-      "introduce": "<align=left><size=36><color=black>\"Courage fills me, no fear remains~ Whether it's spring, fall, winter, or summer~\" Gutsy-shroom no longer shrinks in the face of zombies. \"I used to tremble, but Senior Fume-shroom told me, 'If a zombie gets near, spray your spores. Hiding won't solve anything.'\"</color>",
-      "info": "<size=36>Gutsy-shroom can switch between a double spore shot or a quick short range fume based on its situation!\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20×2/1.5s (Long range); 20/1.5s (Short range, piercing)</color>\n<color=black>Special: </color><color=#8B0000>Shoots 2 spores at once. When zombies get within 4 tiles in range, sprays piercing fumes instead.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(80 Sun) Attack Damage & Speed +20%\n<color=black>• Elite Upgrade Path 1: </color>(200 Sun) Attack Damage +200%, now permanently shoots spores\n<color=black>• Elite Upgrade Path 2: </color>(200 Sun) Attack Damage +100%, range for spraying fumes ×2</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
-      "source": {
-        "name": "胆大菇[塔防]",
-        "introduce": "<color=#3D1400>​“我有勇气我都不怕～管他春秋冬夏～”胆大菇不再胆小了，见到僵尸也不会缩起来。“曾经我很害怕，但是大喷菇前辈说，如果有僵尸靠近你，拿你的孢子喷他就好了，缩头解决不了问题。</color>",
-        "info": "喷射近程的烟雾或发射远程的孢子。\n\n<color=#3D1400>伤害：</color><color=red>20/1.5秒（烟雾）\n20×2/1.5秒（孢子）</color>\n<color=#3D1400>特性：</color><color=red>可转向</color>\n<color=#3D1400>特点：①</color><color=red>烟雾射程4.5格，无限穿透</color>\n<color=#3D1400>②</color><color=red>射程内没有目标则改为发射孢子</color>\n\n<color=#3D1400>基础强化(80阳光)：</color><color=red>伤害、攻速+20%</color>\n<color=#3D1400>分支一(200阳光)：</color><color=red>伤害+200%，永远发射孢子</color>\n<color=#3D1400>分支二(200阳光)：</color><color=red>伤害+100%，烟雾射程翻倍</color>",
-        "cost": "花费：<color=red>200</color>\n冷却时间：<color=red>7.5秒</color>"
-      }
-    },
-    {
-      "seedType": 363,
-      "name": "Breeze Blover (TD)",
-      "introduce": "<align=left><size=36><color=black>Breeze Blover is a -4°C air conditioner. When his chilly breeze blows, it feels like stepping straight into winter. Even Snow Pea is frozen, the cold wind actually froze his own projectiles. What could possibly be colder than that? Answer: The atmosphere after Coldsnap Bean's told one of his totally tone deaf jokes.</color>",
-      "info": "<size=36>Breeze Blover chills zombies across the entire lawn for a limited time, and converts Snow Peas to Polar Peas!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Lasts for 10s before disappearing.\n<color=black>•</color> Deals 1 damage and applies 20 Cryo points to all zombies on the lawn. Can target air.\n<color=black>•</color> Converts all snow peas on screen to polar ice peas.</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>50s</color></size>",
-      "source": {
-        "name": "寒冰三叶草[塔防]",
-        "introduce": "<color=#3D1400>寒冰三叶草是-4℃的空调，迎风吹来，就像进了冬天一样。连寒冰射手都怔住了，这寒风竟然把他的子弹都冻结了，还有什么比它更冷呢？答曰：极寒冰豆的冷笑话。</color>",
-        "info": "持续刮起寒风，并强化寒冰豌豆。\n\n<color=#3D1400>特点：</color><color=red>存在的10秒内：\n·每1秒对全场僵尸造成1点伤害，施加寒冷状态，赋予20点冻结值，可对空\n·将场上的寒冰豌豆变为极冰豆，伤害和赋予的冻结值翻倍</color>",
-        "cost": "花费：<color=red>125</color>\n冷却时间：<color=red>50秒</color>"
-      }
-    },
-    {
-      "seedType": 364,
-      "name": "Death Star (TD)",
-      "introduce": "<align=left><size=36><color=black>\"I could destroy almost the entire planet if I wanted to,\" boasts Death Star, \"and they'd all blame it on the biggest star in the sky...\"</color>",
-      "info": "<size=36>Death Star transforms into a Doom Meteor and crashes into the ground.\n\n<color=black>Special: </color><color=#8B0000>Disappears after 3s and summons a Doom Meteor that deals 1800 area damage on impact and splits into 180 spore stars each dealing 20 damage.</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>175</color>\nRecharge: <color=#8B0000>90s</color></size>",
-      "source": {
-        "name": "毁灭杨桃[塔防]",
-        "introduce": "<color=#3D1400>“星辰，赐予我毁灭的力量！”毁灭杨桃念诵着可怕的咒语，召唤流星摧毁一切他讨厌的事物。不过为什么这颗流星是黑色的？“大概是经过大气层时摩擦燃烧导致的。”</color>",
-        "info": "会将自身化作毁灭流星砸向地面。\n\n<color=#3D1400>特点：</color><color=red>出场3秒后消失，召唤一个毁灭流星，坠落时造成1800范围伤害，分裂出180个伤害20的星星</color>",
-        "cost": "花费：<color=red>175</color>\n冷却时间：<color=red>90秒</color>"
-      }
-    },
-    {
-      "seedType": 365,
-      "name": "Drippy Pitcher (TD)",
-      "introduce": "<align=left><size=36><color=black>\"Coach, I want to play basketball.\" Drippy Pitcher has always dreamed of becoming a basketball star. He practices shooting day and night without rest. He has two advantages: first, he kind of looks like a basketball hoop; second, he has an endless supply of basketballs to practice with. For heaven's sake, don't ask what those balls are made of.</color>",
-      "info": "<size=36>Drippy Pitcher lobs droplet shells that bounce between the zombie and other Drippy Pitchers.\n\n<color=black>Damage: </color><color=#8B0000>40/3s</color>\n<color=black>Range: </color><color=#8B0000>Within 2 tiles in all four directions</color>\n<color=black>Special: </color><color=#8B0000>Projectiles rebound to nearby other Drippy Pitchers on hit, prompting them to immediately attack twice.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(120 Sun) Attack Damage & Speed +20%\n<color=black>• Elite Upgrade Path 1: </color>(300 Sun) Attack Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(300 Sun) Attack Speed +100%, projectiles can now rebound to self</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>300</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
-      "source": {
-        "name": "猪笼草迫击炮[塔防]",
-        "introduce": "<color=#3D1400>“教练，我想打篮球。”猪笼草迫击炮一直希望能成为篮球明星，他每天夜以继日地练习投篮。他有两个优势，一是长的很像篮筐，二是用来练习的篮球无穷无尽。看在上帝的面子上，别问这些球是什么做的。</color>",
-        "info": "发射会在僵尸和其他迫击炮之间来回弹射的液滴炮弹。\n\n<color=#3D1400>伤害：</color><color=red>40/3秒</color>\n<color=#3D1400>索敌范围：</color><color=red>上下左右2格以内</color>\n<color=#3D1400>特点：</color><color=red>子弹命中后会弹射到附近的猪笼草迫击炮中，使其立即攻击两次</color>\n\n<color=#3D1400>基础强化(120阳光)：</color><color=red>伤害、攻速+20%</color>\n<color=#3D1400>分支一(300阳光)：</color><color=red>伤害×3</color>\n<color=#3D1400>分支二(300阳光)：</color><color=red>射速+100%，子弹可以并优先弹给自己</color>",
-        "cost": "花费：<color=red>300</color>\n冷却时间：<color=red>7.5秒</color>"
-      }
-    },
-    {
-      "seedType": 366,
-      "name": "Lily Pad (TD)",
-      "introduce": "<align=left><size=36><color=black>Lily Pad never complains. Lily Pad never wants to know what's going on. Put a plant on top of Lily Pad, he won't say a thing. Does he have startling opinions or shocking secrets? Nobody knows. Lily Pad keeps it all inside.</color></size>",
-      "info": "<size=36>Lily Pads let you plant non-aquatic plants on top of them.\n\n<color=black>Special: </color><color=#8B0000>Short plant. Non-aquatic plants can be planted on it.</color></size>",
-      "cost": "<size=36>Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color></size>",
-      "source": {
-        "name": "睡莲[塔防]",
-        "introduce": "<color=#3D1400>睡莲从不抱怨，也从来不想知道发生了什么。在他身上种植物，他也不会说什么。他是有什么惊人的想法或秘密吗？没人知道。睡莲总是静水流深。</color>",
-        "info": "睡莲是水生植物，上方可以种植非水生植物。\n\n<color=#3D1400>特性：</color><color=red>水生，低矮，载体</color>",
-        "cost": "花费：<color=red>25</color>\n冷却时间：<color=red>7.5秒</color>"
-      }
-    },
-    {
-      "seedType": 367,
-      "name": "Squash-nut (TD)",
-      "introduce": "<align=left><size=36><color=black>Dragged from a kids' playground by his stem and dumped on the lawn, Squash-nut was rejected for being a deformed rubber ball. Now, furious and bumpy, he bounces wildly, yelling: \"I'm gonna play all I want! ALL I WANT!\"</color>",
-      "info": "<size=36>Squash-nut jumps and crushes zombies who try and eat it.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>80/1.5s (Squash)</color>\n<color=black>Special: </color><color=#8B0000>Bounces in his tile when a zombie gets close, dealing splash damage on each landing. Does not block zombies while airborne.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(30 Sun) Attack Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(75 Sun) Heals 50% of damage dealt\n<color=black>• Elite Upgrade Path 2: </color>(75 Sun) Each target hit grants +50% extra damage</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>75</color>\nRecharge: <color=#8B0000>30s</color></size>",
-      "source": {
-        "name": "窝瓜坚果[塔防]",
-        "introduce": "<color=#3D1400>窝瓜坚果被人拽着蒂从儿童乐园里拖出来、丢到了草坪上。因为他是个残次品弹力球，浑身疙瘩让孩子们很不喜欢。窝瓜坚果非常不满，他不停地在草坪上蹦跳，大喊着：“我要玩个够！我要玩个够！”</color>",
-        "info": "学着窝瓜上蹿下跳的坚果。\n\n<color=#3D1400>韧性：</color><color=red>1000</color>\n<color=#3D1400>伤害：</color><color=red>80（压扁）/1.5秒</color>\n<color=#3D1400>特点：①</color><color=red>有僵尸接近时，持续在本格弹跳，落地时造成小范围伤害</color>\n<color=#3D1400>②</color><color=red>跳起时不会阻挡僵尸</color>\n\n<color=#3D1400>基础强化(30阳光)：</color><color=red>伤害+50%</color>\n<color=#3D1400>分支一(75阳光)：</color><color=red>攻击时回复自身伤害50%的血量</color>\n<color=#3D1400>分支二(75阳光)：</color><color=red>攻击时每个目标使本次伤害额外+50%</color>",
-        "cost": "花费：<color=red>75</color>\n冷却时间：<color=red>30秒</color>"
-      }
-    },
-    {
-      "seedType": 368,
-      "name": "Threetato Mine (TD)",
-      "introduce": "<align=left><size=36><color=black>Threetato Mine loves playing tricks underground. It shoots out surprises not once, not twice, but thrice—like a cheeky prankster with a never-ending stash of boom. Watch your step, or you might get a triple whammy that’ll blow your boots off.\n\n- Written by Mrs. Draco</color>",
-      "info": "<size=36>Threetato Mine resurfaces after exploding and fires potatoes across three lanes.\n\n<color=blue>Reversible by pressing R</color>\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> When armed, explodes on contact, dealing 5400 damage, knocks back for 1 tile and retreats into the ground.\n<color=black>•</color> Re-emerges 15s after exploding. Explodes and disappears immediately upon contact with vehicles.</color>\n<color=black>Upgrades: </color><color=#8B0000>\n<color=black>• Basic Upgrade: </color>(160 Sun) Projectile Damage +50%\n<color=black>• Elite Upgrade Path 1: </color>(400 Sun) Projectile Damage +200%\n<color=black>• Elite Upgrade Path 2: </color>(400 Sun) Now unleashes an Ultimate move every 60s, firing 250 shots straight ahead over 5s, plus 500 more in a 0-45° spread</color>",
-      "cost": "<size=36>Cost: <color=#8B0000>400</color>\nRecharge: <color=#8B0000>30s</color></size>",
-      "source": {
-        "name": "三线土豆雷[塔防]",
-        "introduce": "<color=#3D1400>三线土豆雷喜欢在地下搞恶作剧。他发射的惊喜不是一个、两个，而是三个——就像个爆竹用之不尽的捣蛋鬼一样。走路小心点，否则你可能会受到三倍的爆炸，足以把你的脚炸飞。</color>",
-        "info": "出土后可以向三行发射子弹的土豆雷，爆炸后稍作休整便可重新出土。\n\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>特性：</color><color=red>低矮，可转向</color>\n<color=#3D1400>特点：</color><color=red>出土后接触僵尸时造成5400伤害的土豆雷爆炸并击退1格，然后入土15秒，接触载具时不会入土</color>\n\n<color=#3D1400>基础强化(160阳光)：</color><color=red>子弹伤害+50%</color>\n<color=#3D1400>分支一(400阳光)：</color><color=red>子弹伤害+200%</color>\n<color=#3D1400>分支二(400阳光)：</color><color=red>每60秒释放一次大招，5秒内对前方一行发射250发子弹，同时向0-45°的扇形散射500发子弹</color>",
-        "cost": "花费：<color=red>400</color>\n冷却时间：<color=red>30秒</color>"
-      }
-    },
-    {
-      "seedType": 314,
-      "name": "Dreadnought Cattail",
-      "introduce": "<align=left><size=36><color=black>Dreadnought Cattail always pauses for a quiet moment before opening fire. It isn't hesitation—he's simply waiting for the next missile to lock into launch position. Two slowly curving contrails in the sky almost always announce the bombardment before the alarm ever sounds.</color>",
-      "info": "<size=36>Manually targets a bombardment site to continuously launch twin cruise missiles.\n\n<color=#4A2900>Usage Condition: Mystery Mode</color>\n<color=black>Damage: </color><color=#8B0000>12000×2/6s (Ash)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Click to select a target location, then continuously fire missiles with a Doom-shroom blast radius (3.7 tiles).\n<color=black>•</color> Attack speed buffs do not increase firing rate; instead, they proportionally increase missile damage.</color>",
-      "source": {
-        "name": "无畏级香蒲",
-        "introduce": "<color=#3D1400>无畏级香蒲习惯在开火前保持片刻安静。那并不是犹豫，而是他在等待下一枚导弹进入发射位。天空中两道缓缓转向的尾烟，往往比警报更早宣告轰炸的到来。</color>",
-        "info": "手动指定轰炸地点，持续发射双联巡航导弹。\n\n<color=#3D1400>使用条件：</color><color=red>神秘模式</color>\n<color=#3D1400>伤害：</color><color=red>12000×2/6秒（灰烬）</color>\n<color=#3D1400>特点：①</color><color=red>点击选择一个位置，随后持续发射导弹轰炸，范围同毁灭菇（半径3.7格）</color>\n<color=#3D1400>②</color><color=red>获得的攻速加成不会加快攻速，而是等比例提升炮弹伤害</color>",
-        "cost": ""
-      }
-    },
-    {
       "seedType": 1504,
       "name": "Hypno Spikeweed",
       "introduce": "<align=left><size=36><color=black>Recently, Hypno Spikeweed's advice radio show became a sensation among zombies commuting to work by vehicle—anyone who tunes in seems to turn right around and race back home. \"Honestly, I just told them they had the day off,\" she said calmly.</color>",
@@ -9874,6 +9679,201 @@
         "name": "流光窝瓜",
         "introduce": "<color=#3D1400>“圣光在指引我！”流光窝瓜总是这样叫着，然后便能精准地砸到僵尸的头顶上。植物们对他这种玄学信仰不屑一顾，因为只要是长了眼睛的植物都能看出来，那道光只是从他自己身上散发的，但他依然固执地认为，那是窝瓜之神对他的偏爱。</color>",
         "info": "喜光的窝瓜，光照越强，索敌范围、伤害和留场概率越高。\n\n<color=#3D1400>融合配方：</color><color=red>窝瓜+路灯花</color>\n<color=#3D1400>伤害：</color><color=red>1800（压扁）</color>\n<color=#3D1400>索敌范围：</color><color=red>左侧0.5~右侧1格\n1级光照时，左右各延伸2格\n2级及以上光照时，全场索敌</color>\n<color=#3D1400>特点：①</color><color=red>命中时，有2%概率返还自身卡牌。起跳时的每1级光照，使伤害+600、返还概率+2%</color>\n<color=#3D1400>②</color><color=red>未命中时，若光照不为0级，必定返还自身卡牌</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 3000,
+      "name": "Placeholder Plant",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Information about this plant will be revealed in a future update.",
+      "cost": "",
+      "source": {
+        "name": "占位符",
+        "introduce": "<color=#3D1400></color>",
+        "info": "这株植物的信息将在未来的更新中揭晓",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 3500,
+      "name": "<color=red>Evil Peashooter</color>",
+      "introduce": "<align=left><size=36><color=black>He has never stopped firing. He no longer remembers when he began, nor how long his original gardener has been gone. The lawn has changed, the seasons have passed, and still he waits for the next target. Perhaps he has forgotten what he was supposed to protect. Perhaps the only thing left of his original purpose is the need to keep firing. The long years of waiting and firing have draped him in red, a color he now knows as \"curse.\"</color>",
+      "info": "<size=36>Evil Peashooter fires projectiles that greatly empower zombies.\n\n<color=#4A2900>Usage Condition: Survival Mode (Endless)</color>\n<color=black>Damage: </color><color=#8B0000>0/9s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles bounce back and forth along the lane and pierce Empowered zombies until they hit a target or are absorbed. On hit, grants the zombie the Empowered buff. Upon revival, immediately fires one projectile.</color>",
+      "cost": "",
+      "source": {
+        "name": "诅咒豌豆射手",
+        "introduce": "<color=#3D1400>他不知疲倦地攻击，不索求任何回报，人们说他分不清敌我，他也从不解释。他为当初种下自己的主人战斗，虽然对方已经很久没有回来，久到岁月为他披上红色的、名为“诅咒”的时光。</color>",
+        "info": "射出的子弹会大幅强化僵尸。\n\n<color=#3D1400>使用条件：</color><color=red>生存模式（无尽）</color>\n<color=#3D1400>伤害：</color><color=red>0/9秒</color>\n<color=#3D1400>特性：</color><color=red>诅咒</color>\n<color=#3D1400>特点：</color><color=red>子弹会在本行来回反弹并穿透“狂躁诅咒”的僵尸，直至命中或被吸收。命中时赋予僵尸“狂躁诅咒”特性。复活时，立即发射一发子弹</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 3501,
+      "name": "<color=red>Evil Sunflower</color>",
+      "introduce": "<align=left><size=36><color=black>No one remembers when Evil Sunflower first appeared on the lawn. She doesn't remember either. She was planted in the front line, where her bright smile were quickly replaced by horror. But over time, that fear began to fade. The sight of another Sunflower being torn apart became something she could watch without feeling anything at all. Somewhere along the way, that numbness became the first seed of her corruption.</color>",
+      "info": "<size=36>Evil Sunflower demands Sun without end. Fail to keep it satisfied, and disaster follows.\n\n<color=#4A2900>Usage Condition: Survival Mode (Endless)</color>\n<color=black>Special: </color><color=#8B0000>Absorbs and stores Sun produced within a 5×5 area. All Evil Sunflowers share the same storage pool, and each one consumes 5 Sun every second starting after being on the lawn for 25s. If the storage is insufficient for the cost, summons an Empowered Giga Gargantuar (summons a Trident Gargantuar on water lanes instead). This summon has a 6s cooldown. Upon revival, immediately summons one.</color>",
+      "cost": "",
+      "source": {
+        "name": "诅咒向日葵",
+        "introduce": "<color=#3D1400>诅咒向日葵到底是何时出现在草坪上，已经没有人记得，她自己也不记得了，而且她的脾气非常差、大家都不敢询问。当然，诅咒向日葵非常愿意解释她为何会诅咒缠身：“有个混蛋把我种到了最前线！”</color>",
+        "info": "无止境地索取阳光，若招待不周则会带来灾祸。\n\n<color=#3D1400>使用条件：</color><color=red>生存模式（无尽）</color>\n<color=#3D1400>特性：</color><color=red>诅咒</color>\n<color=#3D1400>特点：</color><color=red>吸收并存储5×5范围生产的阳光，所有诅咒向日葵共有存储量，且从25秒后，每1秒各消耗5点。若存储量不足以消耗，则召唤“狂躁诅咒”的红眼巨人僵尸（水路则为三叉戟巨人僵尸），该召唤有6秒冷却；复活时，立即召唤一次</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 3502,
+      "name": "<color=red>Evil Pumpkin</color>",
+      "introduce": "<align=left><size=36><color=black>He stood in the front yard, using his own body to shield plants from the zombies. Zombie bites, zombie crushing attacks, zombie ladders. He has lost count of how many ladders have been propped against him. The stench of rot they carried wore away his skin and ate away at his mind, until nothing remained but an empty shell.</color>",
+      "info": "<size=36>Evil Pumpkin spreads a cursed plague across the entire field, unless another plant is planted in it to contain the plague.\n\n<color=#4A2900>Usage Condition: Survival Mode (Endless)</color>\n<color=black>Special: </color><color=#8B0000>Does not block damage for plants inside its shell. Every 7.5s, distributes a total of 1000 Curse stacks evenly among all plants on the field matching the primary plant type inside itself. If there is no plant inside, distributes them evenly among all primary plants on the field. Upon revival, immediately applies the Curse stacks once to all primary plants on the field.</color>",
+      "cost": "",
+      "source": {
+        "name": "诅咒南瓜",
+        "introduce": "<color=#3D1400>他屹立于前院，用自己的身躯阻挡着僵尸。僵尸的啃咬、僵尸的碾压、僵尸的扶梯。他已经记不清自己身上架起过多少扶梯，那上面携带的腐烂味道磨损了他的表皮、侵蚀了他的神智，最终只剩下一具空壳。</color>",
+        "info": "向全场散布诅咒疫病，壳内的植物会将诅咒收束隔离。\n\n<color=#3D1400>使用条件：</color><color=red>生存模式（无尽）</color>\n<color=#3D1400>特性：</color><color=red>诅咒</color>\n<color=#3D1400>特点：</color><color=red>不会为壳内植物阻挡伤害。每7.5秒将总计1000诅咒层数：均分给场上所有与壳内相同的主位植物；若壳内没有植物，则均分给场上所有主位植物。复活时，立即对全场主位植物施加一次诅咒</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 4000,
+      "name": "Alpha Legionnaire",
+      "introduce": "<align=left><size=36><color=black>They are trapped in a battle whose ending was already decided, in a memory that cannot be escaped. Blizzard after blizzard erases every trace that they were ever here, while layer upon layer of ice seals away their unfinished vows. This place is the anchor of the story, and their eternal prison, like the endless blizzard and the ice that never melts.</color>",
+      "info": "<size=36>An echo of the past that haunts the quiet camp.\n\n<color=black>Toughness: </color><color=#8B0000>500</color>\n<color=black>Damage: </color><color=#8B0000>50×2/1.67s</color>\n<color=black>Special: </color><color=#8B0000>Pursues the enemy closest to the camp (left edge of the map) in his lane. Leaves the battlefield to rest after reaching the rightmost edge or when near death, then returns to battle after 30s</color>",
+      "cost": "",
+      "source": {
+        "name": "阿尔法小队队员",
+        "introduce": "<color=#3D1400>他们身处一场结局注定的战斗，他们身处一场无法避免的回忆。暴风雪一遍遍抹去他们来过的痕迹，冰层一层层封住他们未竟的誓言。这里是叙事的锚点，也是永远的囚笼，如同永不停歇的暴风雪，如同永不融化的冰层。</color>",
+        "info": "静谧营地旁涌现的残响。\n\n<color=#3D1400>韧性：</color><color=red>500</color>\n<color=#3D1400>伤害：</color><color=red>50×2/1.67秒</color>\n<color=#3D1400>特点：</color><color=red>追击本行最接近营地的敌人。移动至右侧底线、或濒死时离场休整，30秒后重返战场</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 4001,
+      "name": "Snowbeak (Friendly)",
+      "introduce": "<align=left><size=36><color=black>Snowbeaks were once thought to be extinct, until a population was discovered living in the tundra. The discovery baffled researchers, who had no idea how the dodo's descendants had survived in such an inhospitable environment. It was eventually found that this unusual branch of dodo bird had somehow evolved the ability to photosynthesise, using its tail to absorb and store sunlight. Professor Cherryz was particularly fascinated by the discovery, though he still hasn't quite gotten over being fooled by their supposed extinction.</color>",
+      "info": "<size=36>An ancient tundra creature known only from old records, friendly only because it was attacked by the Automata.\n\n<color=black>Toughness: </color><color=#8B0000>3000</color>\n<color=black>Damage: </color><color=#8B0000>200 (Non-bite)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Drops 50 Sun upon death or leaving the field.\n<color=black>•</color> Initially wanders between Columns 6 and 10. After being hit by an enemy projectile, switches to the plant side and stops wandering.</color>",
+      "cost": "",
+      "source": {
+        "name": "友善的雪行鸟",
+        "introduce": "<color=#3D1400>雪行鸟是一种非常狡猾的生物，它们出了名地喜欢捉弄它们见到的生物——比如偷走豌豆子弹、把僵尸困在某处，甚至劫持研究基地的机关设备。它们最恶作剧的一次是伪装成已经灭绝的样子；直到今天，究极Z教授还在为自己竟然被一群鸟给耍了而耿耿于怀。</color>",
+        "info": "只于笔记中记载的古老雪原生物，因同受机关袭击而友善。\n\n<color=#3D1400>韧性：</color><color=red>3000</color>\n<color=#3D1400>伤害：</color><color=red>200（非啃咬）</color>\n<color=#3D1400>特点：</color><color=red>死亡或离场时掉落50阳光</color>\n<color=#3D1400>激怒：</color><color=red>初始在第6至10列徘徊。被敌方子弹命中后，转变为植物方并不再徘徊</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 5000,
+      "name": "SP Phoenix Drone",
+      "introduce": "<align=left><size=36><color=black>Perhaps... conquering the skies was never the limit. After becoming a legend, could there still be another transformation waiting? Once again, the phoenix passes through the flames. Its new feathers shimmer brilliantly, carrying a piercing gaze within. \"It is time... to find the paulownia that belongs to me.\"</color>",
+      "info": "<size=36>The phoenix raises its crown, its feathers glowing with vermilion radiance.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Phoenix Threepeater's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>180/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Phoenix Drone, inherits its other traits; Subspecies of SP Phoenix Threepeater.\n<color=black>•</color> Flying plant. Each cycle of attack fires a Phoenix Pea down every lane. Phoenix Peas pierce up to 2 targets and inflict Enflamed on hit.\n<color=black>•</color> Upon appearance and upon death, unleashes the Jalapeno effect 4 times in every lane and fires 6 Phoenix Peas.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Phoenix Drone Subspecies Unlocked | Phoenix Threepeater & Phoenix Drone: Shots can now pierce infinitely and cause Enflamed explosions upon impact | Effects also apply to SP variants\n2. Phoenix Threepeater & Phoenix Drone: Global enflamed damage bonus 50% → 150%, and regular ignited projectiles can now inflict the debuff  | Effects also apply to SP variants</color>\n\n<color=black>Infernal Sparkwood Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Phoenix Threepeater and Infernal Squashwood's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>•</color> Infernal Sparkwood now ignites the lawn instead of a single lane on spawning Spicy plant. SP Phoenix Threepeater and Drone projectiles splits into all lanes on passing through Infernal Sparkwood</color>",
+      "cost": "<size=36>Conversion Recipe: <color=#8B0000>Shovel <-> Blover</color></color>",
+      "source": {
+        "name": "究极飞火射手",
+        "introduce": "<color=#3D1400>或许……征服天空还不是极限，成为传说之后还会有新的蜕变吗？凤凰的身影又一次穿越了火光，新羽烁烁，其间有锐利的目光刺出。“是时候……去寻找属于我的那棵青桐了。”</color>",
+        "info": "凤凰扬冠，羽耀朱辉。\n<color=blue>浴火三线射手亚种进阶形态</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买词条\n*需要先集齐基础形态双词条</color>\n<color=#3D1400>转换配方：</color><color=red>铲除←→三叶草</color>\n<color=#3D1400>伤害：</color><color=red>180/3秒</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：①</color><color=red>每轮向全场每行发射一发浴火豌豆，可穿透2次，伤害后会施加红温状态</color>\n<color=#3D1400>②</color><color=red>出场和死亡时，在全场每行：释放火爆辣椒效果4次并发射浴火豌豆6发</color>\n<color=#3D1400>词条1：</color><color=red>怒火攻心：火焰豌豆类会施加红温状态，红温增伤幅度+100%</color>\n<color=#3D1400>词条2：</color><color=red>百步穿杨：浴火豌豆能无限穿透，且附带等量红温爆炸伤害</color>\n<color=#3D1400>连携词条：</color><color=red>星火燎原：究极火爆星炬释放的火爆辣椒效果升级为全场每行；究极浴火射手（或其亚种）的子弹被前者影响后分裂为每行各一发</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 5001,
+      "name": "SP Cryomancer Pea",
+      "introduce": "<align=left><size=36><color=black>We know very little about the Cryomancer Pea, other than the fact that she is a great mage with a vast following. Similarly, little is known about the projectiles she uses; only a few zombie scholars have studied them in depth, and they have concluded that the ricochet ability they possess defy all known laws of physics.</color>",
+      "info": "<size=36>Fires even stronger polar ice peas that ricochet.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | <color=blue>Replaces Cryomancer Pea when the <color=#001355>\"Coldsnap Blessing I\"</color> Modifier is active</color></color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Uses a Magic Leveling system based on the <color=#2B2B2B>\"Coldsnap Blessing\"</color> modifiers you have.\n<color=black>  •</color> Level 1: Active when the <color=#2B2B2B>\"Coldsnap Blessing I\"</color> modifier is enabled. Damage ×6, 6 Ricochets\n<color=black>  •</color> Level 2: Active when the <color=#2B2B2B>\"Coldsnap Blessing II\"</color> modifier is enabled. Damage ×10, 8 Ricochets</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. SP Cryomancer Pea: Everytime Cryomancer Pea's projectile ricochets, its damage increases by 10%. At Level 2, ricochet amount ×3\n2. SP Cryomancer Pea: Cryomancer Pea's projectiles now prioritize targetting bosses with the highest HP when ricocheting. At Level 2, zombies hit by ricocheting projectiles take +10% extra damage</color>",
+      "cost": "",
+      "source": {
+        "name": "究极魔法寒冰射手",
+        "introduce": "<color=#3D1400>对于究极魔法寒冰射手，我们所知甚少，只知道她是一位有着许多信徒的伟大魔法师。对于她所制的子弹，我们也所知甚少，只有几位僵尸学者对其进行了深入研究。而他们得出的结论是，那凌厉的锐角转弯完全不符合现有的物理定律。</color>",
+        "info": "发射能够“弹射”的极冰豆。\n<color=blue>魔法寒冰射手进阶形态</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式抽取词条</color>\n<color=#3D1400>融合配方：</color><color=red>寒冰射手+极寒冰豆</color>\n<color=#3D1400>伤害：</color><color=red>40/1.5秒</color>\n<color=#3D1400>特点：①</color><color=red>根据自身魔力等级，增添武装，强化极冰豆子弹\n等级1：伤害×6，弹射6次\n等级2：伤害×10，弹射8次</color>\n<color=#3D1400>②</color><color=red>极冰豆子弹：施加等级1寒冷状态，赋予20冻结值，对冻结的僵尸伤害×4</color>\n<color=#3D1400>词条1：</color><color=red>举世无双：子弹每次弹射后，伤害额外增加10%\n魔力2级时，弹射次数×3</color>\n<color=#3D1400>词条2：</color><color=red>聪明绝顶：子弹优先弹射血量最高的BOSS类僵尸\n魔力2级时，被子弹弹射过的僵尸，受到的伤害增加10%</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 5002,
+      "name": "Ender Pumpkin Chest",
+      "introduce": "<align=left><size=36><color=black>\"WARNING: Do NOT place an Ender Pumpkin Chest inside of another Ender Pumpkin Chest. Doing so could lead to unexpected recursive paradoxes or chaotic space-time anomalies.\"\nThat is what every Ender Pumpkin Chest always says. In reality, they just don't want to deal with the resulting nausea.</color>",
+      "info": "<size=36>Automatically stores nearby cards and shares storage across any location.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>16000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Anti-crush, damage received is capped at 1000 per hit.\n<color=black>•</color> Retains all features of Pumpkin Chest. Automatically stores plant cards within a 3.7-tile radius, gaining 1000 shield HP upon each storage and losing 1000 shield upon retrieval.\n<color=black>•</color> All Ender Pumpkin Chests share a single, independent storage space that can be accessed from each other.\n<color=black>•</color> Gains the ability to transform regular Pumpkins on its tile into Ender Pumpkins after obtaining both its Modifiers.\n<color=black>•</color> Spawns with a random Odyssey plant inside of it while playing Gacha modes.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Ender Pumpkin Chest: Can store metal objects dropped and uses them to heal Giga Mecha-nuts; prioritizing the one with the lowest HP first\n2. Ender Pumpkin Chest: The stack limit for each individual slot is now doubled for all Pumpkin Chests | Ender Pumpkin: Main ability enabled</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Pumpkin Chest + Chrono-nut</color>",
+      "source": {
+        "name": "末影南瓜箱子",
+        "introduce": "<color=#3D1400>“不要把末影南瓜箱子装进末影南瓜箱子里，这可能导致一些意料之外的嵌套悖论或是时空异常紊乱。”末影南瓜箱子们总是这样说。然而他们只是想避免因此导致的反胃。</color>",
+        "info": "将周围卡牌存入末影空间，可在任意位置共享存储。\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式</color>\n<color=#3D1400>融合配方：</color><color=red>南瓜箱子+超时空坚果</color>\n<color=#3D1400>韧性：</color><color=red>16000，限伤1000</color>\n<color=#3D1400>特点：①</color><color=red>能抵抗碾压</color>\n<color=#3D1400>②</color><color=red>拥有南瓜箱子的特点</color>\n<color=#3D1400>③</color><color=red>每1秒，存储半径3.7格的植物卡牌；若集齐[自动化升级]和[堆叠升级]词条，同时将本格的南瓜转化为末影南瓜</color>\n<color=#3D1400>④</color><color=red>存储时获得1/16倍韧性的护盾，取出时失去相应护盾</color>\n<color=#3D1400>⑤</color><color=red>所有末影南瓜箱子共同链接一个独立存在的末影空间进行存储</color>\n<color=#3D1400>⑥</color><color=red>在超级随机模式出场时，随机存储一个究极系列植物</color>\n<color=#3D1400>词条1：</color><color=red>自动化升级：能将铁器掉落物作为卡牌存储，并优先对血量最低的超级机械坚果使用</color>\n<color=#3D1400>词条2：</color><color=red>堆叠升级：单个槽位的堆叠上限翻倍</color>\n<color=#3D1400>末影南瓜：</color><color=red>每1秒，根据本格的主位植物，从末影空间内取出对应卡牌，种植在其他有主位空位的末影南瓜中</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 5003,
+      "name": "Sea-greed Zombox",
+      "introduce": "<align=left><size=36><color=black>Sea-greed Zombox has always believed that the mysterious treasure chest from the deepest vaults of Atlantis completely changed his life. This box, which happens to fit his body perfectly, can summon zombies buried beneath Atlantis, store excess hearts and vines, and most importantly, keep the seawater inside it from ever going bad. With it, he can finally set foot on the land he has always dreamed of.</color>",
+      "info": "<size=36>Sea-greed Zombox summons an undead crew on land, allowing plants to expand their full-field offensive coverage.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable with Kelptain Goldbeard</color>\n<color=black>Damage: </color><color=#8B0000>40×3/5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Kelptain Goldbeard. Does not block zombies.\n<color=black>•</color> Any Tingle Kelp generated while it is on the lawn bursts into Greed Kelp projectiles instead.\n<color=black>•</color> Before each attack, spawns a Gold-box Zombie. If it is defeated within 10s, it will burst into 3 Greed Kelp projectiles.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Gain 1% Attack Speed for every 1000 points owned\n2. Point reward cap from defeating Gilded zombies is doubled | Using a Zombie Giftbox has a chance to spawn a seed packet for Sea-greed Zombox</color>",
+      "cost": "<size=36>Conversion Recipe: <color=#8B0000>Plant Giftbox <-> Zombie Giftbox</color>",
+      "source": {
+        "name": "究极贪欲盒草",
+        "introduce": "<color=#3D1400>究极贪欲盒草一直认为，是来自亚特兰蒂斯宝库最深处的神秘宝盒彻底改变了他的植生。这个恰好适配他体型的盒子不仅能召唤出掩埋在亚特兰蒂斯的僵尸，装下多余的心脏和藤蔓，最重要的是它可以让盒中的海水永远不腐，有了它，究极贪欲盒草终于可以踏上一直憧憬的陆地。</color>",
+        "info": "在陆上招来乌合之众，可用于壮大战友的全覆盖打击规模。\n<color=blue>究极贪欲水草亚种</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买配方</color>\n<color=#3D1400>转换配方：</color><color=red>惊喜礼盒←→僵尸盲盒</color>\n<color=red>*旅行模式中，究极贪欲水草与究极贪欲盒草会随场景变化自动转换</color>\n<color=#3D1400>伤害：</color><color=red>40×3/5秒</color>\n<color=#3D1400>特点：①</color><color=red>不会阻挡僵尸</color>\n<color=#3D1400>②</color><color=red>在场时生成的水草苗，爆出的子弹变为贪欲水草子弹</color>\n<color=#3D1400>③</color><color=red>每轮攻击前，生成一个黄金套娃僵尸，若在10秒内将其消灭，会爆出3发贪欲水草子弹</color>\n<color=#3D1400>词条1：</color><color=red>厚积薄发：每拥有1000积分，获得1%速度加成</color>\n<color=#3D1400>词条2：</color><color=red>匣中惊喜：通过赏金状态获得的积分上限翻倍。种植僵尸盲盒时有概率生成究极贪欲盒草卡牌</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 5004,
+      "name": "Firnessence Panacea",
+      "introduce": "<align=left><size=36><color=black>The entrance to the ice sculpture exhibition has always displayed a sign saying \"Zombies Not Allowed.\" But after Firnessence Panacea attended one time, the sign was changed to \"Zombies and Firnaces Not Allowed.\"</color>",
+      "info": "<size=36>Firnessence Panacea rapidly thaws nearby plants while providing healing and the aura of the snowy plains.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Flying, has a 3×3 protection range. When planted or moved and its protection range overlaps with that of another Firnessence Panacea, drops itself as a seed packet.\n<color=black>•</color> For protected plants: reduces Freeze duration by 75%; when Glaciation is removed, it is always considered to have been removed by plants.\n<color=black>•</color> Essence Storage: Stores 1 Essence every 15s and 1 Essence when affected by Ice-shroom (up to 3).\n<color=black>•</color> Essence Usage: Automatically uses 1 Essence every 3s, If Essence storage is already full, or if a protected plant meets any of the following conditions, uses 1 stored Essence:\n-Frozen or Glaciated\n-HP below 1/3\n-Curse stacks exceed 2/3 of its HP\n<color=black>•</color> Essence Effects on discharge:\n-Immediately removes Freeze or Glaciation from 1 plant in range\n-Deals 500 damage to Ice blocks in range\n-Grants Snow plants in range 10 stacks of Ice Charge\n<color=black>•</color> Essence Effects on landing:\n-Restores 100 HP to all plants in range\n-Grants Snow plants in range 100 Shield</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Essence increases plants' max HP by 0.2% of their base Toughness for the current round\n2. Essence Healing & Shield power ×2 | Number of Freeze & Glaciation removals ×3 | Automatic Essence recovery speed ×2</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Firnurse + Aloe Nivea</color>",
+      "source": {
+        "name": "究极小松炉",
+        "introduce": "<color=#3D1400>冰雕展览会入口一直挂着”僵尸不得进入”的标语，而在究极小松炉参加过一次之后，后来的标语都变成了“僵尸和究极小松炉不得进入”。</color>",
+        "info": "极快地驱散周围植物的寒缚，并带来治疗和雪原的清冽。\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买配方</color>\n<color=#3D1400>融合配方：</color><color=red>超级小松炉+雪棘芦荟</color>\n<color=#3D1400>保护范围：</color><color=red>3×3</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：①</color><color=red>种植或移动时，若究极小松炉之间的保护范围重合，自身变为卡牌掉落</color>\n<color=#3D1400>②</color><color=red>使保护对象：受到的冻结时间减少75%；解除冰封状态时，均视为由植物方解除</color>\n<color=#3D1400>③</color><color=red>精华储备：每15秒储备1份；受到寒冰菇效果时储备1份。储备上限为3份</color>\n<color=#3D1400>④</color><color=red>精华投放：每3秒自动投放1份；若储备时已达上限，或保护对象有以下任一情况时，将储备精华投放1份：\n·处于冻结或冰封状态\n·血量低于1/3\n·诅咒层数高于2/3血量</color>\n<color=#3D1400>⑤</color><color=red>精华投放时在保护范围内：\n·立即解除一株植物的冻结或冰封状态\n·对冰块造成500伤害\n·为雪系植物提供10层充能\n精华落地时在保护范围内：\n·为所有植物回复100血量\n·为雪系植物提供100护盾</color>\n<color=#3D1400>词条1：</color><color=red>坚毅灵光：精华会使植物的韧性在本轮关卡增加基础的0.2%</color>\n<color=#3D1400>词条2：</color><color=red>生机翻涌：精华提供的血量与护盾量翻倍，解除冻结状态数量提升至3株；精华的自动储备速度翻倍</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 5005,
+      "name": "Pyroboros Pot",
+      "introduce": "<align=left><size=36><color=black>\"When I was little, I really looked forward to the New Year.\" Pyroboros Pot said slowly. He used to be notoriously mischievous, and New Year was the only time he wouldn't get scolded for causing trouble. Now that he's old, all he wants is to rest comfortably, chewing over memories of the past while watching the children happily play, as if every day were New Year.</color>",
+      "info": "<size=36>Pyroboros Pot helps plants eliminate zombies in a festive environment.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable with Dragonbreath Torcher</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Dragonbreath Torcher.\n<color=black>•</color> Cherry Bomb fusions and Jalapeno fusions on it gain 30% bonus attack damage.\n<color=black>•</color> When affected by Cherry Bomb/Jalapeno explosions, heals fusions above by 100 HP and grants straight-firing plants above a 10%/5% attack speed buff for 5s (stackable). This effect can trigger at most once every 0.2s.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Attack Speed Buff duration  ×2 | Pyroboros Pot Subspecies Unlocked\n2. Releases a Cherry Bomb and a Jalapeno effect every 4s</color>",
+      "cost": "<size=36>Conversion Recipe: <color=#8B0000>Shovel <-> Flower Pot</color>",
+      "source": {
+        "name": "烈焰盘龙盆",
+        "introduce": "<color=#3D1400>“在我小的时候，我可是很期待过年的。”烈焰盘龙盆慢慢地说，曾经的他可是出了名的调皮，只有过年时他才不会因为搞破坏被批评。如今，年老的他只想舒服地休息，一边咀嚼过去的时光，一边看着孩子们欢快地玩耍、就像每天都在过年一样。\n</color>",
+        "info": "在红红火火的氛围中，助力伙伴消灭僵尸。\n<color=blue>烈焰竹龙亚种</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式抽取词条</color>\n<color=#3D1400>转换配方：</color><color=red>铲除←→花盆</color>\n<color=#3D1400>特性：</color><color=red>低矮，载体，可种裸地</color>\n<color=#3D1400>特点：①</color><color=red>上方植物的融合配方每含有樱桃炸弹和火爆辣椒中的一种，就为其提供30%攻击力加成</color>\n<color=#3D1400>②</color><color=red>每0.2秒各限一次，受到[樱桃爆炸/火爆辣椒效果]时，为上方对应的融合植物回血100，并为其中的射手植物提供5秒[10%/5%]速度加成，该加成可叠加</color>\n<color=#3D1400>词条1：</color><color=red>爆裂连珠：解锁配方。速度加成持续时间翻倍</color>\n<color=#3D1400>词条2：</color><color=red>烈火锋芒：每4秒释放樱桃炸弹和火爆辣椒效果</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 5006,
+      "name": "SP Calamity-shroom",
+      "introduce": "<align=left><size=36><color=black>Legend has it that when one's own reality is on the verge of collapse. A warm voice will echo in one's ear. If one can hold fast to oneself, one can bloom with a light of one's own; if one sinks into desire, one will distort into a runaway monster. She is both an invitation to salvation and a lure toward disillusionment; the choice has always rested solely in the listener's hands, yet those who survive are few and far between.</color>",
+      "info": "<size=36>Hypnotizes zombies and summons a temporary hypnotized Abyssal Garg to turn the tide of battle.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Calamity-shroom's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>7200 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Calamity-shroom, inherits its other traits.\n<color=black>•</color> Has the range of Doom-shroom. Hypnotizes Zombies if they are:\n· Below 75% HP, or Cursed.\n<color=black>•</color> Regardless of if they were hypnotized or not, all zombies in range are cursed (makes them explode upon death like Doom-shrooms)\n<color=black>•</color> Summons a hypnotized Abyssal Gargantuar. All plants are given a 90% damage reduction in the first 6 seconds. After which it turns into a hypnotized Armored Gargantuar.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. All Doom-shroom explosions are now craterless | Avarice-shroom Subspecies Unlocked\n2. The hypnotized Armored Gargantuar summons Imps with the same Toughness. The Imp will self-destruct based on its current HP when it attacks releasing a Doom-shroom effect. Abyssal Imps deal <color=#9F23BA>true damage</color>. When the hypnotized Armored Gargantuar attacks and every second its Imps acts, loses 10% of its Toughness.</color><size=36>",
+      "cost": "Promotion Recipe: <color=#8B0000>Doom-shroom > Calamity-shroom</color>",
+      "source": {
+        "name": "究极幻灭菇",
+        "introduce": "<color=#3D1400>传说当理智濒临崩溃之时，耳边便会响起一道温暖的声音。若能坚守自我，便能绽放出属于自己的光芒；若是沉溺于欲望，便会扭曲成失控的怪物。她既是通往救赎的邀请，也是走向幻灭的诱饵，选择从来只在听者自己手中，但幸存之人寥寥无几。</color>",
+        "info": "爆炸会魅惑受创的僵尸，并召唤巨人暂时护佑全场，继而使战局转危为安。\n<color=blue>幻灭菇进阶形态</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买词条\n*需要先集齐基础形态双词条</color>\n<color=#3D1400>融合配方：</color><color=red>幻灭菇+毁灭菇</color>\n<color=#3D1400>伤害：</color><color=red>7200（灰烬）</color>\n<color=#3D1400>特点：</color><color=red>释放毁灭菇效果后：\n·魅惑范围内血量（计入二类防具）不高于75%的僵尸\n·魅惑范围内处于幻灭状态的僵尸\n·不论魅惑成功与否，施加幻灭状态（死亡时释放不留坑洞的毁灭菇效果）\n·召唤一个魅惑的究极黑曜石巨人，6秒内为全场植物提供90%减伤，随后退化为武装巨人僵尸</color>\n<color=#3D1400>词条1：</color><color=red>可控核聚变：所有毁灭菇爆炸不留坑洞</color>\n<color=#3D1400>词条2：</color><color=red>自爆兵工厂：召唤物的锤击能召唤同韧性的小鬼僵尸，小鬼攻击时根据当前血量，自爆释放毁灭菇效果，黑曜石小鬼的自爆可以无视减伤\n巨人每次锤击、小鬼每秒行动，均使本体流失10%韧性的血量</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 5007,
+      "name": "SP Avarice-shroom",
+      "introduce": "<align=left><size=36><color=black>For those who once placed material wealth above all else, SP Avarice-shroom is the very embodiment of that cold desire. Should you crave money, she will return it tenfold; yet every loan comes with a price. And she will always collect her due in full...</color>",
+      "info": "<size=36>Turns Gilded zombies to gold and summons a mini-boss to fight, high risk high reward.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Calamity-shroom's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>7200 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Avarice-shroom, inherits its other traits; Subspecies of SP Calamity-shroom.\n<color=black>•</color> Has the range of Doom-shroom.\n<color=black>•</color> Inflicts Gilded to all zombies in range. Zombies below 75% HP in its range are turned into Silver Zombie Statues, and Gilded Zombies are turned into Golden Zombie Statues.\n<color=black>•</color> Buffs the next Mini-boss Zombie to appear with the Empowered buff(gives 100 DR). Defeating said Mini-boss Zombie grants 1000 points. Also summons an Empowered Abyssal Gargantuar that grants 2000 points upon defeat.\n<color=black>•</color> It can only be summoned once per round. This plant will not spawn from a Plant Giftbox.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Avarice-shroom Subspecies Unlocked\n2. Defeating the Empowered Mini-boss Zombie now grants 2000 points.</color><size=36>",
+      "cost": "<size=36>Conversion Recipe: <color=#8B0000>Hypno-shroom <-> Marigold</color>\nPromotion Recipe: <color=#8B0000>Doom-shroom > Avarice-shroom</color>",
+      "source": {
+        "name": "究极贪欲菇",
+        "introduce": "<color=#3D1400>对于那些曾将物质财富置于一切之上的人而言，究极贪欲菇便是这种冷漠欲望的具象化身。你若渴求金钱，究极贪欲菇便会十倍奉还；然而，每一笔借贷都伴随着代价，究极贪欲菇总会如数收回她应得的报偿……</color>",
+        "info": "爆炸会将受创的僵尸点尸成金，并为危机显现加码，从中谋取巨大利益。\n<color=blue>幻灭菇亚种进阶形态</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买词条\n*需要先集齐基础形态双词条</color>\n<color=#3D1400>融合配方：</color><color=red>贪欲菇+毁灭菇</color>\n<color=#3D1400>转换配方：</color><color=red>魅惑菇←→金盏花</color>\n<color=#3D1400>伤害：</color><color=red>7200（灰烬）</color>\n<color=#3D1400>特点：</color><color=red>释放毁灭菇效果后：\n·将范围内血量（计入二类防具）不高于75%的僵尸转化为银雕像\n·将范围内处于赏金状态的僵尸转化为金雕像\n·为范围内僵尸施加赏金状态\n·每旗限一次 。为下一位出场的领袖僵尸赋予“狂躁诅咒”，将其击杀可获得1000积分；且额外伴随一个拥有“狂躁诅咒”特性的究极黑曜石巨人，将其击杀时获得2000积分</color>\n<color=#3D1400>词条1：</color><color=red>可控核聚变：所有毁灭菇爆炸不留坑洞</color>\n<color=#3D1400>词条2：</color><color=red>自爆兵工厂：击败“狂躁诅咒”领袖获得的总积分增加1000 </color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 5008,
+      "name": "Gravi-nut",
+      "introduce": "<align=left><size=36><color=black>Gravi-nut has an extremely severe case of OCD. He absolutely cannot stand chaos, even in the heat of battle. He will instinctively pull bullets onto his magnetic field lines and arrange them neatly. Of course, zombies often complain that \"there is nothing more chaotic than his looks.\" At which point, they get to witness something even more chaotic: a furious Gravi-nut.</color>",
+      "info": "<size=36>Attracts surrounding bullets and then crushes them all together toward the zombies.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Attack Range: </color><color=#8B0000>5×5</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Attracts nearby plant straight-shooting projectiles in a 1.5 tile radius. Adds its own damage to the projectile's damage, but gets rid of the projectile's properites.\n<color=black>•</color> After attracting 10 projectiles, evenly distributes the projectiles among the zombies in range. Each dealing damage in a small area. Is airborne while distributing projectiles, so Gravi-nut doesn't block zombies during this small attack window.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Attack range increased to full-lane\n2. Now attracts 30 projectiles before attacking</color>",
+      "cost": "<size=36>Fusion Recipe: <color=#8B0000>Squash-nut + Mag-nut</color>",
+      "source": {
+        "name": "磁能窝瓜坚果",
+        "introduce": "<color=#3D1400>磁能窝瓜坚果有极其严重的强迫症，他最见不得混乱，即使在战斗中也会不由分说地把子弹拉到自己的磁感线上排列整齐。当然，经常有僵尸吐槽“没有比他的长相更混乱的东西”，然后，他们就能看到更混乱的东西：暴怒的磁能窝瓜坚果。</color>",
+        "info": "吸引周遭子弹并赋予自身的重能，随后一齐向僵尸压去。\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式</color>\n<color=#3D1400>融合配方：</color><color=red>窝瓜坚果+磁力坚果</color>\n<color=#3D1400>韧性：</color><color=red>4000</color>\n<color=#3D1400>伤害：</color><color=red>1800（压扁）</color>\n<color=#3D1400>索敌范围：</color><color=red>5×5</color>\n<color=#3D1400>特点：①</color><color=red>吸引半径1.5格的横向平射子弹，使其伤害增加[自身伤害]，然后与自身化为一体（不保留子弹特性，且不攻击僵尸）</color>\n<color=#3D1400>②</color><color=red>吸附10颗子弹后，将其均匀向范围内每个僵尸压去，每颗均造成小范围压扁伤害，伤害可对空。此时自身不会阻挡僵尸</color>\n<color=#3D1400>词条1：</color><color=red>窝爱砸：索敌范围变为一整行</color>\n<color=#3D1400>词条2：</color><color=red>窝爱吸：吸附30发子弹后才会攻击</color>",
         "cost": ""
       }
     },

@@ -116,16 +116,22 @@ public sealed class LocaleRepository
             CopyDirectoryRecursive(Path.Combine(enDir, "Textures"), Path.Combine(targetDir, "Textures"));
         }
 
-        foreach (var sub in new[] { "Strings", "Almanac", "Enums" })
+        foreach (var sub in new[] { "Strings", "Almanac", "Editor", "Enums" })
         {
             var srcSub = Path.Combine(enDir, sub);
             var dstSub = Path.Combine(targetDir, sub);
             if (!Directory.Exists(srcSub)) continue;
 
-            foreach (var file in Directory.GetFiles(srcSub))
+            foreach (var file in Directory.GetFiles(srcSub, "*", SearchOption.AllDirectories))
             {
+                var relPath = Path.GetRelativePath(srcSub, file);
                 var fileName = Path.GetFileName(file);
-                var dstFile = Path.Combine(dstSub, fileName);
+                var dstFile = Path.Combine(dstSub, relPath);
+                var dstParent = Path.GetDirectoryName(dstFile);
+                if (!string.IsNullOrEmpty(dstParent))
+                {
+                    Directory.CreateDirectory(dstParent);
+                }
 
                 if (seedFromEnglish || IsStructuralFile(fileName))
                 {
@@ -161,16 +167,16 @@ public sealed class LocaleRepository
     {
         var tables = new List<TableDescriptor>
         {
-            new() { Id = "strings_main", ShortName = "Main UI & Metadata", DisplayName = "Main UI & Metadata (translation_strings.json)", Category = "Strings", RelativePath = "Strings/translation_strings.json", Kind = TableKind.FlatDict },
-            new() { Id = "strings_regex", ShortName = "Regex Rules", DisplayName = "Regex Rules (translation_regexs.json)", Category = "Strings", RelativePath = "Strings/translation_regexs.json", Kind = TableKind.RegexDict },
-            new() { Id = "strings_odyssey", ShortName = "Odyssey Evolutions", DisplayName = "Odyssey Evolutions (odyssey_evolution.json)", Category = "Strings", RelativePath = "Strings/odyssey_evolution.json", Kind = TableKind.FlatDict },
-            new() { Id = "strings_abyss", ShortName = "Abyss Buffs", DisplayName = "Abyss Buffs (abyss_buffs.json)", Category = "Strings", RelativePath = "Strings/abyss_buffs.json", Kind = TableKind.FlatDict },
-            new() { Id = "strings_travel", ShortName = "Travel Buffs", DisplayName = "Travel Buffs (travel_buffs.json)", Category = "Strings", RelativePath = "Strings/travel_buffs.json", Kind = TableKind.TravelBuffs, DumpRelativePath = "travel_buffs.json" },
-            new() { Id = "strings_tips_fs", ShortName = "Tips — Fusion", DisplayName = "Tips - Fusion (tips_fs.json)", Category = "Strings", RelativePath = "Strings/tips_fs.json", Kind = TableKind.FlatDict, DumpRelativePath = "tips_fs.json" },
-            new() { Id = "strings_tips_iz", ShortName = "Tips — I, Zombie", DisplayName = "Tips - I, Zombie (tips_iz.json)", Category = "Strings", RelativePath = "Strings/tips_iz.json", Kind = TableKind.FlatDict, DumpRelativePath = "tips_iz.json" },
-            new() { Id = "strings_inlevel", ShortName = "In-Level Overrides", DisplayName = "In-Level Overrides (in_level_overrides.json)", Category = "Strings", RelativePath = "Strings/in_level_overrides.json", Kind = TableKind.FlatDict },
-            new() { Id = "strings_android", ShortName = "Android Metadata", DisplayName = "Android Metadata (android_metadata_strings.json)", Category = "Strings", RelativePath = "Strings/android_metadata_strings.json", Kind = TableKind.FlatDict },
-            new() { Id = "strings_changelog", ShortName = "Changelog", DisplayName = "Changelog (changelog.txt)", Category = "Strings", RelativePath = "Strings/changelog.txt", Kind = TableKind.PlainText, DumpRelativePath = "changelog.txt" },
+            new() { Id = "strings_main", ShortName = "Main UI & Metadata", DisplayName = "Main UI & Metadata (translation_strings.json)", Category = "Strings", RelativePath = "Strings/core/translation_strings.json", Kind = TableKind.FlatDict },
+            new() { Id = "strings_regex", ShortName = "Regex Rules", DisplayName = "Regex Rules (translation_regexs.json)", Category = "Strings", RelativePath = "Strings/core/translation_regexs.json", Kind = TableKind.RegexDict },
+            new() { Id = "strings_odyssey", ShortName = "Odyssey Evolutions", DisplayName = "Odyssey Evolutions (odyssey_evolution.json)", Category = "Strings", RelativePath = "Strings/modes/odyssey_evolution.json", Kind = TableKind.FlatDict },
+            new() { Id = "strings_abyss", ShortName = "Abyss Buffs", DisplayName = "Abyss Buffs (abyss_buffs.json)", Category = "Strings", RelativePath = "Strings/modes/abyss_buffs.json", Kind = TableKind.FlatDict },
+            new() { Id = "strings_travel", ShortName = "Travel Buffs", DisplayName = "Travel Buffs (travel_buffs.json)", Category = "Strings", RelativePath = "Strings/modes/travel_buffs.json", Kind = TableKind.TravelBuffs, DumpRelativePath = "travel_buffs.json" },
+            new() { Id = "strings_tips_fs", ShortName = "Tips — Fusion", DisplayName = "Tips - Fusion (tips_fs.json)", Category = "Strings", RelativePath = "Strings/modes/tips_fs.json", Kind = TableKind.FlatDict, DumpRelativePath = "tips_fs.json" },
+            new() { Id = "strings_tips_iz", ShortName = "Tips — I, Zombie", DisplayName = "Tips - I, Zombie (tips_iz.json)", Category = "Strings", RelativePath = "Strings/modes/tips_iz.json", Kind = TableKind.FlatDict, DumpRelativePath = "tips_iz.json" },
+            new() { Id = "strings_inlevel", ShortName = "In-Level Overrides", DisplayName = "In-Level Overrides (in_level_overrides.json)", Category = "Strings", RelativePath = "Strings/config/in_level_overrides.json", Kind = TableKind.FlatDict },
+            new() { Id = "strings_android", ShortName = "Android Metadata", DisplayName = "Android Metadata (android_metadata_strings.json)", Category = "Strings", RelativePath = "Strings/android/android_metadata_strings.json", Kind = TableKind.FlatDict },
+            new() { Id = "strings_changelog", ShortName = "Changelog", DisplayName = "Changelog (changelog.txt)", Category = "Strings", RelativePath = "Strings/core/changelog.txt", Kind = TableKind.PlainText, DumpRelativePath = "changelog.txt" },
             new() { Id = "almanac_plants", ShortName = "Plants Almanac & Names", DisplayName = "Plants Almanac & Names (LawnStrings + PlantType)", Category = "Almanac", RelativePath = "Almanac/LawnStringsTranslate.json", Kind = TableKind.AlmanacPlants, DumpRelativePath = "LawnStrings.json" },
             new() { Id = "almanac_zombies", ShortName = "Zombies Almanac & Names", DisplayName = "Zombies Almanac & Names (ZombieStrings + ZombieType)", Category = "Almanac", RelativePath = "Almanac/ZombieStringsTranslate.json", Kind = TableKind.AlmanacZombies, DumpRelativePath = "ZombieStrings.json" },
             new() { Id = "almanac_details", ShortName = "Detail Strings", DisplayName = "Detail Strings (DetailStringsTranslate.json)", Category = "Almanac", RelativePath = "Almanac/DetailStringsTranslate.json", Kind = TableKind.FlatDict },
@@ -204,12 +210,15 @@ public sealed class LocaleRepository
 
     public HashSet<string> LoadProtectedKeys(string localeCode)
     {
-        var path = Path.Combine(LocalizationRoot, localeCode, "Strings", "shooting_group_names.json");
-        if (!File.Exists(path))
+        var candidates = new[]
         {
-            path = Path.Combine(LocalizationRoot, "en", "Strings", "shooting_group_names.json");
-        }
-        if (!File.Exists(path))
+            Path.Combine(LocalizationRoot, localeCode, "Strings", "config", "shooting_group_names.json"),
+            Path.Combine(LocalizationRoot, localeCode, "Strings", "shooting_group_names.json"),
+            Path.Combine(LocalizationRoot, "en", "Strings", "config", "shooting_group_names.json"),
+            Path.Combine(LocalizationRoot, "en", "Strings", "shooting_group_names.json"),
+        };
+        var path = candidates.FirstOrDefault(File.Exists);
+        if (path == null)
         {
             return new HashSet<string>(StringComparer.Ordinal);
         }
@@ -240,12 +249,16 @@ public sealed class LocaleRepository
             _ => null
         };
 
-        var izMapPath = table.Id == "strings_tips_iz"
-            ? Path.Combine(LocalizationRoot, localeCode, "Strings", "custom_iz_level_map.json")
-            : null;
-        if (izMapPath != null && !File.Exists(izMapPath))
+        string? izMapPath = null;
+        if (table.Id == "strings_tips_iz")
         {
-            izMapPath = Path.Combine(LocalizationRoot, "en", "Strings", "custom_iz_level_map.json");
+            izMapPath = new[]
+            {
+                Path.Combine(LocalizationRoot, localeCode, "Strings", "config", "custom_iz_level_map.json"),
+                Path.Combine(LocalizationRoot, localeCode, "Strings", "custom_iz_level_map.json"),
+                Path.Combine(LocalizationRoot, "en", "Strings", "config", "custom_iz_level_map.json"),
+                Path.Combine(LocalizationRoot, "en", "Strings", "custom_iz_level_map.json"),
+            }.FirstOrDefault(File.Exists);
         }
 
         return table.Kind switch

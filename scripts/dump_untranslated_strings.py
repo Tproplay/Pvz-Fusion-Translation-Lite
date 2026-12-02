@@ -21,6 +21,7 @@ from lib.common import (  # noqa: E402
     compile_regex_rules,
     configure_utf8_stdio,
     read_json_optional,
+    resolve_data_file,
     write_json_atomic,
 )
 from lib.il2cpp_metadata import read_metadata_literals  # noqa: E402
@@ -38,11 +39,11 @@ def main() -> int:
     args = parser.parse_args()
 
     known_translated: set[str] = set()
-    exact_data = read_json_optional(args.strings_dir / "translation_strings.json", default={})
+    exact_data = read_json_optional(resolve_data_file(args.strings_dir, "translation_strings.json"), default={})
     if isinstance(exact_data, dict):
         known_translated.update(exact_data.keys())
 
-    regex_data = read_json_optional(args.strings_dir / "translation_regexs.json", default={})
+    regex_data = read_json_optional(resolve_data_file(args.strings_dir, "translation_regexs.json"), default={})
     compiled_regexes = (
         [compiled for _p, _t, compiled, _runs in compile_regex_rules(regex_data, source_label="translation_regexs.json")]
         if isinstance(regex_data, dict)

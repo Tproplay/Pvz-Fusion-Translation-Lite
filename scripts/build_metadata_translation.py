@@ -31,6 +31,7 @@ from lib.common import (  # noqa: E402
     normalize_almanac_text,
     read_json,
     read_json_optional,
+    resolve_data_file,
     sha256_bytes as sha256,
     translate_regex_group,
     write_json_atomic,
@@ -81,7 +82,10 @@ PLACEHOLDER_LEAK_RE = re.compile(
 
 
 def _load_default_json_data(rel_path: str, default: Any) -> Any:
-    path = Path(__file__).resolve().parent.parent / "localization" / "en" / rel_path
+    en_root = Path(__file__).resolve().parent.parent / "localization" / "en"
+    path = en_root / rel_path
+    if not path.is_file():
+        path = resolve_data_file(en_root, Path(rel_path).name)
     return read_json_optional(path, default=default, warn=False)
 
 
@@ -116,7 +120,7 @@ RegexEntry = tuple[str, str, re.Pattern[str], tuple[str, ...]]
 def load_protected_shooting_group_names(strings_dir: Path | None = None) -> frozenset[str]:
     """Load protected Shooting_* group names from *strings_dir* with module fallback."""
     if strings_dir is not None:
-        path = strings_dir / "shooting_group_names.json"
+        path = resolve_data_file(strings_dir, "shooting_group_names.json")
         if path.is_file():
             data = read_json(path)
             if isinstance(data, list):
@@ -164,7 +168,7 @@ def load_modifier_sources(
     ambiguous_title_translations: dict[str, set[str]] = {}
     dumps_dir = find_dumps_dir(strings_dir)
     source_path = dumps_dir / "travel_buffs.json"
-    translated_path = strings_dir / "travel_buffs.json"
+    translated_path = resolve_data_file(strings_dir, "travel_buffs.json")
     if not source_path.exists():
         raise FileNotFoundError(f"missing travel modifier source dump: {source_path}")
     if not translated_path.exists():
@@ -198,12 +202,12 @@ def load_modifier_sources(
                         title_translations[source_title] = translated_name
                     exact_title_translations[description] = translated_name
 
-    in_level_path = strings_dir / "in_level_overrides.json"
+    in_level_path = resolve_data_file(strings_dir, "in_level_overrides.json")
     in_level_data = read_json_optional(in_level_path, default=METADATA_IN_LEVEL_OVERRIDES)
     in_level_set = set(in_level_data.keys()) if isinstance(in_level_data, dict) else set()
 
     for extra_name in ("odyssey_evolution.json", "translation_strings.json"):
-        extra_payload = read_json_optional(strings_dir / extra_name, default=None)
+        extra_payload = read_json_optional(resolve_data_file(strings_dir, extra_name), default=None)
         if not isinstance(extra_payload, dict):
             continue
         for source, target in extra_payload.items():
@@ -235,8 +239,8 @@ def load_modifier_sources(
                     if source_title not in ambiguous_title_translations:
                         title_translations.setdefault(source_title, target_title)
 
-    android_confirmed = read_json_optional(strings_dir / "android_metadata_strings.json", default={})
-    titles_info = read_json_optional(strings_dir / "android_modifier_titles.json", default={})
+    android_confirmed = read_json_optional(resolve_data_file(strings_dir, "android_metadata_strings.json"), default={})
+    titles_info = read_json_optional(resolve_data_file(strings_dir, "android_modifier_titles.json"), default={})
     android_39_titles = set(titles_info.get("titles", [])) if isinstance(titles_info, dict) else set()
     android_39_translations = (
         titles_info.get("translations", {}) if isinstance(titles_info, dict) else {}
@@ -365,7 +369,7 @@ def load_pc_translations(
     counts: dict[str, int] = {}
 
     for filename in EXACT_FILES:
-        path = strings_dir / filename
+        path = resolve_data_file(strings_dir, filename)
         if not path.exists():
             continue
         payload = read_json(path)
@@ -386,7 +390,7 @@ def load_pc_translations(
     dumps_dir = find_dumps_dir(strings_dir)
     for filename in STRUCTURED_PAIR_FILES:
         source_path = dumps_dir / filename
-        translated_path = strings_dir / filename
+        translated_path = resolve_data_file(strings_dir, filename)
         if not source_path.exists() or not translated_path.exists():
             continue
         source_payload = read_json(source_path)
@@ -439,7 +443,7 @@ def load_pc_translations(
     counts.update(almanac_counts)
 
     for filename in REGEX_FILES:
-        path = strings_dir / filename
+        path = resolve_data_file(strings_dir, filename)
         if not path.exists():
             continue
         payload = read_json(path)
@@ -451,8 +455,8 @@ def load_pc_translations(
 
     pc_exact_sources = set(exact)
 
-    android_confirmed = read_json_optional(strings_dir / "android_metadata_strings.json", default={})
-    overrides_raw = read_json_optional(strings_dir / "android_required_overrides.json", default=[])
+    android_confirmed = read_json_optional(resolve_data_file(strings_dir, "android_metadata_strings.json"), default={})
+    overrides_raw = read_json_optional(resolve_data_file(strings_dir, "android_required_overrides.json"), default=[])
     android_overrides = set(overrides_raw) if isinstance(overrides_raw, (list, set)) else set()
 
     fallback_added = 0
@@ -892,7 +896,7 @@ def main() -> int:
             print(f"  ... and {len(stale_travel_buffs) - 10} more")
     protected_names = load_protected_shooting_group_names(args.strings_dir)
     in_level_overrides = read_json_optional(
-        args.strings_dir / "in_level_overrides.json", default=METADATA_IN_LEVEL_OVERRIDES
+        resolve_data_file(args.strings_dir, "in_level_overrides.json"), default=METADATA_IN_LEVEL_OVERRIDES
     )
     if isinstance(in_level_overrides, dict):
         exact.update(in_level_overrides)

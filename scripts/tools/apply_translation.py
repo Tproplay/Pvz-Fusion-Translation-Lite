@@ -29,6 +29,7 @@ from lib.common import (  # noqa: E402
     configure_utf8_stdio,
     read_json,
     read_json_optional,
+    resolve_data_file,
     write_json_atomic,
 )
 
@@ -41,7 +42,7 @@ REGEX_TEMPLATE_RE = re.compile(r"\{(\d+)\}|\$(\d+)")
 OPEN_TAG_RE = re.compile(r"<([a-zA-Z0-9]+)(?:=[^>]+)?>")
 CLOSE_TAG_RE = re.compile(r"</([a-zA-Z0-9]+)>")
 
-PROTECTED_NAMES_FILE = STRINGS_DIR / "shooting_group_names.json"
+PROTECTED_NAMES_FILE = resolve_data_file(STRINGS_DIR, "shooting_group_names.json")
 _protected_raw = read_json_optional(PROTECTED_NAMES_FILE, default=[], warn=False)
 PROTECTED_NAMES: set[str] = set(_protected_raw) if isinstance(_protected_raw, list) else set()
 
@@ -90,7 +91,7 @@ def apply_exact_translation(src: str, trans: str, target_filename: str) -> bool:
     validate_format_placeholders(src, trans)
     validate_xml_tags(trans)
 
-    target_path = STRINGS_DIR / target_filename
+    target_path = resolve_data_file(STRINGS_DIR, target_filename)
     if not target_path.exists():
         raise FileNotFoundError(f"Target file does not exist: {target_path}")
 
@@ -99,7 +100,7 @@ def apply_exact_translation(src: str, trans: str, target_filename: str) -> bool:
     write_json_atomic(target_path, data)
 
     if target_filename != "translation_strings.json":
-        main_path = STRINGS_DIR / "translation_strings.json"
+        main_path = resolve_data_file(STRINGS_DIR, "translation_strings.json")
         main_data = read_json(main_path)
         main_data[src] = trans
         write_json_atomic(main_path, main_data)
@@ -111,7 +112,7 @@ def apply_exact_translation(src: str, trans: str, target_filename: str) -> bool:
 def apply_regex_rule(pattern: str, repl: str, target_filename: str = "translation_regexs.json") -> bool:
     validate_regex_templates(pattern, repl)
 
-    target_path = STRINGS_DIR / target_filename
+    target_path = resolve_data_file(STRINGS_DIR, target_filename)
     data = read_json(target_path)
     data[pattern] = repl
     write_json_atomic(target_path, data)

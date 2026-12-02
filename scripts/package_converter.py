@@ -24,7 +24,7 @@ def package_converter(output_zip: Path) -> Path:
     files = [
         (REPO_ROOT / "scripts" / "tools" / "convert_custom_level.py", "convert_custom_level.py"),
         (REPO_ROOT / "scripts" / "tools" / "convert_level.bat", "convert_level.bat"),
-        (REPO_ROOT / "localization" / "en" / "Strings" / "eventnode_port_map.json", "eventnode_port_map.json"),
+        (REPO_ROOT / "localization" / "en" / "Editor" / "eventnode_port_map.json", "eventnode_port_map.json"),
     ]
     for src, _ in files:
         if not src.is_file():

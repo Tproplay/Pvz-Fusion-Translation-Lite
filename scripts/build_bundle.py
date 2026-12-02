@@ -38,6 +38,7 @@ from lib.common import (  # noqa: E402
     read_json,
     read_json_optional,
     render_regex_template,
+    resolve_data_file,
     resolve_locale_font,
     write_json_atomic,
 )
@@ -97,7 +98,7 @@ def discover_ui_script_ids(env: UnityPy.Environment) -> tuple[set[int], set[int]
 def _load_extra_string_maps(strings_dir: Path, filenames: tuple[str, ...]) -> dict[str, str]:
     merged: dict[str, str] = {}
     for filename in filenames:
-        payload = read_json_optional(strings_dir / filename, default=None)
+        payload = read_json_optional(resolve_data_file(strings_dir, filename), default=None)
         if isinstance(payload, dict):
             merged.update({k: v for k, v in payload.items() if isinstance(k, str) and isinstance(v, str)})
     return merged
@@ -106,7 +107,7 @@ def _load_extra_string_maps(strings_dir: Path, filenames: tuple[str, ...]) -> di
 def _load_compiled_regex_pairs(strings_dir: Path, filenames: tuple[str, ...]) -> list[RegexPair]:
     regex_map: dict[str, str] = {}
     for filename in filenames:
-        payload = read_json_optional(strings_dir / filename, default=None)
+        payload = read_json_optional(resolve_data_file(strings_dir, filename), default=None)
         if isinstance(payload, dict):
             regex_map.update(payload)
     compiled = compile_regex_rules(regex_map, source_label=", ".join(filenames))
@@ -219,7 +220,7 @@ def patch_text_assets(
     zombie_trans = read_json(almanac_dir / "ZombieStringsTranslate.json")
     detail_trans = read_json(almanac_dir / "DetailStringsTranslate.json")
 
-    exact_strings: dict[str, str] = read_json(strings_dir / "translation_strings.json")
+    exact_strings: dict[str, str] = read_json(resolve_data_file(strings_dir, "translation_strings.json"))
     exact_strings.update(
         _load_extra_string_maps(
             strings_dir, ("odyssey_evolution.json", "travel_buffs.json", "abyss_buffs.json")
@@ -227,10 +228,10 @@ def patch_text_assets(
     )
     compiled_regexs = _load_compiled_regex_pairs(strings_dir, ("translation_regexs.json",))
 
-    almanac_type_map = read_json_optional(strings_dir / "almanac_type_map.json", default={}) or {}
-    custom_iz_level_map = read_json_optional(strings_dir / "custom_iz_level_map.json", default={}) or {}
-    tips_iz = read_json_optional(strings_dir / "tips_iz.json", default={}) or {}
-    tips_fs = read_json_optional(strings_dir / "tips_fs.json", default={}) or {}
+    almanac_type_map = read_json_optional(resolve_data_file(strings_dir, "almanac_type_map.json"), default={}) or {}
+    custom_iz_level_map = read_json_optional(resolve_data_file(strings_dir, "custom_iz_level_map.json"), default={}) or {}
+    tips_iz = read_json_optional(resolve_data_file(strings_dir, "tips_iz.json"), default={}) or {}
+    tips_fs = read_json_optional(resolve_data_file(strings_dir, "tips_fs.json"), default={}) or {}
 
     trans_plants_by_id = {p["seedType"]: p for p in lawn_trans["plants"]}
     trans_zombies_by_id = {z["theZombieType"]: z for z in zombie_trans["zombies"]}
@@ -374,7 +375,7 @@ def patch_text_assets(
             stats["patched_assets"].append({"name": name, "talents_updated": updated})
 
         elif name == "LevelCreatorHelp":
-            help_trans_path = almanac_dir / "LevelCreatorHelpTranslate.json"
+            help_trans_path = resolve_data_file(almanac_dir, "LevelCreatorHelpTranslate.json")
             if help_trans_path.is_file():
                 data = obj.read()
                 help_json = read_json(help_trans_path)
@@ -475,7 +476,7 @@ def _patch_parallel_universe_monos(
     stats: dict[str, Any],
 ) -> None:
     """Patch Parallel Universe (NewPVZ) MonoBehaviour strings from JSON."""
-    pu_map = read_json_optional(data_dir / "Strings" / "parallel_universe_monos.json", default=None)
+    pu_map = read_json_optional(resolve_data_file(data_dir / "Strings", "parallel_universe_monos.json"), default=None)
     if not isinstance(pu_map, dict) or not pu_map:
         return
 
@@ -686,14 +687,14 @@ def patch_ui_strings(
     dumps_dir = find_dumps_dir(strings_dir)
     almanac_dir = data_dir / "Almanac"
 
-    exact_map: dict[str, str] = read_json(strings_dir / "translation_strings.json")
+    exact_map: dict[str, str] = read_json(resolve_data_file(strings_dir, "translation_strings.json"))
     almanac_names, _ = load_almanac_name_map(dumps_dir, almanac_dir, cjk_only=False)
     for cn, en in almanac_names.items():
         exact_map.setdefault(cn, en)
 
-    runtime_backing = read_json_optional(strings_dir / "runtime_backing_strings.json", default={}) or {}
+    runtime_backing = read_json_optional(resolve_data_file(strings_dir, "runtime_backing_strings.json"), default={}) or {}
     protected_names = frozenset(
-        read_json_optional(strings_dir / "shooting_group_names.json", default=[]) or []
+        read_json_optional(resolve_data_file(strings_dir, "shooting_group_names.json"), default=[]) or []
     )
     exact_map.update(
         _load_extra_string_maps(
@@ -705,7 +706,7 @@ def patch_ui_strings(
         exact_map.pop(protected, None)
 
     cn_changelog_path = dumps_dir / "changelog.txt"
-    en_changelog_path = strings_dir / "changelog.txt"
+    en_changelog_path = resolve_data_file(strings_dir, "changelog.txt")
     if cn_changelog_path.is_file() and en_changelog_path.is_file():
         cn_changelog = cn_changelog_path.read_text(encoding="utf-8-sig")
         en_changelog = en_changelog_path.read_text(encoding="utf-8-sig")

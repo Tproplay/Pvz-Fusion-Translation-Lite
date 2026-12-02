@@ -41,8 +41,10 @@ def find_map_file(custom_path: Path | None = None) -> Path | None:
 
     search_dirs = [
         Path(__file__).resolve().parent,
+        Path(__file__).resolve().parent.parent.parent / "localization" / "en" / "Editor",
         Path(__file__).resolve().parent.parent.parent / "localization" / "en" / "Strings",
         Path.cwd(),
+        Path.cwd() / "localization" / "en" / "Editor",
         Path.cwd() / "localization" / "en" / "Strings",
     ]
     for d in search_dirs:

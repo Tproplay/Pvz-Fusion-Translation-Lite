@@ -32,8 +32,8 @@ configure_utf8_stdio()
 
 REPO_ROOT = SCRIPTS_DIR.parent
 HELP_JSON = REPO_ROOT / "localization" / "Dumps" / "LevelCreatorHelp.json"
-STRINGS_JSON = REPO_ROOT / "localization" / "en" / "Strings" / "translation_strings.json"
-OUTPUT_JSON = REPO_ROOT / "localization" / "en" / "Strings" / "eventnode_port_map.json"
+STRINGS_JSON = REPO_ROOT / "localization" / "en" / "Strings" / "core" / "translation_strings.json"
+OUTPUT_JSON = REPO_ROOT / "localization" / "en" / "Editor" / "eventnode_port_map.json"
 
 
 def _default_dump_cs() -> Path:
