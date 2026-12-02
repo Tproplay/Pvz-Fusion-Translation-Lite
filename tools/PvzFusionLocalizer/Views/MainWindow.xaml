@@ -1,12 +1,15 @@
 <Window x:Class="PvzFusionLocalizer.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:helpers="clr-namespace:PvzFusionLocalizer.Helpers"
         Title="PvZ Fusion Localization Workbench"
-        Height="820" Width="1360"
-        MinHeight="640" MinWidth="1024"
-        Background="#16181F"
-        Foreground="#F3F4F6"
-        WindowStartupLocation="CenterScreen">
+        Height="880" Width="1480"
+        MinHeight="680" MinWidth="1160"
+        Background="{DynamicResource AppBgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="OnWindowPreviewKeyDown"
+        Closing="OnWindowClosing">
     <Window.InputBindings>
         <KeyBinding Key="S" Modifiers="Control" Command="{x:Static ApplicationCommands.Save}"/>
     </Window.InputBindings>
@@ -15,305 +18,1173 @@
     </Window.CommandBindings>
 
     <DockPanel>
-        <!-- Top Toolbar -->
-        <Border DockPanel.Dock="Top" Background="#1E212B" BorderBrush="#2E3342" BorderThickness="0,0,0,1" Padding="12,8">
+        <!-- TOP APPLICATION HEADER -->
+        <Border DockPanel.Dock="Top"
+                Height="58"
+                Background="{DynamicResource HeaderBgBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="16,0">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <TextBlock Text="Repo:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="#A8B0C2" FontWeight="SemiBold"/>
-                <TextBox Grid.Column="1" Text="{Binding RepoRoot, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="True" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                <Button Grid.Column="2" Content="Browse Repo..." Click="OnBrowseRepoClick" Margin="0,0,16,0"/>
+                <!-- Brand Identity -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                    <Border Width="34" Height="34" CornerRadius="9" Background="{DynamicResource PrimaryBrush}" Margin="0,0,11,0">
+                        <Path Data="M 10,23 C 10,13 17,9 24,9 C 24,17 19,24 10,23 Z M 10,23 L 18,15"
+                              Stroke="#FFFFFF"
+                              StrokeThickness="2"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="PvZ Fusion" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <Border Background="{DynamicResource PrimarySoftBrush}" CornerRadius="5" Padding="6,1" Margin="7,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="LOCALIZER" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="Multi-Language Workbench v2.0 · .NET 10" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+                    </StackPanel>
+                </StackPanel>
 
-                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
-                    <TextBlock Text="Locale:" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#A8B0C2" FontWeight="SemiBold"/>
-                    <ComboBox Width="170"
+                <!-- Repository Selector Bar -->
+                <Grid Grid.Column="1" VerticalAlignment="Center" Margin="0,0,18,0" MaxWidth="540" HorizontalAlignment="Left">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0"
+                             Text="{Binding RepoRoot, Mode=OneWay}"
+                             IsReadOnly="True"
+                             MinWidth="220"
+                             helpers:TextBoxPlaceholder.Text="Select PvZ Fusion localization repo root..."
+                             FontSize="12"
+                             Margin="0,0,6,0"/>
+                    <Button Grid.Column="1" Content="Browse..." Click="OnBrowseRepoClick" Margin="0,0,4,0" ToolTip="Select translation repository root folder"/>
+                    <Button Grid.Column="2" Style="{StaticResource GhostButton}" Click="OnOpenRepoExplorerClick" ToolTip="Open repository in File Explorer" Padding="8,7">
+                        <Path Data="M 2,4 L 7,4 L 9,6 L 15,6 L 15,14 L 2,14 Z" Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+                    </Button>
+                </Grid>
+
+                <!-- Locale Switcher & Save Actions -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Locale" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox Width="185"
                               ItemsSource="{Binding Locales}"
                               SelectedItem="{Binding SelectedLocale}"
                               DisplayMemberPath="DisplayLabel"
-                              Padding="6,4"/>
-                    <Button Content="+ New Locale" Click="OnNewLocaleClick" Margin="8,0,0,0" Background="#2563EB" BorderBrush="#3B82F6"/>
-                </StackPanel>
+                              Margin="0,0,8,0"/>
+                    <Button Content="+ New Locale" Style="{StaticResource AccentButton}" Click="OnNewLocaleClick" Margin="0,0,12,0"/>
 
-                <Button Grid.Column="4" Content="Save Table (Ctrl+S)" Click="OnSaveClick" Background="#059669" BorderBrush="#10B981" FontWeight="SemiBold"/>
+                    <Border Width="1" Height="24" Background="{DynamicResource BorderBrush}" Margin="0,0,12,0"/>
+
+                    <Button Content="Save Table" Click="OnSaveClick" Margin="0,0,6,0" ToolTip="Save active table (Ctrl+S)"/>
+                    <Button Style="{StaticResource PrimaryButton}" Click="OnSaveAllClick" ToolTip="Save all modified tables (Ctrl+Shift+S)">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Save All" VerticalAlignment="Center"/>
+                            <Border Background="#FFFFFF" CornerRadius="9" Padding="6,1" Margin="7,0,0,0"
+                                    Visibility="{Binding TotalUnsavedCount, Converter={StaticResource IntPosToVis}}">
+                                <TextBlock Text="{Binding TotalUnsavedCount}" FontSize="11" FontWeight="Bold" Foreground="#047857"/>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
             </Grid>
         </Border>
 
-        <!-- Bottom Status Bar -->
-        <Border DockPanel.Dock="Bottom" Background="#1E212B" BorderBrush="#2E3342" BorderThickness="0,1,0,0" Padding="12,5">
+        <!-- BOTTOM STATUS BAR -->
+        <Border DockPanel.Dock="Bottom"
+                Height="30"
+                Background="{DynamicResource HeaderBgBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="16,0">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="{Binding StatusMessage}" Foreground="#C4CAD8"/>
-                <TextBlock Grid.Column="1" Text="{Binding SummaryStats}" Foreground="#93C5FD" FontWeight="SemiBold"/>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="7" Height="7" Fill="{DynamicResource PrimaryBrush}" Margin="0,0,8,0"/>
+                    <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{Binding SummaryStats}" FontSize="12" FontWeight="SemiBold"
+                           Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center" Margin="16,0"/>
+                <TextBlock Grid.Column="2" Text="Ctrl+S Save · Ctrl+F Search · Ctrl+H Replace · Ctrl+G Glossary · Alt+↓ Next Untranslated"
+                           FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
             </Grid>
         </Border>
 
-        <!-- Main Tabs -->
-        <TabControl Background="#16181F" BorderBrush="#2E3342" Margin="8">
-            <!-- TAB 1: String Tables -->
-            <TabItem Header="String Tables" Padding="14,6">
-                <Grid Margin="6">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="290"/>
-                        <ColumnDefinition Width="8"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+        <!-- MAIN WORKSPACE: LEFT NAVIGATION RAIL + CONTENT STAGE -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="212"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-                    <!-- Table Picker -->
-                    <DockPanel Grid.Column="0">
-                        <TextBlock DockPanel.Dock="Top" Text="Localization Tables" FontWeight="Bold" FontSize="13" Margin="0,0,0,6" Foreground="#D1D5DB"/>
-                        <ListBox ItemsSource="{Binding Tables}"
-                                 SelectedItem="{Binding SelectedTable}"
-                                 Background="#1C1F29"
-                                 Foreground="#E5E7EB"
-                                 BorderBrush="#2E3342">
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Margin="2,4">
-                                        <TextBlock Text="{Binding Category}" FontSize="10" Foreground="#60A5FA" FontWeight="Bold"/>
-                                        <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-                    </DockPanel>
-
-                    <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="#262A36"/>
-
-                    <!-- Right Editor Area -->
-                    <Grid Grid.Column="2">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="6"/>
-                            <RowDefinition Height="170"/>
-                        </Grid.RowDefinitions>
-
-                        <!-- Search & Filters -->
-                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
-                            <TextBlock Text="Search:" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#A8B0C2"/>
-                            <TextBox Width="320" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,16,0"/>
-                            <CheckBox Content="Untranslated Only" IsChecked="{Binding OnlyUntranslated}" Foreground="#E5E7EB" VerticalAlignment="Center" Margin="0,0,16,0"/>
-                            <CheckBox Content="Warnings Only" IsChecked="{Binding OnlyWarnings}" Foreground="#FBBF24" VerticalAlignment="Center"/>
-                        </StackPanel>
-
-                        <!-- DataGrid -->
-                        <DataGrid Grid.Row="1"
-                                  ItemsSource="{Binding EntriesView}"
-                                  SelectedItem="{Binding SelectedEntry}"
-                                  AutoGenerateColumns="False"
-                                  CanUserAddRows="False"
-                                  CanUserDeleteRows="False"
-                                  Background="#1B1E28"
-                                  Foreground="#F3F4F6"
-                                  RowBackground="#1B1E28"
-                                  AlternatingRowBackground="#202430"
-                                  GridLinesVisibility="Horizontal"
-                                  HorizontalGridLinesBrush="#2B3040"
-                                  BorderBrush="#2E3342"
-                                  SelectionMode="Single"
-                                  EnableRowVirtualization="True"
-                                  EnableColumnVirtualization="True">
-                            <DataGrid.ColumnHeaderStyle>
-                                <Style TargetType="DataGridColumnHeader">
-                                    <Setter Property="Background" Value="#252936"/>
-                                    <Setter Property="Foreground" Value="#D1D5DB"/>
-                                    <Setter Property="Padding" Value="8,6"/>
-                                    <Setter Property="FontWeight" Value="SemiBold"/>
-                                    <Setter Property="BorderBrush" Value="#343A4C"/>
-                                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
-                                </Style>
-                            </DataGrid.ColumnHeaderStyle>
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="Key" Binding="{Binding Key}" IsReadOnly="True" Width="170"/>
-                                <DataGridTextColumn Header="Source (Chinese)" Binding="{Binding SourceChinese}" IsReadOnly="True" Width="1.2*">
-                                    <DataGridTextColumn.ElementStyle>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="TextWrapping" Value="Wrap"/>
-                                            <Setter Property="Padding" Value="4,3"/>
-                                        </Style>
-                                    </DataGridTextColumn.ElementStyle>
-                                </DataGridTextColumn>
-                                <DataGridTextColumn Header="English Reference" Binding="{Binding EnglishReference}" IsReadOnly="True" Width="1.2*">
-                                    <DataGridTextColumn.ElementStyle>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="TextWrapping" Value="Wrap"/>
-                                            <Setter Property="Padding" Value="4,3"/>
-                                            <Setter Property="Foreground" Value="#9CA3AF"/>
-                                        </Style>
-                                    </DataGridTextColumn.ElementStyle>
-                                </DataGridTextColumn>
-                                <DataGridTextColumn Header="Target Translation" Binding="{Binding TargetText, UpdateSourceTrigger=PropertyChanged}" Width="1.4*">
-                                    <DataGridTextColumn.ElementStyle>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="TextWrapping" Value="Wrap"/>
-                                            <Setter Property="Padding" Value="4,3"/>
-                                        </Style>
-                                    </DataGridTextColumn.ElementStyle>
-                                </DataGridTextColumn>
-                                <DataGridTextColumn Header="Warning" Binding="{Binding Warning}" IsReadOnly="True" Width="210">
-                                    <DataGridTextColumn.ElementStyle>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="Foreground" Value="#FBBF24"/>
-                                            <Setter Property="TextWrapping" Value="Wrap"/>
-                                            <Setter Property="Padding" Value="4,3"/>
-                                        </Style>
-                                    </DataGridTextColumn.ElementStyle>
-                                </DataGridTextColumn>
-                            </DataGrid.Columns>
-                        </DataGrid>
-
-                        <GridSplitter Grid.Row="2" Height="4" HorizontalAlignment="Stretch" Background="#262A36"/>
-
-                        <!-- Multi-line Detail Editor -->
-                        <Border Grid.Row="3" Background="#1C1F29" BorderBrush="#2E3342" BorderThickness="1" Padding="10">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="*"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                <DockPanel Grid.Row="0" Margin="0,0,0,6">
-                                    <TextBlock Text="Selected Entry Editor (multi-line)" FontWeight="SemiBold" Foreground="#93C5FD"/>
-                                    <Button DockPanel.Dock="Right" Content="Copy English Reference" Click="OnCopyEnglishClick" Padding="8,2" FontSize="11"/>
+            <!-- LEFT NAVIGATION RAIL -->
+            <Border Grid.Column="0"
+                    Background="{DynamicResource RailBgBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="0,0,1,0">
+                <DockPanel>
+                    <!-- Bottom Theme Switcher & Locale Progress Summary -->
+                    <StackPanel DockPanel.Dock="Bottom" Margin="10,0,10,12">
+                        <Border Background="{DynamicResource CardBgBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="12"
+                                Margin="0,0,0,10">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,6">
+                                    <TextBlock Text="Locale Progress" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding OverallProgressLabel}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
                                 </DockPanel>
-                                <TextBox Grid.Row="1"
-                                         Text="{Binding SelectedEntry.TargetText, UpdateSourceTrigger=PropertyChanged}"
-                                         AcceptsReturn="True"
-                                         TextWrapping="Wrap"
-                                         VerticalScrollBarVisibility="Auto"
-                                         FontFamily="Consolas"
-                                         FontSize="13"/>
-                                <TextBlock Grid.Row="2" Text="{Binding SelectedEntry.Warning}" Foreground="#FBBF24" Margin="0,4,0,0" FontSize="11"/>
-                            </Grid>
+                                <ProgressBar Value="{Binding OverallProgressPercent, Mode=OneWay}" Maximum="100" Height="6" Margin="0,0,0,7"/>
+                                <DockPanel>
+                                    <TextBlock FontSize="11" Foreground="{DynamicResource TextMutedBrush}">
+                                        <Run Text="{Binding OverallTranslatedCount, Mode=OneWay, StringFormat=N0}"/>
+                                        <Run Text="/"/>
+                                        <Run Text="{Binding OverallTotalCount, Mode=OneWay, StringFormat=N0}"/>
+                                    </TextBlock>
+                                    <TextBlock DockPanel.Dock="Right" FontSize="11" Foreground="{DynamicResource WarningTextBrush}"
+                                               Visibility="{Binding OverallWarningCount, Converter={StaticResource IntPosToVis}}">
+                                        <Run Text="{Binding OverallWarningCount, Mode=OneWay, StringFormat=N0}"/>
+                                        <Run Text=" warn"/>
+                                    </TextBlock>
+                                </DockPanel>
+                            </StackPanel>
                         </Border>
-                    </Grid>
-                </Grid>
-            </TabItem>
 
-            <!-- TAB 2: Assets & Font -->
-            <TabItem Header="Assets &amp; Font" Padding="14,6">
-                <Grid Margin="10">
+                        <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" Click="OnToggleThemeClick">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M 8,2 A 6,6 0 1 0 14,8 A 4.5,4.5 0 1 1 8,2 Z"
+                                      Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.5" Margin="0,0,9,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding ThemeToggleLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Navigation Links -->
+                    <StackPanel Margin="0,14,0,0">
+                        <TextBlock Text="WORKSPACE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="18,0,0,8"/>
+
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav"
+                                     IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Dashboard}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M 2,2 H 7 V 7 H 2 Z M 10,2 H 15 V 7 H 10 Z M 2,10 H 7 V 15 H 2 Z M 10,10 H 15 V 15 H 10 Z"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                      StrokeThickness="1.5" StrokeLineJoin="Round" Width="17" Height="17" Margin="0,0,10,0"/>
+                                <TextBlock Text="Dashboard" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav"
+                                     IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Editor}">
+                            <DockPanel LastChildFill="True">
+                                <Border DockPanel.Dock="Right" Background="{DynamicResource WarningSoftBrush}" CornerRadius="8" Padding="6,1"
+                                        Visibility="{Binding TotalUnsavedCount, Converter={StaticResource IntPosToVis}}" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding TotalUnsavedCount}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource WarningTextBrush}"/>
+                                </Border>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="M 2,3 H 15 M 2,8 H 15 M 2,13 H 10"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                          StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="17" Height="16" Margin="0,0,10,0"/>
+                                    <TextBlock Text="String Tables" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav"
+                                     IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Assets}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M 2,3 H 15 V 14 H 2 Z M 5,11 L 8,8 L 11,11 L 13,9 L 15,12"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                      StrokeThickness="1.5" StrokeLineJoin="Round" Width="17" Height="17" Margin="0,0,10,0"/>
+                                <TextBlock Text="Assets &amp; Font" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav"
+                                     IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Build}">
+                            <DockPanel LastChildFill="True">
+                                <Border DockPanel.Dock="Right" Background="{DynamicResource PrimarySoftBrush}" CornerRadius="8" Padding="6,1"
+                                        Visibility="{Binding IsBuilding, Converter={StaticResource BoolToVis}}" VerticalAlignment="Center">
+                                    <TextBlock Text="LIVE" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                </Border>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="M 3,3 L 8,8 L 3,13 M 9,13 H 15"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                          StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="17" Height="16" Margin="0,0,10,0"/>
+                                    <TextBlock Text="Build &amp; Audit" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </RadioButton>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- CONTENT STAGE -->
+            <Grid Grid.Column="1" Margin="16">
+
+                <!-- ========================================================= -->
+                <!-- SECTION 1: DASHBOARD                                      -->
+                <!-- ========================================================= -->
+                <Grid Visibility="{Binding ActiveSection, Converter={StaticResource EqToVis}, ConverterParameter=Dashboard}">
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <!-- Font Picker -->
-                    <Border Grid.Row="0" Background="#1C1F29" BorderBrush="#2E3342" BorderThickness="1" Padding="12" Margin="0,0,0,10">
-                        <DockPanel>
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="Active Locale Font:" FontWeight="SemiBold" Margin="0,0,8,0" Foreground="#D1D5DB"/>
-                                <TextBlock Text="{Binding CurrentFontLabel}" FontFamily="Consolas" Foreground="#93C5FD"/>
-                            </StackPanel>
-                            <Button DockPanel.Dock="Right" Content="Change Font (.ttf)..." Click="OnChangeFontClick"/>
-                        </DockPanel>
-                    </Border>
+                    <!-- Page Header -->
+                    <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Localization Overview" FontSize="21" FontWeight="Bold"/>
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,2,0,0">
+                                <Run Text="Active Locale:"/>
+                                <Run Text="{Binding SelectedLocale.DisplayLabel, Mode=OneWay, FallbackValue='None selected'}" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                <Run Text=" · Game v"/>
+                                <Run Text="{Binding SelectedLocale.GameVersion, Mode=OneWay, FallbackValue='4.2'}"/>
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Content="Open Editor →" Style="{StaticResource PrimaryButton}" Click="OnGoToEditorClick"/>
+                        </StackPanel>
+                    </DockPanel>
 
-                    <!-- Textures Browser + Side-by-Side Preview -->
-                    <Grid Grid.Row="1">
+                    <!-- 4 KPI Cards -->
+                    <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,14">
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="OVERALL COMPLETION" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
+                                <TextBlock Text="{Binding OverallProgressLabel}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,4,0,6"/>
+                                <ProgressBar Value="{Binding OverallProgressPercent, Mode=OneWay}" Maximum="100" Height="6" Margin="0,0,0,6"/>
+                                <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}">
+                                    <Run Text="{Binding OverallTranslatedCount, Mode=OneWay, StringFormat=N0}"/>
+                                    <Run Text=" of "/>
+                                    <Run Text="{Binding OverallTotalCount, Mode=OneWay, StringFormat=N0}"/>
+                                    <Run Text=" entries translated"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="UNTRANSLATED REMAINING" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
+                                <TextBlock Text="{Binding OverallUntranslatedCount, StringFormat=N0}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,6"/>
+                                <TextBlock Text="Blank entries or untranslated Chinese" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="LINTER WARNINGS" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
+                                <TextBlock Text="{Binding OverallWarningCount, StringFormat=N0}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource WarningTextBrush}" Margin="0,4,0,6"/>
+                                <TextBlock Text="Placeholders, regex groups, tags &amp; CJK" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <TextBlock Text="UI TEXTURES LOCALIZED" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
+                                <TextBlock Text="{Binding TextureCoverageLabel}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" Margin="0,4,0,6"/>
+                                <TextBlock Text="Custom sprites vs. English fallback" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- Dashboard Main Grid: Per-Table Progress + Global Search / Locale Metadata -->
+                    <Grid Grid.Row="2">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="320"/>
-                            <ColumnDefinition Width="12"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="1.45*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="1*"/>
                         </Grid.ColumnDefinitions>
 
-                        <DockPanel Grid.Column="0">
-                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
-                                <TextBlock Text="UI Textures" FontWeight="Bold" VerticalAlignment="Center"/>
-                                <Button DockPanel.Dock="Right" Content="Replace PNG..." Click="OnReplaceTextureClick"/>
+                        <!-- Left: Per-Table Progress Breakdown -->
+                        <Border Grid.Column="0" Style="{StaticResource CardBorder}">
+                            <DockPanel>
+                                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                                    <TextBlock Text="Tables Breakdown" FontSize="14" FontWeight="Bold"/>
+                                    <TextBlock DockPanel.Dock="Right" Text="Click Edit to jump straight into a table" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <ListBox ItemsSource="{Binding Tables}" BorderThickness="0" Background="Transparent" Padding="0">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="2,3">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="66"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="130"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <Border Grid.Column="0" Background="{DynamicResource ElevatedBgBrush}" CornerRadius="5" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Category}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}"/>
+                                                </Border>
+
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="6,0,12,0">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding ShortName}" FontWeight="SemiBold" FontSize="13"/>
+                                                        <Ellipse Width="6" Height="6" Fill="{DynamicResource InfoBrush}" Margin="6,0,0,0"
+                                                                 Visibility="{Binding HasUnsaved, Converter={StaticResource BoolToVis}}" ToolTip="Unsaved edits"/>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding RelativePath}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,10,0">
+                                                    <ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}" Maximum="100" Height="6" Margin="0,0,0,3"/>
+                                                    <TextBlock Text="{Binding ProgressLabel}" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Button Content="{Binding WarningCount, StringFormat={}{0} !}"
+                                                            Visibility="{Binding HasWarnings, Converter={StaticResource BoolToVis}}"
+                                                            Background="{DynamicResource WarningSoftBrush}"
+                                                            BorderBrush="{DynamicResource WarningBrush}"
+                                                            Foreground="{DynamicResource WarningTextBrush}"
+                                                            Padding="7,3" FontSize="11" Margin="0,0,6,0"
+                                                            Tag="{Binding}" Click="OnDashboardOpenWarningsClick"
+                                                            ToolTip="Jump to warnings in this table"/>
+                                                    <Button Content="Edit" Padding="10,4" FontSize="11" Tag="{Binding}" Click="OnDashboardOpenTableClick"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
                             </DockPanel>
-                            <ListBox ItemsSource="{Binding Textures}"
-                                     SelectedItem="{Binding SelectedTexture}"
-                                     Background="#1C1F29"
-                                     Foreground="#E5E7EB"
-                                     BorderBrush="#2E3342"/>
-                        </DockPanel>
+                        </Border>
 
+                        <!-- Right: Global Search + Locale Metadata -->
                         <Grid Grid.Column="2">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="12"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="14"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
 
-                            <Border Grid.Column="0" Background="#1C1F29" BorderBrush="#2E3342" BorderThickness="1" Padding="10">
+                            <!-- Global Cross-Table Search -->
+                            <Border Grid.Row="0" Style="{StaticResource CardBorder}">
                                 <DockPanel>
-                                    <TextBlock DockPanel.Dock="Top" Text="English Reference" FontWeight="SemiBold" Margin="0,0,0,8" Foreground="#9CA3AF"/>
-                                    <Image Source="{Binding ReferenceTextureImage}" Stretch="Uniform"/>
+                                    <TextBlock DockPanel.Dock="Top" Text="Global Cross-Table Search" FontSize="14" FontWeight="Bold" Margin="0,0,0,8"/>
+                                    <TextBox DockPanel.Dock="Top"
+                                             Text="{Binding GlobalSearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                                             helpers:TextBoxPlaceholder.Text="Search across ALL tables (min 2 chars, debounced)..."
+                                             Margin="0,0,0,8"/>
+                                    <ListBox ItemsSource="{Binding GlobalSearchResults}"
+                                             BorderThickness="0"
+                                             Background="Transparent"
+                                             Padding="0"
+                                             MouseDoubleClick="OnGlobalSearchResultActivate">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="2,2">
+                                                    <DockPanel Margin="0,0,0,2">
+                                                        <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="4" Padding="5,1" Margin="0,0,6,0">
+                                                            <TextBlock Text="{Binding TableName}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource AccentTextBrush}"/>
+                                                        </Border>
+                                                        <TextBlock Text="{Binding Key}" FontFamily="Cascadia Code, Consolas, monospace" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                                    </DockPanel>
+                                                    <TextBlock Text="{Binding TargetSnippet}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding EnglishSnippet}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
                                 </DockPanel>
                             </Border>
 
-                            <Border Grid.Column="2" Background="#1C1F29" BorderBrush="#2E3342" BorderThickness="1" Padding="10">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Top" Text="Target Locale" FontWeight="SemiBold" Margin="0,0,0,8" Foreground="#93C5FD"/>
-                                    <Image Source="{Binding TargetTextureImage}" Stretch="Uniform"/>
-                                </DockPanel>
+                            <!-- Locale Manifest Editor -->
+                            <Border Grid.Row="2" Style="{StaticResource CardBorder}">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,10">
+                                        <TextBlock Text="Locale Metadata (locale.json)" FontSize="14" FontWeight="Bold"/>
+                                        <Button DockPanel.Dock="Right" Content="Save Metadata" Padding="10,4" FontSize="11" Click="OnSaveManifestClick"/>
+                                    </DockPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,8">
+                                            <TextBlock Text="Language Name" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
+                                            <TextBox Text="{Binding SelectedLocale.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,8">
+                                            <TextBlock Text="Native Name" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
+                                            <TextBox Text="{Binding SelectedLocale.NativeName, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="0">
+                                            <TextBlock Text="Game Version" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
+                                            <TextBox Text="{Binding SelectedLocale.GameVersion, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="2">
+                                            <TextBlock Text="Font Path" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,3"/>
+                                            <TextBox Text="{Binding SelectedLocale.Font, Mode=OneWay}" IsReadOnly="True" FontFamily="Cascadia Code, Consolas, monospace" FontSize="11"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
                             </Border>
                         </Grid>
                     </Grid>
                 </Grid>
-            </TabItem>
 
-            <!-- TAB 3: Build & Audit -->
-            <TabItem Header="Build &amp; Audit" Padding="14,6">
-                <Grid Margin="10">
+                <!-- ========================================================= -->
+                <!-- SECTION 2: STRING TABLES PRO EDITOR + GLOSSARY DRAWER     -->
+                <!-- ========================================================= -->
+                <Grid Visibility="{Binding ActiveSection, Converter={StaticResource EqToVis}, ConverterParameter=Editor}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="262" MinWidth="205"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left Table Sidebar -->
+                    <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="10">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <TextBlock Text="Localization Tables" FontSize="14" FontWeight="Bold" Margin="2,0,0,8"/>
+                                <TextBox Text="{Binding TableSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                         helpers:TextBoxPlaceholder.Text="Filter tables..."
+                                         Margin="0,0,0,8"/>
+                                <ComboBox ItemsSource="{Binding TableCategories}"
+                                          SelectedItem="{Binding SelectedTableCategory}"
+                                          FontSize="12"/>
+                            </StackPanel>
+
+                            <ListBox ItemsSource="{Binding TablesView}"
+                                     SelectedItem="{Binding SelectedTable}"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     Padding="0">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,2">
+                                            <DockPanel>
+                                                <TextBlock Text="{Binding Category}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource InfoBrush}"/>
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                    <Border Background="{DynamicResource WarningSoftBrush}" CornerRadius="6" Padding="5,0" Margin="0,0,4,0"
+                                                            Visibility="{Binding HasWarnings, Converter={StaticResource BoolToVis}}">
+                                                        <TextBlock Text="{Binding WarningCount, StringFormat={}{0}!}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource WarningTextBrush}"/>
+                                                    </Border>
+                                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"
+                                                             Visibility="{Binding HasUnsaved, Converter={StaticResource BoolToVis}}" ToolTip="Unsaved edits"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding ShortName}" FontWeight="SemiBold" FontSize="12.5" TextTrimming="CharacterEllipsis" Margin="0,2,0,4"/>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <ProgressBar Grid.Column="0" Value="{Binding ProgressPercent, Mode=OneWay}" Maximum="100" Height="4" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding ProgressPercent, StringFormat={}{0:0}%}" FontSize="10" Foreground="{DynamicResource TextMutedBrush}"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </Border>
+
+                    <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch"/>
+
+                    <!-- Center Workspace: Filters + Find/Replace + DataGrid + Multi-line & Live Preview -->
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="8"/>
+                            <RowDefinition Height="240" MinHeight="160"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Filter & Action Toolbar -->
+                        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Padding="10,8" Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Row 1: Search + Filter Chips -->
+                                <DockPanel Grid.Row="0" Margin="0,0,0,7">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding FilteredCountLabel}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="8,0"/>
+                                        <ToggleButton Content="Untranslated" IsChecked="{Binding OnlyUntranslated}" Style="{StaticResource FilterChipToggle}" Margin="0,0,4,0"/>
+                                        <ToggleButton Content="Warnings" IsChecked="{Binding OnlyWarnings}" Style="{StaticResource WarningChipToggle}" Margin="0,0,4,0"/>
+                                        <ToggleButton Content="Modified" IsChecked="{Binding OnlyModified}" Style="{StaticResource FilterChipToggle}" Margin="0,0,4,0"/>
+                                        <ToggleButton Content="Protected" IsChecked="{Binding OnlyProtected}" Style="{StaticResource FilterChipToggle}" Margin="0,0,4,0"/>
+                                        <ToggleButton Content="Glossary" IsChecked="{Binding IsGlossaryOpen}" Style="{StaticResource AccentChipToggle}" ToolTip="Toggle Plant &amp; Zombie Glossary Panel (Ctrl+G)"/>
+                                    </StackPanel>
+
+                                    <Grid Margin="0,0,8,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="EntrySearchBox"
+                                                 Grid.Column="0"
+                                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                                 helpers:TextBoxPlaceholder.Text="Search keys, Chinese, English, or target... (Ctrl+F)"
+                                                 Margin="0,0,5,0"/>
+                                        <ToggleButton Grid.Column="1" Content=".*" IsChecked="{Binding UseRegexSearch}" Style="{StaticResource FilterChipToggle}" ToolTip="Use Regular Expression search" Margin="0,0,4,0"/>
+                                        <ToggleButton Grid.Column="2" Content="Aa" IsChecked="{Binding CaseSensitiveSearch}" Style="{StaticResource FilterChipToggle}" ToolTip="Match Case"/>
+                                    </Grid>
+                                </DockPanel>
+
+                                <!-- Row 2: Quick Productivity Actions -->
+                                <DockPanel Grid.Row="1">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="Next Untranslated" Click="OnNextUntranslatedClick" Padding="8,4" FontSize="11.5" Margin="0,0,5,0" ToolTip="Alt+Down or F3"/>
+                                        <Button Content="Next Warning" Click="OnNextWarningClick" Padding="8,4" FontSize="11.5" Margin="0,0,5,0" ToolTip="Alt+W"/>
+                                        <Button Content="Find &amp; Replace" Click="OnToggleFindReplaceClick" Padding="8,4" FontSize="11.5" Margin="0,0,5,0" ToolTip="Ctrl+H"/>
+                                        <Button Content="+ Add Entry" Click="OnAddEntryClick" IsEnabled="{Binding CanAddEntry}" Padding="8,4" FontSize="11.5"/>
+                                    </StackPanel>
+
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Content="Fill Empty ← EN" Click="OnFillEmptyClick" Padding="8,4" FontSize="11.5" Margin="0,0,5,0" ToolTip="Copy English reference into empty visible rows"/>
+                                        <Button Content="Trim Spaces" Click="OnTrimWhitespaceClick" Padding="8,4" FontSize="11.5" Margin="0,0,5,0" ToolTip="Trim leading/trailing whitespace on visible rows"/>
+                                        <Button Content="Revert Table" Click="OnRevertTableClick" Padding="8,4" FontSize="11.5" Margin="0,0,5,0"/>
+                                        <Button Content="CSV Export" Click="OnExportCsvClick" Padding="8,4" FontSize="11.5" Margin="0,0,5,0"/>
+                                        <Button Content="CSV Import" Click="OnImportCsvClick" Padding="8,4" FontSize="11.5"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Collapsible Find & Replace Bar -->
+                        <Border Grid.Row="1"
+                                Style="{StaticResource CardBorder}"
+                                Padding="10,7"
+                                Margin="0,0,0,8"
+                                Visibility="{Binding IsFindReplaceOpen, Converter={StaticResource BoolToVis}}">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="×" Style="{StaticResource GhostButton}" Click="OnToggleFindReplaceClick" Padding="8,3" FontWeight="Bold"/>
+                                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBox x:Name="FindBox" Width="180" Text="{Binding FindText, UpdateSourceTrigger=PropertyChanged}" helpers:TextBoxPlaceholder.Text="Find in target..." Margin="0,0,6,0"/>
+                                    <TextBox Width="180" Text="{Binding ReplaceText, UpdateSourceTrigger=PropertyChanged}" helpers:TextBoxPlaceholder.Text="Replace with..." Margin="0,0,8,0"/>
+                                    <ToggleButton Content=".*" IsChecked="{Binding FindReplaceUseRegex}" Style="{StaticResource FilterChipToggle}" Margin="0,0,4,0" ToolTip="Regex replace"/>
+                                    <ToggleButton Content="Aa" IsChecked="{Binding FindReplaceCaseSensitive}" Style="{StaticResource FilterChipToggle}" Margin="0,0,10,0" ToolTip="Case sensitive"/>
+                                    <Button Content="Replace Selected" Click="OnReplaceSelectedClick" Padding="9,4" FontSize="11.5" Margin="0,0,6,0"/>
+                                    <Button Content="Replace All (Filtered)" Style="{StaticResource AccentButton}" Click="OnReplaceAllClick" Padding="10,4" FontSize="11.5"/>
+                                </WrapPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Main Translation DataGrid -->
+                        <Border Grid.Row="2" CornerRadius="10" ClipToBounds="True" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <DataGrid x:Name="EntriesGrid"
+                                      ItemsSource="{Binding EntriesView}"
+                                      SelectedItem="{Binding SelectedEntry}"
+                                      AutoGenerateColumns="False"
+                                      CanUserAddRows="False"
+                                      CanUserDeleteRows="False"
+                                      BorderThickness="0"
+                                      SelectionMode="Single">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="Status" Width="94" IsReadOnly="True" SortMemberPath="StatusLabel">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border CornerRadius="10" Padding="7,2" HorizontalAlignment="Left"
+                                                        Background="{DynamicResource ElevatedBgBrush}"
+                                                        BorderBrush="{Binding StatusLabel, Converter={StaticResource StatusToBrush}}"
+                                                        BorderThickness="1">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Ellipse Width="6" Height="6" Fill="{Binding StatusLabel, Converter={StaticResource StatusToBrush}}" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="{Binding StatusLabel}" FontSize="10.5" FontWeight="SemiBold"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTextColumn Header="Key" Binding="{Binding Key}" IsReadOnly="True" Width="140">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontFamily" Value="Cascadia Code, Consolas, monospace"/>
+                                                <Setter Property="FontSize" Value="11.5"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                                <Setter Property="Padding" Value="2,3"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="Source (Chinese)" Binding="{Binding SourceChinese}" IsReadOnly="True" Width="1.1*">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="TextWrapping" Value="Wrap"/>
+                                                <Setter Property="Padding" Value="2,3"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="English Reference" Binding="{Binding EnglishReference}" IsReadOnly="True" Width="1.1*">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="TextWrapping" Value="Wrap"/>
+                                                <Setter Property="Padding" Value="2,3"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="Target Translation" Binding="{Binding TargetText, UpdateSourceTrigger=PropertyChanged}" Width="1.4*">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="TextWrapping" Value="Wrap"/>
+                                                <Setter Property="Padding" Value="2,3"/>
+                                                <Setter Property="FontWeight" Value="Medium"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="Warning" Binding="{Binding Warning}" IsReadOnly="True" Width="185">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+                                                <Setter Property="TextWrapping" Value="Wrap"/>
+                                                <Setter Property="FontSize" Value="11.5"/>
+                                                <Setter Property="Padding" Value="2,3"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+
+                        <GridSplitter Grid.Row="3" Height="6" HorizontalAlignment="Stretch"/>
+
+                        <!-- Multi-line Detail Editor + Unity Rich-Text Preview + Regex Tester -->
+                        <Border Grid.Row="4" Style="{StaticResource CardBorder}" Padding="12">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Inspector Header -->
+                                <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Entry Inspector" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,10,0"/>
+                                        <TextBlock Text="{Binding SelectedEntry.Key}" FontFamily="Cascadia Code, Consolas, monospace" FontSize="11.5"
+                                                   Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" MaxWidth="320" TextTrimming="CharacterEllipsis"/>
+                                        <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="6" Padding="7,2" Margin="10,0,0,0"
+                                                Visibility="{Binding SelectedEntry, Converter={StaticResource NullToVis}}">
+                                            <TextBlock Text="{Binding SelectedEntry.LengthSummary}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Content="Copy EN" Click="OnCopyEnglishClick" Padding="9,3" FontSize="11" Margin="0,0,5,0" ToolTip="Ctrl+Shift+E"/>
+                                        <Button Content="Copy ZH" Click="OnCopySourceClick" Padding="9,3" FontSize="11" Margin="0,0,5,0" ToolTip="Ctrl+Shift+C"/>
+                                        <Button Content="Revert" Click="OnRevertEntryClick" Padding="9,3" FontSize="11" ToolTip="Revert entry to last saved value (Ctrl+R)"/>
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <!-- Clickable Placeholder & Tag Quick-Insert Chips -->
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,6"
+                                            Visibility="{Binding InsertableTokens.Count, Converter={StaticResource IntPosToVis}}">
+                                    <TextBlock Text="Insert token:" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,4"/>
+                                    <ItemsControl ItemsSource="{Binding InsertableTokens}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Content="{Binding}" Style="{StaticResource TokenChipButton}" Click="OnInsertTokenClick"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+
+                                <!-- Split: Target Multi-line Box vs Live Preview / Regex Tester -->
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.35*"/>
+                                        <ColumnDefinition Width="12"/>
+                                        <ColumnDefinition Width="1*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Target Multi-line Editor + Warning Banner -->
+                                    <DockPanel Grid.Column="0">
+                                        <Border DockPanel.Dock="Bottom"
+                                                Background="{DynamicResource WarningSoftBrush}"
+                                                BorderBrush="{DynamicResource WarningBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="6"
+                                                Padding="8,4"
+                                                Margin="0,6,0,0"
+                                                Visibility="{Binding SelectedEntry.HasWarning, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
+                                            <TextBlock Text="{Binding SelectedEntry.Warning}" Foreground="{DynamicResource WarningTextBrush}" FontSize="11.5" TextWrapping="Wrap"/>
+                                        </Border>
+
+                                        <TextBox x:Name="TargetEditorBox"
+                                                 Text="{Binding SelectedEntry.TargetText, UpdateSourceTrigger=PropertyChanged}"
+                                                 AcceptsReturn="True"
+                                                 TextWrapping="Wrap"
+                                                 VerticalContentAlignment="Top"
+                                                 VerticalScrollBarVisibility="Auto"
+                                                 FontFamily="Cascadia Code, Consolas, monospace"
+                                                 FontSize="13"
+                                                 helpers:TextBoxPlaceholder.Text="Select an entry to edit its multi-line translation..."/>
+                                    </DockPanel>
+
+                                    <!-- Right Side: Live Unity Rich-Text Preview OR Live Regex Tester -->
+                                    <Border Grid.Column="2" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10">
+                                        <Grid>
+                                            <!-- Rich Text Preview (Normal Tables) -->
+                                            <DockPanel Visibility="{Binding IsRegexTableSelected, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                                                <TextBlock DockPanel.Dock="Top" Text="UNITY RICH-TEXT PREVIEW" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,6"/>
+                                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                    <TextBlock helpers:RichTextHelper.UnityText="{Binding SelectedEntry.TargetText}"
+                                                               TextWrapping="Wrap"
+                                                               FontSize="13"
+                                                               LineHeight="19"
+                                                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                </ScrollViewer>
+                                            </DockPanel>
+
+                                            <!-- Live Regex Tester (RegexDict Table) -->
+                                            <DockPanel Visibility="{Binding IsRegexTableSelected, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock DockPanel.Dock="Top" Text="LIVE REGEX RULE TESTER" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" Margin="0,0,0,6"/>
+                                                <TextBox DockPanel.Dock="Top"
+                                                         Text="{Binding RegexTestInput, UpdateSourceTrigger=PropertyChanged}"
+                                                         helpers:TextBoxPlaceholder.Text="Paste sample Chinese string to test..."
+                                                         Margin="0,0,0,6"
+                                                         FontSize="12"/>
+                                                <Border Background="{DynamicResource CardBgBrush}" CornerRadius="6" Padding="8">
+                                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                        <TextBlock Text="{Binding RegexTestResult}" TextWrapping="Wrap" FontFamily="Cascadia Code, Consolas, monospace" FontSize="12" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                                    </ScrollViewer>
+                                                </Border>
+                                            </DockPanel>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- Right Collapsible Drawer: Plant & Zombie Glossary Panel -->
+                    <Border Grid.Column="3"
+                            Width="286"
+                            Margin="10,0,0,0"
+                            Style="{StaticResource CardBorder}"
+                            Padding="10"
+                            Visibility="{Binding IsGlossaryOpen, Converter={StaticResource BoolToVis}}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <DockPanel Margin="2,0,0,4">
+                                    <Button DockPanel.Dock="Right" Content="×" Style="{StaticResource GhostButton}" Click="OnToggleGlossaryClick" Padding="6,2" FontWeight="Bold" ToolTip="Close Glossary (Ctrl+G)"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Plant &amp; Zombie Glossary" FontSize="13.5" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding GlossarySummaryLabel}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <TextBox x:Name="GlossarySearchBox"
+                                         Text="{Binding GlossarySearchText, UpdateSourceTrigger=PropertyChanged}"
+                                         helpers:TextBoxPlaceholder.Text="Search ZH / EN / localized name..."
+                                         Margin="0,4,0,7"/>
+
+                                <DockPanel>
+                                    <ToggleButton DockPanel.Dock="Right"
+                                                  Content="In Entry"
+                                                  IsChecked="{Binding GlossaryAutoMatch}"
+                                                  Style="{StaticResource AccentChipToggle}"
+                                                  Padding="8,3"
+                                                  FontSize="11"
+                                                  ToolTip="Show only plants &amp; zombies mentioned in the active entry"/>
+                                    <ComboBox ItemsSource="{Binding GlossaryCategories}"
+                                              SelectedItem="{Binding GlossaryCategoryFilter}"
+                                              FontSize="11.5"
+                                              Margin="0,0,6,0"/>
+                                </DockPanel>
+                            </StackPanel>
+
+                            <TextBlock DockPanel.Dock="Bottom"
+                                       Text="Click Insert to drop localized name at editor cursor."
+                                       FontSize="10.5"
+                                       Foreground="{DynamicResource TextMutedBrush}"
+                                       Margin="2,6,2,0"/>
+
+                            <ListBox ItemsSource="{Binding GlossaryView}"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     Padding="0">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                                    <Border CornerRadius="4" Padding="5,1" Margin="0,0,6,0"
+                                                            Background="{DynamicResource ElevatedBgBrush}"
+                                                            BorderBrush="{Binding Category, Converter={StaticResource StatusToBrush}}"
+                                                            BorderThickness="1">
+                                                        <TextBlock Text="{Binding BadgeText}" FontSize="9.5" FontWeight="SemiBold"/>
+                                                    </Border>
+                                                    <TextBlock Text="{Binding SourceChinese}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding InsertText}" FontSize="12.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding EnglishReference}" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"
+                                                           Visibility="{Binding IsLocalized, Converter={StaticResource BoolToVis}}"/>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Content="+ Insert"
+                                                        Tag="{Binding}"
+                                                        Click="OnInsertGlossaryClick"
+                                                        Style="{StaticResource TokenChipButton}"
+                                                        Margin="0"
+                                                        Padding="7,4"
+                                                        ToolTip="Insert into active entry at cursor"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ========================================================= -->
+                <!-- SECTION 3: ASSETS & FONT MANAGER                          -->
+                <!-- ========================================================= -->
+                <Grid Visibility="{Binding ActiveSection, Converter={StaticResource EqToVis}, ConverterParameter=Assets}">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <Border Grid.Row="0" Background="#1C1F29" BorderBrush="#2E3342" BorderThickness="1" Padding="12" Margin="0,0,0,10">
+                    <!-- Font Manager & Live Preview Card -->
+                    <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,14">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
-                                <TextBlock Text="Platform:" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#A8B0C2"/>
-                                <ComboBox Width="110" ItemsSource="{Binding Platforms}" SelectedItem="{Binding SelectedPlatform}" Margin="0,0,16,0"/>
 
-                                <TextBlock Text="Variant:" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#A8B0C2"/>
-                                <ComboBox Width="120" ItemsSource="{Binding Variants}" SelectedItem="{Binding SelectedVariant}" Margin="0,0,16,0"/>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Active Locale Font" FontSize="14" FontWeight="Bold" Margin="0,0,10,0"/>
+                                    <Border Background="{DynamicResource InfoSoftBrush}" CornerRadius="6" Padding="8,3">
+                                        <TextBlock Text="{Binding CurrentFontLabel}" FontFamily="Cascadia Code, Consolas, monospace" FontSize="12" Foreground="{DynamicResource InfoBrush}"/>
+                                    </Border>
+                                </StackPanel>
 
-                                <TextBlock Text="PC Game Dir:" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#A8B0C2"/>
-                                <TextBox Width="230" Text="{Binding PcDir}" Margin="0,0,16,0"/>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Size" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <Slider Width="110" Minimum="14" Maximum="40" Value="{Binding FontPreviewSize}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                    <Button Content="Change Font (.ttf)..." Style="{StaticResource AccentButton}" Click="OnChangeFontClick"/>
+                                </StackPanel>
+                            </DockPanel>
 
-                                <TextBlock Text="Base APK:" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#A8B0C2"/>
-                                <TextBox Width="180" Text="{Binding BaseApk}"/>
-                            </StackPanel>
-
-                            <StackPanel Grid.Row="1" Orientation="Horizontal">
-                                <Button Content="Build Translation" Click="OnBuildClick" IsEnabled="{Binding CanStartBuild}" Background="#2563EB" BorderBrush="#3B82F6" FontWeight="SemiBold" Margin="0,0,10,0"/>
-                                <Button Content="Run CJK Audit" Click="OnAuditClick" IsEnabled="{Binding CanStartBuild}" Margin="0,0,10,0"/>
-                                <Button Content="Stop" Click="OnStopBuildClick" IsEnabled="{Binding IsBuilding}" Background="#B91C1C" BorderBrush="#DC2626" Margin="0,0,10,0"/>
-                                <Button Content="Clear Log" Click="OnClearLogClick"/>
-                            </StackPanel>
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="1.5*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0"
+                                         Text="{Binding FontPreviewText, UpdateSourceTrigger=PropertyChanged}"
+                                         helpers:TextBoxPlaceholder.Text="Type sample text with accents/diacritics to test glyph coverage..."/>
+                                <Border Grid.Column="2" Background="{DynamicResource InputBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                                    <TextBlock Text="{Binding FontPreviewText}"
+                                               FontFamily="{Binding PreviewFontFamily}"
+                                               FontSize="{Binding FontPreviewSize}"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
                         </Grid>
                     </Border>
 
-                    <TextBox x:Name="BuildLogBox"
-                             Grid.Row="1"
-                             Text="{Binding BuildLog, Mode=OneWay}"
-                             IsReadOnly="True"
-                             FontFamily="Consolas"
-                             FontSize="12"
-                             VerticalScrollBarVisibility="Auto"
-                             HorizontalScrollBarVisibility="Auto"
-                             Background="#101218"
-                             Foreground="#D1FAE5"
-                             TextChanged="OnBuildLogTextChanged"/>
+                    <!-- Textures Browser & Side-by-Side Checkerboard Preview -->
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="320"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Texture List Sidebar -->
+                        <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="10">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                    <DockPanel Margin="2,0,2,8">
+                                        <TextBlock Text="UI Textures" FontSize="14" FontWeight="Bold"/>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding TextureCoverageLabel}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                    <TextBox Text="{Binding TextureSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                             helpers:TextBoxPlaceholder.Text="Search textures..."
+                                             Margin="0,0,0,8"/>
+                                    <ComboBox ItemsSource="{Binding TextureFilterModes}" SelectedItem="{Binding TextureFilterMode}" FontSize="12"/>
+                                </StackPanel>
+
+                                <ListBox ItemsSource="{Binding TexturesView}"
+                                         SelectedItem="{Binding SelectedTextureItem}"
+                                         BorderThickness="0"
+                                         Background="Transparent"
+                                         Padding="0">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel>
+                                                <Border DockPanel.Dock="Right" CornerRadius="8" Padding="6,1" Margin="6,0,0,0"
+                                                        Background="{DynamicResource ElevatedBgBrush}"
+                                                        BorderBrush="{Binding StatusBadge, Converter={StaticResource StatusToBrush}}"
+                                                        BorderThickness="1">
+                                                    <TextBlock Text="{Binding StatusBadge}" FontSize="10" FontWeight="SemiBold"/>
+                                                </Border>
+                                                <TextBlock Text="{Binding RelativePath}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Texture Preview Stage -->
+                        <DockPanel Grid.Column="2">
+                            <!-- Texture Toolbar -->
+                            <Border DockPanel.Dock="Top" Style="{StaticResource CardBorder}" Padding="12,8" Margin="0,0,0,10">
+                                <DockPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="Replace PNG..." Style="{StaticResource PrimaryButton}" Click="OnReplaceTextureClick" Margin="0,0,6,0"/>
+                                        <Button Content="Copy from EN" Click="OnCopyEnglishTextureClick" Margin="0,0,6,0"/>
+                                        <Button Content="Reset Override" Click="OnResetTextureClick" Margin="0,0,6,0"/>
+                                        <Button Content="Reveal in Explorer" Click="OnRevealTextureClick"/>
+                                    </StackPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Zoom:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <ComboBox Width="90" ItemsSource="{Binding TextureZoomModes}" SelectedItem="{Binding TextureZoomMode}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <!-- Dimension Mismatch Warning Banner -->
+                            <Border DockPanel.Dock="Top"
+                                    Background="{DynamicResource WarningSoftBrush}"
+                                    BorderBrush="{DynamicResource WarningBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="10,6"
+                                    Margin="0,0,0,10"
+                                    Visibility="{Binding HasTextureDimensionMismatch, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="Dimension mismatch: Target texture resolution differs from the English reference sprite. Verify alignment in-game."
+                                           Foreground="{DynamicResource WarningTextBrush}" FontSize="12" FontWeight="Medium"/>
+                            </Border>
+
+                            <!-- Side-by-Side Checkerboard Cards -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- English Reference Texture -->
+                                <Border Grid.Column="0" Style="{StaticResource CardBorder}">
+                                    <DockPanel>
+                                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                            <TextBlock Text="English Reference" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding ReferenceTextureMeta}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                        <Border Background="{DynamicResource CheckerboardBrush}" CornerRadius="8" ClipToBounds="True" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                                <Image Source="{Binding ReferenceTextureImage}" Stretch="{Binding TextureStretchMode}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Image.LayoutTransform>
+                                                        <ScaleTransform ScaleX="{Binding TextureZoomScale}" ScaleY="{Binding TextureZoomScale}"/>
+                                                    </Image.LayoutTransform>
+                                                </Image>
+                                            </ScrollViewer>
+                                        </Border>
+                                    </DockPanel>
+                                </Border>
+
+                                <!-- Target Locale Texture (Drag & Drop Enabled) -->
+                                <Border Grid.Column="2" Style="{StaticResource CardBorder}"
+                                        AllowDrop="True" DragOver="OnTargetTextureDragOver" Drop="OnTargetTextureDrop">
+                                    <DockPanel>
+                                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                            <TextBlock Text="Target Locale (Drag &amp; drop PNG here)" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding TargetTextureMeta}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                        <Border Background="{DynamicResource CheckerboardBrush}" CornerRadius="8" ClipToBounds="True" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                            <Grid>
+                                                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                                    <Image Source="{Binding TargetTextureImage}" Stretch="{Binding TextureStretchMode}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                        <Image.LayoutTransform>
+                                                            <ScaleTransform ScaleX="{Binding TextureZoomScale}" ScaleY="{Binding TextureZoomScale}"/>
+                                                        </Image.LayoutTransform>
+                                                    </Image>
+                                                </ScrollViewer>
+                                                <TextBlock Text="No custom texture yet — drop a PNG/JPG here or click Replace PNG"
+                                                           Visibility="{Binding TargetTextureImage, Converter={StaticResource NullToVis}, ConverterParameter=Invert}"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                           Foreground="{DynamicResource TextMutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="20" TextAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+                        </DockPanel>
+                    </Grid>
                 </Grid>
-            </TabItem>
-        </TabControl>
+
+                <!-- ========================================================= -->
+                <!-- SECTION 4: BUILD & AUDIT CONSOLE                          -->
+                <!-- ========================================================= -->
+                <Grid Visibility="{Binding ActiveSection, Converter={StaticResource EqToVis}, ConverterParameter=Build}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Build Configuration Card -->
+                    <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="Build &amp; CJK Audit Pipeline" FontSize="16" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                            <!-- Config Inputs Grid -->
+                            <Grid Grid.Row="1" Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Platform" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                    <ComboBox ItemsSource="{Binding Platforms}" SelectedItem="{Binding SelectedPlatform}"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Variant" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                    <ComboBox ItemsSource="{Binding Variants}" SelectedItem="{Binding SelectedVariant}"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="4">
+                                    <TextBlock Text="PC Game Directory" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Grid.Column="0" Text="{Binding PcDir, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,6,0"/>
+                                        <Button Grid.Column="1" Content="Browse..." Click="OnBrowsePcDirClick"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="6">
+                                    <TextBlock Text="Base APK Path" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Grid.Column="0" Text="{Binding BaseApk, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,6,0"/>
+                                        <Button Grid.Column="1" Content="Browse..." Click="OnBrowseBaseApkClick"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Build Action Bar -->
+                            <DockPanel Grid.Row="2">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Build Translation" Style="{StaticResource PrimaryButton}" Click="OnBuildClick" IsEnabled="{Binding CanStartBuild}" Margin="0,0,8,0"/>
+                                    <Button Content="Run CJK Audit" Style="{StaticResource AccentButton}" Click="OnAuditClick" IsEnabled="{Binding CanStartBuild}" Margin="0,0,8,0"/>
+                                    <Button Content="Stop" Style="{StaticResource DangerButton}" Click="OnStopBuildClick" IsEnabled="{Binding IsBuilding}" Margin="0,0,12,0"/>
+
+                                    <Border Background="{DynamicResource PrimarySoftBrush}"
+                                            BorderBrush="{DynamicResource PrimaryBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="12"
+                                            Padding="10,4"
+                                            VerticalAlignment="Center"
+                                            Visibility="{Binding IsBuilding, Converter={StaticResource BoolToVis}}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="7" Height="7" Fill="{DynamicResource PrimaryBrush}" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Running · " FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                            <TextBlock Text="{Binding BuildElapsedText}" FontFamily="Cascadia Code, Consolas, monospace" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <CheckBox Content="Auto-scroll" IsChecked="{Binding AutoScrollLog}" Margin="0,0,12,0" FontSize="12"/>
+                                    <Button Content="Copy Log" Click="OnCopyLogClick" Margin="0,0,6,0"/>
+                                    <Button Content="Export Log..." Click="OnExportLogClick" Margin="0,0,6,0"/>
+                                    <Button Content="Clear Log" Click="OnClearLogClick"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Terminal Output Card -->
+                    <Border Grid.Row="1" Background="{DynamicResource TerminalBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10">
+                        <DockPanel>
+                            <DockPanel DockPanel.Dock="Top" Margin="4,0,4,8">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="9" Height="9" Fill="#F43F5E" Margin="0,0,6,0"/>
+                                    <Ellipse Width="9" Height="9" Fill="#F59E0B" Margin="0,0,6,0"/>
+                                    <Ellipse Width="9" Height="9" Fill="#10B981" Margin="0,0,10,0"/>
+                                    <TextBlock Text="Build &amp; Audit Output Console" FontFamily="Cascadia Code, Consolas, monospace" FontSize="11.5" Foreground="#94A3B8"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBox x:Name="BuildLogBox"
+                                     Text="{Binding BuildLog, Mode=OneWay}"
+                                     IsReadOnly="True"
+                                     BorderThickness="0"
+                                     FontFamily="Cascadia Code, Consolas, monospace"
+                                     FontSize="12"
+                                     VerticalContentAlignment="Top"
+                                     VerticalScrollBarVisibility="Auto"
+                                     HorizontalScrollBarVisibility="Auto"
+                                     Background="Transparent"
+                                     Foreground="{DynamicResource TerminalTextBrush}"
+                                     TextChanged="OnBuildLogTextChanged"/>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+            </Grid>
+        </Grid>
     </DockPanel>
 </Window>

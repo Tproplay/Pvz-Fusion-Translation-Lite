@@ -1,10 +1,16 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.RegularExpressions;
+using System.Windows;
 using System.Windows.Data;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using PvzFusionLocalizer.Helpers;
 using PvzFusionLocalizer.Models;
 using PvzFusionLocalizer.Services;
 
@@ -12,55 +18,239 @@ namespace PvzFusionLocalizer.ViewModels;
 
 public sealed class MainViewModel : INotifyPropertyChanged
 {
+    private readonly record struct EntryStatSnapshot(bool IsUntranslated, bool HasWarning, bool IsModified);
+
     private LocaleRepository? _repo;
     private readonly BuildRunnerService _builder = new();
     private CancellationTokenSource? _buildCts;
+    private readonly Dictionary<string, List<TranslationEntry>> _tableCache = new(StringComparer.Ordinal);
+    private readonly Dictionary<TranslationEntry, EntryStatSnapshot> _entrySnapshots = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<TranslationEntry, GlossaryEntry> _glossarySyncMap = new(ReferenceEqualityComparer.Instance);
+    private readonly StringBuilder _logBuilder = new();
+    private readonly AppSettings _settings;
+
+    private readonly DispatcherTimer _buildTimer;
+    private readonly DispatcherTimer _entrySearchDebounce;
+    private readonly DispatcherTimer _globalSearchDebounce;
+    private readonly DispatcherTimer _glossarySearchDebounce;
+    private readonly DispatcherTimer _tableSearchDebounce;
+    private readonly DispatcherTimer _textureSearchDebounce;
+    private DateTime _buildStartUtc;
+
+    // Pre-compiled search regex for instant filtering across 13,000+ rows
+    private Regex? _compiledSearchRegex;
+    private bool _searchRegexInvalid;
+    private int _filteredVisibleCount;
+
+    // O(1) cached locale-wide KPIs
+    private int _overallTotalCount;
+    private int _overallTranslatedCount;
+    private int _overallWarningCount;
+    private int _totalUnsavedCount;
+    private int _localizedTextureCount;
+    private int _glossaryPlantCount;
+    private int _glossaryZombieCount;
+
+    private string _activeSection = "Dashboard";
+    private bool _isLightTheme;
+    private bool _autoScrollLog = true;
 
     private string _repoRoot = string.Empty;
     private LocaleManifest? _selectedLocale;
     private TableDescriptor? _selectedTable;
     private TranslationEntry? _selectedEntry;
+
+    // Table sidebar filter
+    private string _tableSearchText = string.Empty;
+    private string _selectedTableCategory = "All";
+
+    // Entry filters
     private string _searchText = string.Empty;
+    private bool _useRegexSearch;
+    private bool _caseSensitiveSearch;
     private bool _onlyUntranslated;
     private bool _onlyWarnings;
-    private string? _selectedTexture;
+    private bool _onlyModified;
+    private bool _onlyProtected;
+
+    // Find & Replace
+    private bool _isFindReplaceOpen;
+    private string _findText = string.Empty;
+    private string _replaceText = string.Empty;
+    private bool _findReplaceUseRegex;
+    private bool _findReplaceCaseSensitive;
+
+    // Plant & Zombie Glossary Panel
+    private bool _isGlossaryOpen = true;
+    private string _glossarySearchText = string.Empty;
+    private string _glossaryCategoryFilter = "All";
+    private bool _glossaryAutoMatch;
+
+    // Regex tester
+    private string _regexTestInput = string.Empty;
+    private string _regexTestResult = string.Empty;
+    private bool _regexTestMatched;
+
+    // Global search
+    private string _globalSearchQuery = string.Empty;
+
+    // Assets & Font
+    private FontFamily? _previewFontFamily;
+    private string _fontPreviewText = "Plants vs. Zombies Fusion — The quick brown fox jumps over 0123456789! áéíóú ñ ç ü ß ЖДФ ăâđêôơư";
+    private double _fontPreviewSize = 22;
+    private string _textureSearchText = string.Empty;
+    private string _textureFilterMode = "All";
+    private TextureItem? _selectedTextureItem;
     private BitmapImage? _referenceTextureImage;
     private BitmapImage? _targetTextureImage;
+    private string _referenceTextureMeta = "No reference image";
+    private string _targetTextureMeta = "Using English fallback";
+    private bool _hasTextureDimensionMismatch;
+    private string _textureZoomMode = "Fit";
+
+    // Build & Audit
     private string _selectedPlatform = "PC";
     private string _selectedVariant = "lite";
     private string _pcDir = @"build\PC_PVZ-Fusion-4.2";
     private string _baseApk = @"build\pvzrh4.2.apk";
-    private string _statusMessage = "Ready";
+    private string _statusMessage = "Ready — open a PvZ Fusion localization repository to begin.";
     private bool _isBuilding;
-    private readonly StringBuilder _logBuilder = new();
+    private string _buildElapsedText = "00:00";
 
     public ObservableCollection<LocaleManifest> Locales { get; } = new();
     public ObservableCollection<TableDescriptor> Tables { get; } = new();
-    public ObservableCollection<TranslationEntry> Entries { get; } = new();
-    public ObservableCollection<string> Textures { get; } = new();
+    public BulkObservableCollection<TranslationEntry> Entries { get; } = new();
+    public BulkObservableCollection<TextureItem> Textures { get; } = new();
+    public BulkObservableCollection<GlossaryEntry> GlossaryEntries { get; } = new();
+    public ObservableCollection<string> InsertableTokens { get; } = new();
+    public BulkObservableCollection<GlobalSearchResult> GlobalSearchResults { get; } = new();
 
+    public ICollectionView TablesView { get; }
     public ICollectionView EntriesView { get; }
+    public ICollectionView TexturesView { get; }
+    public ICollectionView GlossaryView { get; }
 
     public IReadOnlyList<string> Platforms { get; } = new[] { "PC", "Android" };
     public IReadOnlyList<string> Variants { get; } = new[] { "lite", "enhanced" };
+    public IReadOnlyList<string> TableCategories { get; } = new[] { "All", "Strings", "Almanac", "Enums" };
+    public IReadOnlyList<string> TextureFilterModes { get; } = new[] { "All", "Localized", "Fallback" };
+    public IReadOnlyList<string> TextureZoomModes { get; } = new[] { "Fit", "100%", "200%" };
+    public IReadOnlyList<string> GlossaryCategories { get; } = new[] { "All", "Plant", "Zombie" };
 
     public MainViewModel()
     {
+        _settings = SettingsService.Load();
+        _selectedPlatform = _settings.SelectedPlatform;
+        _selectedVariant = _settings.SelectedVariant;
+        _pcDir = _settings.PcDir;
+        _baseApk = _settings.BaseApk;
+        _isLightTheme = _settings.IsLightTheme;
+        _autoScrollLog = _settings.AutoScrollLog;
+        _isGlossaryOpen = _settings.IsGlossaryOpen;
+
+        TablesView = CollectionViewSource.GetDefaultView(Tables);
+        TablesView.Filter = FilterTable;
+
         EntriesView = CollectionViewSource.GetDefaultView(Entries);
         EntriesView.Filter = FilterEntry;
 
-        var detected = LocaleRepository.FindRepoRoot(AppContext.BaseDirectory)
+        TexturesView = CollectionViewSource.GetDefaultView(Textures);
+        TexturesView.Filter = FilterTexture;
+
+        GlossaryView = CollectionViewSource.GetDefaultView(GlossaryEntries);
+        GlossaryView.Filter = FilterGlossaryEntry;
+
+        _buildTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _buildTimer.Tick += (_, _) =>
+        {
+            var elapsed = DateTime.UtcNow - _buildStartUtc;
+            BuildElapsedText = $"{(int)elapsed.TotalMinutes:00}:{elapsed.Seconds:00}";
+        };
+
+        _entrySearchDebounce = CreateDebounceTimer(150, RefreshEntriesView);
+        _globalSearchDebounce = CreateDebounceTimer(220, RunGlobalSearch);
+        _glossarySearchDebounce = CreateDebounceTimer(140, () => GlossaryView.Refresh());
+        _tableSearchDebounce = CreateDebounceTimer(120, () => TablesView.Refresh());
+        _textureSearchDebounce = CreateDebounceTimer(140, () => TexturesView.Refresh());
+
+        var detected = (!string.IsNullOrWhiteSpace(_settings.LastRepoRoot) && Directory.Exists(_settings.LastRepoRoot)
+                           ? LocaleRepository.FindRepoRoot(_settings.LastRepoRoot)
+                           : null)
+                       ?? LocaleRepository.FindRepoRoot(AppContext.BaseDirectory)
                        ?? LocaleRepository.FindRepoRoot(Environment.CurrentDirectory);
+
         if (detected != null)
         {
-            LoadRepository(detected);
+            LoadRepository(detected, _settings.LastLocaleCode);
         }
     }
+
+    private static DispatcherTimer CreateDebounceTimer(int milliseconds, Action callback)
+    {
+        var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(milliseconds) };
+        timer.Tick += (_, _) =>
+        {
+            timer.Stop();
+            callback();
+        };
+        return timer;
+    }
+
+    private static void RestartTimer(DispatcherTimer timer)
+    {
+        timer.Stop();
+        timer.Start();
+    }
+
+    // --- Navigation & Theme ---
+
+    public string ActiveSection
+    {
+        get => _activeSection;
+        set
+        {
+            if (_activeSection == value) return;
+            _activeSection = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public bool IsLightTheme
+    {
+        get => _isLightTheme;
+        set
+        {
+            if (_isLightTheme == value) return;
+            _isLightTheme = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ThemeToggleLabel));
+            (Application.Current as App)?.ApplyTheme(_isLightTheme);
+            PersistSettings();
+        }
+    }
+
+    public string ThemeToggleLabel => IsLightTheme ? "Switch to Dark" : "Switch to Light";
+
+    public bool AutoScrollLog
+    {
+        get => _autoScrollLog;
+        set
+        {
+            if (_autoScrollLog == value) return;
+            _autoScrollLog = value;
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
+
+    // --- Repository & Locale ---
+
+    public bool HasRepo => _repo != null;
 
     public string RepoRoot
     {
         get => _repoRoot;
-        set { _repoRoot = value; OnPropertyChanged(); }
+        set { _repoRoot = value; OnPropertyChanged(); OnPropertyChanged(nameof(HasRepo)); }
     }
 
     public LocaleManifest? SelectedLocale
@@ -72,7 +262,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
             _selectedLocale = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(CurrentFontLabel));
+            OnPropertyChanged(nameof(CanStartBuild));
             LoadLocaleData();
+            PersistSettings();
         }
     }
 
@@ -84,41 +276,255 @@ public sealed class MainViewModel : INotifyPropertyChanged
             if (_selectedTable == value) return;
             _selectedTable = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(IsRegexTableSelected));
+            OnPropertyChanged(nameof(CanAddEntry));
             LoadSelectedTableEntries();
         }
     }
 
+    public bool IsRegexTableSelected => SelectedTable?.Kind == TableKind.RegexDict;
+    public bool CanAddEntry => SelectedTable?.SupportsAddEntry == true && SelectedLocale != null;
+
     public TranslationEntry? SelectedEntry
     {
         get => _selectedEntry;
-        set { _selectedEntry = value; OnPropertyChanged(); }
+        set
+        {
+            if (_selectedEntry == value) return;
+            _selectedEntry = value;
+            OnPropertyChanged();
+            RefreshInsertableTokens();
+            EvaluateRegexTest();
+            if (_glossaryAutoMatch)
+            {
+                GlossaryView.Refresh();
+            }
+        }
     }
+
+    // --- Table Sidebar Filters ---
+
+    public string TableSearchText
+    {
+        get => _tableSearchText;
+        set { _tableSearchText = value; OnPropertyChanged(); RestartTimer(_tableSearchDebounce); }
+    }
+
+    public string SelectedTableCategory
+    {
+        get => _selectedTableCategory;
+        set { _selectedTableCategory = value; OnPropertyChanged(); TablesView.Refresh(); }
+    }
+
+    // --- Entry Filters (Debounced Search + Instant Toggle Chips) ---
 
     public string SearchText
     {
         get => _searchText;
-        set { _searchText = value; OnPropertyChanged(); EntriesView.Refresh(); }
+        set
+        {
+            if (_searchText == value) return;
+            _searchText = value;
+            OnPropertyChanged();
+            RestartTimer(_entrySearchDebounce);
+        }
+    }
+
+    public bool UseRegexSearch
+    {
+        get => _useRegexSearch;
+        set { _useRegexSearch = value; OnPropertyChanged(); RefreshEntriesView(); }
+    }
+
+    public bool CaseSensitiveSearch
+    {
+        get => _caseSensitiveSearch;
+        set { _caseSensitiveSearch = value; OnPropertyChanged(); RefreshEntriesView(); }
     }
 
     public bool OnlyUntranslated
     {
         get => _onlyUntranslated;
-        set { _onlyUntranslated = value; OnPropertyChanged(); EntriesView.Refresh(); }
+        set { _onlyUntranslated = value; OnPropertyChanged(); RefreshEntriesView(); }
     }
 
     public bool OnlyWarnings
     {
         get => _onlyWarnings;
-        set { _onlyWarnings = value; OnPropertyChanged(); EntriesView.Refresh(); }
+        set { _onlyWarnings = value; OnPropertyChanged(); RefreshEntriesView(); }
     }
 
-    public string? SelectedTexture
+    public bool OnlyModified
     {
-        get => _selectedTexture;
+        get => _onlyModified;
+        set { _onlyModified = value; OnPropertyChanged(); RefreshEntriesView(); }
+    }
+
+    public bool OnlyProtected
+    {
+        get => _onlyProtected;
+        set { _onlyProtected = value; OnPropertyChanged(); RefreshEntriesView(); }
+    }
+
+    // --- Find & Replace ---
+
+    public bool IsFindReplaceOpen
+    {
+        get => _isFindReplaceOpen;
+        set { _isFindReplaceOpen = value; OnPropertyChanged(); }
+    }
+
+    public string FindText
+    {
+        get => _findText;
+        set { _findText = value; OnPropertyChanged(); }
+    }
+
+    public string ReplaceText
+    {
+        get => _replaceText;
+        set { _replaceText = value; OnPropertyChanged(); }
+    }
+
+    public bool FindReplaceUseRegex
+    {
+        get => _findReplaceUseRegex;
+        set { _findReplaceUseRegex = value; OnPropertyChanged(); }
+    }
+
+    public bool FindReplaceCaseSensitive
+    {
+        get => _findReplaceCaseSensitive;
+        set { _findReplaceCaseSensitive = value; OnPropertyChanged(); }
+    }
+
+    // --- Plant & Zombie Glossary Panel ---
+
+    public bool IsGlossaryOpen
+    {
+        get => _isGlossaryOpen;
         set
         {
-            if (_selectedTexture == value) return;
-            _selectedTexture = value;
+            if (_isGlossaryOpen == value) return;
+            _isGlossaryOpen = value;
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
+
+    public string GlossarySearchText
+    {
+        get => _glossarySearchText;
+        set
+        {
+            if (_glossarySearchText == value) return;
+            _glossarySearchText = value;
+            OnPropertyChanged();
+            RestartTimer(_glossarySearchDebounce);
+        }
+    }
+
+    public string GlossaryCategoryFilter
+    {
+        get => _glossaryCategoryFilter;
+        set
+        {
+            if (_glossaryCategoryFilter == value) return;
+            _glossaryCategoryFilter = value;
+            OnPropertyChanged();
+            GlossaryView.Refresh();
+        }
+    }
+
+    public bool GlossaryAutoMatch
+    {
+        get => _glossaryAutoMatch;
+        set
+        {
+            if (_glossaryAutoMatch == value) return;
+            _glossaryAutoMatch = value;
+            OnPropertyChanged();
+            GlossaryView.Refresh();
+        }
+    }
+
+    public string GlossarySummaryLabel => $"{_glossaryPlantCount:N0} plants · {_glossaryZombieCount:N0} zombies";
+
+    // --- Live Regex Tester ---
+
+    public string RegexTestInput
+    {
+        get => _regexTestInput;
+        set { _regexTestInput = value; OnPropertyChanged(); EvaluateRegexTest(); }
+    }
+
+    public string RegexTestResult
+    {
+        get => _regexTestResult;
+        private set { _regexTestResult = value; OnPropertyChanged(); }
+    }
+
+    public bool RegexTestMatched
+    {
+        get => _regexTestMatched;
+        private set { _regexTestMatched = value; OnPropertyChanged(); }
+    }
+
+    // --- Global Cross-Table Search (Debounced) ---
+
+    public string GlobalSearchQuery
+    {
+        get => _globalSearchQuery;
+        set
+        {
+            if (_globalSearchQuery == value) return;
+            _globalSearchQuery = value;
+            OnPropertyChanged();
+            RestartTimer(_globalSearchDebounce);
+        }
+    }
+
+    // --- Assets & Font ---
+
+    public string CurrentFontLabel => SelectedLocale?.Font ?? "Fonts/English.ttf";
+
+    public FontFamily? PreviewFontFamily
+    {
+        get => _previewFontFamily;
+        private set { _previewFontFamily = value; OnPropertyChanged(); }
+    }
+
+    public string FontPreviewText
+    {
+        get => _fontPreviewText;
+        set { _fontPreviewText = value; OnPropertyChanged(); }
+    }
+
+    public double FontPreviewSize
+    {
+        get => _fontPreviewSize;
+        set { _fontPreviewSize = value; OnPropertyChanged(); }
+    }
+
+    public string TextureSearchText
+    {
+        get => _textureSearchText;
+        set { _textureSearchText = value; OnPropertyChanged(); RestartTimer(_textureSearchDebounce); }
+    }
+
+    public string TextureFilterMode
+    {
+        get => _textureFilterMode;
+        set { _textureFilterMode = value; OnPropertyChanged(); TexturesView.Refresh(); }
+    }
+
+    public TextureItem? SelectedTextureItem
+    {
+        get => _selectedTextureItem;
+        set
+        {
+            if (_selectedTextureItem == value) return;
+            _selectedTextureItem = value;
             OnPropertyChanged();
             LoadTexturePreviews();
         }
@@ -136,30 +542,64 @@ public sealed class MainViewModel : INotifyPropertyChanged
         private set { _targetTextureImage = value; OnPropertyChanged(); }
     }
 
-    public string CurrentFontLabel => SelectedLocale?.Font ?? "Fonts/English.ttf";
+    public string ReferenceTextureMeta
+    {
+        get => _referenceTextureMeta;
+        private set { _referenceTextureMeta = value; OnPropertyChanged(); }
+    }
+
+    public string TargetTextureMeta
+    {
+        get => _targetTextureMeta;
+        private set { _targetTextureMeta = value; OnPropertyChanged(); }
+    }
+
+    public bool HasTextureDimensionMismatch
+    {
+        get => _hasTextureDimensionMismatch;
+        private set { _hasTextureDimensionMismatch = value; OnPropertyChanged(); }
+    }
+
+    public string TextureZoomMode
+    {
+        get => _textureZoomMode;
+        set
+        {
+            if (_textureZoomMode == value) return;
+            _textureZoomMode = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(TextureStretchMode));
+            OnPropertyChanged(nameof(TextureZoomScale));
+        }
+    }
+
+    public Stretch TextureStretchMode => TextureZoomMode == "Fit" ? Stretch.Uniform : Stretch.None;
+    public double TextureZoomScale => TextureZoomMode switch { "200%" => 2.0, _ => 1.0 };
+
+    // --- Build & Audit ---
 
     public string SelectedPlatform
     {
         get => _selectedPlatform;
-        set { _selectedPlatform = value; OnPropertyChanged(); }
+        set { _selectedPlatform = value; OnPropertyChanged(); PersistSettings(); }
     }
 
     public string SelectedVariant
     {
         get => _selectedVariant;
-        set { _selectedVariant = value; OnPropertyChanged(); }
+        set { _selectedVariant = value; OnPropertyChanged(); PersistSettings(); }
     }
 
     public string PcDir
     {
         get => _pcDir;
-        set { _pcDir = value; OnPropertyChanged(); }
+        set { _pcDir = value; OnPropertyChanged(); PersistSettings(); }
     }
 
     public string BaseApk
     {
         get => _baseApk;
-        set { _baseApk = value; OnPropertyChanged(); }
+        set { _baseApk = value; OnPropertyChanged(); PersistSettings(); }
     }
 
     public string StatusMessage
@@ -176,21 +616,48 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public bool CanStartBuild => !IsBuilding && _repo != null && SelectedLocale != null;
 
+    public string BuildElapsedText
+    {
+        get => _buildElapsedText;
+        private set { _buildElapsedText = value; OnPropertyChanged(); }
+    }
+
     public string BuildLog => _logBuilder.ToString();
+
+    // --- O(1) Cached KPI Properties ---
+
+    public int OverallTotalCount => _overallTotalCount;
+    public int OverallTranslatedCount => _overallTranslatedCount;
+    public int OverallUntranslatedCount => Math.Max(0, _overallTotalCount - _overallTranslatedCount);
+    public int OverallWarningCount => _overallWarningCount;
+    public int TotalUnsavedCount => _totalUnsavedCount;
+    public bool HasAnyUnsavedChanges => _totalUnsavedCount > 0;
+    public double OverallProgressPercent => _overallTotalCount == 0 ? 0.0 : Math.Round(100.0 * _overallTranslatedCount / _overallTotalCount, 1);
+    public string OverallProgressLabel => $"{OverallProgressPercent:0.0}%";
+    public int LocalizedTextureCount => _localizedTextureCount;
+    public int TotalTextureCount => Textures.Count;
+    public string TextureCoverageLabel => $"{_localizedTextureCount:N0} / {Textures.Count:N0}";
+
+    public string FilteredCountLabel =>
+        _filteredVisibleCount == Entries.Count
+            ? $"{Entries.Count:N0} entries"
+            : $"Showing {_filteredVisibleCount:N0} of {Entries.Count:N0}";
 
     public string SummaryStats
     {
         get
         {
-            int total = Entries.Count;
-            int untranslated = Entries.Count(e => e.IsUntranslated);
-            int warnings = Entries.Count(e => e.HasWarning);
-            int modified = Entries.Count(e => e.IsModified);
-            return $"{total:N0} rows | {untranslated:N0} untranslated | {warnings:N0} warnings | {modified:N0} unsaved";
+            if (SelectedTable == null)
+            {
+                return "0 rows";
+            }
+            return $"{SelectedTable.TotalCount:N0} rows · {SelectedTable.UntranslatedCount:N0} untranslated · {SelectedTable.WarningCount:N0} warnings · {SelectedTable.ModifiedCount:N0} unsaved";
         }
     }
 
-    public void LoadRepository(string repoRoot)
+    // --- Core Actions ---
+
+    public void LoadRepository(string repoRoot, string? preferredLocale = null)
     {
         _repo = new LocaleRepository(repoRoot);
         RepoRoot = _repo.RepoRoot;
@@ -199,34 +666,339 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             Locales.Add(loc);
         }
-        SelectedLocale = Locales.FirstOrDefault(l => l.Code.Equals("en", StringComparison.OrdinalIgnoreCase))
-                         ?? Locales.FirstOrDefault();
+
+        LocaleManifest? target = null;
+        if (!string.IsNullOrWhiteSpace(preferredLocale))
+        {
+            target = Locales.FirstOrDefault(l => l.Code.Equals(preferredLocale, StringComparison.OrdinalIgnoreCase));
+        }
+        target ??= Locales.FirstOrDefault(l => l.Code.Equals("en", StringComparison.OrdinalIgnoreCase))
+                   ?? Locales.FirstOrDefault();
+
+        _selectedLocale = null;
+        SelectedLocale = target;
         OnPropertyChanged(nameof(CanStartBuild));
+        PersistSettings();
     }
 
-    public void CreateNewLocale(string code, string name, string nativeName, bool seedFromEnglish)
+    public void CreateNewLocale(string code, string name, string nativeName, bool seedFromEnglish, string gameVersion = "4.2")
     {
         if (_repo == null) return;
-        var manifest = _repo.CreateLocale(code, name, nativeName, seedFromEnglish);
+        var manifest = _repo.CreateLocale(code, name, nativeName, seedFromEnglish, gameVersion);
         Locales.Add(manifest);
         SelectedLocale = manifest;
         StatusMessage = $"Created locale '{manifest.Code}' under localization/{manifest.Code}/";
+    }
+
+    public void SaveLocaleManifest()
+    {
+        if (_repo == null || SelectedLocale == null) return;
+        _repo.SaveManifest(SelectedLocale);
+        StatusMessage = $"Saved locale metadata (localization/{SelectedLocale.Code}/locale.json)";
     }
 
     public void SaveCurrentTable()
     {
         if (_repo == null || SelectedLocale == null || SelectedTable == null) return;
         _repo.SaveTable(SelectedLocale.Code, SelectedTable, Entries);
-        OnPropertyChanged(nameof(SummaryStats));
+        RecalculateTableStats(SelectedTable, Entries);
+        RecalculateOverallStats();
         StatusMessage = $"Saved {SelectedTable.RelativePath} ({SelectedLocale.Code})";
     }
 
-    public void RevalidateEntry(TranslationEntry entry)
+    public void SaveAllModifiedTables()
+    {
+        if (_repo == null || SelectedLocale == null) return;
+        int savedCount = 0;
+        foreach (var table in Tables)
+        {
+            if (table.ModifiedCount > 0 && _tableCache.TryGetValue(table.Id, out var cachedEntries))
+            {
+                _repo.SaveTable(SelectedLocale.Code, table, cachedEntries);
+                RecalculateTableStats(table, cachedEntries);
+                savedCount++;
+            }
+        }
+        RecalculateOverallStats();
+        StatusMessage = savedCount > 0
+            ? $"Saved {savedCount} modified table(s) for '{SelectedLocale.Code}'."
+            : "All tables are already saved.";
+    }
+
+    public void OpenTableInEditor(TableDescriptor table, bool filterUntranslated = false, bool filterWarnings = false, string? selectKey = null)
+    {
+        _entrySearchDebounce.Stop();
+        _onlyUntranslated = filterUntranslated;
+        _onlyWarnings = filterWarnings;
+        _onlyModified = false;
+        _onlyProtected = false;
+        _searchText = string.Empty;
+        OnPropertyChanged(nameof(OnlyUntranslated));
+        OnPropertyChanged(nameof(OnlyWarnings));
+        OnPropertyChanged(nameof(OnlyModified));
+        OnPropertyChanged(nameof(OnlyProtected));
+        OnPropertyChanged(nameof(SearchText));
+
+        SelectedTable = table;
+        RefreshEntriesView();
+        ActiveSection = "Editor";
+
+        if (!string.IsNullOrEmpty(selectKey))
+        {
+            var match = Entries.FirstOrDefault(e => e.Key == selectKey);
+            if (match != null)
+            {
+                SelectedEntry = match;
+            }
+        }
+    }
+
+    // --- Productivity & Batch Actions ---
+
+    public void SelectNextUntranslated()
+    {
+        var visible = EntriesView.Cast<TranslationEntry>().ToList();
+        if (visible.Count == 0) return;
+        int start = SelectedEntry != null ? visible.IndexOf(SelectedEntry) : -1;
+        for (int offset = 1; offset <= visible.Count; offset++)
+        {
+            var candidate = visible[(start + offset) % visible.Count];
+            if (candidate.IsUntranslated)
+            {
+                SelectedEntry = candidate;
+                return;
+            }
+        }
+        StatusMessage = "No untranslated entries in current view.";
+    }
+
+    public void SelectNextWarning()
+    {
+        var visible = EntriesView.Cast<TranslationEntry>().ToList();
+        if (visible.Count == 0) return;
+        int start = SelectedEntry != null ? visible.IndexOf(SelectedEntry) : -1;
+        for (int offset = 1; offset <= visible.Count; offset++)
+        {
+            var candidate = visible[(start + offset) % visible.Count];
+            if (candidate.HasWarning)
+            {
+                SelectedEntry = candidate;
+                return;
+            }
+        }
+        StatusMessage = "No warnings in current view.";
+    }
+
+    public void CopyEnglishToSelected()
+    {
+        if (SelectedEntry == null) return;
+        if (SelectedEntry.IsProtected)
+        {
+            StatusMessage = "Cannot overwrite a protected enum identifier.";
+            return;
+        }
+        SelectedEntry.TargetText = SelectedEntry.EnglishReference;
+    }
+
+    public void CopySourceToSelected()
+    {
+        if (SelectedEntry == null) return;
+        SelectedEntry.TargetText = SelectedEntry.SourceChinese;
+    }
+
+    public void RevertSelectedEntry()
+    {
+        if (SelectedEntry == null) return;
+        SelectedEntry.Revert();
+        StatusMessage = $"Reverted '{SelectedEntry.Key}' to last saved value.";
+    }
+
+    public void RevertCurrentTable()
     {
         if (SelectedTable == null) return;
-        entry.Warning = TranslationLinter.Validate(entry, SelectedTable.Kind);
-        OnPropertyChanged(nameof(SummaryStats));
+        int count = 0;
+        foreach (var entry in Entries)
+        {
+            if (entry.IsModified)
+            {
+                entry.Revert();
+                count++;
+            }
+        }
+        StatusMessage = count > 0 ? $"Reverted {count} unsaved change(s) in {SelectedTable.ShortName}." : "No unsaved changes to revert.";
     }
+
+    public int FillEmptyVisibleFromEnglish()
+    {
+        int count = 0;
+        foreach (var entry in EntriesView.Cast<TranslationEntry>().ToList())
+        {
+            if (entry.IsProtected) continue;
+            if (string.IsNullOrWhiteSpace(entry.TargetText) && !string.IsNullOrWhiteSpace(entry.EnglishReference))
+            {
+                entry.TargetText = entry.EnglishReference;
+                count++;
+            }
+        }
+        StatusMessage = $"Copied English reference into {count} empty row(s).";
+        return count;
+    }
+
+    public int TrimVisibleWhitespace()
+    {
+        int count = 0;
+        foreach (var entry in EntriesView.Cast<TranslationEntry>().ToList())
+        {
+            if (entry.IsProtected || string.IsNullOrEmpty(entry.TargetText)) continue;
+            var trimmed = entry.TargetText.Trim();
+            if (trimmed != entry.TargetText)
+            {
+                entry.TargetText = trimmed;
+                count++;
+            }
+        }
+        StatusMessage = $"Trimmed whitespace on {count} row(s).";
+        return count;
+    }
+
+    public bool AddCustomEntry(string key, string englishRef, string targetText)
+    {
+        if (SelectedTable == null || !SelectedTable.SupportsAddEntry || SelectedLocale == null) return false;
+        if (string.IsNullOrWhiteSpace(key)) return false;
+        if (Entries.Any(e => e.Key == key))
+        {
+            StatusMessage = $"Entry '{key}' already exists in {SelectedTable.ShortName}.";
+            return false;
+        }
+
+        var entry = new TranslationEntry
+        {
+            Key = key,
+            SourceChinese = key,
+            EnglishReference = englishRef
+        };
+        entry.SetTargetSilently(string.Empty);
+        entry.TargetText = targetText;
+        entry.IsModified = true;
+        entry.Warning = TranslationLinter.Validate(entry, SelectedTable.Kind, SelectedLocale.Code);
+
+        var snap = new EntryStatSnapshot(entry.IsUntranslated, entry.HasWarning, entry.IsModified);
+        _entrySnapshots[entry] = snap;
+        AttachEntryListener(entry, SelectedTable);
+
+        Entries.Add(entry);
+        if (_tableCache.TryGetValue(SelectedTable.Id, out var list))
+        {
+            list.Add(entry);
+        }
+
+        SelectedTable.TotalCount++;
+        _overallTotalCount++;
+        if (!snap.IsUntranslated) { SelectedTable.TranslatedCount++; _overallTranslatedCount++; }
+        if (snap.HasWarning) { SelectedTable.WarningCount++; _overallWarningCount++; }
+        if (snap.IsModified) { SelectedTable.ModifiedCount++; _totalUnsavedCount++; }
+
+        // If added to PlantType.json or ZombieType.json, add to live Glossary too
+        if (SelectedTable.Id is "almanac_plant_types" or "almanac_zombie_types")
+        {
+            var isPlant = SelectedTable.Id == "almanac_plant_types";
+            var g = new GlossaryEntry
+            {
+                Category = isPlant ? "Plant" : "Zombie",
+                SourceChinese = entry.Key,
+                EnglishReference = entry.EnglishReference,
+                TargetName = entry.TargetText
+            };
+            _glossarySyncMap[entry] = g;
+            GlossaryEntries.Add(g);
+            if (isPlant) _glossaryPlantCount++; else _glossaryZombieCount++;
+            OnPropertyChanged(nameof(GlossarySummaryLabel));
+        }
+
+        NotifyAggregateStats();
+        RefreshEntriesView();
+        SelectedEntry = entry;
+        StatusMessage = $"Added new entry '{key}' to {SelectedTable.ShortName}.";
+        return true;
+    }
+
+    public int ReplaceInSelected()
+    {
+        if (SelectedEntry == null || string.IsNullOrEmpty(FindText)) return 0;
+        if (SelectedEntry.IsProtected)
+        {
+            StatusMessage = "Skipped protected enum identifier.";
+            return 0;
+        }
+
+        var replaced = ApplyReplace(SelectedEntry.TargetText, FindText, ReplaceText, FindReplaceUseRegex, FindReplaceCaseSensitive, out int hits);
+        if (hits > 0)
+        {
+            SelectedEntry.TargetText = replaced;
+            StatusMessage = $"Replaced {hits} occurrence(s) in selected entry.";
+        }
+        else
+        {
+            StatusMessage = "No matches found in selected entry.";
+        }
+        return hits;
+    }
+
+    public int ReplaceAllInFiltered()
+    {
+        if (string.IsNullOrEmpty(FindText)) return 0;
+        Regex? compiledReplaceRx = null;
+        if (FindReplaceUseRegex)
+        {
+            var opts = FindReplaceCaseSensitive ? RegexOptions.Compiled : RegexOptions.IgnoreCase | RegexOptions.Compiled;
+            compiledReplaceRx = new Regex(FindText, opts);
+        }
+
+        int rowsChanged = 0;
+        int totalHits = 0;
+        foreach (var entry in EntriesView.Cast<TranslationEntry>().ToList())
+        {
+            if (entry.IsProtected) continue;
+            string replaced;
+            int hits;
+            if (compiledReplaceRx != null)
+            {
+                hits = compiledReplaceRx.Matches(entry.TargetText).Count;
+                replaced = hits > 0 ? compiledReplaceRx.Replace(entry.TargetText, ReplaceText) : entry.TargetText;
+            }
+            else
+            {
+                replaced = ApplyReplace(entry.TargetText, FindText, ReplaceText, false, FindReplaceCaseSensitive, out hits);
+            }
+
+            if (hits > 0)
+            {
+                entry.TargetText = replaced;
+                rowsChanged++;
+                totalHits += hits;
+            }
+        }
+        StatusMessage = $"Replaced {totalHits} occurrence(s) across {rowsChanged} row(s).";
+        return totalHits;
+    }
+
+    public void ExportCurrentTableToCsv(string filePath)
+    {
+        if (SelectedTable == null) return;
+        CsvExchangeService.Export(filePath, Entries);
+        StatusMessage = $"Exported {Entries.Count:N0} rows to {Path.GetFileName(filePath)}";
+    }
+
+    public int ImportCsvToCurrentTable(string filePath, bool overwriteExisting)
+    {
+        if (SelectedTable == null) return 0;
+        int updated = CsvExchangeService.Import(filePath, Entries, overwriteExisting);
+        RefreshEntriesView();
+        StatusMessage = $"Imported {updated:N0} updated translation(s) from {Path.GetFileName(filePath)}";
+        return updated;
+    }
+
+    // --- Assets & Font ---
 
     public void SetLocaleFont(string sourceTtfPath)
     {
@@ -242,25 +1014,93 @@ public sealed class MainViewModel : INotifyPropertyChanged
         SelectedLocale.Font = $"Fonts/{fileName}";
         _repo.SaveManifest(SelectedLocale);
         OnPropertyChanged(nameof(CurrentFontLabel));
+        LoadFontPreview();
         StatusMessage = $"Updated font for '{SelectedLocale.Code}' to Fonts/{fileName}";
     }
 
     public void ReplaceSelectedTexture(string sourceImagePath)
     {
-        if (_repo == null || SelectedLocale == null || string.IsNullOrEmpty(SelectedTexture)) return;
+        if (_repo == null || SelectedLocale == null || SelectedTextureItem == null) return;
         var destPath = Path.Combine(_repo.LocalizationRoot, SelectedLocale.Code, "Textures",
-            SelectedTexture.Replace('/', Path.DirectorySeparatorChar));
+            SelectedTextureItem.RelativePath.Replace('/', Path.DirectorySeparatorChar));
         var destDir = Path.GetDirectoryName(destPath);
         if (!string.IsNullOrEmpty(destDir)) Directory.CreateDirectory(destDir);
         File.Copy(sourceImagePath, destPath, overwrite: true);
+        if (!SelectedTextureItem.IsCustomized)
+        {
+            SelectedTextureItem.IsCustomized = true;
+            _localizedTextureCount++;
+        }
         LoadTexturePreviews();
-        StatusMessage = $"Replaced texture {SelectedTexture} ({SelectedLocale.Code})";
+        NotifyTextureStats();
+        StatusMessage = $"Replaced texture {SelectedTextureItem.RelativePath} ({SelectedLocale.Code})";
     }
+
+    public void CopyEnglishTextureToLocale()
+    {
+        if (_repo == null || SelectedLocale == null || SelectedTextureItem == null) return;
+        var rel = SelectedTextureItem.RelativePath.Replace('/', Path.DirectorySeparatorChar);
+        var src = Path.Combine(_repo.LocalizationRoot, "en", "Textures", rel);
+        if (!File.Exists(src))
+        {
+            StatusMessage = "English reference texture file not found.";
+            return;
+        }
+        ReplaceSelectedTexture(src);
+    }
+
+    public void ResetSelectedTexture()
+    {
+        if (_repo == null || SelectedLocale == null || SelectedTextureItem == null) return;
+        if (SelectedLocale.Code.Equals("en", StringComparison.OrdinalIgnoreCase))
+        {
+            StatusMessage = "Cannot delete base English reference texture.";
+            return;
+        }
+        var rel = SelectedTextureItem.RelativePath.Replace('/', Path.DirectorySeparatorChar);
+        var target = Path.Combine(_repo.LocalizationRoot, SelectedLocale.Code, "Textures", rel);
+        if (File.Exists(target))
+        {
+            File.Delete(target);
+            if (SelectedTextureItem.IsCustomized)
+            {
+                SelectedTextureItem.IsCustomized = false;
+                _localizedTextureCount = Math.Max(0, _localizedTextureCount - 1);
+            }
+            LoadTexturePreviews();
+            NotifyTextureStats();
+            StatusMessage = $"Removed custom override for {SelectedTextureItem.RelativePath} (reverted to EN fallback).";
+        }
+    }
+
+    public void OpenRepoInExplorer()
+    {
+        if (string.IsNullOrWhiteSpace(RepoRoot) || !Directory.Exists(RepoRoot)) return;
+        Process.Start(new ProcessStartInfo { FileName = RepoRoot, UseShellExecute = true });
+    }
+
+    public void OpenSelectedTextureFolder()
+    {
+        if (_repo == null || SelectedLocale == null || SelectedTextureItem == null) return;
+        var rel = SelectedTextureItem.RelativePath.Replace('/', Path.DirectorySeparatorChar);
+        var target = Path.Combine(_repo.LocalizationRoot, SelectedLocale.Code, "Textures", rel);
+        var en = Path.Combine(_repo.LocalizationRoot, "en", "Textures", rel);
+        var pathToReveal = File.Exists(target) ? target : en;
+        if (File.Exists(pathToReveal))
+        {
+            Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{pathToReveal}\"") { UseShellExecute = true });
+        }
+    }
+
+    // --- Build & Audit ---
 
     public async Task RunBuildAsync()
     {
         if (_repo == null || SelectedLocale == null || IsBuilding) return;
         IsBuilding = true;
+        _buildStartUtc = DateTime.UtcNow;
+        BuildElapsedText = "00:00";
+        _buildTimer.Start();
         _buildCts = new CancellationTokenSource();
         AppendLog($"=== Starting {SelectedPlatform} ({SelectedVariant}) build for locale '{SelectedLocale.Code}' ===");
 
@@ -293,7 +1133,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
             int code = await _builder.RunScriptAsync(_repo.RepoRoot, script, args, AppendLog, _buildCts.Token);
             StatusMessage = code == 0 ? $"Build succeeded ({SelectedPlatform} / {SelectedLocale.Code})" : $"Build failed (exit code {code})";
-            AppendLog($"=== Finished with exit code {code} ===");
+            AppendLog($"=== Finished with exit code {code} ({BuildElapsedText}) ===");
         }
         catch (OperationCanceledException)
         {
@@ -307,6 +1147,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
+            _buildTimer.Stop();
             IsBuilding = false;
             _buildCts?.Dispose();
             _buildCts = null;
@@ -317,6 +1158,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         if (_repo == null || SelectedLocale == null || IsBuilding) return;
         IsBuilding = true;
+        _buildStartUtc = DateTime.UtcNow;
+        BuildElapsedText = "00:00";
+        _buildTimer.Start();
         _buildCts = new CancellationTokenSource();
         var stringsDir = Path.Combine(_repo.LocalizationRoot, SelectedLocale.Code, "Strings");
         var metaOrig = Path.Combine(_repo.RepoRoot, PcDir, "PlantsVsZombiesRH_Data", "il2cpp_data", "Metadata", "global-metadata.dat.orig");
@@ -341,6 +1185,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
             };
             int code = await _builder.RunScriptAsync(_repo.RepoRoot, "scripts/audit_remaining_cjk.py", args, AppendLog, _buildCts.Token);
             StatusMessage = code == 0 ? "CJK audit complete." : $"Audit exited with code {code}";
+            AppendLog($"=== Audit finished with exit code {code} ({BuildElapsedText}) ===");
+        }
+        catch (OperationCanceledException)
+        {
+            StatusMessage = "Audit cancelled.";
+            AppendLog("=== Audit cancelled by user ===");
         }
         catch (Exception ex)
         {
@@ -348,6 +1198,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
+            _buildTimer.Stop();
             IsBuilding = false;
             _buildCts?.Dispose();
             _buildCts = null;
@@ -366,9 +1217,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(BuildLog));
     }
 
+    public void ExportLog(string filePath)
+    {
+        File.WriteAllText(filePath, _logBuilder.ToString(), Encoding.UTF8);
+        StatusMessage = $"Exported build log to {Path.GetFileName(filePath)}";
+    }
+
+    // --- Internal Data Loading & O(1) KPI Management ---
+
     private void AppendLog(string line)
     {
-        App.Current?.Dispatcher.Invoke(() =>
+        Application.Current?.Dispatcher.Invoke(() =>
         {
             _logBuilder.AppendLine(line);
             OnPropertyChanged(nameof(BuildLog));
@@ -377,49 +1236,291 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private void LoadLocaleData()
     {
+        _tableCache.Clear();
+        _entrySnapshots.Clear();
+        _glossarySyncMap.Clear();
         Tables.Clear();
-        Textures.Clear();
-        Entries.Clear();
-        if (_repo == null || SelectedLocale == null) return;
+        Textures.ReplaceAll(Array.Empty<TextureItem>());
+        Entries.ReplaceAll(Array.Empty<TranslationEntry>());
+        GlossaryEntries.ReplaceAll(Array.Empty<GlossaryEntry>());
+        GlobalSearchResults.ReplaceAll(Array.Empty<GlobalSearchResult>());
+
+        _overallTotalCount = 0;
+        _overallTranslatedCount = 0;
+        _overallWarningCount = 0;
+        _totalUnsavedCount = 0;
+        _localizedTextureCount = 0;
+        _glossaryPlantCount = 0;
+        _glossaryZombieCount = 0;
+
+        if (_repo == null || SelectedLocale == null)
+        {
+            NotifyAggregateStats();
+            NotifyTextureStats();
+            OnPropertyChanged(nameof(GlossarySummaryLabel));
+            return;
+        }
+
+        // Load protected keys once per locale load instead of once per table
+        var protectedKeys = _repo.LoadProtectedKeys(SelectedLocale.Code);
 
         foreach (var table in _repo.GetTablesForLocale(SelectedLocale.Code))
         {
+            var loaded = _repo.LoadTable(SelectedLocale.Code, table, protectedKeys);
+            int translated = 0, warnings = 0, modified = 0;
+
+            foreach (var entry in loaded)
+            {
+                var snap = new EntryStatSnapshot(entry.IsUntranslated, entry.HasWarning, entry.IsModified);
+                _entrySnapshots[entry] = snap;
+                if (!snap.IsUntranslated) translated++;
+                if (snap.HasWarning) warnings++;
+                if (snap.IsModified) modified++;
+                AttachEntryListener(entry, table);
+            }
+
+            table.TotalCount = loaded.Count;
+            table.TranslatedCount = translated;
+            table.WarningCount = warnings;
+            table.ModifiedCount = modified;
+
+            _overallTotalCount += loaded.Count;
+            _overallTranslatedCount += translated;
+            _overallWarningCount += warnings;
+            _totalUnsavedCount += modified;
+
+            _tableCache[table.Id] = loaded;
             Tables.Add(table);
         }
-        SelectedTable = Tables.FirstOrDefault();
 
-        foreach (var tex in _repo.ListTextures(SelectedLocale.Code))
+        BuildGlossaryFromCache();
+
+        var texList = _repo.ListTextureItems(SelectedLocale.Code);
+        _localizedTextureCount = texList.Count(t => t.IsCustomized);
+        Textures.ReplaceAll(texList);
+
+        SelectedTable = Tables.FirstOrDefault();
+        SelectedTextureItem = Textures.FirstOrDefault();
+        LoadFontPreview();
+        RunGlobalSearch();
+        NotifyAggregateStats();
+        NotifyTextureStats();
+        StatusMessage = $"Loaded locale '{SelectedLocale.DisplayLabel}' ({_overallTotalCount:N0} entries across {Tables.Count} tables)";
+    }
+
+    private void BuildGlossaryFromCache()
+    {
+        var items = new List<GlossaryEntry>();
+        _glossaryPlantCount = 0;
+        _glossaryZombieCount = 0;
+
+        if (_tableCache.TryGetValue("almanac_plant_types", out var plantEntries))
         {
-            Textures.Add(tex);
+            foreach (var entry in plantEntries)
+            {
+                if (string.IsNullOrWhiteSpace(entry.Key)) continue;
+                var g = new GlossaryEntry
+                {
+                    Category = "Plant",
+                    SourceChinese = entry.Key,
+                    EnglishReference = entry.EnglishReference,
+                    TargetName = entry.TargetText
+                };
+                _glossarySyncMap[entry] = g;
+                items.Add(g);
+                _glossaryPlantCount++;
+            }
         }
-        SelectedTexture = Textures.FirstOrDefault();
+
+        if (_tableCache.TryGetValue("almanac_zombie_types", out var zombieEntries))
+        {
+            foreach (var entry in zombieEntries)
+            {
+                if (string.IsNullOrWhiteSpace(entry.Key)) continue;
+                var g = new GlossaryEntry
+                {
+                    Category = "Zombie",
+                    SourceChinese = entry.Key,
+                    EnglishReference = entry.EnglishReference,
+                    TargetName = entry.TargetText
+                };
+                _glossarySyncMap[entry] = g;
+                items.Add(g);
+                _glossaryZombieCount++;
+            }
+        }
+
+        GlossaryEntries.ReplaceAll(items);
+        OnPropertyChanged(nameof(GlossarySummaryLabel));
+    }
+
+    private void AttachEntryListener(TranslationEntry entry, TableDescriptor table)
+    {
+        entry.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName != nameof(TranslationEntry.TargetText)) return;
+
+            if (SelectedLocale != null)
+            {
+                entry.Warning = TranslationLinter.Validate(entry, table.Kind, SelectedLocale.Code);
+            }
+
+            // O(1) incremental KPI update — no 13,000-row scan on keystroke
+            var next = new EntryStatSnapshot(entry.IsUntranslated, entry.HasWarning, entry.IsModified);
+            if (_entrySnapshots.TryGetValue(entry, out var prev))
+            {
+                int dTranslated = (prev.IsUntranslated ? 1 : 0) - (next.IsUntranslated ? 1 : 0);
+                int dWarning = (next.HasWarning ? 1 : 0) - (prev.HasWarning ? 1 : 0);
+                int dModified = (next.IsModified ? 1 : 0) - (prev.IsModified ? 1 : 0);
+
+                if (dTranslated != 0) { table.TranslatedCount += dTranslated; _overallTranslatedCount += dTranslated; }
+                if (dWarning != 0) { table.WarningCount += dWarning; _overallWarningCount += dWarning; }
+                if (dModified != 0) { table.ModifiedCount += dModified; _totalUnsavedCount += dModified; }
+            }
+            _entrySnapshots[entry] = next;
+
+            // Live-sync PlantType / ZombieType edits into the Glossary Panel
+            if (_glossarySyncMap.TryGetValue(entry, out var glossaryItem))
+            {
+                glossaryItem.TargetName = entry.TargetText;
+            }
+
+            NotifyAggregateStats();
+
+            if (ReferenceEquals(entry, SelectedEntry))
+            {
+                EvaluateRegexTest();
+            }
+        };
     }
 
     private void LoadSelectedTableEntries()
     {
-        Entries.Clear();
         if (_repo == null || SelectedLocale == null || SelectedTable == null)
         {
-            OnPropertyChanged(nameof(SummaryStats));
+            Entries.ReplaceAll(Array.Empty<TranslationEntry>());
+            _filteredVisibleCount = 0;
+            NotifyAggregateStats();
+            OnPropertyChanged(nameof(FilteredCountLabel));
             return;
         }
 
-        foreach (var entry in _repo.LoadTable(SelectedLocale.Code, SelectedTable))
+        if (!_tableCache.TryGetValue(SelectedTable.Id, out var list))
         {
-            entry.PropertyChanged += (_, e) =>
+            list = _repo.LoadTable(SelectedLocale.Code, SelectedTable);
+            foreach (var entry in list)
             {
-                if (e.PropertyName == nameof(TranslationEntry.TargetText))
-                {
-                    RevalidateEntry(entry);
-                }
-            };
-            Entries.Add(entry);
+                _entrySnapshots[entry] = new EntryStatSnapshot(entry.IsUntranslated, entry.HasWarning, entry.IsModified);
+                AttachEntryListener(entry, SelectedTable);
+            }
+            _tableCache[SelectedTable.Id] = list;
+            RecalculateTableStats(SelectedTable, list);
+            RecalculateOverallStats();
         }
 
-        SelectedEntry = Entries.FirstOrDefault();
-        EntriesView.Refresh();
+        // Single Reset notification makes loading 13,000+ rows instantaneous
+        Entries.ReplaceAll(list);
+        RefreshEntriesView();
+        SelectedEntry = EntriesView.Cast<TranslationEntry>().FirstOrDefault() ?? Entries.FirstOrDefault();
         OnPropertyChanged(nameof(SummaryStats));
-        StatusMessage = $"Loaded {SelectedTable.DisplayName}";
+        StatusMessage = $"Viewing {SelectedTable.DisplayName}";
+    }
+
+    private void RecalculateTableStats(TableDescriptor table, IEnumerable<TranslationEntry> entries)
+    {
+        int total = 0, translated = 0, warnings = 0, modified = 0;
+        foreach (var e in entries)
+        {
+            total++;
+            var snap = new EntryStatSnapshot(e.IsUntranslated, e.HasWarning, e.IsModified);
+            _entrySnapshots[e] = snap;
+            if (!snap.IsUntranslated) translated++;
+            if (snap.HasWarning) warnings++;
+            if (snap.IsModified) modified++;
+        }
+        table.TotalCount = total;
+        table.TranslatedCount = translated;
+        table.WarningCount = warnings;
+        table.ModifiedCount = modified;
+    }
+
+    private void RecalculateOverallStats()
+    {
+        int total = 0, translated = 0, warnings = 0, modified = 0;
+        foreach (var t in Tables)
+        {
+            total += t.TotalCount;
+            translated += t.TranslatedCount;
+            warnings += t.WarningCount;
+            modified += t.ModifiedCount;
+        }
+        _overallTotalCount = total;
+        _overallTranslatedCount = translated;
+        _overallWarningCount = warnings;
+        _totalUnsavedCount = modified;
+        NotifyAggregateStats();
+    }
+
+    private void NotifyAggregateStats()
+    {
+        OnPropertyChanged(nameof(SummaryStats));
+        OnPropertyChanged(nameof(OverallTotalCount));
+        OnPropertyChanged(nameof(OverallTranslatedCount));
+        OnPropertyChanged(nameof(OverallUntranslatedCount));
+        OnPropertyChanged(nameof(OverallWarningCount));
+        OnPropertyChanged(nameof(TotalUnsavedCount));
+        OnPropertyChanged(nameof(HasAnyUnsavedChanges));
+        OnPropertyChanged(nameof(OverallProgressPercent));
+        OnPropertyChanged(nameof(OverallProgressLabel));
+    }
+
+    private void NotifyTextureStats()
+    {
+        OnPropertyChanged(nameof(LocalizedTextureCount));
+        OnPropertyChanged(nameof(TotalTextureCount));
+        OnPropertyChanged(nameof(TextureCoverageLabel));
+    }
+
+    private void RefreshEntriesView()
+    {
+        _compiledSearchRegex = null;
+        _searchRegexInvalid = false;
+
+        if (UseRegexSearch && !string.IsNullOrWhiteSpace(SearchText))
+        {
+            try
+            {
+                var opts = CaseSensitiveSearch
+                    ? RegexOptions.Compiled
+                    : RegexOptions.IgnoreCase | RegexOptions.Compiled;
+                _compiledSearchRegex = new Regex(SearchText, opts);
+            }
+            catch
+            {
+                _searchRegexInvalid = true;
+            }
+        }
+
+        _filteredVisibleCount = 0;
+        EntriesView.Refresh();
+        OnPropertyChanged(nameof(FilteredCountLabel));
+    }
+
+    private bool FilterTable(object obj)
+    {
+        if (obj is not TableDescriptor t) return false;
+        if (!string.Equals(SelectedTableCategory, "All", StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(t.Category, SelectedTableCategory, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+        if (!string.IsNullOrWhiteSpace(TableSearchText))
+        {
+            return t.DisplayName.Contains(TableSearchText, StringComparison.OrdinalIgnoreCase)
+                   || t.ShortName.Contains(TableSearchText, StringComparison.OrdinalIgnoreCase)
+                   || t.Category.Contains(TableSearchText, StringComparison.OrdinalIgnoreCase);
+        }
+        return true;
     }
 
     private bool FilterEntry(object obj)
@@ -427,39 +1528,296 @@ public sealed class MainViewModel : INotifyPropertyChanged
         if (obj is not TranslationEntry entry) return false;
         if (OnlyUntranslated && !entry.IsUntranslated) return false;
         if (OnlyWarnings && !entry.HasWarning) return false;
+        if (OnlyModified && !entry.IsModified) return false;
+        if (OnlyProtected && !entry.IsProtected) return false;
 
         if (!string.IsNullOrWhiteSpace(SearchText))
         {
-            return entry.Key.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-                   || entry.SourceChinese.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-                   || entry.EnglishReference.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-                   || entry.TargetText.Contains(SearchText, StringComparison.OrdinalIgnoreCase);
+            if (UseRegexSearch)
+            {
+                if (_searchRegexInvalid || _compiledSearchRegex == null) return false;
+                bool matched = _compiledSearchRegex.IsMatch(entry.Key)
+                               || _compiledSearchRegex.IsMatch(entry.SourceChinese)
+                               || _compiledSearchRegex.IsMatch(entry.EnglishReference)
+                               || _compiledSearchRegex.IsMatch(entry.TargetText);
+                if (!matched) return false;
+            }
+            else
+            {
+                var comp = CaseSensitiveSearch ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
+                bool matched = entry.Key.Contains(SearchText, comp)
+                               || entry.SourceChinese.Contains(SearchText, comp)
+                               || entry.EnglishReference.Contains(SearchText, comp)
+                               || entry.TargetText.Contains(SearchText, comp);
+                if (!matched) return false;
+            }
+        }
+
+        _filteredVisibleCount++;
+        return true;
+    }
+
+    private bool FilterGlossaryEntry(object obj)
+    {
+        if (obj is not GlossaryEntry g) return false;
+
+        if (!string.Equals(GlossaryCategoryFilter, "All", StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(g.Category, GlossaryCategoryFilter, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        if (GlossaryAutoMatch && SelectedEntry != null)
+        {
+            bool mentionedInZh = !string.IsNullOrEmpty(g.SourceChinese)
+                                 && SelectedEntry.SourceChinese.Contains(g.SourceChinese, StringComparison.Ordinal);
+            bool mentionedInEn = !string.IsNullOrEmpty(g.EnglishReference)
+                                 && g.EnglishReference.Length >= 3
+                                 && SelectedEntry.EnglishReference.Contains(g.EnglishReference, StringComparison.OrdinalIgnoreCase);
+            if (!mentionedInZh && !mentionedInEn) return false;
+        }
+
+        if (!string.IsNullOrWhiteSpace(GlossarySearchText))
+        {
+            return g.SourceChinese.Contains(GlossarySearchText, StringComparison.OrdinalIgnoreCase)
+                   || g.EnglishReference.Contains(GlossarySearchText, StringComparison.OrdinalIgnoreCase)
+                   || g.TargetName.Contains(GlossarySearchText, StringComparison.OrdinalIgnoreCase);
         }
 
         return true;
+    }
+
+    private bool FilterTexture(object obj)
+    {
+        if (obj is not TextureItem item) return false;
+        if (TextureFilterMode == "Localized" && !item.IsCustomized) return false;
+        if (TextureFilterMode == "Fallback" && item.IsCustomized) return false;
+        if (!string.IsNullOrWhiteSpace(TextureSearchText))
+        {
+            return item.RelativePath.Contains(TextureSearchText, StringComparison.OrdinalIgnoreCase);
+        }
+        return true;
+    }
+
+    private void RunGlobalSearch()
+    {
+        if (string.IsNullOrWhiteSpace(GlobalSearchQuery) || GlobalSearchQuery.Trim().Length < 2)
+        {
+            GlobalSearchResults.ReplaceAll(Array.Empty<GlobalSearchResult>());
+            return;
+        }
+
+        var q = GlobalSearchQuery.Trim();
+        var results = new List<GlobalSearchResult>(150);
+        const int cap = 150;
+        foreach (var table in Tables)
+        {
+            if (!_tableCache.TryGetValue(table.Id, out var list)) continue;
+            foreach (var e in list)
+            {
+                if (e.Key.Contains(q, StringComparison.OrdinalIgnoreCase)
+                    || e.SourceChinese.Contains(q, StringComparison.OrdinalIgnoreCase)
+                    || e.EnglishReference.Contains(q, StringComparison.OrdinalIgnoreCase)
+                    || e.TargetText.Contains(q, StringComparison.OrdinalIgnoreCase))
+                {
+                    results.Add(new GlobalSearchResult
+                    {
+                        Table = table,
+                        Key = e.Key,
+                        SourceSnippet = TrimSnippet(e.SourceChinese),
+                        EnglishSnippet = TrimSnippet(e.EnglishReference),
+                        TargetSnippet = TrimSnippet(e.TargetText)
+                    });
+                    if (results.Count >= cap)
+                    {
+                        GlobalSearchResults.ReplaceAll(results);
+                        return;
+                    }
+                }
+            }
+        }
+        GlobalSearchResults.ReplaceAll(results);
+    }
+
+    private static string TrimSnippet(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return string.Empty;
+        var flat = text.Replace("\r", " ").Replace("\n", " ");
+        return flat.Length > 100 ? flat[..100] + "…" : flat;
+    }
+
+    private void RefreshInsertableTokens()
+    {
+        InsertableTokens.Clear();
+        if (SelectedEntry == null) return;
+        foreach (var tok in RichTextHelper.ExtractInsertableTokens(SelectedEntry.SourceChinese, SelectedEntry.EnglishReference))
+        {
+            InsertableTokens.Add(tok);
+        }
+    }
+
+    private void EvaluateRegexTest()
+    {
+        if (!IsRegexTableSelected || SelectedEntry == null)
+        {
+            RegexTestResult = string.Empty;
+            RegexTestMatched = false;
+            return;
+        }
+
+        if (string.IsNullOrEmpty(RegexTestInput))
+        {
+            RegexTestResult = "Type a sample Chinese game string above to test this regex rule.";
+            RegexTestMatched = false;
+            return;
+        }
+
+        try
+        {
+            var rx = new Regex(SelectedEntry.Key);
+            var match = rx.Match(RegexTestInput);
+            if (!match.Success)
+            {
+                RegexTestMatched = false;
+                RegexTestResult = "No match for sample input.";
+                return;
+            }
+
+            var convertedReplacement = Regex.Replace(SelectedEntry.TargetText, @"\{(\d+)\}", "$$$1");
+            RegexTestMatched = true;
+            RegexTestResult = rx.Replace(RegexTestInput, convertedReplacement);
+        }
+        catch (Exception ex)
+        {
+            RegexTestMatched = false;
+            RegexTestResult = $"Regex error: {ex.Message}";
+        }
+    }
+
+    private static string ApplyReplace(string input, string find, string replace, bool useRegex, bool caseSensitive, out int hits)
+    {
+        hits = 0;
+        if (string.IsNullOrEmpty(input) || string.IsNullOrEmpty(find)) return input;
+
+        if (useRegex)
+        {
+            var opts = caseSensitive ? RegexOptions.None : RegexOptions.IgnoreCase;
+            var rx = new Regex(find, opts);
+            hits = rx.Matches(input).Count;
+            return hits > 0 ? rx.Replace(input, replace) : input;
+        }
+
+        var comp = caseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
+        var sb = new StringBuilder();
+        int idx = 0;
+        while (true)
+        {
+            int next = input.IndexOf(find, idx, comp);
+            if (next < 0)
+            {
+                sb.Append(input, idx, input.Length - idx);
+                break;
+            }
+            sb.Append(input, idx, next - idx);
+            sb.Append(replace);
+            hits++;
+            idx = next + find.Length;
+        }
+        return sb.ToString();
+    }
+
+    private void LoadFontPreview()
+    {
+        PreviewFontFamily = null;
+        if (_repo == null || SelectedLocale == null) return;
+        var relFont = (SelectedLocale.Font ?? "Fonts/English.ttf").Replace('/', Path.DirectorySeparatorChar);
+        var fullPath = Path.Combine(_repo.LocalizationRoot, SelectedLocale.Code, relFont);
+        if (!File.Exists(fullPath))
+        {
+            fullPath = Path.Combine(_repo.LocalizationRoot, "en", relFont);
+        }
+
+        if (!File.Exists(fullPath)) return;
+
+        try
+        {
+            var dirUri = new Uri(Path.GetDirectoryName(fullPath) + Path.DirectorySeparatorChar);
+            var families = Fonts.GetFontFamilies(fullPath);
+            PreviewFontFamily = families.FirstOrDefault() ?? new FontFamily(dirUri, "./#" + Path.GetFileNameWithoutExtension(fullPath));
+        }
+        catch
+        {
+            PreviewFontFamily = null;
+        }
     }
 
     private void LoadTexturePreviews()
     {
         ReferenceTextureImage = null;
         TargetTextureImage = null;
-        if (_repo == null || SelectedLocale == null || string.IsNullOrEmpty(SelectedTexture)) return;
+        ReferenceTextureMeta = "No English reference image";
+        TargetTextureMeta = "Not localized (uses English fallback)";
+        HasTextureDimensionMismatch = false;
 
-        var rel = SelectedTexture.Replace('/', Path.DirectorySeparatorChar);
-        ReferenceTextureImage = LoadBitmapUnlocked(Path.Combine(_repo.LocalizationRoot, "en", "Textures", rel));
-        TargetTextureImage = LoadBitmapUnlocked(Path.Combine(_repo.LocalizationRoot, SelectedLocale.Code, "Textures", rel));
+        if (_repo == null || SelectedLocale == null || SelectedTextureItem == null) return;
+
+        var rel = SelectedTextureItem.RelativePath.Replace('/', Path.DirectorySeparatorChar);
+        var enPath = Path.Combine(_repo.LocalizationRoot, "en", "Textures", rel);
+        var locPath = Path.Combine(_repo.LocalizationRoot, SelectedLocale.Code, "Textures", rel);
+
+        ReferenceTextureImage = LoadBitmapUnlocked(enPath);
+        if (ReferenceTextureImage != null && File.Exists(enPath))
+        {
+            var kb = new FileInfo(enPath).Length / 1024.0;
+            ReferenceTextureMeta = $"{ReferenceTextureImage.PixelWidth} × {ReferenceTextureImage.PixelHeight} px · {kb:0.0} KB";
+        }
+
+        TargetTextureImage = LoadBitmapUnlocked(locPath);
+        if (TargetTextureImage != null && File.Exists(locPath))
+        {
+            var kb = new FileInfo(locPath).Length / 1024.0;
+            TargetTextureMeta = $"{TargetTextureImage.PixelWidth} × {TargetTextureImage.PixelHeight} px · {kb:0.0} KB";
+        }
+
+        if (ReferenceTextureImage != null && TargetTextureImage != null)
+        {
+            HasTextureDimensionMismatch =
+                ReferenceTextureImage.PixelWidth != TargetTextureImage.PixelWidth
+                || ReferenceTextureImage.PixelHeight != TargetTextureImage.PixelHeight;
+        }
     }
 
     private static BitmapImage? LoadBitmapUnlocked(string path)
     {
         if (!File.Exists(path)) return null;
-        var bmp = new BitmapImage();
-        bmp.BeginInit();
-        bmp.CacheOption = BitmapCacheOption.OnLoad;
-        bmp.UriSource = new Uri(path, UriKind.Absolute);
-        bmp.EndInit();
-        bmp.Freeze();
-        return bmp;
+        try
+        {
+            var bmp = new BitmapImage();
+            bmp.BeginInit();
+            bmp.CacheOption = BitmapCacheOption.OnLoad;
+            bmp.UriSource = new Uri(path, UriKind.Absolute);
+            bmp.EndInit();
+            bmp.Freeze();
+            return bmp;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private void PersistSettings()
+    {
+        _settings.LastRepoRoot = RepoRoot;
+        _settings.LastLocaleCode = SelectedLocale?.Code ?? string.Empty;
+        _settings.SelectedPlatform = SelectedPlatform;
+        _settings.SelectedVariant = SelectedVariant;
+        _settings.PcDir = PcDir;
+        _settings.BaseApk = BaseApk;
+        _settings.IsLightTheme = IsLightTheme;
+        _settings.AutoScrollLog = AutoScrollLog;
+        _settings.IsGlossaryOpen = IsGlossaryOpen;
+        SettingsService.Save(_settings);
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;

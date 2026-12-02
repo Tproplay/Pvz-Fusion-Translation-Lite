@@ -1,0 +1,52 @@
+<Window x:Class="PvzFusionLocalizer.Views.AddEntryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:helpers="clr-namespace:PvzFusionLocalizer.Helpers"
+        Title="Add New Translation Entry"
+        Height="390" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource AppBgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock x:Name="HeadingText" Text="Add New Entry" FontSize="18" FontWeight="Bold"/>
+            <TextBlock x:Name="SubHeadingText" Text="Adds a new source key or regex pattern to the active table."
+                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,3,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock x:Name="KeyLabel" Text="Source Chinese Key / Regex Pattern" FontSize="12" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+            <TextBox x:Name="KeyBox" FontFamily="Cascadia Code, Consolas, monospace"
+                     helpers:TextBoxPlaceholder.Text="Enter exact source string or regex pattern"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="English Reference (optional)" FontSize="12" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+            <TextBox x:Name="EnglishBox" helpers:TextBoxPlaceholder.Text="Optional English reference text"/>
+        </StackPanel>
+
+        <DockPanel Grid.Row="3">
+            <TextBlock DockPanel.Dock="Top" Text="Target Translation" FontSize="12" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+            <TextBox x:Name="TargetBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
+                     VerticalScrollBarVisibility="Auto" FontFamily="Cascadia Code, Consolas, monospace"
+                     helpers:TextBoxPlaceholder.Text="Translated text or replacement pattern"/>
+        </DockPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Cancel" Width="90" Margin="0,0,10,0" IsCancel="True"/>
+            <Button Content="Add Entry" Style="{StaticResource PrimaryButton}" Width="110" IsDefault="True" Click="OnAddClick"/>
+        </StackPanel>
+    </Grid>
+</Window>

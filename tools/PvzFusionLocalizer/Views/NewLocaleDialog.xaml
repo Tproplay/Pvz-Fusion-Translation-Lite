@@ -1,14 +1,16 @@
 <Window x:Class="PvzFusionLocalizer.Views.NewLocaleDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:helpers="clr-namespace:PvzFusionLocalizer.Helpers"
         Title="Create New Locale"
-        Height="290" Width="420"
+        Height="470" Width="500"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
-        Background="#1E1E24"
-        Foreground="#F0F0F5">
-    <Grid Margin="18">
+        Background="{DynamicResource AppBgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Grid Margin="22">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -17,19 +19,77 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Locale Code (e.g. es, pt-BR, ru, vi):" Margin="0,0,0,4"/>
-        <TextBox x:Name="CodeBox" Grid.Row="1" Margin="0,0,0,10" Padding="6,4" Background="#2A2A34" Foreground="#FFFFFF" BorderBrush="#444455"/>
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock Text="Create New Locale" FontSize="19" FontWeight="Bold"/>
+            <TextBlock Text="Scaffolds Strings, Almanac, Enums, Fonts, and locale.json for a new translation."
+                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,3,0,0"/>
+        </StackPanel>
 
-        <TextBlock Text="Language Name (e.g. Spanish):" Grid.Row="2" Margin="0,0,0,4"/>
-        <TextBox x:Name="NameBox" Grid.Row="3" Margin="0,0,0,12" Padding="6,4" Background="#2A2A34" Foreground="#FFFFFF" BorderBrush="#444455"/>
+        <!-- Quick Presets -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,14">
+            <TextBlock Text="Quick Language Presets" FontSize="11" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+            <WrapPanel>
+                <Button Content="es · Spanish" Tag="es|Spanish|Español" Style="{StaticResource TokenChipButton}" Click="OnPresetClick"/>
+                <Button Content="pt-BR · Portuguese" Tag="pt-BR|Portuguese (Brazil)|Português (Brasil)" Style="{StaticResource TokenChipButton}" Click="OnPresetClick"/>
+                <Button Content="ru · Russian" Tag="ru|Russian|Русский" Style="{StaticResource TokenChipButton}" Click="OnPresetClick"/>
+                <Button Content="vi · Vietnamese" Tag="vi|Vietnamese|Tiếng Việt" Style="{StaticResource TokenChipButton}" Click="OnPresetClick"/>
+                <Button Content="fr · French" Tag="fr|French|Français" Style="{StaticResource TokenChipButton}" Click="OnPresetClick"/>
+                <Button Content="de · German" Tag="de|German|Deutsch" Style="{StaticResource TokenChipButton}" Click="OnPresetClick"/>
+                <Button Content="id · Indonesian" Tag="id|Indonesian|Bahasa Indonesia" Style="{StaticResource TokenChipButton}" Click="OnPresetClick"/>
+                <Button Content="tr · Turkish" Tag="tr|Turkish|Türkçe" Style="{StaticResource TokenChipButton}" Click="OnPresetClick"/>
+                <Button Content="pl · Polish" Tag="pl|Polish|Polski" Style="{StaticResource TokenChipButton}" Click="OnPresetClick"/>
+                <Button Content="ja · Japanese" Tag="ja|Japanese|日本語" Style="{StaticResource TokenChipButton}" Click="OnPresetClick"/>
+                <Button Content="ko · Korean" Tag="ko|Korean|한국어" Style="{StaticResource TokenChipButton}" Click="OnPresetClick"/>
+            </WrapPanel>
+        </StackPanel>
 
-        <CheckBox x:Name="SeedEnglishCheck" Grid.Row="4" IsChecked="False" Foreground="#D8D8E6" VerticalAlignment="Top">
-            <TextBlock TextWrapping="Wrap" Text="Copy English text &amp; textures as starter values (unchecked = blank targets with English shown in Reference column)"/>
-        </CheckBox>
+        <!-- Code + Game Version -->
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="130"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Locale Code" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                <TextBox x:Name="CodeBox" helpers:TextBoxPlaceholder.Text="e.g. es, pt-BR, ru, vi"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Game Version" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                <TextBox x:Name="VersionBox" Text="4.2"/>
+            </StackPanel>
+        </Grid>
 
-        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button Content="Cancel" Width="80" Margin="0,0,8,0" Padding="6,5" IsCancel="True"/>
-            <Button Content="Create" Width="90" Padding="6,5" Background="#3B82F6" Foreground="White" IsDefault="True" Click="OnCreateClick"/>
+        <!-- English Name + Native Name -->
+        <Grid Grid.Row="3" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Language Name (English)" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                <TextBox x:Name="NameBox" helpers:TextBoxPlaceholder.Text="e.g. Spanish"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Native Name" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                <TextBox x:Name="NativeNameBox" helpers:TextBoxPlaceholder.Text="e.g. Español"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Seed Checkbox -->
+        <Border Grid.Row="4" Style="{StaticResource CardBorder}" Padding="12">
+            <CheckBox x:Name="SeedEnglishCheck" IsChecked="False">
+                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12"
+                           Text="Seed targets with English text &amp; textures (leave unchecked for clean blank targets while English stays visible in the Reference column)"/>
+            </CheckBox>
+        </Border>
+
+        <!-- Footer -->
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Cancel" Width="90" Margin="0,0,10,0" IsCancel="True"/>
+            <Button Content="Create Locale" Style="{StaticResource PrimaryButton}" Width="125" IsDefault="True" Click="OnCreateClick"/>
         </StackPanel>
     </Grid>
 </Window>

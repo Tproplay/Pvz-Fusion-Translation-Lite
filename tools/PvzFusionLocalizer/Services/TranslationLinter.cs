@@ -17,11 +17,14 @@ public static partial class TranslationLinter
     [GeneratedRegex(@"</([a-zA-Z]+)>")]
     private static partial Regex CloseTagRegex();
 
-    public static string Validate(TranslationEntry entry, TableKind kind)
+    public static string Validate(TranslationEntry entry, TableKind kind, string localeCode = "")
     {
-        if (entry.IsProtected && entry.TargetText != entry.SourceChinese)
+        // Protected keys (shooting_group_names.json): must remain identical to source, skip all other checks including CJK
+        if (entry.IsProtected)
         {
-            return "Protected enum identifier: must remain identical to source.";
+            return entry.TargetText != entry.SourceChinese
+                ? "Protected enum identifier: must remain identical to source."
+                : string.Empty;
         }
 
         if (string.IsNullOrWhiteSpace(entry.TargetText))
@@ -41,7 +44,7 @@ public static partial class TranslationLinter
             var tgtArgs = FormatBraceRegex().Matches(entry.TargetText).Select(m => m.Groups[1].Value).ToHashSet();
             if (!srcArgs.SetEquals(tgtArgs))
             {
-                warnings.Add($"Placeholder mismatch (source: {{{string.Join(",", srcArgs.Order())}}}, target: {{{string.Join(",", tgtArgs.Order())}}})");
+                warnings.Add($"Placeholder mismatch (source: {{{string.Join(",", srcArgs.Order())}}}, target: {{{string.Join(",", tgtArgs.Order())}}}).");
             }
         }
 
@@ -51,8 +54,41 @@ public static partial class TranslationLinter
         {
             warnings.Add($"Unbalanced rich-text tags ({openTags.Count} open, {closeTags.Count} close).");
         }
+        else if (openTags.Count > 0)
+        {
+            var openSorted = openTags.Order().ToList();
+            var closeSorted = closeTags.Order().ToList();
+            if (!openSorted.SequenceEqual(closeSorted))
+            {
+                warnings.Add("Mismatched rich-text tag names.");
+            }
+        }
+
+        // Remaining CJK check: skips protected keys (handled above) and CJK locales (ja, ko, zh-*)
+        if (!string.IsNullOrWhiteSpace(localeCode)
+            && !IsCjkLocale(localeCode)
+            && entry.TargetText != entry.SourceChinese
+            && TranslationEntry.ContainsCjk(entry.TargetText))
+        {
+            warnings.Add("Contains remaining CJK characters.");
+        }
 
         return string.Join(" ", warnings);
+    }
+
+    public static bool IsCjkLocale(string localeCode)
+    {
+        if (string.IsNullOrWhiteSpace(localeCode)) return false;
+        var norm = localeCode.Trim();
+        return norm.Equals("zh", StringComparison.OrdinalIgnoreCase)
+               || norm.StartsWith("zh-", StringComparison.OrdinalIgnoreCase)
+               || norm.StartsWith("zh_", StringComparison.OrdinalIgnoreCase)
+               || norm.Equals("ja", StringComparison.OrdinalIgnoreCase)
+               || norm.StartsWith("ja-", StringComparison.OrdinalIgnoreCase)
+               || norm.StartsWith("ja_", StringComparison.OrdinalIgnoreCase)
+               || norm.Equals("ko", StringComparison.OrdinalIgnoreCase)
+               || norm.StartsWith("ko-", StringComparison.OrdinalIgnoreCase)
+               || norm.StartsWith("ko_", StringComparison.OrdinalIgnoreCase);
     }
 
     private static void ValidateRegexEntry(string pattern, string replacement, List<string> warnings)

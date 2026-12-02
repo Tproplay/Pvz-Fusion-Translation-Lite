@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Surfaces & Elevation -->
+    <SolidColorBrush x:Key="AppBgBrush" Color="#0B0E14"/>
+    <SolidColorBrush x:Key="RailBgBrush" Color="#11151E"/>
+    <SolidColorBrush x:Key="HeaderBgBrush" Color="#11151E"/>
+    <SolidColorBrush x:Key="CardBgBrush" Color="#151A25"/>
+    <SolidColorBrush x:Key="CardAltBgBrush" Color="#19202D"/>
+    <SolidColorBrush x:Key="ElevatedBgBrush" Color="#1E2636"/>
+    <SolidColorBrush x:Key="InputBgBrush" Color="#0F131C"/>
+    <SolidColorBrush x:Key="HoverBgBrush" Color="#242E42"/>
+    <SolidColorBrush x:Key="PressedBgBrush" Color="#2C3850"/>
+    <SolidColorBrush x:Key="SelectedBgBrush" Color="#1B2E2B"/>
+    <SolidColorBrush x:Key="TerminalBgBrush" Color="#090C10"/>
+
+    <!-- Borders -->
+    <SolidColorBrush x:Key="BorderBrush" Color="#232B3B"/>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#334058"/>
+    <SolidColorBrush x:Key="FocusBorderBrush" Color="#10B981"/>
+
+    <!-- Typography -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F1F5F9"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#94A3B8"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#64748B"/>
+    <SolidColorBrush x:Key="TerminalTextBrush" Color="#A7F3D0"/>
+
+    <!-- Accents (PvZ Botanical Emerald + Fusion Violet) -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#10B981"/>
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#059669"/>
+    <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#047857"/>
+    <SolidColorBrush x:Key="PrimarySoftBrush" Color="#122B26"/>
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#34D399"/>
+
+    <SolidColorBrush x:Key="AccentBrush" Color="#8B5CF6"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#7C3AED"/>
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#6D28D9"/>
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#221A3A"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#A78BFA"/>
+
+    <SolidColorBrush x:Key="InfoBrush" Color="#38BDF8"/>
+    <SolidColorBrush x:Key="InfoSoftBrush" Color="#112638"/>
+
+    <SolidColorBrush x:Key="WarningBrush" Color="#F59E0B"/>
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="#2D220E"/>
+    <SolidColorBrush x:Key="WarningTextBrush" Color="#FBBF24"/>
+
+    <SolidColorBrush x:Key="DangerBrush" Color="#E11D48"/>
+    <SolidColorBrush x:Key="DangerHoverBrush" Color="#BE123C"/>
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#32141E"/>
+
+    <!-- Scrollbar -->
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#334155"/>
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#475569"/>
+
+    <!-- Transparency Checkerboard for Sprite Previews -->
+    <DrawingBrush x:Key="CheckerboardBrush" TileMode="Tile" Viewport="0,0,16,16" ViewportUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#181E2B">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,16,16"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#232B3D">
+                    <GeometryDrawing.Geometry>
+                        <GeometryGroup>
+                            <RectangleGeometry Rect="0,0,8,8"/>
+                            <RectangleGeometry Rect="8,8,8,8"/>
+                        </GeometryGroup>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+</ResourceDictionary>
