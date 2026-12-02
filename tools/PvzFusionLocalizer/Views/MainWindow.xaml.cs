@@ -307,6 +307,11 @@ public partial class MainWindow : Window
         {
             await Vm.CheckForTranslationUpdatesAsync(manual: false);
         }
+
+        if (Vm.AutoCheckAppUpdates)
+        {
+            await Vm.CheckForAppUpdateAsync(manual: false);
+        }
     }
 
     private void OpenRepoSetupDialog(bool openedOnStartup)
@@ -397,6 +402,48 @@ public partial class MainWindow : Window
     }
 
     private void OnDismissUpdateBannerClick(object sender, RoutedEventArgs e) => Vm.DismissUpdateBanner();
+    private void OnDismissAppUpdateBannerClick(object sender, RoutedEventArgs e) => Vm.DismissAppUpdateBanner();
+
+    private async void OnCheckAppUpdateClick(object sender, RoutedEventArgs e)
+    {
+        var status = await Vm.CheckForAppUpdateAsync(manual: true);
+        if (!status.Checked && !string.IsNullOrWhiteSpace(status.ErrorMessage))
+        {
+            MessageBox.Show(this, status.ErrorMessage, "Check Localizer App Update", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+        else if (status.Checked && !status.UpdateAvailable)
+        {
+            MessageBox.Show(this, status.Summary, "PvZ Fusion Localizer", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+    }
+
+    private async void OnInstallAppUpdateClick(object sender, RoutedEventArgs e)
+    {
+        if (Vm.HasAnyUnsavedChanges)
+        {
+            var choice = MessageBox.Show(
+                this,
+                $"You have {Vm.TotalUnsavedCount} unsaved edit(s) in memory.\n\nSave them before restarting to install the Localizer update?",
+                "Unsaved Changes",
+                MessageBoxButton.YesNoCancel,
+                MessageBoxImage.Warning);
+            if (choice == MessageBoxResult.Cancel) return;
+            if (choice == MessageBoxResult.Yes)
+            {
+                Vm.SaveAllModifiedTables();
+            }
+        }
+
+        var res = await Vm.InstallAppUpdateAsync();
+        if (!res.Success)
+        {
+            MessageBox.Show(this, res.Message, "Localizer Self-Update", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        MessageBox.Show(this, res.Message, "Restarting to Update", MessageBoxButton.OK, MessageBoxImage.Information);
+        Application.Current.Shutdown();
+    }
 
     private void OnBrowseRepoClick(object sender, RoutedEventArgs e)
     {

@@ -28,6 +28,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private LocaleRepository? _repo;
     private readonly BuildRunnerService _builder = new();
     private readonly RepoSyncService _repoSync = new();
+    private readonly AppUpdaterService _appUpdater = new();
     private CancellationTokenSource? _buildCts;
     private readonly Dictionary<string, List<TranslationEntry>> _tableCache = new(StringComparer.Ordinal);
     private readonly Dictionary<TranslationEntry, EntryStatSnapshot> _entrySnapshots = new(ReferenceEqualityComparer.Instance);
@@ -79,12 +80,19 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _isSidebarCollapsed;
     private bool _autoScrollLog = true;
     private bool _autoCheckTranslationUpdates = true;
+    private bool _autoCheckAppUpdates = true;
     private bool _skipRepoSetupPrompt;
     private bool _isCheckingUpdates;
     private bool _isDownloadingUpdates;
     private bool _hasTranslationUpdate;
     private bool _updateBannerDismissed;
     private string _translationUpdateSummary = "Check GitHub for the latest translation commits.";
+    private bool _isCheckingAppUpdate;
+    private bool _isUpdatingApp;
+    private bool _hasAppUpdate;
+    private bool _appUpdateBannerDismissed;
+    private AppUpdateStatus? _latestAppUpdateStatus;
+    private string _appUpdateSummary = "Check GitHub for new PvZ Fusion Localizer releases.";
 
     private string _repoRoot = string.Empty;
     private LocaleManifest? _selectedLocale;
@@ -204,6 +212,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _isSidebarCollapsed = _settings.IsSidebarCollapsed;
         _autoScrollLog = _settings.AutoScrollLog;
         _autoCheckTranslationUpdates = _settings.AutoCheckTranslationUpdates;
+        _autoCheckAppUpdates = _settings.AutoCheckAppUpdates;
         _skipRepoSetupPrompt = _settings.SkipRepoSetupPrompt;
         _isGlossaryOpen = _settings.IsGlossaryOpen;
         _showKeyColumn = _settings.ShowKeyColumn;
@@ -340,6 +349,72 @@ public sealed class MainViewModel : INotifyPropertyChanged
             _autoCheckTranslationUpdates = value;
             OnPropertyChanged();
             PersistSettings();
+        }
+    }
+
+    public bool AutoCheckAppUpdates
+    {
+        get => _autoCheckAppUpdates;
+        set
+        {
+            if (_autoCheckAppUpdates == value) return;
+            _autoCheckAppUpdates = value;
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
+
+    public bool IsCheckingAppUpdate
+    {
+        get => _isCheckingAppUpdate;
+        private set
+        {
+            if (_isCheckingAppUpdate == value) return;
+            _isCheckingAppUpdate = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CanCheckAppUpdate));
+            OnPropertyChanged(nameof(CanInstallAppUpdate));
+        }
+    }
+
+    public bool IsUpdatingApp
+    {
+        get => _isUpdatingApp;
+        private set
+        {
+            if (_isUpdatingApp == value) return;
+            _isUpdatingApp = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CanCheckAppUpdate));
+            OnPropertyChanged(nameof(CanInstallAppUpdate));
+        }
+    }
+
+    public bool HasAppUpdate
+    {
+        get => _hasAppUpdate;
+        private set
+        {
+            if (_hasAppUpdate == value) return;
+            _hasAppUpdate = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ShowAppUpdateBanner));
+            OnPropertyChanged(nameof(CanInstallAppUpdate));
+        }
+    }
+
+    public bool ShowAppUpdateBanner => HasAppUpdate && !_appUpdateBannerDismissed;
+    public bool CanCheckAppUpdate => !IsCheckingAppUpdate && !IsUpdatingApp;
+    public bool CanInstallAppUpdate => HasAppUpdate && !IsCheckingAppUpdate && !IsUpdatingApp;
+
+    public string AppUpdateSummary
+    {
+        get => _appUpdateSummary;
+        private set
+        {
+            if (_appUpdateSummary == value) return;
+            _appUpdateSummary = value;
+            OnPropertyChanged();
         }
     }
 
@@ -1214,6 +1289,72 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         _updateBannerDismissed = true;
         OnPropertyChanged(nameof(ShowUpdateBanner));
+    }
+
+    public void DismissAppUpdateBanner()
+    {
+        _appUpdateBannerDismissed = true;
+        OnPropertyChanged(nameof(ShowAppUpdateBanner));
+    }
+
+    public async Task<AppUpdateStatus> CheckForAppUpdateAsync(bool manual = false)
+    {
+        IsCheckingAppUpdate = true;
+        if (manual) StatusMessage = "Checking GitHub for PvZ Fusion Localizer app updates...";
+        try
+        {
+            var status = await _appUpdater.CheckForAppUpdateAsync();
+            _latestAppUpdateStatus = status;
+            if (status.Checked)
+            {
+                _appUpdateBannerDismissed = false;
+                HasAppUpdate = status.UpdateAvailable;
+                AppUpdateSummary = status.Summary;
+                OnPropertyChanged(nameof(ShowAppUpdateBanner));
+                if (manual) StatusMessage = status.Summary;
+            }
+            else
+            {
+                AppUpdateSummary = string.IsNullOrEmpty(status.ErrorMessage)
+                    ? status.Summary
+                    : $"{status.Summary} ({status.ErrorMessage})";
+                if (manual) StatusMessage = AppUpdateSummary;
+            }
+            return status;
+        }
+        finally
+        {
+            IsCheckingAppUpdate = false;
+        }
+    }
+
+    public async Task<RepoSyncResult> InstallAppUpdateAsync()
+    {
+        if (_latestAppUpdateStatus == null || !_latestAppUpdateStatus.UpdateAvailable)
+        {
+            var checkedStatus = await CheckForAppUpdateAsync(manual: true);
+            if (!checkedStatus.UpdateAvailable)
+            {
+                return new RepoSyncResult(false, checkedStatus.Summary);
+            }
+        }
+
+        IsUpdatingApp = true;
+        StatusMessage = "Downloading PvZ Fusion Localizer update...";
+        try
+        {
+            return await _appUpdater.DownloadAndScheduleSelfUpdateAsync(
+                _latestAppUpdateStatus!,
+                msg => Application.Current?.Dispatcher.Invoke(() =>
+                {
+                    AppUpdateSummary = msg;
+                    StatusMessage = msg;
+                }));
+        }
+        finally
+        {
+            IsUpdatingApp = false;
+        }
     }
 
     public async Task<TranslationUpdateStatus> CheckForTranslationUpdatesAsync(bool manual = false)
@@ -2603,6 +2744,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.IsSidebarCollapsed = IsSidebarCollapsed;
         _settings.AutoScrollLog = AutoScrollLog;
         _settings.AutoCheckTranslationUpdates = AutoCheckTranslationUpdates;
+        _settings.AutoCheckAppUpdates = AutoCheckAppUpdates;
         _settings.SkipRepoSetupPrompt = SkipRepoSetupPrompt;
         _settings.IsGlossaryOpen = IsGlossaryOpen;
         _settings.BuildStrings = BuildStrings;

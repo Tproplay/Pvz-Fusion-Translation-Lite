@@ -35,9 +35,10 @@ A dedicated **Windows (.NET 10 WPF)** desktop workbench and stdio **MCP server**
      - **Open Existing Folder** or **Skip for Now**.
    - Optionally configure a Python virtual environment (`.venv`) and PC game directory during setup.
 
-5. **Check & Download Updated Translations**
+5. **Check & Download Updated Translations + Localizer App Updates**
    - Localizer automatically checks GitHub for newer translations on startup (toggleable in **Settings**) and shows a notification banner on the **Dashboard** whenever new commits are available.
-   - Click **Check Updates** or **Download Updates** in the **Dashboard** or **Locales (`Ctrl+5`)** to pull the latest translations safely (supporting both Git auto-stash/merge and non-Git ZIP sync).
+   - Click **Check Updates** or **Download Updates** in the **Dashboard** or **Locales (`Ctrl+5`)** to download only the changed files (via Git delta pull or GitHub Compare API for ZIP packs).
+   - Localizer also checks the **`dev-tools`** release on startup (and via **Settings -> Check App Update**) and lets you click **Update & Restart** to download and apply new `PvzFusionLocalizer.exe` builds automatically.
 
 5. **Select or Create a Locale**
    - Open **Locales (`Ctrl+5`)** to switch between existing language packs (e.g., `en`) or click **+ New Locale** to bootstrap a new language pack under `localization/<code>/`.

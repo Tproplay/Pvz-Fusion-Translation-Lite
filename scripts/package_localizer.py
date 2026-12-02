@@ -10,10 +10,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import shutil
 import subprocess
 import sys
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -86,15 +88,27 @@ def zip_directory(src_dir: Path, zip_path: Path) -> None:
     print(f"Created {zip_path.name}: {size_mb:.2f} MB | SHA256={digest}")
 
 
+def write_app_manifest(out_dir: Path, variant: str) -> None:
+    payload = {
+        "package_variant": variant,
+        "built_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    (out_dir / ".pvz-localizer-app.json").write_text(
+        json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+    )
+
+
 def package_localizer(output_dir: Path, version: str) -> list[Path]:
     net10_dir = output_dir / "PvzFusionLocalizer-net10"
     standalone_dir = output_dir / "PvzFusionLocalizer-standalone"
 
     run_publish(net10_dir, self_contained=False)
+    write_app_manifest(net10_dir, "net10")
     net10_zip = output_dir / f"PvzFusionLocalizer-v{version}-win-x64-net10.zip"
     zip_directory(net10_dir, net10_zip)
 
     run_publish(standalone_dir, self_contained=True)
+    write_app_manifest(standalone_dir, "standalone")
     standalone_zip = output_dir / f"PvzFusionLocalizer-v{version}-win-x64-standalone.zip"
     zip_directory(standalone_dir, standalone_zip)
 
