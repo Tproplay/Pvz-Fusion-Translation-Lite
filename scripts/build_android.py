@@ -46,7 +46,14 @@ def build_android(
     output_dir: Path,
     tools_dir: Path,
     variant: str = "lite",
+    skip_strings: bool = False,
+    skip_textures: bool = False,
+    enhanced_textures: bool | None = None,
+    enhanced_audio: bool | None = None,
 ) -> int:
+    use_enhanced_tex = (variant == "enhanced") if enhanced_textures is None else enhanced_textures
+    use_enhanced_audio = (variant == "enhanced") if enhanced_audio is None else enhanced_audio
+
     total_start = time.time()
     version_tag = extract_version_tag(base_apk.name, default="custom") or "custom"
     version_slug = version_to_slug(version_tag)
@@ -66,7 +73,7 @@ def build_android(
     bundle_orig = android_output / "base-data.unity3d"
     res_orig = android_output / "base-resources.resource"
 
-    need_res = variant == "enhanced"
+    need_res = use_enhanced_audio
     if not meta_orig.exists() or not bundle_orig.exists() or (need_res and not res_orig.exists()):
         if not base_apk.exists():
             raise FileNotFoundError(f"Base APK not found at {base_apk}")
@@ -85,17 +92,21 @@ def build_android(
     # 1. Android Metadata
     meta_target = android_output / "global-metadata.dat"
     meta_report = android_output / "metadata-report.json"
-    run_command(
-        [
-            py_exe,
-            str(scripts_dir / "build_metadata_translation.py"),
-            "--base", str(meta_orig),
-            "--strings-dir", str(data_dir / "Strings"),
-            "--output", str(meta_target),
-            "--report", str(meta_report),
-        ],
-        "Building Android global-metadata.dat",
-    )
+    if not skip_strings:
+        run_command(
+            [
+                py_exe,
+                str(scripts_dir / "build_metadata_translation.py"),
+                "--base", str(meta_orig),
+                "--strings-dir", str(data_dir / "Strings"),
+                "--output", str(meta_target),
+                "--report", str(meta_report),
+            ],
+            "Building Android global-metadata.dat",
+        )
+    else:
+        shutil.copy2(meta_orig, meta_target)
+        print("Skipping metadata string translation (--skip-strings); using base metadata.")
 
     # 2. Android Unity Bundle
     bundle_target = android_output / "data.unity3d"
@@ -112,8 +123,14 @@ def build_android(
         "--variant", variant,
         "--packer", "lz4",
     ]
-    if variant == "enhanced":
-        cmd_bundle.extend(["--base-resources", str(res_orig), "--output-resources", str(res_target)])
+    if skip_strings:
+        cmd_bundle.append("--skip-strings")
+    if skip_textures:
+        cmd_bundle.append("--skip-textures")
+    if use_enhanced_tex:
+        cmd_bundle.append("--enhanced-textures")
+    if use_enhanced_audio:
+        cmd_bundle.extend(["--enhanced-audio", "--base-resources", str(res_orig), "--output-resources", str(res_target)])
     run_command(cmd_bundle, "Building Android data.unity3d")
 
     # 3. Package Unsigned APK
@@ -128,7 +145,7 @@ def build_android(
         "--output", str(unsigned_apk),
         "--report", str(pkg_report),
     ]
-    if variant == "enhanced" and res_target.exists():
+    if use_enhanced_audio and res_target.exists():
         cmd_pkg.extend(["--resources", str(res_target)])
     run_command(cmd_pkg, "Packaging APK payload (data.unity3d + metadata)")
 
@@ -209,6 +226,10 @@ def main() -> int:
         default=Path("build/tools"),
         help="Path to tools directory containing uber-apk-signer.jar (default: build/tools)",
     )
+    parser.add_argument("--skip-strings", action="store_true", help="Skip strings, metadata, and fonts")
+    parser.add_argument("--skip-textures", action="store_true", help="Skip base localized textures")
+    parser.add_argument("--enhanced-textures", action="store_true", help="Include enhanced Almanac textures")
+    parser.add_argument("--enhanced-audio", action="store_true", help="Include enhanced audio tracks")
     parser.add_argument(
         "--variant",
         choices=("lite", "enhanced"),
@@ -225,6 +246,10 @@ def main() -> int:
             output_dir=args.output_dir,
             tools_dir=args.tools_dir,
             variant=args.variant,
+            skip_strings=args.skip_strings,
+            skip_textures=args.skip_textures,
+            enhanced_textures=True if args.enhanced_textures else None,
+            enhanced_audio=True if args.enhanced_audio else None,
         )
     except Exception as exc:
         print(f"Build failed: {exc}", file=sys.stderr)

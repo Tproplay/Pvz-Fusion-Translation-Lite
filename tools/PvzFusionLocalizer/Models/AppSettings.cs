@@ -6,6 +6,10 @@ public sealed class AppSettings
     public string LastLocaleCode { get; set; } = string.Empty;
     public string SelectedPlatform { get; set; } = "PC";
     public string SelectedVariant { get; set; } = "lite";
+    public bool BuildStrings { get; set; } = true;
+    public bool BuildTextures { get; set; } = true;
+    public bool BuildEnhancedTextures { get; set; } = false;
+    public bool BuildAudios { get; set; } = false;
     public string PcDir { get; set; } = @"build\PC_PVZ-Fusion-4.2";
     public string BaseApk { get; set; } = @"build\pvzrh4.2.apk";
     public bool IsLightTheme { get; set; } = false;
@@ -17,4 +21,7 @@ public sealed class AppSettings
     public bool ShowEnglishColumn { get; set; } = true;
     public bool ShowTargetColumn { get; set; } = true;
     public bool ShowWarningColumn { get; set; } = true;
+    public bool ShowRichTextInGrid { get; set; } = false;
+    public bool WrapGridText { get; set; } = true;
+    public bool EnableTagAutocomplete { get; set; } = true;
 }

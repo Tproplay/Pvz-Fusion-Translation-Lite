@@ -928,19 +928,27 @@ def patch_textures(
     data_dir: Path,
     platform: str = "pc",
     variant: str = "lite",
+    *,
+    include_base_textures: bool = True,
+    include_enhanced_textures: bool | None = None,
 ) -> dict[str, Any]:
-    stats: dict[str, Any] = {"variant": variant, "textures_replaced": []}
-    textures_dir = data_dir / "Textures"
-    if not textures_dir.is_dir():
-        return stats
-
+    use_enhanced = (variant == "enhanced") if include_enhanced_textures is None else include_enhanced_textures
+    stats: dict[str, Any] = {
+        "variant": variant,
+        "include_base_textures": include_base_textures,
+        "include_enhanced_textures": use_enhanced,
+        "textures_replaced": [],
+    }
     texture_files: dict[str, Path] = {}
-    for ext in ("*.png", "*.jpg"):
-        for p in textures_dir.rglob(ext):
-            texture_files[p.stem] = p
+    if include_base_textures:
+        textures_dir = data_dir / "Textures"
+        if textures_dir.is_dir():
+            for ext in ("*.png", "*.jpg"):
+                for p in textures_dir.rglob(ext):
+                    texture_files[p.stem] = p
 
     scoped_targets: dict[str, dict[str, Any]] = {}
-    if variant == "enhanced":
+    if use_enhanced:
         enhanced_tex_dir = find_shared_dir(data_dir, "Enhanced", "Textures")
         if enhanced_tex_dir.is_dir():
             for ext in ("*.png", "*.jpg"):
@@ -948,6 +956,9 @@ def patch_textures(
                     texture_files[p.stem] = p
             for manifest_path in sorted(enhanced_tex_dir.rglob("texture_targets.json")):
                 scoped_targets.update(_load_scoped_texture_targets(manifest_path))
+
+    if not texture_files and not scoped_targets:
+        return stats
 
     patched_scoped_targets: set[str] = set()
     for obj in env.objects:
@@ -1047,10 +1058,13 @@ def patch_audio(
     variant: str = "lite",
     base_resources: Path | None = None,
     output_resources: Path | None = None,
+    *,
+    enabled: bool | None = None,
 ) -> dict[str, Any]:
-    """Replace matching AudioClips from Enhanced/Audio AssetBundle when variant=='enhanced'."""
-    stats: dict[str, Any] = {"variant": variant, "audio_replaced": []}
-    if variant != "enhanced":
+    """Replace matching AudioClips from Enhanced/Audio AssetBundle when enabled."""
+    use_audio = (variant == "enhanced") if enabled is None else enabled
+    stats: dict[str, Any] = {"variant": variant, "enabled": use_audio, "audio_replaced": []}
+    if not use_audio:
         return stats
 
     ab_name = "musicAB_android" if platform == "android" else "musicAB_windows"
@@ -1163,28 +1177,52 @@ def main() -> int:
     parser.add_argument("--variant", choices=("lite", "enhanced"), default="lite")
     parser.add_argument("--base-resources", default=None, type=Path)
     parser.add_argument("--output-resources", default=None, type=Path)
+    parser.add_argument("--skip-strings", action="store_true", help="Skip TextAssets, UI strings, and Fonts")
+    parser.add_argument("--skip-textures", action="store_true", help="Skip base localized textures")
+    parser.add_argument("--enhanced-textures", action="store_true", help="Include enhanced Almanac textures")
+    parser.add_argument("--enhanced-audio", action="store_true", help="Include enhanced audio tracks")
     parser.add_argument("--packer", choices=("original", "lz4", "none"), default="lz4")
     args = parser.parse_args()
     if args.data_dir is None:
         args.data_dir = get_locale_dir(args.locale)
 
+    include_strings = not args.skip_strings
+    include_base_textures = not args.skip_textures
+    include_enhanced_textures = args.enhanced_textures or (args.variant == "enhanced")
+    include_enhanced_audio = args.enhanced_audio or (args.variant == "enhanced")
+
     start_time = time.time()
     print(f"Loading bundle {args.base_bundle}...")
     env = UnityPy.load(str(args.base_bundle))
 
-    print(f"Patching TextAssets for {args.platform}...")
-    text_stats = patch_text_assets(env, args.data_dir, args.platform)
+    if include_strings:
+        print(f"Patching TextAssets for {args.platform}...")
+        text_stats = patch_text_assets(env, args.data_dir, args.platform)
 
-    print("Patching serialized TextMesh Pro UI strings (with 1-based regex formatting)...")
-    ui_stats = patch_ui_strings(env, args.data_dir, args.platform)
+        print("Patching serialized TextMesh Pro UI strings (with 1-based regex formatting)...")
+        ui_stats = patch_ui_strings(env, args.data_dir, args.platform)
 
-    print("Patching Fonts (English.ttf)...")
-    font_stats = patch_fonts(env, args.data_dir)
+        print("Patching Fonts (English.ttf)...")
+        font_stats = patch_fonts(env, args.data_dir)
+    else:
+        print("Skipping TextAssets, UI strings, and Fonts (--skip-strings)...")
+        text_stats = {"skipped": True}
+        ui_stats = {"skipped": True}
+        font_stats = {"skipped": True}
 
-    print(f"Patching textures (variant={args.variant})...")
-    tex_stats = patch_textures(env, args.data_dir, args.platform, args.variant)
+    print(
+        f"Patching textures (base={include_base_textures}, enhanced={include_enhanced_textures})..."
+    )
+    tex_stats = patch_textures(
+        env,
+        args.data_dir,
+        args.platform,
+        args.variant,
+        include_base_textures=include_base_textures,
+        include_enhanced_textures=include_enhanced_textures,
+    )
 
-    print(f"Patching audio (variant={args.variant})...")
+    print(f"Patching audio (enhanced_audio={include_enhanced_audio})...")
     audio_stats = patch_audio(
         env,
         args.data_dir,
@@ -1192,6 +1230,7 @@ def main() -> int:
         args.variant,
         args.base_resources,
         args.output_resources,
+        enabled=include_enhanced_audio,
     )
 
     print(f"Saving output bundle to {args.output} (packer={args.packer})...")

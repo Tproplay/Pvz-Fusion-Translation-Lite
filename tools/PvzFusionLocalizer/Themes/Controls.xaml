@@ -392,21 +392,23 @@
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="7"
-                            Padding="{TemplateBinding Padding}">
+                            Padding="0">
                         <Grid>
                             <ScrollViewer x:Name="PART_ContentHost"
                                           Margin="0"
                                           Padding="0"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                           Focusable="False"/>
-                            <TextBlock x:Name="PlaceholderText"
-                                       Text="{Binding Path=(helpers:TextBoxPlaceholder.Text), RelativeSource={RelativeSource TemplatedParent}}"
-                                       Margin="2,0,0,0"
-                                       Padding="0"
-                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                       Foreground="{DynamicResource TextMutedBrush}"
-                                       IsHitTestVisible="False"
-                                       Visibility="Collapsed"/>
+                            <Border Padding="{TemplateBinding Padding}" IsHitTestVisible="False">
+                                <TextBlock x:Name="PlaceholderText"
+                                           Text="{Binding Path=(helpers:TextBoxPlaceholder.Text), RelativeSource={RelativeSource TemplatedParent}}"
+                                           Margin="2,0,0,0"
+                                           Padding="0"
+                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           IsHitTestVisible="False"
+                                           Visibility="Collapsed"/>
+                            </Border>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -668,6 +670,55 @@
                     <Grid>
                         <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="4"/>
                         <Border x:Name="PART_Indicator" HorizontalAlignment="Left" Background="{TemplateBinding Foreground}" CornerRadius="4"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Smooth Modern Slider -->
+    <Style TargetType="Slider">
+        <Setter Property="IsMoveToPointEnabled" Value="True"/>
+        <Setter Property="IsSnapToTickEnabled" Value="False"/>
+        <Setter Property="SmallChange" Value="0.5"/>
+        <Setter Property="LargeChange" Value="2"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid VerticalAlignment="Center" Height="22">
+                        <Border Height="5" VerticalAlignment="Center" CornerRadius="2.5" Background="{DynamicResource ElevatedBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"/>
+                        <Track x:Name="PART_Track">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Border Height="5" VerticalAlignment="Center" CornerRadius="2.5,0,0,2.5" Background="{DynamicResource PrimaryBrush}"/>
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="Slider.IncreaseLarge" Opacity="0" Focusable="False"/>
+                            </Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb Width="15" Height="15" Cursor="Hand" Focusable="False">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Ellipse x:Name="Knob" Fill="{DynamicResource PrimaryBrush}" Stroke="#FFFFFF" StrokeThickness="2"/>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Knob" Property="Fill" Value="{DynamicResource PrimaryHoverBrush}"/>
+                                                </Trigger>
+                                                <Trigger Property="IsDragging" Value="True">
+                                                    <Setter TargetName="Knob" Property="Fill" Value="{DynamicResource AccentBrush}"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

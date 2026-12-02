@@ -125,9 +125,16 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _hasTextureDimensionMismatch;
     private string _textureZoomMode = "Fit";
 
-    // Build & Audit
+    // Build & Audit + Editor Settings
     private string _selectedPlatform = "PC";
     private string _selectedVariant = "lite";
+    private bool _buildStrings = true;
+    private bool _buildTextures = true;
+    private bool _buildEnhancedTextures;
+    private bool _buildAudios;
+    private bool _showRichTextInGrid;
+    private bool _wrapGridText = true;
+    private bool _enableTagAutocomplete = true;
     private string _pcDir = @"build\PC_PVZ-Fusion-4.2";
     private string _baseApk = @"build\pvzrh4.2.apk";
     private string _statusMessage = "Ready — open a PvZ Fusion localization repository to begin.";
@@ -153,6 +160,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public IReadOnlyList<string> TextureFilterModes { get; } = new[] { "All", "Localized", "Fallback" };
     public IReadOnlyList<string> TextureZoomModes { get; } = new[] { "Fit", "100%", "200%" };
     public IReadOnlyList<string> GlossaryCategories { get; } = new[] { "All", "Plant", "Zombie" };
+    public IReadOnlyList<RichTagSuggestion> TagSuggestions { get; } = RichTextHelper.DefaultSuggestions;
     public IReadOnlyList<PageSizeOption> PageSizeOptions { get; } = new PageSizeOption[]
     {
         new(50, "50 rows"),
@@ -167,6 +175,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings = SettingsService.Load();
         _selectedPlatform = _settings.SelectedPlatform;
         _selectedVariant = _settings.SelectedVariant;
+        _buildStrings = _settings.BuildStrings;
+        _buildTextures = _settings.BuildTextures;
+        _buildEnhancedTextures = _settings.BuildEnhancedTextures;
+        _buildAudios = _settings.BuildAudios;
+        _showRichTextInGrid = _settings.ShowRichTextInGrid;
+        _wrapGridText = _settings.WrapGridText;
+        _enableTagAutocomplete = _settings.EnableTagAutocomplete;
         _pcDir = _settings.PcDir;
         _baseApk = _settings.BaseApk;
         _isLightTheme = _settings.IsLightTheme;
@@ -280,7 +295,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string RepoRoot
     {
         get => _repoRoot;
-        set { _repoRoot = value; OnPropertyChanged(); OnPropertyChanged(nameof(HasRepo)); }
+        set
+        {
+            _repoRoot = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasRepo));
+            OnPropertyChanged(nameof(McpConfigJson));
+        }
     }
 
     public LocaleManifest? SelectedLocale
@@ -740,7 +761,100 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public Stretch TextureStretchMode => TextureZoomMode == "Fit" ? Stretch.Uniform : Stretch.None;
     public double TextureZoomScale => TextureZoomMode switch { "200%" => 2.0, _ => 1.0 };
 
-    // --- Build & Audit ---
+    // --- Build & Audit + Editor Settings ---
+
+    public bool ShowRichTextInGrid
+    {
+        get => _showRichTextInGrid;
+        set
+        {
+            if (_showRichTextInGrid == value) return;
+            _showRichTextInGrid = value;
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
+
+    public bool WrapGridText
+    {
+        get => _wrapGridText;
+        set
+        {
+            if (_wrapGridText == value) return;
+            _wrapGridText = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(GridTextWrapping));
+            OnPropertyChanged(nameof(GridTextTrimming));
+            PersistSettings();
+        }
+    }
+
+    public TextWrapping GridTextWrapping => WrapGridText ? TextWrapping.Wrap : TextWrapping.NoWrap;
+    public TextTrimming GridTextTrimming => WrapGridText ? TextTrimming.None : TextTrimming.CharacterEllipsis;
+
+    public bool EnableTagAutocomplete
+    {
+        get => _enableTagAutocomplete;
+        set
+        {
+            if (_enableTagAutocomplete == value) return;
+            _enableTagAutocomplete = value;
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
+
+    public bool BuildStrings
+    {
+        get => _buildStrings;
+        set
+        {
+            if (_buildStrings == value) return;
+            _buildStrings = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CanStartBuild));
+            PersistSettings();
+        }
+    }
+
+    public bool BuildTextures
+    {
+        get => _buildTextures;
+        set
+        {
+            if (_buildTextures == value) return;
+            _buildTextures = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CanStartBuild));
+            PersistSettings();
+        }
+    }
+
+    public bool BuildEnhancedTextures
+    {
+        get => _buildEnhancedTextures;
+        set
+        {
+            if (_buildEnhancedTextures == value) return;
+            _buildEnhancedTextures = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CanStartBuild));
+            PersistSettings();
+        }
+    }
+
+    public bool BuildAudios
+    {
+        get => _buildAudios;
+        set
+        {
+            if (_buildAudios == value) return;
+            _buildAudios = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CanStartBuild));
+            PersistSettings();
+        }
+    }
 
     public string SelectedPlatform
     {
@@ -778,7 +892,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         private set { _isBuilding = value; OnPropertyChanged(); OnPropertyChanged(nameof(CanStartBuild)); }
     }
 
-    public bool CanStartBuild => !IsBuilding && _repo != null && SelectedLocale != null;
+    public bool CanStartBuild =>
+        !IsBuilding && _repo != null && SelectedLocale != null
+        && (BuildStrings || BuildTextures || BuildEnhancedTextures || BuildAudios);
 
     public string BuildElapsedText
     {
@@ -787,6 +903,26 @@ public sealed class MainViewModel : INotifyPropertyChanged
     }
 
     public string BuildLog => _logBuilder.ToString();
+
+    public bool IsEmptyFiltered =>
+        SelectedTable != null && SelectedTable.TotalCount > 0 && _filteredEntries.Count == 0;
+
+    public string McpConfigJson
+    {
+        get
+        {
+            var exePath = (Environment.ProcessPath ?? "PvzFusionLocalizer.exe").Replace("\\", "\\\\");
+            var repoPath = (string.IsNullOrWhiteSpace(RepoRoot) ? "." : RepoRoot).Replace("\\", "\\\\");
+            return "{\n" +
+                   "  \"mcpServers\": {\n" +
+                   "    \"pvz-fusion-localizer\": {\n" +
+                   $"      \"command\": \"{exePath}\",\n" +
+                   $"      \"args\": [\"--mcp\", \"--repo\", \"{repoPath}\"]\n" +
+                   "    }\n" +
+                   "  }\n" +
+                   "}";
+        }
+    }
 
     // --- O(1) Cached KPI Properties ---
 
@@ -1265,6 +1401,44 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    public void ClearEntryFilters()
+    {
+        _entrySearchDebounce.Stop();
+        _searchText = string.Empty;
+        _onlyUntranslated = false;
+        _onlyWarnings = false;
+        _onlyModified = false;
+        _onlyProtected = false;
+        OnPropertyChanged(nameof(SearchText));
+        OnPropertyChanged(nameof(OnlyUntranslated));
+        OnPropertyChanged(nameof(OnlyWarnings));
+        OnPropertyChanged(nameof(OnlyModified));
+        OnPropertyChanged(nameof(OnlyProtected));
+        RefreshEntriesView();
+        StatusMessage = "Cleared all active filters.";
+    }
+
+    public void ReloadLocaleFromDisk()
+    {
+        var currentTableId = SelectedTable?.Id;
+        var currentKey = SelectedEntry?.Key;
+        LoadLocaleData();
+        if (!string.IsNullOrEmpty(currentTableId))
+        {
+            var matchTable = Tables.FirstOrDefault(t => t.Id == currentTableId);
+            if (matchTable != null)
+            {
+                SelectedTable = matchTable;
+                if (!string.IsNullOrEmpty(currentKey) && _tableCache.TryGetValue(matchTable.Id, out var list))
+                {
+                    var matchEntry = list.FirstOrDefault(e => e.Key == currentKey);
+                    if (matchEntry != null) SelectEntryJumpingToPage(matchEntry);
+                }
+            }
+        }
+        StatusMessage = "Reloaded localization files from disk.";
+    }
+
     // --- Build & Audit ---
 
     public async Task RunBuildAsync()
@@ -1275,15 +1449,20 @@ public sealed class MainViewModel : INotifyPropertyChanged
         BuildElapsedText = "00:00";
         _buildTimer.Start();
         _buildCts = new CancellationTokenSource();
-        AppendLog($"=== Starting {SelectedPlatform} ({SelectedVariant}) build for locale '{SelectedLocale.Code}' ===");
+        var effectiveVariant = (BuildEnhancedTextures || BuildAudios) ? "enhanced" : "lite";
+        AppendLog($"=== Starting {SelectedPlatform} build for locale '{SelectedLocale.Code}' (Strings={BuildStrings}, Textures={BuildTextures}, EnhancedTex={BuildEnhancedTextures}, Audios={BuildAudios}) ===");
 
         try
         {
             var args = new List<string>
             {
                 "--locale", SelectedLocale.Code,
-                "--variant", SelectedVariant
+                "--variant", effectiveVariant
             };
+            if (!BuildStrings) args.Add("--skip-strings");
+            if (!BuildTextures) args.Add("--skip-textures");
+            if (BuildEnhancedTextures) args.Add("--enhanced-textures");
+            if (BuildAudios) args.Add("--enhanced-audio");
             string script;
             if (SelectedPlatform == "PC")
             {
@@ -1724,6 +1903,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(PageStatusLabel));
         OnPropertyChanged(nameof(FilteredCountLabel));
         OnPropertyChanged(nameof(ZenProgressLabel));
+        OnPropertyChanged(nameof(IsEmptyFiltered));
     }
 
     private void SelectEntryJumpingToPage(TranslationEntry candidate)
@@ -2079,6 +2259,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.IsLightTheme = IsLightTheme;
         _settings.AutoScrollLog = AutoScrollLog;
         _settings.IsGlossaryOpen = IsGlossaryOpen;
+        _settings.BuildStrings = BuildStrings;
+        _settings.BuildTextures = BuildTextures;
+        _settings.BuildEnhancedTextures = BuildEnhancedTextures;
+        _settings.BuildAudios = BuildAudios;
+        _settings.ShowRichTextInGrid = ShowRichTextInGrid;
+        _settings.WrapGridText = WrapGridText;
+        _settings.EnableTagAutocomplete = EnableTagAutocomplete;
         _settings.PageSize = SelectedPageSizeOption.Size;
         _settings.ShowKeyColumn = ShowKeyColumn;
         _settings.ShowChineseColumn = ShowChineseColumn;

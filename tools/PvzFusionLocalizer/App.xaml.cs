@@ -1,11 +1,37 @@
 using System.Windows;
 using PvzFusionLocalizer.Helpers;
+using PvzFusionLocalizer.Services;
+using PvzFusionLocalizer.Views;
 
 namespace PvzFusionLocalizer;
 
 public partial class App : Application
 {
     public bool IsLightTheme { get; private set; }
+
+    protected override async void OnStartup(StartupEventArgs e)
+    {
+        if (e.Args.Any(a => a.Equals("--mcp", StringComparison.OrdinalIgnoreCase)))
+        {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            string? repo = null;
+            for (int i = 0; i < e.Args.Length - 1; i++)
+            {
+                if (e.Args[i].Equals("--repo", StringComparison.OrdinalIgnoreCase))
+                {
+                    repo = e.Args[i + 1];
+                    break;
+                }
+            }
+            int code = await McpServer.RunAsync(repo);
+            Shutdown(code);
+            return;
+        }
+
+        base.OnStartup(e);
+        var mainWindow = new MainWindow();
+        mainWindow.Show();
+    }
 
     public void ApplyTheme(bool useLight)
     {

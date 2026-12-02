@@ -46,7 +46,15 @@ def build_pc(
     skip_bundle: bool = False,
     skip_metadata: bool = False,
     variant: str = "lite",
+    skip_strings: bool = False,
+    skip_textures: bool = False,
+    enhanced_textures: bool | None = None,
+    enhanced_audio: bool | None = None,
 ) -> int:
+    use_enhanced_tex = (variant == "enhanced") if enhanced_textures is None else enhanced_textures
+    use_enhanced_audio = (variant == "enhanced") if enhanced_audio is None else enhanced_audio
+    run_metadata = (not skip_metadata) and (not skip_strings)
+
     start_time = time.time()
     version_tag = extract_version_tag(pc_dir.name, default=DEFAULT_GAME_VERSION)
     print("=" * 60)
@@ -65,14 +73,14 @@ def build_pc(
 
     ensure_orig_backup(meta_target, meta_orig)
     ensure_orig_backup(bundle_target, bundle_orig)
-    if variant == "enhanced" and res_target.exists():
+    if use_enhanced_audio and res_target.exists():
         ensure_orig_backup(res_target, res_orig)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     meta_report = output_dir / "metadata-report.json"
     bundle_report = output_dir / "bundle-report.json"
 
-    if not skip_metadata:
+    if run_metadata:
         print("\n[1/2] Building PC global-metadata.dat...")
         cmd_meta = [
             py_exe,
@@ -89,7 +97,7 @@ def build_pc(
         shutil.copy2(meta_target, output_dir / "global-metadata.dat")
         print(f"-> Metadata built successfully: {meta_target}")
     else:
-        print("\n[1/2] Skipping metadata build (--skip-metadata)")
+        print("\n[1/2] Skipping metadata build")
 
     if not skip_bundle:
         print("\n[2/2] Building PC data.unity3d...")
@@ -104,14 +112,22 @@ def build_pc(
             "--variant", variant,
             "--packer", "lz4",
         ]
-        if variant == "enhanced" and res_orig.exists():
-            cmd_bundle.extend(["--base-resources", str(res_orig), "--output-resources", str(res_target)])
+        if skip_strings:
+            cmd_bundle.append("--skip-strings")
+        if skip_textures:
+            cmd_bundle.append("--skip-textures")
+        if use_enhanced_tex:
+            cmd_bundle.append("--enhanced-textures")
+        if use_enhanced_audio:
+            cmd_bundle.append("--enhanced-audio")
+            if res_orig.exists():
+                cmd_bundle.extend(["--base-resources", str(res_orig), "--output-resources", str(res_target)])
         res = subprocess.run(cmd_bundle)
         if res.returncode != 0:
             print(f"ERROR: Bundle build failed with code {res.returncode}", file=sys.stderr)
             return res.returncode
         shutil.copy2(bundle_target, output_dir / "data.unity3d")
-        if variant == "enhanced" and res_target.exists():
+        if use_enhanced_audio and res_target.exists():
             shutil.copy2(res_target, output_dir / "resources.resource")
         print(f"-> Bundle built successfully: {bundle_target}")
     else:
@@ -153,6 +169,10 @@ def main() -> int:
     )
     parser.add_argument("--skip-bundle", action="store_true", help="Skip rebuilding data.unity3d")
     parser.add_argument("--skip-metadata", action="store_true", help="Skip rebuilding global-metadata.dat")
+    parser.add_argument("--skip-strings", action="store_true", help="Skip strings, metadata, and fonts")
+    parser.add_argument("--skip-textures", action="store_true", help="Skip base localized textures")
+    parser.add_argument("--enhanced-textures", action="store_true", help="Include enhanced Almanac textures")
+    parser.add_argument("--enhanced-audio", action="store_true", help="Include enhanced audio tracks")
     parser.add_argument(
         "--variant",
         choices=("lite", "enhanced"),
@@ -178,6 +198,10 @@ def main() -> int:
         skip_bundle=args.skip_bundle,
         skip_metadata=args.skip_metadata,
         variant=args.variant,
+        skip_strings=args.skip_strings,
+        skip_textures=args.skip_textures,
+        enhanced_textures=True if args.enhanced_textures else None,
+        enhanced_audio=True if args.enhanced_audio else None,
     )
 
 

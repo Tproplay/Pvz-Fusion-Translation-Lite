@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.IO;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -17,6 +18,13 @@ public partial class MainWindow : Window
     private WindowStyle _savedWindowStyle = WindowStyle.SingleBorderWindow;
     private ResizeMode _savedResizeMode = ResizeMode.CanResize;
     private WindowState _savedWindowState = WindowState.Normal;
+
+    private double _texZoom = 1.0;
+    private bool _isPanningTexture;
+    private Point _panStartPoint;
+    private double _panOriginX;
+    private double _panOriginY;
+    private TextBox? _activeTagEditor;
 
     public MainWindow()
     {
@@ -39,6 +47,10 @@ public partial class MainWindow : Window
             if (e.PropertyName == nameof(MainViewModel.SelectedEntry) && vm.SelectedEntry != null)
             {
                 EntriesGrid.ScrollIntoView(vm.SelectedEntry);
+            }
+            else if (e.PropertyName == nameof(MainViewModel.SelectedTextureItem))
+            {
+                ResetTextureZoom();
             }
         };
     }
@@ -127,6 +139,12 @@ public partial class MainWindow : Window
         {
             Vm.IsZenMode = false;
             Vm.ActiveSection = "Build";
+            e.Handled = true;
+        }
+        else if (mods == ModifierKeys.Control && (key == Key.D5 || key == Key.NumPad5))
+        {
+            Vm.IsZenMode = false;
+            Vm.ActiveSection = "Settings";
             e.Handled = true;
         }
         else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.S)
@@ -282,6 +300,16 @@ public partial class MainWindow : Window
     private void OnSaveAllClick(object sender, RoutedEventArgs e) => Vm.SaveAllModifiedTables();
     private void OnToggleThemeClick(object sender, RoutedEventArgs e) => Vm.IsLightTheme = !Vm.IsLightTheme;
     private void OnGoToEditorClick(object sender, RoutedEventArgs e) => Vm.ActiveSection = "Editor";
+    private void OnGoToSettingsClick(object sender, RoutedEventArgs e) => Vm.ActiveSection = "Settings";
+    private void OnClearFiltersClick(object sender, RoutedEventArgs e) => Vm.ClearEntryFilters();
+    private void OnReloadLocaleClick(object sender, RoutedEventArgs e) => Vm.ReloadLocaleFromDisk();
+
+    private void OnCopyMcpConfigClick(object sender, RoutedEventArgs e)
+    {
+        Clipboard.SetText(Vm.McpConfigJson);
+        Vm.StatusMessage = "Copied MCP server configuration JSON to clipboard.";
+    }
+
     private void OnToggleFullscreenClick(object sender, RoutedEventArgs e) => ToggleFullscreen();
 
     private void OnToggleZenModeClick(object sender, RoutedEventArgs e)
@@ -556,6 +584,192 @@ public partial class MainWindow : Window
         var ext = Path.GetExtension(path);
         return ext.Equals(".png", StringComparison.OrdinalIgnoreCase)
                || ext.Equals(".jpg", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void OnResetTextureZoomClick(object sender, RoutedEventArgs e) => ResetTextureZoom();
+
+    private void ResetTextureZoom()
+    {
+        _texZoom = 1.0;
+        if (RefTexScale == null || TargetTexScale == null) return;
+        RefTexScale.ScaleX = RefTexScale.ScaleY = 1.0;
+        TargetTexScale.ScaleX = TargetTexScale.ScaleY = 1.0;
+        RefTexTranslate.X = RefTexTranslate.Y = 0;
+        TargetTexTranslate.X = TargetTexTranslate.Y = 0;
+        TextureZoomReadout.Text = "Fit (100%)";
+    }
+
+    private void OnTextureViewportWheel(object sender, MouseWheelEventArgs e)
+    {
+        if ((Keyboard.Modifiers & ModifierKeys.Control) == 0) return;
+        e.Handled = true;
+
+        double factor = e.Delta > 0 ? 1.15 : 1.0 / 1.15;
+        double nextZoom = Math.Clamp(_texZoom * factor, 0.25, 10.0);
+        if (Math.Abs(nextZoom - _texZoom) < 0.001) return;
+
+        _texZoom = nextZoom;
+        RefTexScale.ScaleX = RefTexScale.ScaleY = _texZoom;
+        TargetTexScale.ScaleX = TargetTexScale.ScaleY = _texZoom;
+        TextureZoomReadout.Text = $"{_texZoom * 100:0}%";
+    }
+
+    private void OnTextureViewportMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (!Keyboard.IsKeyDown(Key.Space) && e.ChangedButton != MouseButton.Middle) return;
+        if (sender is not UIElement el) return;
+
+        _isPanningTexture = true;
+        _panStartPoint = e.GetPosition(this);
+        _panOriginX = RefTexTranslate.X;
+        _panOriginY = RefTexTranslate.Y;
+        el.CaptureMouse();
+        Cursor = Cursors.Hand;
+        e.Handled = true;
+    }
+
+    private void OnTextureViewportMouseMove(object sender, MouseEventArgs e)
+    {
+        if (!_isPanningTexture) return;
+        var pos = e.GetPosition(this);
+        double dx = pos.X - _panStartPoint.X;
+        double dy = pos.Y - _panStartPoint.Y;
+        RefTexTranslate.X = _panOriginX + dx;
+        RefTexTranslate.Y = _panOriginY + dy;
+        TargetTexTranslate.X = _panOriginX + dx;
+        TargetTexTranslate.Y = _panOriginY + dy;
+    }
+
+    private void OnTextureViewportMouseUp(object sender, MouseButtonEventArgs e)
+    {
+        if (!_isPanningTexture) return;
+        _isPanningTexture = false;
+        if (sender is UIElement el && el.IsMouseCaptured)
+        {
+            el.ReleaseMouseCapture();
+        }
+        Cursor = null;
+        e.Handled = true;
+    }
+
+    // --- Rich-Text Tag Autocomplete & Auto-Close ---
+
+    private void OnEditorPreviewTextInput(object sender, TextCompositionEventArgs e)
+    {
+        if (!Vm.EnableTagAutocomplete || Vm.SelectedEntry == null || Vm.SelectedEntry.IsProtected) return;
+        if (sender is not TextBox box) return;
+
+        if (e.Text == "<")
+        {
+            _activeTagEditor = box;
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (!box.IsKeyboardFocused) return;
+                var rect = box.GetRectFromCharacterIndex(box.CaretIndex);
+                TagSuggestPopup.PlacementTarget = box;
+                TagSuggestPopup.HorizontalOffset = Math.Max(0, rect.Left);
+                TagSuggestPopup.VerticalOffset = rect.Bottom + 4;
+                if (TagSuggestList.Items.Count > 0 && TagSuggestList.SelectedIndex < 0)
+                {
+                    TagSuggestList.SelectedIndex = 0;
+                }
+                TagSuggestPopup.IsOpen = true;
+            });
+        }
+        else if (e.Text == ">")
+        {
+            TagSuggestPopup.IsOpen = false;
+            var caret = box.CaretIndex;
+            var textBefore = (box.Text ?? string.Empty)[..Math.Min(caret, (box.Text ?? string.Empty).Length)];
+            var match = Regex.Match(textBefore, @"<(color=[^>]*|size=[^>]*|b|i|u)$", RegexOptions.IgnoreCase);
+            if (match.Success)
+            {
+                var tagName = match.Groups[1].Value.Split('=')[0].ToLowerInvariant();
+                var closeTag = $"</{tagName}>";
+                var current = box.Text ?? string.Empty;
+                var rest = caret < current.Length ? current[caret..] : string.Empty;
+                if (!rest.StartsWith(closeTag, StringComparison.OrdinalIgnoreCase))
+                {
+                    e.Handled = true;
+                    var inserted = ">" + closeTag;
+                    var updated = current.Remove(box.SelectionStart, box.SelectionLength).Insert(box.SelectionStart, inserted);
+                    Vm.SelectedEntry.TargetText = updated;
+                    box.CaretIndex = caret + 1;
+                }
+            }
+        }
+        else if (TagSuggestPopup.IsOpen && e.Text == " ")
+        {
+            TagSuggestPopup.IsOpen = false;
+        }
+    }
+
+    private void OnEditorPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (!TagSuggestPopup.IsOpen || sender is not TextBox box) return;
+
+        if (e.Key == Key.Down)
+        {
+            if (TagSuggestList.Items.Count > 0)
+            {
+                TagSuggestList.SelectedIndex = (TagSuggestList.SelectedIndex + 1) % TagSuggestList.Items.Count;
+                TagSuggestList.ScrollIntoView(TagSuggestList.SelectedItem);
+            }
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Up)
+        {
+            if (TagSuggestList.Items.Count > 0)
+            {
+                TagSuggestList.SelectedIndex = TagSuggestList.SelectedIndex > 0
+                    ? TagSuggestList.SelectedIndex - 1
+                    : TagSuggestList.Items.Count - 1;
+                TagSuggestList.ScrollIntoView(TagSuggestList.SelectedItem);
+            }
+            e.Handled = true;
+        }
+        else if (e.Key is Key.Enter or Key.Tab)
+        {
+            if (TagSuggestList.SelectedItem is RichTagSuggestion suggestion)
+            {
+                ApplyTagSuggestion(box, suggestion);
+                e.Handled = true;
+            }
+        }
+        else if (e.Key == Key.Escape)
+        {
+            TagSuggestPopup.IsOpen = false;
+            e.Handled = true;
+        }
+    }
+
+    private void OnTagSuggestItemClick(object sender, MouseButtonEventArgs e)
+    {
+        if (TagSuggestList.SelectedItem is RichTagSuggestion suggestion)
+        {
+            var box = _activeTagEditor ?? (Vm.IsZenMode ? ZenTargetEditorBox : TargetEditorBox);
+            ApplyTagSuggestion(box, suggestion);
+        }
+    }
+
+    private void ApplyTagSuggestion(TextBox box, RichTagSuggestion suggestion)
+    {
+        TagSuggestPopup.IsOpen = false;
+        if (Vm.SelectedEntry == null || Vm.SelectedEntry.IsProtected) return;
+
+        string current = box.Text ?? string.Empty;
+        int caret = Math.Clamp(box.CaretIndex, 0, current.Length);
+        int replaceStart = caret;
+        if (caret > 0 && current[caret - 1] == '<')
+        {
+            replaceStart = caret - 1;
+        }
+
+        string payload = suggestion.OpenTag + suggestion.CloseTag;
+        string updated = current[..replaceStart] + payload + current[caret..];
+        Vm.SelectedEntry.TargetText = updated;
+        box.Focus();
+        box.CaretIndex = replaceStart + suggestion.OpenTag.Length;
     }
 
     // --- Build & Audit ---

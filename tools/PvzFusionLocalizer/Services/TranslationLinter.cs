@@ -48,25 +48,42 @@ public static partial class TranslationLinter
             }
         }
 
-        var openTags = OpenTagRegex().Matches(entry.TargetText)
+        var tgtOpen = OpenTagRegex().Matches(entry.TargetText)
             .Select(m => m.Groups[1].Value.ToLowerInvariant())
-            .Where(t => t != "align")
+            .Where(t => t is not ("align" or "alpha"))
             .ToList();
-        var closeTags = CloseTagRegex().Matches(entry.TargetText)
+        var tgtClose = CloseTagRegex().Matches(entry.TargetText)
             .Select(m => m.Groups[1].Value.ToLowerInvariant())
-            .Where(t => t != "align")
+            .Where(t => t is not ("align" or "alpha"))
             .ToList();
-        if (openTags.Count != closeTags.Count)
+        var srcOpen = OpenTagRegex().Matches(entry.SourceChinese)
+            .Select(m => m.Groups[1].Value.ToLowerInvariant())
+            .Where(t => t is not ("align" or "alpha"))
+            .ToList();
+        var srcClose = CloseTagRegex().Matches(entry.SourceChinese)
+            .Select(m => m.Groups[1].Value.ToLowerInvariant())
+            .Where(t => t is not ("align" or "alpha"))
+            .ToList();
+
+        int szOpen = tgtOpen.Count(t => t == "size");
+        int szClose = tgtClose.Count(t => t == "size");
+        int srcSzDelta = srcOpen.Count(t => t == "size") - srcClose.Count(t => t == "size");
+        if (szClose > szOpen && (szOpen - szClose) != srcSzDelta)
         {
-            warnings.Add($"Unbalanced rich-text tags ({openTags.Count} open, {closeTags.Count} close).");
+            warnings.Add($"Stray closing </size> tag ({szOpen} open, {szClose} close).");
         }
-        else if (openTags.Count > 0)
+
+        if (kind != TableKind.RegexDict)
         {
-            var openSorted = openTags.Order().ToList();
-            var closeSorted = closeTags.Order().ToList();
-            if (!openSorted.SequenceEqual(closeSorted))
+            foreach (var tag in new[] { "color", "b", "i", "u" })
             {
-                warnings.Add("Mismatched rich-text tag names.");
+                int o = tgtOpen.Count(t => t == tag);
+                int c = tgtClose.Count(t => t == tag);
+                int srcDelta = srcOpen.Count(t => t == tag) - srcClose.Count(t => t == tag);
+                if (o != c && (o - c) != srcDelta)
+                {
+                    warnings.Add($"Unbalanced <{tag}> tags ({o} open, {c} close).");
+                }
             }
         }
 

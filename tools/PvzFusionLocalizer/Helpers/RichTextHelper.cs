@@ -6,17 +6,59 @@ using System.Windows.Media;
 
 namespace PvzFusionLocalizer.Helpers;
 
+public sealed record RichTagSuggestion(string Display, string OpenTag, string CloseTag, string Description)
+{
+    public override string ToString() => $"{Display}  —  {Description}";
+}
+
 public static partial class RichTextHelper
 {
+    public static IReadOnlyList<RichTagSuggestion> DefaultSuggestions { get; } = new RichTagSuggestion[]
+    {
+        new("<color=#8B0000>", "<color=#8B0000>", "</color>", "Almanac Dark Red"),
+        new("<color=#4B0082>", "<color=#4B0082>", "</color>", "Zombie Indigo"),
+        new("<color=#3D1400>", "<color=#3D1400>", "</color>", "Almanac Deep Brown"),
+        new("<color=#AF4900>", "<color=#AF4900>", "</color>", "Travel Buff Orange"),
+        new("<color=red>", "<color=red>", "</color>", "Red"),
+        new("<color=black>", "<color=black>", "</color>", "Black (Label)"),
+        new("<color=yellow>", "<color=yellow>", "</color>", "Yellow"),
+        new("<color=#00FF00>", "<color=#00FF00>", "</color>", "Bright Green"),
+        new("<b>", "<b>", "</b>", "Bold"),
+        new("<i>", "<i>", "</i>", "Italic"),
+        new("<u>", "<u>", "</u>", "Underline"),
+        new("<size=36>", "<size=36>", "</size>", "Font Size 36"),
+        new("<align=left>", "<align=left>", "", "Align Left (No closing tag)")
+    };
+
     public static readonly DependencyProperty UnityTextProperty =
         DependencyProperty.RegisterAttached(
             "UnityText",
             typeof(string),
             typeof(RichTextHelper),
-            new PropertyMetadata(string.Empty, OnUnityTextChanged));
+            new PropertyMetadata(string.Empty, OnRenderPropsChanged));
+
+    public static readonly DependencyProperty RenderRichTextProperty =
+        DependencyProperty.RegisterAttached(
+            "RenderRichText",
+            typeof(bool),
+            typeof(RichTextHelper),
+            new PropertyMetadata(true, OnRenderPropsChanged));
+
+    public static readonly DependencyProperty LightSurfaceProperty =
+        DependencyProperty.RegisterAttached(
+            "LightSurface",
+            typeof(bool),
+            typeof(RichTextHelper),
+            new PropertyMetadata(false, OnRenderPropsChanged));
 
     public static string GetUnityText(DependencyObject obj) => (string)obj.GetValue(UnityTextProperty);
     public static void SetUnityText(DependencyObject obj, string value) => obj.SetValue(UnityTextProperty, value);
+
+    public static bool GetRenderRichText(DependencyObject obj) => (bool)obj.GetValue(RenderRichTextProperty);
+    public static void SetRenderRichText(DependencyObject obj, bool value) => obj.SetValue(RenderRichTextProperty, value);
+
+    public static bool GetLightSurface(DependencyObject obj) => (bool)obj.GetValue(LightSurfaceProperty);
+    public static void SetLightSurface(DependencyObject obj, bool value) => obj.SetValue(LightSurfaceProperty, value);
 
     [GeneratedRegex(@"<(/?)(color|b|i|u|size|align)(?:=([^>]+))?>", RegexOptions.IgnoreCase)]
     private static partial Regex TagRegex();
@@ -42,28 +84,31 @@ public static partial class RichTextHelper
         return list;
     }
 
-    private static void OnUnityTextChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    private static void OnRenderPropsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (d is not TextBlock tb) return;
         tb.Inlines.Clear();
 
-        var raw = e.NewValue as string;
+        var raw = GetUnityText(tb);
         if (string.IsNullOrEmpty(raw))
         {
-            tb.Inlines.Add(new Run("Live Unity rich-text preview appears here...")
-            {
-                FontStyle = FontStyles.Italic,
-                Foreground = Brushes.Gray
-            });
+            return;
+        }
+
+        if (!GetRenderRichText(tb))
+        {
+            tb.Text = raw;
             return;
         }
 
         var text = raw.Replace("\\n", "\n");
+        bool lightSurface = GetLightSurface(tb);
 
         var colorStack = new Stack<Brush?>();
         var sizeStack = new Stack<double?>();
         int boldDepth = 0;
         int italicDepth = 0;
+        int underlineDepth = 0;
 
         int pos = 0;
         foreach (Match match in TagRegex().Matches(text))
@@ -74,7 +119,8 @@ public static partial class RichTextHelper
                     colorStack.Count > 0 ? colorStack.Peek() : null,
                     sizeStack.Count > 0 ? sizeStack.Peek() : null,
                     boldDepth > 0,
-                    italicDepth > 0);
+                    italicDepth > 0,
+                    underlineDepth > 0);
             }
 
             bool isClose = match.Groups[1].Value == "/";
@@ -89,6 +135,9 @@ public static partial class RichTextHelper
                 case "i":
                     italicDepth = isClose ? Math.Max(0, italicDepth - 1) : italicDepth + 1;
                     break;
+                case "u":
+                    underlineDepth = isClose ? Math.Max(0, underlineDepth - 1) : underlineDepth + 1;
+                    break;
                 case "color":
                     if (isClose)
                     {
@@ -96,7 +145,7 @@ public static partial class RichTextHelper
                     }
                     else
                     {
-                        colorStack.Push(ParseUnityColor(arg));
+                        colorStack.Push(ParseUnityColor(arg, lightSurface));
                     }
                     break;
                 case "size":
@@ -124,21 +173,23 @@ public static partial class RichTextHelper
                 colorStack.Count > 0 ? colorStack.Peek() : null,
                 sizeStack.Count > 0 ? sizeStack.Peek() : null,
                 boldDepth > 0,
-                italicDepth > 0);
+                italicDepth > 0,
+                underlineDepth > 0);
         }
     }
 
-    private static void AddStyledRun(TextBlock tb, string segment, Brush? fg, double? fontSize, bool isBold, bool isItalic)
+    private static void AddStyledRun(TextBlock tb, string segment, Brush? fg, double? fontSize, bool isBold, bool isItalic, bool isUnderline)
     {
         var run = new Run(segment);
         if (fg != null) run.Foreground = fg;
         if (fontSize.HasValue) run.FontSize = fontSize.Value;
         if (isBold) run.FontWeight = FontWeights.Bold;
         if (isItalic) run.FontStyle = FontStyles.Italic;
+        if (isUnderline) run.TextDecorations = TextDecorations.Underline;
         tb.Inlines.Add(run);
     }
 
-    private static Brush? ParseUnityColor(string raw)
+    private static Brush? ParseUnityColor(string raw, bool lightSurface)
     {
         if (string.IsNullOrWhiteSpace(raw)) return null;
         raw = raw.Trim().Trim('"', '\'');
@@ -155,9 +206,9 @@ public static partial class RichTextHelper
             "purple" => "#C084FC",
             "lime" => "#A3E635",
             "white" => "#FFFFFF",
-            "black" => "#111827",
+            "black" => lightSurface ? "#111827" : "#CBD5E1",
             "grey" or "gray" => "#94A3B8",
-            "brown" => "#D97706",
+            "brown" => lightSurface ? "#78350F" : "#F59E0B",
             "lightblue" => "#7DD3FC",
             "maroon" => "#DC2626",
             "olive" => "#84CC16",
