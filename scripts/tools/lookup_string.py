@@ -34,8 +34,8 @@ from lib.il2cpp_metadata import read_metadata_literals as load_metadata_literals
 configure_utf8_stdio()
 
 ROOT = SCRIPTS_DIR.parent
-STRINGS_DIR = ROOT / "translation-data/Strings"
-DUMPS_DIR = ROOT / "translation-data/Dumps"
+STRINGS_DIR = ROOT / "localization" / "en" / "Strings"
+DUMPS_DIR = ROOT / "localization" / "Dumps"
 XML_TAG_RE = re.compile(r"<[^>]+>")
 
 

@@ -31,16 +31,16 @@ from lib.common import (  # noqa: E402
 configure_utf8_stdio()
 
 REPO_ROOT = SCRIPTS_DIR.parent
-HELP_JSON = REPO_ROOT / "translation-data" / "Dumps" / "LevelCreatorHelp.json"
-STRINGS_JSON = REPO_ROOT / "translation-data" / "Strings" / "translation_strings.json"
-OUTPUT_JSON = REPO_ROOT / "translation-data" / "Strings" / "eventnode_port_map.json"
+HELP_JSON = REPO_ROOT / "localization" / "Dumps" / "LevelCreatorHelp.json"
+STRINGS_JSON = REPO_ROOT / "localization" / "en" / "Strings" / "translation_strings.json"
+OUTPUT_JSON = REPO_ROOT / "localization" / "en" / "Strings" / "eventnode_port_map.json"
 
 
 def _default_dump_cs() -> Path:
     env_dump = os.environ.get("PVZ_DUMP_CS")
     if env_dump:
         return Path(env_dump)
-    return REPO_ROOT / "translation-data" / "Dumps" / "dump.cs"
+    return REPO_ROOT / "localization" / "Dumps" / "dump.cs"
 
 
 # Canonical General Port Translations (Chinese -> English)

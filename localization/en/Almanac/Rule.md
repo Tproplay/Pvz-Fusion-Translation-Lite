@@ -1,6 +1,6 @@
 # Suburban Almanac Translation Rules
 
-This document outlines the strict formatting, styling, and nomenclature rules for all files under `translation-data/Almanac/` (`LawnStringsTranslate.json`, `ZombieStringsTranslate.json`, and `DetailStringsTranslate.json`).
+This document outlines the strict formatting, styling, and nomenclature rules for all files under `localization/<locale>/Almanac/` (`LawnStringsTranslate.json`, `ZombieStringsTranslate.json`, and `DetailStringsTranslate.json`).
 
 ---
 

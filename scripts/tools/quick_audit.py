@@ -33,8 +33,8 @@ from lib.il2cpp_metadata import read_metadata_literals  # noqa: E402
 configure_utf8_stdio()
 
 ROOT = SCRIPTS_DIR.parent
-SCREENSHOTS_DIR = ROOT / "translation-data/untranslated_screenshot"
-STRINGS_DIR = ROOT / "translation-data/Strings"
+SCREENSHOTS_DIR = ROOT / "localization" / "untranslated_screenshot"
+STRINGS_DIR = ROOT / "localization" / "en" / "Strings"
 
 
 def _detect_pc_build_dir() -> Path:

@@ -20,6 +20,52 @@ RICH_TEXT_WRAP_RE = re.compile(r"^((?:<[^>]+>)+)(.+?)((?:</[^>]+>)+)$")
 VERSION_TAG_RE = re.compile(r"(\d+(?:\.\d+)+)")
 
 DEFAULT_GAME_VERSION = "4.2"
+DEFAULT_LOCALE = "en"
+LOCALIZATION_ROOT_NAME = "localization"
+
+
+def get_localization_root(repo_root: Path | None = None) -> Path:
+    """Return the root ``localization`` directory for the repository."""
+    base = repo_root if repo_root is not None else Path(__file__).resolve().parent.parent.parent
+    return base / LOCALIZATION_ROOT_NAME
+
+
+def get_locale_dir(locale: str = DEFAULT_LOCALE, localization_root: Path | None = None) -> Path:
+    """Return the directory for a specific *locale* under ``localization/``."""
+    root = localization_root if localization_root is not None else get_localization_root()
+    return root / locale
+
+
+def find_shared_dir(data_dir: Path, *subpath: str) -> Path:
+    """Resolve *subpath* inside *data_dir* first, falling back to ancestor directories."""
+    local = data_dir.joinpath(*subpath)
+    if local.exists():
+        return local
+    for parent in data_dir.parents:
+        candidate = parent.joinpath(*subpath)
+        if candidate.exists():
+            return candidate
+    return local
+
+
+def resolve_locale_font(data_dir: Path) -> Path:
+    """Resolve the TTF font path for *data_dir* from ``locale.json`` or ``Fonts/``."""
+    manifest = read_json_optional(data_dir / "locale.json", default={}, warn=False)
+    if isinstance(manifest, dict):
+        font_rel = manifest.get("font")
+        if isinstance(font_rel, str) and font_rel.strip():
+            candidate = data_dir / font_rel
+            if candidate.is_file():
+                return candidate
+    default_ttf = data_dir / "Fonts" / "English.ttf"
+    if default_ttf.is_file():
+        return default_ttf
+    fonts_dir = data_dir / "Fonts"
+    if fonts_dir.is_dir():
+        ttfs = sorted(fonts_dir.glob("*.ttf"))
+        if ttfs:
+            return ttfs[0]
+    return default_ttf
 
 
 def configure_utf8_stdio() -> None:

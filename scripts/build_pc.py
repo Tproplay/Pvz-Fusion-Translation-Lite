@@ -20,8 +20,10 @@ if str(Path(__file__).resolve().parent) not in sys.path:
 
 from lib.common import (  # noqa: E402
     DEFAULT_GAME_VERSION,
+    DEFAULT_LOCALE,
     configure_utf8_stdio,
     extract_version_tag,
+    get_locale_dir,
     version_to_slug,
 )
 
@@ -133,10 +135,15 @@ def main() -> int:
         help=f"Path to PC game folder (default: build/PC_PVZ-Fusion-{DEFAULT_GAME_VERSION})",
     )
     parser.add_argument(
+        "--locale",
+        default=DEFAULT_LOCALE,
+        help=f"Locale folder under localization/ (default: {DEFAULT_LOCALE})",
+    )
+    parser.add_argument(
         "--data-dir",
         type=Path,
-        default=Path("translation-data"),
-        help="Path to translation-data directory (default: translation-data)",
+        default=None,
+        help="Path to locale directory (default: localization/<locale>)",
     )
     parser.add_argument(
         "--output-dir",
@@ -154,6 +161,7 @@ def main() -> int:
     )
 
     args = parser.parse_args()
+    data_dir = args.data_dir if args.data_dir is not None else get_locale_dir(args.locale)
     output_dir = args.output_dir
     if output_dir is None:
         ver_tag = extract_version_tag(args.pc_dir.name)
@@ -165,7 +173,7 @@ def main() -> int:
         )
     return build_pc(
         pc_dir=args.pc_dir,
-        data_dir=args.data_dir,
+        data_dir=data_dir,
         output_dir=output_dir,
         skip_bundle=args.skip_bundle,
         skip_metadata=args.skip_metadata,

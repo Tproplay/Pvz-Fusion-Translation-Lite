@@ -35,7 +35,7 @@ from lib.common import (  # noqa: E402
 configure_utf8_stdio()
 
 ROOT = SCRIPTS_DIR.parent
-STRINGS_DIR = ROOT / "translation-data/Strings"
+STRINGS_DIR = ROOT / "localization" / "en" / "Strings"
 
 REGEX_TEMPLATE_RE = re.compile(r"\{(\d+)\}|\$(\d+)")
 OPEN_TAG_RE = re.compile(r"<([a-zA-Z0-9]+)(?:=[^>]+)?>")

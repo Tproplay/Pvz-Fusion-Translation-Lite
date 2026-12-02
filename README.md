@@ -36,7 +36,7 @@ On Android, the APK manifest, DEX bytecode, native ARM64/ARMv7 binaries, audio b
 
 ### Upstream Authority
 - **Gameplay Terminology**: Plants, zombies, buffs, recipes, and items strictly follow authoritative community translations from [Teyliu/PVZF-Translation](https://github.com/Teyliu/PVZF-Translation).
-- **UI & System Text**: Generic UI, editor utilities, and system prompts use context-aware English allowlists stored in `translation-data/Strings/`.
+- **UI & System Text**: Generic UI, editor utilities, and system prompts use context-aware English allowlists stored in `localization/en/Strings/`.
 - **Engine Stability**: Developer console logs, internal unit tests, and solver harnesses are preserved or safely handled to ensure zero crash risk.
 
 ---

@@ -81,7 +81,7 @@ PLACEHOLDER_LEAK_RE = re.compile(
 
 
 def _load_default_json_data(rel_path: str, default: Any) -> Any:
-    path = Path(__file__).resolve().parent.parent / "translation-data" / rel_path
+    path = Path(__file__).resolve().parent.parent / "localization" / "en" / rel_path
     return read_json_optional(path, default=default, warn=False)
 
 
@@ -432,7 +432,7 @@ def load_pc_translations(
                     added += 1
         counts[f"structured:{filename}"] = added
 
-    almanac_dir = dumps_dir.parent / "Almanac"
+    almanac_dir = strings_dir.parent / "Almanac"
     almanac_names, almanac_counts = load_almanac_name_map(dumps_dir, almanac_dir, cjk_only=True)
     for cn, en in almanac_names.items():
         exact.setdefault(cn, en)

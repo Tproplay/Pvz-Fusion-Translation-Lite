@@ -41,9 +41,9 @@ def find_map_file(custom_path: Path | None = None) -> Path | None:
 
     search_dirs = [
         Path(__file__).resolve().parent,
-        Path(__file__).resolve().parent.parent.parent / "translation-data" / "Strings",
+        Path(__file__).resolve().parent.parent.parent / "localization" / "en" / "Strings",
         Path.cwd(),
-        Path.cwd() / "translation-data" / "Strings",
+        Path.cwd() / "localization" / "en" / "Strings",
     ]
     for d in search_dirs:
         candidate = d / "eventnode_port_map.json"

@@ -20,11 +20,11 @@
 !/tests/**
 !/assets/
 !/assets/**
-!/translation-data/
-!/translation-data/**
+!/localization/
+!/localization/**
 
 # Ignore generated dumps or large work files if needed
-translation-data/Dumps/untranslated_dump*.json
+localization/Dumps/untranslated_dump*.json
 
 # Ignore game builds, large binary artifacts, signing keys, and intermediate files
 *.apk

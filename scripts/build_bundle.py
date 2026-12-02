@@ -24,16 +24,21 @@ if str(Path(__file__).resolve().parent) not in sys.path:
 
 from lib.common import (  # noqa: E402
     CJK_RE,
+    DEFAULT_LOCALE,
     NORMALIZE_PERCENT_SIZE_RE,
     SIZE_TAG_RE,
     clean_size_tags,
     compile_regex_rules,
     configure_utf8_stdio,
+    find_dumps_dir,
+    find_shared_dir,
+    get_locale_dir,
     load_almanac_name_map,
     normalize_almanac_text,
     read_json,
     read_json_optional,
     render_regex_template,
+    resolve_locale_font,
     write_json_atomic,
 )
 from lib.unity_binary import (  # noqa: E402
@@ -678,7 +683,7 @@ def patch_ui_strings(
     }
 
     strings_dir = data_dir / "Strings"
-    dumps_dir = data_dir / "Dumps"
+    dumps_dir = find_dumps_dir(strings_dir)
     almanac_dir = data_dir / "Almanac"
 
     exact_map: dict[str, str] = read_json(strings_dir / "translation_strings.json")
@@ -842,7 +847,7 @@ def patch_fonts(
     data_dir: Path,
 ) -> dict[str, Any]:
     stats: dict[str, Any] = {"fonts_replaced": []}
-    ttf_path = data_dir / "Fonts" / "English.ttf"
+    ttf_path = resolve_locale_font(data_dir)
     if not ttf_path.is_file():
         print(f"Warning: font file {ttf_path} not found. Skipping font payload injection.")
         return stats
@@ -936,7 +941,7 @@ def patch_textures(
 
     scoped_targets: dict[str, dict[str, Any]] = {}
     if variant == "enhanced":
-        enhanced_tex_dir = data_dir / "Enhanced" / "Textures"
+        enhanced_tex_dir = find_shared_dir(data_dir, "Enhanced", "Textures")
         if enhanced_tex_dir.is_dir():
             for ext in ("*.png", "*.jpg"):
                 for p in enhanced_tex_dir.rglob(ext):
@@ -987,7 +992,7 @@ def patch_textures(
                     "name": name,
                     "path_id": obj.path_id,
                     "size": list(img.size),
-                    "source": str(file_path.relative_to(data_dir)),
+                    "source": str(file_path.relative_to(data_dir)) if file_path.is_relative_to(data_dir) else str(file_path),
                 }
             )
             if scoped_target is not None:
@@ -1049,7 +1054,7 @@ def patch_audio(
         return stats
 
     ab_name = "musicAB_android" if platform == "android" else "musicAB_windows"
-    ab_path = data_dir / "Enhanced" / "Audio" / ab_name
+    ab_path = find_shared_dir(data_dir, "Enhanced", "Audio", ab_name)
     if not ab_path.is_file():
         print(f"Note: enhanced audio AssetBundle not found at {ab_path}; skipping audio patch.")
         return stats
@@ -1150,7 +1155,8 @@ def patch_audio(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-bundle", required=True, type=Path)
-    parser.add_argument("--data-dir", default=Path("translation-data"), type=Path)
+    parser.add_argument("--locale", default=DEFAULT_LOCALE, help=f"Locale folder under localization/ (default: {DEFAULT_LOCALE})")
+    parser.add_argument("--data-dir", default=None, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--platform", choices=("pc", "android"), default="pc")
@@ -1159,6 +1165,8 @@ def main() -> int:
     parser.add_argument("--output-resources", default=None, type=Path)
     parser.add_argument("--packer", choices=("original", "lz4", "none"), default="lz4")
     args = parser.parse_args()
+    if args.data_dir is None:
+        args.data_dir = get_locale_dir(args.locale)
 
     start_time = time.time()
     print(f"Loading bundle {args.base_bundle}...")
