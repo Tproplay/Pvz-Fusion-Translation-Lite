@@ -21,12 +21,12 @@ A visual multi-language localization workbench, linter, asset inspector, build r
 - **Build & Audit Console**: Run PC or Android builds directly from the UI with component toggles (**Strings**, **Textures**, **Textures (enhanced)**, **Audios**) and CJK audits.
 - **Built-in AI Agent MCP Server (`--mcp`)**: Zero-dependency stdio JSON-RPC 2.0 server (`list_locales`, `list_tables`, `get_entries`, `get_glossary`, `update_translations`, `create_locale`).
 
-📖 Full guide & keyboard shortcuts: [docs/LOCALIZER.md](../LOCALIZER.md)
+📖 Full guide & keyboard shortcuts: [docs/LOCALIZER.md](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/blob/main/docs/LOCALIZER.md)
 
 ### 2. Custom Level Port Converter (`PvZ-Fusion-Custom-Level-Converter.zip`)
 Standalone Python + Windows drag-and-drop (`convert_level.bat`) tool to translate Chinese custom level JSON port/node names (`"触发"`, `"行"`, `"完成"`, etc.) into English port names so community levels work properly in the English build.
 
-📖 Full guide: [docs/CUSTOM-LEVEL-CONVERTER.md](../CUSTOM-LEVEL-CONVERTER.md)
+📖 Full guide: [docs/CUSTOM-LEVEL-CONVERTER.md](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/blob/main/docs/CUSTOM-LEVEL-CONVERTER.md)
 
 ---
 
