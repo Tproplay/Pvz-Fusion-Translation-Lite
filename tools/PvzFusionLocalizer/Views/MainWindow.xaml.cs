@@ -301,7 +301,11 @@ public partial class MainWindow : Window
     private void OnToggleThemeClick(object sender, RoutedEventArgs e) => Vm.IsLightTheme = !Vm.IsLightTheme;
     private void OnGoToEditorClick(object sender, RoutedEventArgs e) => Vm.ActiveSection = "Editor";
     private void OnGoToSettingsClick(object sender, RoutedEventArgs e) => Vm.ActiveSection = "Settings";
-    private void OnClearFiltersClick(object sender, RoutedEventArgs e) => Vm.ClearEntryFilters();
+    private void OnClearFiltersClick(object sender, RoutedEventArgs e)
+    {
+        Vm.IsFilterMenuOpen = false;
+        Vm.ClearEntryFilters();
+    }
     private void OnReloadLocaleClick(object sender, RoutedEventArgs e) => Vm.ReloadLocaleFromDisk();
 
     private void OnCopyMcpConfigClick(object sender, RoutedEventArgs e)
@@ -358,12 +362,25 @@ public partial class MainWindow : Window
 
     // --- Editor Actions & Glossary ---
 
-    private void OnNextUntranslatedClick(object sender, RoutedEventArgs e) => Vm.SelectNextUntranslated();
-    private void OnNextWarningClick(object sender, RoutedEventArgs e) => Vm.SelectNextWarning();
+    private void OnNextUntranslatedClick(object sender, RoutedEventArgs e)
+    {
+        Vm.IsToolsMenuOpen = false;
+        Vm.SelectNextUntranslated();
+    }
+
+    private void OnNextWarningClick(object sender, RoutedEventArgs e)
+    {
+        Vm.IsToolsMenuOpen = false;
+        Vm.SelectNextWarning();
+    }
+
     private void OnToggleGlossaryClick(object sender, RoutedEventArgs e) => Vm.IsGlossaryOpen = !Vm.IsGlossaryOpen;
+    private void OnToggleInspectorPreviewClick(object sender, RoutedEventArgs e) => Vm.ShowInspectorPreview = !Vm.ShowInspectorPreview;
+    private void OnCloseInspectorClick(object sender, RoutedEventArgs e) => Vm.ShowEntryInspector = false;
 
     private void OnToggleFindReplaceClick(object sender, RoutedEventArgs e)
     {
+        Vm.IsToolsMenuOpen = false;
         Vm.IsFindReplaceOpen = !Vm.IsFindReplaceOpen;
         if (Vm.IsFindReplaceOpen)
         {
@@ -385,6 +402,7 @@ public partial class MainWindow : Window
 
     private void OnAddEntryClick(object sender, RoutedEventArgs e)
     {
+        Vm.IsToolsMenuOpen = false;
         if (Vm.SelectedTable == null) return;
         var dlg = new AddEntryDialog(Vm.SelectedTable.ShortName, Vm.IsRegexTableSelected) { Owner = this };
         if (dlg.ShowDialog() == true)
@@ -399,6 +417,7 @@ public partial class MainWindow : Window
 
     private void OnRevertTableClick(object sender, RoutedEventArgs e)
     {
+        Vm.IsToolsMenuOpen = false;
         if (Vm.SelectedTable == null || !Vm.SelectedTable.HasUnsaved) return;
         var confirm = MessageBox.Show(this,
             $"Revert all unsaved edits in '{Vm.SelectedTable.ShortName}'?",
@@ -411,6 +430,7 @@ public partial class MainWindow : Window
 
     private void OnFillEmptyClick(object sender, RoutedEventArgs e)
     {
+        Vm.IsToolsMenuOpen = false;
         var confirm = MessageBox.Show(this,
             "Copy English reference text into all currently visible empty rows? (Protected keys are skipped.)",
             "Fill Empty Rows", MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -420,10 +440,15 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnTrimWhitespaceClick(object sender, RoutedEventArgs e) => Vm.TrimVisibleWhitespace();
+    private void OnTrimWhitespaceClick(object sender, RoutedEventArgs e)
+    {
+        Vm.IsToolsMenuOpen = false;
+        Vm.TrimVisibleWhitespace();
+    }
 
     private void OnExportCsvClick(object sender, RoutedEventArgs e)
     {
+        Vm.IsToolsMenuOpen = false;
         if (Vm.SelectedTable == null || Vm.SelectedLocale == null) return;
         var dlg = new SaveFileDialog
         {
@@ -440,6 +465,7 @@ public partial class MainWindow : Window
 
     private void OnImportCsvClick(object sender, RoutedEventArgs e)
     {
+        Vm.IsToolsMenuOpen = false;
         if (Vm.SelectedTable == null) return;
         var dlg = new OpenFileDialog
         {
@@ -616,7 +642,7 @@ public partial class MainWindow : Window
 
     private void OnTextureViewportMouseDown(object sender, MouseButtonEventArgs e)
     {
-        if (!Keyboard.IsKeyDown(Key.Space) && e.ChangedButton != MouseButton.Middle) return;
+        if (e.ChangedButton != MouseButton.Right && e.ChangedButton != MouseButton.Middle) return;
         if (sender is not UIElement el) return;
 
         _isPanningTexture = true;
@@ -631,6 +657,13 @@ public partial class MainWindow : Window
     private void OnTextureViewportMouseMove(object sender, MouseEventArgs e)
     {
         if (!_isPanningTexture) return;
+        if (e.RightButton != MouseButtonState.Pressed && e.MiddleButton != MouseButtonState.Pressed)
+        {
+            _isPanningTexture = false;
+            if (sender is UIElement rel && rel.IsMouseCaptured) rel.ReleaseMouseCapture();
+            Cursor = null;
+            return;
+        }
         var pos = e.GetPosition(this);
         double dx = pos.X - _panStartPoint.X;
         double dy = pos.Y - _panStartPoint.Y;

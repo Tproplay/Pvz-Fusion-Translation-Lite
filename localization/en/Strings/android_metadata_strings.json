@@ -450,7 +450,7 @@
   "战个痛快：刷新间隔缩短，每次刷新僵尸时，有概率立即刷新下一波": "Fight to the Finish: Spawn intervals are shorter, and each zombie spawn has a chance to trigger the next wave immediately",
   "扣": "Subtract",
   "抢你小车：禁用小推车": "Mower Thief: Disable Lawn Mowers",
-  "护盾保护": "Shield Protection",
+  "护盾保护": "护盾保护",
   "护盾保护：持有护盾的植物每秒回复0.1%护盾量的生命值": "Shield Protection: Shielded plants recover HP equal to 0.1% of their Shield each second",
   "持有护盾的植物每秒回复0.1%护盾量的生命值，并立即获得6000护盾": "Shielded plants recover HP equal to 0.1% of their Shield each second and immediately gain 6000 Shield",
   "文件格式异常": "Invalid file format",

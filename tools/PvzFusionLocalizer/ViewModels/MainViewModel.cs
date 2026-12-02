@@ -51,13 +51,18 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private int _totalPages = 1;
     private bool _isZenMode;
     private bool _isColumnMenuOpen;
+    private bool _isFilterMenuOpen;
+    private bool _isToolsMenuOpen;
+    private bool _isInspectorMenuOpen;
 
-    // Column visibility (persisted)
+    // Column & Inspector visibility (persisted)
     private bool _showKeyColumn = true;
     private bool _showChineseColumn = true;
     private bool _showEnglishColumn = true;
     private bool _showTargetColumn = true;
     private bool _showWarningColumn = true;
+    private bool _showEntryInspector = true;
+    private bool _showInspectorPreview = true;
 
     // O(1) cached locale-wide KPIs
     private int _overallTotalCount;
@@ -192,6 +197,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _showEnglishColumn = _settings.ShowEnglishColumn;
         _showTargetColumn = _settings.ShowTargetColumn;
         _showWarningColumn = _settings.ShowWarningColumn;
+        _showEntryInspector = _settings.ShowEntryInspector;
+        _showInspectorPreview = _settings.ShowInspectorPreview;
         _selectedPageSizeOption = PageSizeOptions.FirstOrDefault(o => o.Size == _settings.PageSize) ?? PageSizeOptions[1];
 
         TablesView = CollectionViewSource.GetDefaultView(Tables);
@@ -386,6 +393,67 @@ public sealed class MainViewModel : INotifyPropertyChanged
         set { _isColumnMenuOpen = value; OnPropertyChanged(); }
     }
 
+    public bool IsFilterMenuOpen
+    {
+        get => _isFilterMenuOpen;
+        set { _isFilterMenuOpen = value; OnPropertyChanged(); }
+    }
+
+    public bool IsToolsMenuOpen
+    {
+        get => _isToolsMenuOpen;
+        set { _isToolsMenuOpen = value; OnPropertyChanged(); }
+    }
+
+    public bool IsInspectorMenuOpen
+    {
+        get => _isInspectorMenuOpen;
+        set { _isInspectorMenuOpen = value; OnPropertyChanged(); }
+    }
+
+    public bool ShowEntryInspector
+    {
+        get => _showEntryInspector;
+        set
+        {
+            if (_showEntryInspector == value) return;
+            _showEntryInspector = value;
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
+
+    public bool ShowInspectorPreview
+    {
+        get => _showInspectorPreview;
+        set
+        {
+            if (_showInspectorPreview == value) return;
+            _showInspectorPreview = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(InspectorPreviewButtonLabel));
+            PersistSettings();
+        }
+    }
+
+    public string InspectorPreviewButtonLabel => ShowInspectorPreview ? "Hide Preview" : "Show Preview";
+
+    public int ActiveFilterCount =>
+        (OnlyUntranslated ? 1 : 0) +
+        (OnlyWarnings ? 1 : 0) +
+        (OnlyModified ? 1 : 0) +
+        (OnlyProtected ? 1 : 0);
+
+    public bool HasAnyActiveFilter => ActiveFilterCount > 0;
+    public string FiltersButtonLabel => ActiveFilterCount > 0 ? $"Filters ({ActiveFilterCount}) ▾" : "Filters ▾";
+
+    private void NotifyFilterBadge()
+    {
+        OnPropertyChanged(nameof(ActiveFilterCount));
+        OnPropertyChanged(nameof(HasAnyActiveFilter));
+        OnPropertyChanged(nameof(FiltersButtonLabel));
+    }
+
     public bool ShowKeyColumn
     {
         get => _showKeyColumn;
@@ -530,25 +598,25 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public bool OnlyUntranslated
     {
         get => _onlyUntranslated;
-        set { _onlyUntranslated = value; OnPropertyChanged(); RefreshEntriesView(); }
+        set { _onlyUntranslated = value; OnPropertyChanged(); NotifyFilterBadge(); RefreshEntriesView(); }
     }
 
     public bool OnlyWarnings
     {
         get => _onlyWarnings;
-        set { _onlyWarnings = value; OnPropertyChanged(); RefreshEntriesView(); }
+        set { _onlyWarnings = value; OnPropertyChanged(); NotifyFilterBadge(); RefreshEntriesView(); }
     }
 
     public bool OnlyModified
     {
         get => _onlyModified;
-        set { _onlyModified = value; OnPropertyChanged(); RefreshEntriesView(); }
+        set { _onlyModified = value; OnPropertyChanged(); NotifyFilterBadge(); RefreshEntriesView(); }
     }
 
     public bool OnlyProtected
     {
         get => _onlyProtected;
-        set { _onlyProtected = value; OnPropertyChanged(); RefreshEntriesView(); }
+        set { _onlyProtected = value; OnPropertyChanged(); NotifyFilterBadge(); RefreshEntriesView(); }
     }
 
     // --- Find & Replace ---
@@ -2272,6 +2340,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.ShowEnglishColumn = ShowEnglishColumn;
         _settings.ShowTargetColumn = ShowTargetColumn;
         _settings.ShowWarningColumn = ShowWarningColumn;
+        _settings.ShowEntryInspector = ShowEntryInspector;
+        _settings.ShowInspectorPreview = ShowInspectorPreview;
         SettingsService.Save(_settings);
     }
 

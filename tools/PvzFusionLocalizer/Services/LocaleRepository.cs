@@ -166,8 +166,8 @@ public sealed class LocaleRepository
             new() { Id = "strings_odyssey", ShortName = "Odyssey Evolutions", DisplayName = "Odyssey Evolutions (odyssey_evolution.json)", Category = "Strings", RelativePath = "Strings/odyssey_evolution.json", Kind = TableKind.FlatDict },
             new() { Id = "strings_abyss", ShortName = "Abyss Buffs", DisplayName = "Abyss Buffs (abyss_buffs.json)", Category = "Strings", RelativePath = "Strings/abyss_buffs.json", Kind = TableKind.FlatDict },
             new() { Id = "strings_travel", ShortName = "Travel Buffs", DisplayName = "Travel Buffs (travel_buffs.json)", Category = "Strings", RelativePath = "Strings/travel_buffs.json", Kind = TableKind.TravelBuffs, DumpRelativePath = "travel_buffs.json" },
-            new() { Id = "strings_tips_fs", ShortName = "Tips — Fusion", DisplayName = "Tips - Fusion (tips_fs.json)", Category = "Strings", RelativePath = "Strings/tips_fs.json", Kind = TableKind.FlatDict },
-            new() { Id = "strings_tips_iz", ShortName = "Tips — I, Zombie", DisplayName = "Tips - I, Zombie (tips_iz.json)", Category = "Strings", RelativePath = "Strings/tips_iz.json", Kind = TableKind.FlatDict },
+            new() { Id = "strings_tips_fs", ShortName = "Tips — Fusion", DisplayName = "Tips - Fusion (tips_fs.json)", Category = "Strings", RelativePath = "Strings/tips_fs.json", Kind = TableKind.FlatDict, DumpRelativePath = "tips_fs.json" },
+            new() { Id = "strings_tips_iz", ShortName = "Tips — I, Zombie", DisplayName = "Tips - I, Zombie (tips_iz.json)", Category = "Strings", RelativePath = "Strings/tips_iz.json", Kind = TableKind.FlatDict, DumpRelativePath = "tips_iz.json" },
             new() { Id = "strings_inlevel", ShortName = "In-Level Overrides", DisplayName = "In-Level Overrides (in_level_overrides.json)", Category = "Strings", RelativePath = "Strings/in_level_overrides.json", Kind = TableKind.FlatDict },
             new() { Id = "strings_android", ShortName = "Android Metadata", DisplayName = "Android Metadata (android_metadata_strings.json)", Category = "Strings", RelativePath = "Strings/android_metadata_strings.json", Kind = TableKind.FlatDict },
             new() { Id = "strings_changelog", ShortName = "Changelog", DisplayName = "Changelog (changelog.txt)", Category = "Strings", RelativePath = "Strings/changelog.txt", Kind = TableKind.PlainText, DumpRelativePath = "changelog.txt" },
@@ -240,9 +240,17 @@ public sealed class LocaleRepository
             _ => null
         };
 
+        var izMapPath = table.Id == "strings_tips_iz"
+            ? Path.Combine(LocalizationRoot, localeCode, "Strings", "custom_iz_level_map.json")
+            : null;
+        if (izMapPath != null && !File.Exists(izMapPath))
+        {
+            izMapPath = Path.Combine(LocalizationRoot, "en", "Strings", "custom_iz_level_map.json");
+        }
+
         return table.Kind switch
         {
-            TableKind.FlatDict or TableKind.RegexDict => LoadFlatDictEntries(enPath, targetPath, protectedKeys, table.Kind, localeCode),
+            TableKind.FlatDict or TableKind.RegexDict => LoadFlatDictEntries(dumpPath, izMapPath, enPath, targetPath, protectedKeys, table.Kind, localeCode),
             TableKind.AlmanacPlants => LoadAlmanacEntries(dumpPath, enPath, targetPath, enTypePath, tgtTypePath, "plants", "seedType", localeCode),
             TableKind.AlmanacZombies => LoadAlmanacEntries(dumpPath, enPath, targetPath, enTypePath, tgtTypePath, "zombies", "theZombieType", localeCode),
             TableKind.TravelBuffs => LoadTravelBuffEntries(dumpPath, enPath, targetPath, localeCode),
@@ -333,8 +341,29 @@ public sealed class LocaleRepository
             .Where(f => f.EndsWith(".png", StringComparison.OrdinalIgnoreCase)
                      || f.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase));
 
-    private static List<TranslationEntry> LoadFlatDictEntries(string enPath, string targetPath, HashSet<string> protectedKeys, TableKind kind, string localeCode)
+    private static List<TranslationEntry> LoadFlatDictEntries(
+        string? dumpPath,
+        string? izAliasMapPath,
+        string enPath,
+        string targetPath,
+        HashSet<string> protectedKeys,
+        TableKind kind,
+        string localeCode)
     {
+        var dumpDict = dumpPath != null && File.Exists(dumpPath) ? ReadFlatDict(dumpPath) : null;
+        Dictionary<string, string>? reverseAlias = null;
+        if (izAliasMapPath != null && File.Exists(izAliasMapPath))
+        {
+            reverseAlias = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var pair in ReadFlatDict(izAliasMapPath))
+            {
+                if (!string.IsNullOrEmpty(pair.Value) && !reverseAlias.ContainsKey(pair.Value))
+                {
+                    reverseAlias[pair.Value] = pair.Key;
+                }
+            }
+        }
+
         var enDict = ReadFlatDict(enPath);
         var targetDict = File.Exists(targetPath) ? ReadFlatDict(targetPath) : new Dictionary<string, string>();
         var keys = targetDict.Count > 0 ? targetDict.Keys.Union(enDict.Keys) : enDict.Keys;
@@ -344,10 +373,26 @@ public sealed class LocaleRepository
         {
             enDict.TryGetValue(key, out var enVal);
             targetDict.TryGetValue(key, out var tgtVal);
+
+            string sourceVal = key;
+            if (dumpDict != null)
+            {
+                if (dumpDict.TryGetValue(key, out var dumpVal))
+                {
+                    sourceVal = dumpVal;
+                }
+                else if (reverseAlias != null
+                         && reverseAlias.TryGetValue(key, out var origKey)
+                         && dumpDict.TryGetValue(origKey, out var mappedDumpVal))
+                {
+                    sourceVal = mappedDumpVal;
+                }
+            }
+
             var entry = new TranslationEntry
             {
                 Key = key,
-                SourceChinese = key,
+                SourceChinese = sourceVal,
                 EnglishReference = enVal ?? string.Empty,
                 IsProtected = protectedKeys.Contains(key)
             };

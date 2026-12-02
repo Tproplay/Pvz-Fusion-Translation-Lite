@@ -24,4 +24,6 @@ public sealed class AppSettings
     public bool ShowRichTextInGrid { get; set; } = false;
     public bool WrapGridText { get; set; } = true;
     public bool EnableTagAutocomplete { get; set; } = true;
+    public bool ShowEntryInspector { get; set; } = true;
+    public bool ShowInspectorPreview { get; set; } = true;
 }

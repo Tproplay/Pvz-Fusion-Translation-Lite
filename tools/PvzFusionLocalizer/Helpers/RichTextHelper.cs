@@ -51,6 +51,13 @@ public static partial class RichTextHelper
             typeof(RichTextHelper),
             new PropertyMetadata(false, OnRenderPropsChanged));
 
+    public static readonly DependencyProperty CompactPreviewProperty =
+        DependencyProperty.RegisterAttached(
+            "CompactPreview",
+            typeof(bool),
+            typeof(RichTextHelper),
+            new PropertyMetadata(false, OnRenderPropsChanged));
+
     public static string GetUnityText(DependencyObject obj) => (string)obj.GetValue(UnityTextProperty);
     public static void SetUnityText(DependencyObject obj, string value) => obj.SetValue(UnityTextProperty, value);
 
@@ -60,8 +67,14 @@ public static partial class RichTextHelper
     public static bool GetLightSurface(DependencyObject obj) => (bool)obj.GetValue(LightSurfaceProperty);
     public static void SetLightSurface(DependencyObject obj, bool value) => obj.SetValue(LightSurfaceProperty, value);
 
-    [GeneratedRegex(@"<(/?)(color|b|i|u|size|align)(?:=([^>]+))?>", RegexOptions.IgnoreCase)]
+    public static bool GetCompactPreview(DependencyObject obj) => (bool)obj.GetValue(CompactPreviewProperty);
+    public static void SetCompactPreview(DependencyObject obj, bool value) => obj.SetValue(CompactPreviewProperty, value);
+
+    [GeneratedRegex(@"<(/?)(color|b|i|u|size|align|alpha)(?:=([^>]+))?>", RegexOptions.IgnoreCase)]
     private static partial Regex TagRegex();
+
+    [GeneratedRegex(@"(?:[ \t]*\n[ \t]*){2,}")]
+    private static partial Regex MultiNewlineRegex();
 
     [GeneratedRegex(@"(\{\d+\}|\$\d+|<color=[^>]+>|</color>|<b>|</b>|<i>|</i>|<u>|</u>|<size=[^>]+>|</size>|<align=[^>]+>|\\n)", RegexOptions.IgnoreCase)]
     private static partial Regex TokenRegex();
@@ -95,13 +108,20 @@ public static partial class RichTextHelper
             return;
         }
 
+        bool compact = GetCompactPreview(tb);
+        var normalized = raw.Replace("\r\n", "\n").Replace("\\n", "\n");
+        if (compact)
+        {
+            normalized = MultiNewlineRegex().Replace(normalized.Trim('\r', '\n'), "\n");
+        }
+
         if (!GetRenderRichText(tb))
         {
-            tb.Text = raw;
+            tb.Text = compact ? normalized : raw;
             return;
         }
 
-        var text = raw.Replace("\\n", "\n");
+        var text = normalized;
         bool lightSurface = GetLightSurface(tb);
 
         var colorStack = new Stack<Brush?>();
@@ -153,9 +173,9 @@ public static partial class RichTextHelper
                     {
                         if (sizeStack.Count > 0) sizeStack.Pop();
                     }
-                    else if (double.TryParse(arg, out double sz) && sz > 4 && sz < 80)
+                    else if (double.TryParse(arg, out double sz) && sz > 4 && sz < 60)
                     {
-                        sizeStack.Push(Math.Clamp(sz * 0.65, 9, 26));
+                        sizeStack.Push(Math.Clamp(sz * 0.65, 9, 24));
                     }
                     else
                     {
