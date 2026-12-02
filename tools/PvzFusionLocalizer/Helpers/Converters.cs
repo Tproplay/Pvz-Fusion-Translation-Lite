@@ -115,3 +115,46 @@ public sealed class StatusToBrushConverter : IValueConverter
         return b;
     }
 }
+
+public sealed class ProgressToBrushConverter : IValueConverter
+{
+    private static readonly Color Red = Color.FromRgb(0xEF, 0x44, 0x44);
+    private static readonly Color Amber = Color.FromRgb(0xF5, 0x9E, 0x0B);
+    private static readonly Color Green = Color.FromRgb(0x10, 0xB9, 0x81);
+
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        double pct = value switch
+        {
+            double d => d,
+            float f => f,
+            int n => n,
+            _ => 0.0
+        };
+        pct = Math.Clamp(pct, 0.0, 100.0);
+
+        Color c;
+        if (pct < 50.0)
+        {
+            double t = pct / 50.0;
+            c = Lerp(Red, Amber, t);
+        }
+        else
+        {
+            double t = (pct - 50.0) / 50.0;
+            c = Lerp(Amber, Green, t);
+        }
+
+        var brush = new SolidColorBrush(c);
+        brush.Freeze();
+        return brush;
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        Binding.DoNothing;
+
+    private static Color Lerp(Color a, Color b, double t) => Color.FromRgb(
+        (byte)Math.Round(a.R + (b.R - a.R) * t),
+        (byte)Math.Round(a.G + (b.G - a.G) * t),
+        (byte)Math.Round(a.B + (b.B - a.B) * t));
+}

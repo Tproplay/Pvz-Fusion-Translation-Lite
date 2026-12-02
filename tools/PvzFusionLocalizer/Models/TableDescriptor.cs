@@ -27,6 +27,7 @@ public sealed class TableDescriptor : INotifyPropertyChanged
     public required string RelativePath { get; init; }
     public required TableKind Kind { get; init; }
     public string? DumpRelativePath { get; init; }
+    public string Description { get; init; } = string.Empty;
 
     public int TotalCount
     {

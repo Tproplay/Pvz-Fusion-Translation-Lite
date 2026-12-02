@@ -16,6 +16,7 @@
             <helpers:EqualsToBoolConverter x:Key="EqToBool"/>
             <helpers:EqualsToVisibilityConverter x:Key="EqToVis"/>
             <helpers:StatusToBrushConverter x:Key="StatusToBrush"/>
+            <helpers:ProgressToBrushConverter x:Key="ProgressToBrush"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

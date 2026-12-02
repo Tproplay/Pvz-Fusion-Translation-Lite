@@ -65,6 +65,20 @@ public static partial class RichTextHelper
             typeof(RichTextHelper),
             new PropertyMetadata(false, OnRenderPropsChanged));
 
+    public static readonly DependencyProperty RichBlocksTextProperty =
+        DependencyProperty.RegisterAttached(
+            "RichBlocksText",
+            typeof(string),
+            typeof(RichTextHelper),
+            new PropertyMetadata(string.Empty, OnRenderPropsChanged));
+
+    public static readonly DependencyProperty BlockFontSizeProperty =
+        DependencyProperty.RegisterAttached(
+            "BlockFontSize",
+            typeof(double),
+            typeof(RichTextHelper),
+            new PropertyMetadata(13.0, OnRenderPropsChanged));
+
     public static string GetUnityText(DependencyObject obj) => (string)obj.GetValue(UnityTextProperty);
     public static void SetUnityText(DependencyObject obj, string value) => obj.SetValue(UnityTextProperty, value);
 
@@ -82,6 +96,12 @@ public static partial class RichTextHelper
 
     public static bool GetIsRegexSyntax(DependencyObject obj) => (bool)obj.GetValue(IsRegexSyntaxProperty);
     public static void SetIsRegexSyntax(DependencyObject obj, bool value) => obj.SetValue(IsRegexSyntaxProperty, value);
+
+    public static string GetRichBlocksText(DependencyObject obj) => (string)obj.GetValue(RichBlocksTextProperty);
+    public static void SetRichBlocksText(DependencyObject obj, string value) => obj.SetValue(RichBlocksTextProperty, value);
+
+    public static double GetBlockFontSize(DependencyObject obj) => (double)obj.GetValue(BlockFontSizeProperty);
+    public static void SetBlockFontSize(DependencyObject obj, double value) => obj.SetValue(BlockFontSizeProperty, value);
 
     [GeneratedRegex(@"<(/?)(color|b|i|u|size|align|alpha)(?:=([^>]+))?>", RegexOptions.IgnoreCase)]
     private static partial Regex TagRegex();
@@ -128,6 +148,11 @@ public static partial class RichTextHelper
 
     private static void OnRenderPropsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
+        if (d is Panel panel)
+        {
+            RenderRichBlocks(panel);
+            return;
+        }
         if (d is not TextBlock tb) return;
         tb.Inlines.Clear();
 
@@ -183,42 +208,7 @@ public static partial class RichTextHelper
             string tag = match.Groups[2].Value.ToLowerInvariant();
             string arg = match.Groups[3].Value.Trim();
 
-            switch (tag)
-            {
-                case "b":
-                    boldDepth = isClose ? Math.Max(0, boldDepth - 1) : boldDepth + 1;
-                    break;
-                case "i":
-                    italicDepth = isClose ? Math.Max(0, italicDepth - 1) : italicDepth + 1;
-                    break;
-                case "u":
-                    underlineDepth = isClose ? Math.Max(0, underlineDepth - 1) : underlineDepth + 1;
-                    break;
-                case "color":
-                    if (isClose)
-                    {
-                        if (colorStack.Count > 0) colorStack.Pop();
-                    }
-                    else
-                    {
-                        colorStack.Push(ParseUnityColor(arg, lightSurface));
-                    }
-                    break;
-                case "size":
-                    if (isClose)
-                    {
-                        if (sizeStack.Count > 0) sizeStack.Pop();
-                    }
-                    else if (!compact && double.TryParse(arg, out double sz) && sz > 4 && sz < 60)
-                    {
-                        sizeStack.Push(Math.Clamp(sz * 0.65, 9, 24));
-                    }
-                    else
-                    {
-                        sizeStack.Push(null);
-                    }
-                    break;
-            }
+            ApplyInlineTag(tag, isClose, arg, lightSurface, compact, colorStack, sizeStack, ref boldDepth, ref italicDepth, ref underlineDepth);
 
             pos = match.Index + match.Length;
         }
@@ -231,6 +221,206 @@ public static partial class RichTextHelper
                 boldDepth > 0,
                 italicDepth > 0,
                 underlineDepth > 0);
+        }
+    }
+
+    private static void RenderRichBlocks(Panel panel)
+    {
+        panel.Children.Clear();
+        var raw = GetRichBlocksText(panel);
+        if (string.IsNullOrEmpty(raw))
+        {
+            return;
+        }
+
+        bool compact = GetCompactPreview(panel);
+        bool lightSurface = GetLightSurface(panel);
+        double fontSize = GetBlockFontSize(panel);
+        var normalized = raw.Replace("\r\n", "\n").Replace("\\n", "\n");
+        if (compact)
+        {
+            normalized = MultiNewlineRegex().Replace(normalized.Trim('\r', '\n'), "\n");
+        }
+
+        if (!GetRenderRichText(panel))
+        {
+            var plainTb = CreateBlockTextBlock(TextAlignment.Left, lightSurface, fontSize);
+            var plain = compact ? normalized : raw;
+            if (!GetHighlightSyntax(panel))
+            {
+                plainTb.Text = plain;
+            }
+            else
+            {
+                RenderSyntaxHighlighted(plainTb, plain, GetIsRegexSyntax(panel));
+            }
+            panel.Children.Add(plainTb);
+            return;
+        }
+
+        var colorStack = new Stack<Brush?>();
+        var sizeStack = new Stack<double?>();
+        var alignStack = new Stack<TextAlignment>();
+        int boldDepth = 0;
+        int italicDepth = 0;
+        int underlineDepth = 0;
+
+        TextAlignment currentAlign = TextAlignment.Left;
+        TextBlock? currentTb = null;
+        bool justSwitchedAlign = false;
+
+        void EnsureBlock()
+        {
+            if (currentTb != null) return;
+            currentTb = CreateBlockTextBlock(currentAlign, lightSurface, fontSize);
+            panel.Children.Add(currentTb);
+        }
+
+        void AppendSegment(string segment, bool trimTrailingNewline)
+        {
+            if (justSwitchedAlign && segment.StartsWith('\n'))
+            {
+                segment = segment[1..];
+            }
+            justSwitchedAlign = false;
+
+            if (trimTrailingNewline && segment.EndsWith('\n'))
+            {
+                segment = segment[..^1];
+            }
+
+            if (segment.Length == 0) return;
+
+            EnsureBlock();
+            AddStyledRun(currentTb!, segment,
+                colorStack.Count > 0 ? colorStack.Peek() : null,
+                sizeStack.Count > 0 ? sizeStack.Peek() : null,
+                boldDepth > 0,
+                italicDepth > 0,
+                underlineDepth > 0);
+        }
+
+        int pos = 0;
+        foreach (Match match in TagRegex().Matches(normalized))
+        {
+            bool isClose = match.Groups[1].Value == "/";
+            string tag = match.Groups[2].Value.ToLowerInvariant();
+            string arg = match.Groups[3].Value.Trim();
+            bool isAlignTag = tag == "align";
+
+            if (match.Index > pos)
+            {
+                AppendSegment(normalized[pos..match.Index], trimTrailingNewline: isAlignTag);
+            }
+
+            if (isAlignTag)
+            {
+                if (isClose)
+                {
+                    if (alignStack.Count > 0) alignStack.Pop();
+                }
+                else
+                {
+                    alignStack.Push(ParseTextAlignment(arg));
+                }
+
+                var nextAlign = alignStack.Count > 0 ? alignStack.Peek() : TextAlignment.Left;
+                if (nextAlign != currentAlign)
+                {
+                    currentAlign = nextAlign;
+                    currentTb = null;
+                    justSwitchedAlign = true;
+                }
+            }
+            else
+            {
+                ApplyInlineTag(tag, isClose, arg, lightSurface, compact, colorStack, sizeStack, ref boldDepth, ref italicDepth, ref underlineDepth);
+            }
+
+            pos = match.Index + match.Length;
+        }
+
+        if (pos < normalized.Length)
+        {
+            AppendSegment(normalized[pos..], trimTrailingNewline: false);
+        }
+    }
+
+    private static TextBlock CreateBlockTextBlock(TextAlignment align, bool lightSurface, double fontSize)
+    {
+        Brush fg = lightSurface
+            ? CreateFrozenBrush("#1F140A")
+            : (Application.Current?.TryFindResource("TextPrimaryBrush") as Brush ?? CreateFrozenBrush("#E2E8F0"));
+        return new TextBlock
+        {
+            TextAlignment = align,
+            TextWrapping = TextWrapping.Wrap,
+            FontSize = fontSize,
+            LineHeight = Math.Round(fontSize * 1.46, 1),
+            Foreground = fg,
+            HorizontalAlignment = HorizontalAlignment.Stretch
+        };
+    }
+
+    private static TextAlignment ParseTextAlignment(string raw)
+    {
+        var clean = raw.Trim().Trim('"', '\'').ToLowerInvariant();
+        return clean switch
+        {
+            "center" or "middle" => TextAlignment.Center,
+            "right" or "flush" => TextAlignment.Right,
+            "justified" or "justify" => TextAlignment.Justify,
+            _ => TextAlignment.Left
+        };
+    }
+
+    private static void ApplyInlineTag(
+        string tag,
+        bool isClose,
+        string arg,
+        bool lightSurface,
+        bool compact,
+        Stack<Brush?> colorStack,
+        Stack<double?> sizeStack,
+        ref int boldDepth,
+        ref int italicDepth,
+        ref int underlineDepth)
+    {
+        switch (tag)
+        {
+            case "b":
+                boldDepth = isClose ? Math.Max(0, boldDepth - 1) : boldDepth + 1;
+                break;
+            case "i":
+                italicDepth = isClose ? Math.Max(0, italicDepth - 1) : italicDepth + 1;
+                break;
+            case "u":
+                underlineDepth = isClose ? Math.Max(0, underlineDepth - 1) : underlineDepth + 1;
+                break;
+            case "color":
+                if (isClose)
+                {
+                    if (colorStack.Count > 0) colorStack.Pop();
+                }
+                else
+                {
+                    colorStack.Push(ParseUnityColor(arg, lightSurface));
+                }
+                break;
+            case "size":
+                if (isClose)
+                {
+                    if (sizeStack.Count > 0) sizeStack.Pop();
+                }
+                else if (!compact && double.TryParse(arg, out double sz) && sz > 4 && sz < 60)
+                {
+                    sizeStack.Push(Math.Clamp(sz * 0.65, 9, 24));
+                }
+                else
+                {
+                    sizeStack.Push(null);
+                }
+                break;
         }
     }
 

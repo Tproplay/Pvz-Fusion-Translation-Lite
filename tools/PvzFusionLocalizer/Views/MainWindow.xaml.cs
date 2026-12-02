@@ -164,6 +164,12 @@ public partial class MainWindow : Window
         else if (mods == ModifierKeys.Control && (key == Key.D6 || key == Key.NumPad6))
         {
             Vm.IsZenMode = false;
+            Vm.ActiveSection = "Help";
+            e.Handled = true;
+        }
+        else if (mods == ModifierKeys.Control && (key == Key.D7 || key == Key.NumPad7))
+        {
+            Vm.IsZenMode = false;
             Vm.ActiveSection = "Settings";
             e.Handled = true;
         }
@@ -349,6 +355,7 @@ public partial class MainWindow : Window
         dlg.ShowDialog();
     }
     private void OnToggleThemeClick(object sender, RoutedEventArgs e) => Vm.IsLightTheme = !Vm.IsLightTheme;
+    private void OnToggleSidebarClick(object sender, RoutedEventArgs e) => Vm.IsSidebarCollapsed = !Vm.IsSidebarCollapsed;
     private void OnGoToEditorClick(object sender, RoutedEventArgs e) => Vm.ActiveSection = "Editor";
     private void OnGoToSettingsClick(object sender, RoutedEventArgs e) => Vm.ActiveSection = "Settings";
     private void OnClearFiltersClick(object sender, RoutedEventArgs e)

@@ -75,6 +75,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private string _activeSection = "Dashboard";
     private bool _isLightTheme;
+    private bool _isSidebarCollapsed;
     private bool _autoScrollLog = true;
 
     private string _repoRoot = string.Empty;
@@ -192,6 +193,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _pcDir = _settings.PcDir;
         _baseApk = _settings.BaseApk;
         _isLightTheme = _settings.IsLightTheme;
+        _isSidebarCollapsed = _settings.IsSidebarCollapsed;
         _autoScrollLog = _settings.AutoScrollLog;
         _isGlossaryOpen = _settings.IsGlossaryOpen;
         _showKeyColumn = _settings.ShowKeyColumn;
@@ -285,6 +287,23 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public string ThemeToggleLabel => IsLightTheme ? "Switch to Dark" : "Switch to Light";
 
+    public bool IsSidebarCollapsed
+    {
+        get => _isSidebarCollapsed;
+        set
+        {
+            if (_isSidebarCollapsed == value) return;
+            _isSidebarCollapsed = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(SidebarWidth));
+            OnPropertyChanged(nameof(SidebarCollapseToolTip));
+            PersistSettings();
+        }
+    }
+
+    public double SidebarWidth => IsSidebarCollapsed ? 62 : 212;
+    public string SidebarCollapseToolTip => IsSidebarCollapsed ? "Expand Workspace Sidebar" : "Collapse Sidebar to Icons Only";
+
     public bool AutoScrollLog
     {
         get => _autoScrollLog;
@@ -339,7 +358,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged();
             OnPropertyChanged(nameof(IsRegexTableSelected));
             OnPropertyChanged(nameof(IsAlmanacTableSelected));
+            OnPropertyChanged(nameof(IsZombieAlmanacSelected));
             OnPropertyChanged(nameof(IsStandardPreviewVisible));
+            OnPropertyChanged(nameof(AlmanacOuterBg));
+            OnPropertyChanged(nameof(AlmanacOuterBorder));
+            OnPropertyChanged(nameof(AlmanacInnerBg));
+            OnPropertyChanged(nameof(AlmanacInnerBorder));
+            OnPropertyChanged(nameof(AlmanacTitleFg));
             OnPropertyChanged(nameof(CanAddEntry));
             LoadSelectedTableEntries();
         }
@@ -347,6 +372,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public bool IsRegexTableSelected => SelectedTable?.Kind == TableKind.RegexDict;
     public bool IsAlmanacTableSelected => SelectedTable?.Kind is TableKind.AlmanacPlants or TableKind.AlmanacZombies;
+    public bool IsZombieAlmanacSelected => SelectedTable?.Kind == TableKind.AlmanacZombies;
     public bool IsStandardPreviewVisible => !IsRegexTableSelected && !IsAlmanacTableSelected;
     public bool CanAddEntry => SelectedTable?.SupportsAddEntry == true && SelectedLocale != null;
 
@@ -544,9 +570,24 @@ public sealed class MainViewModel : INotifyPropertyChanged
     // --- Live Almanac Card Preview ---
 
     public string AlmanacPreviewTitle => GetAlmanacField("name", fallbackField: "type", fallbackToEnglish: true);
+    public string AlmanacCardHeaderText
+    {
+        get
+        {
+            if (SelectedEntry == null) return AlmanacPreviewTitle;
+            int dot = SelectedEntry.Key.IndexOf('.');
+            var id = dot > 0 ? SelectedEntry.Key[..dot] : SelectedEntry.Key;
+            return string.IsNullOrEmpty(AlmanacPreviewTitle) ? $"({id})" : $"{AlmanacPreviewTitle}({id})";
+        }
+    }
     public string AlmanacPreviewType => GetAlmanacField("type", fallbackField: "name", fallbackToEnglish: true);
     public string AlmanacPreviewInfo => GetAlmanacField("info", fallbackToEnglish: true);
     public string AlmanacPreviewIntroduce => GetAlmanacField("introduce", fallbackToEnglish: true);
+    public string AlmanacOuterBg => IsZombieAlmanacSelected ? "#7E7C8F" : "#9C5221";
+    public string AlmanacOuterBorder => IsZombieAlmanacSelected ? "#4D4B5C" : "#633110";
+    public string AlmanacInnerBg => IsZombieAlmanacSelected ? "#E3DCF0" : "#F3E2BA";
+    public string AlmanacInnerBorder => IsZombieAlmanacSelected ? "#5D5378" : "#6E3E1A";
+    public string AlmanacTitleFg => IsZombieAlmanacSelected ? "#4ADE80" : "#FACC15";
     public string AlmanacActiveField
     {
         get
@@ -2014,6 +2055,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private void NotifyAlmanacPreview()
     {
         OnPropertyChanged(nameof(AlmanacPreviewTitle));
+        OnPropertyChanged(nameof(AlmanacCardHeaderText));
         OnPropertyChanged(nameof(AlmanacPreviewType));
         OnPropertyChanged(nameof(AlmanacPreviewInfo));
         OnPropertyChanged(nameof(AlmanacPreviewIntroduce));
@@ -2377,6 +2419,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.PcDir = PcDir;
         _settings.BaseApk = BaseApk;
         _settings.IsLightTheme = IsLightTheme;
+        _settings.IsSidebarCollapsed = IsSidebarCollapsed;
         _settings.AutoScrollLog = AutoScrollLog;
         _settings.IsGlossaryOpen = IsGlossaryOpen;
         _settings.BuildStrings = BuildStrings;

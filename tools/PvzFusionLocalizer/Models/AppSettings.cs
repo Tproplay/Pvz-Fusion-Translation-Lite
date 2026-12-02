@@ -13,6 +13,7 @@ public sealed class AppSettings
     public string PcDir { get; set; } = @"build\PC_PVZ-Fusion-4.2";
     public string BaseApk { get; set; } = @"build\pvzrh4.2.apk";
     public bool IsLightTheme { get; set; } = false;
+    public bool IsSidebarCollapsed { get; set; } = false;
     public bool AutoScrollLog { get; set; } = true;
     public bool IsGlossaryOpen { get; set; } = true;
     public int PageSize { get; set; } = 100;

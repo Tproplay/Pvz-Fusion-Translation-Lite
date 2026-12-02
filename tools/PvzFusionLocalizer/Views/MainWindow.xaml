@@ -118,26 +118,29 @@
 
             <!-- LEFT NAVIGATION RAIL -->
             <Border Grid.Column="0"
-                    Width="212"
+                    Width="{Binding SidebarWidth}"
                     Background="{DynamicResource RailBgBrush}"
                     BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="0,0,1,0"
                     Visibility="{Binding IsChromeVisible, Converter={StaticResource BoolToVis}}">
                 <DockPanel>
-                    <!-- Bottom Theme Switcher & Locale Progress Summary -->
-                    <StackPanel DockPanel.Dock="Bottom" Margin="10,0,10,12">
+                    <!-- Bottom Locale Progress Summary, Help & Settings -->
+                    <StackPanel DockPanel.Dock="Bottom" Margin="8,0,8,12">
                         <Border Background="{DynamicResource CardBgBrush}"
                                 BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="1"
                                 CornerRadius="9"
                                 Padding="12"
-                                Margin="0,0,0,10">
+                                Margin="2,0,2,10"
+                                Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,6">
                                     <TextBlock Text="Locale Progress" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     <TextBlock DockPanel.Dock="Right" Text="{Binding OverallProgressLabel}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
                                 </DockPanel>
-                                <ProgressBar Value="{Binding OverallProgressPercent, Mode=OneWay}" Maximum="100" Height="6" Margin="0,0,0,7"/>
+                                <ProgressBar Value="{Binding OverallProgressPercent, Mode=OneWay}"
+                                             Foreground="{Binding OverallProgressPercent, Mode=OneWay, Converter={StaticResource ProgressToBrush}}"
+                                             Maximum="100" Height="6" Margin="0,0,0,7"/>
                                 <DockPanel>
                                     <TextBlock FontSize="11" Foreground="{DynamicResource TextMutedBrush}">
                                         <Run Text="{Binding OverallTranslatedCount, Mode=OneWay, StringFormat=N0}"/>
@@ -153,80 +156,124 @@
                             </StackPanel>
                         </Border>
 
-                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" Margin="0"
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" Margin="0,0,0,3" ToolTip="Help &amp; Feedback (Ctrl+6)"
+                                     IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Help}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M 9,2 A 7,7 0 1 0 9,16 A 7,7 0 1 0 9,2 Z M 7,6.8 C 7,5.6 8,5 9.1,5 C 10.3,5 11.2,5.8 11.2,6.8 C 11.2,7.8 10.2,8.3 9.4,8.9 C 9,9.2 9,9.6 9,10.2 M 9,12.6 V 13.1"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                      StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="17" Height="17"/>
+                                <TextBlock Text="Help" VerticalAlignment="Center" Margin="10,0,0,0"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" Margin="0" ToolTip="Settings (Ctrl+7)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Settings}">
                             <StackPanel Orientation="Horizontal">
                                 <Path Data="M 8,2 L 10,2 L 10.5,4 A 5,5 0 0 1 12,4.8 L 13.5,3.8 L 15,5.3 L 14,6.8 A 5,5 0 0 1 14.5,8.5 L 16.5,9 L 16.5,11 L 14.5,11.5 A 5,5 0 0 1 13.8,13 L 14.8,14.5 L 13.3,16 L 11.8,15 A 5,5 0 0 1 10.2,15.5 L 9.8,17.5 L 7.8,17.5 L 7.4,15.5 A 5,5 0 0 1 5.8,14.8 L 4.3,15.8 L 2.8,14.3 L 3.8,12.8 A 5,5 0 0 1 3.2,11.2 L 1.2,10.8 L 1.2,8.8 L 3.2,8.4 A 5,5 0 0 1 3.8,6.8 L 2.8,5.3 L 4.3,3.8 L 5.8,4.8 A 5,5 0 0 1 7.4,4.2 Z M 9,7 A 2.5,2.5 0 1 0 9.01,7 Z"
                                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                      StrokeThickness="1.3" StrokeLineJoin="Round" Width="17" Height="17" Margin="0,0,10,0"/>
-                                <TextBlock Text="Settings" VerticalAlignment="Center"/>
+                                      StrokeThickness="1.3" StrokeLineJoin="Round" Width="17" Height="17"/>
+                                <TextBlock Text="Settings" VerticalAlignment="Center" Margin="10,0,0,0"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
                             </StackPanel>
                         </RadioButton>
                     </StackPanel>
 
                     <!-- Navigation Links -->
-                    <StackPanel Margin="0,14,0,0">
-                        <TextBlock Text="WORKSPACE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="18,0,0,8"/>
+                    <StackPanel Margin="0,12,0,0">
+                        <DockPanel Margin="10,0,10,8">
+                            <Button DockPanel.Dock="Right"
+                                    Click="OnToggleSidebarClick"
+                                    ToolTip="{Binding SidebarCollapseToolTip}"
+                                    Padding="6,2"
+                                    MinWidth="26"
+                                    FontSize="12"
+                                    FontWeight="Bold"
+                                    HorizontalAlignment="Center">
+                                <TextBlock>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="«"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSidebarCollapsed}" Value="True">
+                                                    <Setter Property="Text" Value="»"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Button>
+                            <TextBlock Text="WORKSPACE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"
+                                       VerticalAlignment="Center" Margin="8,0,0,0"
+                                       Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+                        </DockPanel>
 
-                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav"
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Dashboard (Ctrl+1)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Dashboard}">
                             <StackPanel Orientation="Horizontal">
                                 <Path Data="M 2,2 H 7 V 7 H 2 Z M 10,2 H 15 V 7 H 10 Z M 2,10 H 7 V 15 H 2 Z M 10,10 H 15 V 15 H 10 Z"
                                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                      StrokeThickness="1.5" StrokeLineJoin="Round" Width="17" Height="17" Margin="0,0,10,0"/>
-                                <TextBlock Text="Dashboard" VerticalAlignment="Center"/>
+                                      StrokeThickness="1.5" StrokeLineJoin="Round" Width="17" Height="17"/>
+                                <TextBlock Text="Dashboard" VerticalAlignment="Center" Margin="10,0,0,0"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
                             </StackPanel>
                         </RadioButton>
 
-                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav"
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="String Tables (Ctrl+2)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Editor}">
                             <DockPanel LastChildFill="True">
                                 <Border DockPanel.Dock="Right" Background="{DynamicResource WarningSoftBrush}" CornerRadius="8" Padding="6,1"
                                         Visibility="{Binding TotalUnsavedCount, Converter={StaticResource IntPosToVis}}" VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding TotalUnsavedCount}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource WarningTextBrush}"/>
+                                    <TextBlock Text="{Binding TotalUnsavedCount}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource WarningTextBrush}"
+                                               Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
                                 </Border>
                                 <StackPanel Orientation="Horizontal">
                                     <Path Data="M 2,3 H 15 M 2,8 H 15 M 2,13 H 10"
                                           Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                          StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="17" Height="16" Margin="0,0,10,0"/>
-                                    <TextBlock Text="String Tables" VerticalAlignment="Center"/>
+                                          StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="17" Height="16"/>
+                                    <TextBlock Text="String Tables" VerticalAlignment="Center" Margin="10,0,0,0"
+                                               Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
                                 </StackPanel>
                             </DockPanel>
                         </RadioButton>
 
-                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav"
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Textures (Ctrl+3)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Assets}">
                             <StackPanel Orientation="Horizontal">
                                 <Path Data="M 2,3 H 15 V 14 H 2 Z M 5,11 L 8,8 L 11,11 L 13,9 L 15,12"
                                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                      StrokeThickness="1.5" StrokeLineJoin="Round" Width="17" Height="17" Margin="0,0,10,0"/>
-                                <TextBlock Text="UI Textures" VerticalAlignment="Center"/>
+                                      StrokeThickness="1.5" StrokeLineJoin="Round" Width="17" Height="17"/>
+                                <TextBlock Text="Textures" VerticalAlignment="Center" Margin="10,0,0,0"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
                             </StackPanel>
                         </RadioButton>
 
-                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav"
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Build &amp; Audit (Ctrl+4)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Build}">
                             <DockPanel LastChildFill="True">
                                 <Border DockPanel.Dock="Right" Background="{DynamicResource PrimarySoftBrush}" CornerRadius="8" Padding="6,1"
                                         Visibility="{Binding IsBuilding, Converter={StaticResource BoolToVis}}" VerticalAlignment="Center">
-                                    <TextBlock Text="LIVE" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                    <TextBlock Text="LIVE" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"
+                                               Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
                                 </Border>
                                 <StackPanel Orientation="Horizontal">
                                     <Path Data="M 3,3 L 8,8 L 3,13 M 9,13 H 15"
                                           Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                          StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="17" Height="16" Margin="0,0,10,0"/>
-                                    <TextBlock Text="Build &amp; Audit" VerticalAlignment="Center"/>
+                                          StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="17" Height="16"/>
+                                    <TextBlock Text="Build &amp; Audit" VerticalAlignment="Center" Margin="10,0,0,0"
+                                               Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
                                 </StackPanel>
                             </DockPanel>
                         </RadioButton>
 
-                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav"
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Locales (Ctrl+5)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Locales}">
                             <StackPanel Orientation="Horizontal">
                                 <Path Data="M 9,2 A 7,7 0 1 0 9,16 A 7,7 0 1 0 9,2 Z M 2,9 H 16 M 9,2 C 11.5,5 11.5,13 9,16 M 9,2 C 6.5,5 6.5,13 9,16"
                                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                      StrokeThickness="1.3" StrokeLineJoin="Round" Width="17" Height="17" Margin="0,0,10,0"/>
-                                <TextBlock Text="Locales" VerticalAlignment="Center"/>
+                                      StrokeThickness="1.3" StrokeLineJoin="Round" Width="17" Height="17"/>
+                                <TextBlock Text="Locales" VerticalAlignment="Center" Margin="10,0,0,0"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
                             </StackPanel>
                         </RadioButton>
                     </StackPanel>
@@ -262,8 +309,6 @@
                             </TextBlock>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                            <Button Content="Report Untranslated" Click="OnReportUntranslatedClick" Margin="0,0,8,0" ToolTip="Open GitHub issue pre-filled to report untranslated text"/>
-                            <Button Content="Send Feedback" Click="OnSendFeedbackClick" Margin="0,0,10,0" ToolTip="Send feedback or bug report for PvZ Fusion Localizer"/>
                             <Button Content="Open Editor →" Style="{StaticResource PrimaryButton}" Click="OnGoToEditorClick"/>
                         </StackPanel>
                     </Grid>
@@ -274,7 +319,9 @@
                             <StackPanel>
                                 <TextBlock Text="OVERALL COMPLETION" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"/>
                                 <TextBlock Text="{Binding OverallProgressLabel}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,4,0,6"/>
-                                <ProgressBar Value="{Binding OverallProgressPercent, Mode=OneWay}" Maximum="100" Height="6" Margin="0,0,0,6"/>
+                                <ProgressBar Value="{Binding OverallProgressPercent, Mode=OneWay}"
+                                             Foreground="{Binding OverallProgressPercent, Mode=OneWay, Converter={StaticResource ProgressToBrush}}"
+                                             Maximum="100" Height="6" Margin="0,0,0,6"/>
                                 <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}">
                                     <Run Text="{Binding OverallTranslatedCount, Mode=OneWay, StringFormat=N0}"/>
                                     <Run Text=" of "/>
@@ -327,7 +374,7 @@
                                 <ListBox ItemsSource="{Binding Tables}" BorderThickness="0" Background="Transparent" Padding="0">
                                     <ListBox.ItemTemplate>
                                         <DataTemplate>
-                                            <Grid Margin="2,3">
+                                            <Grid Margin="2,3" ToolTip="{Binding Description}">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="66"/>
                                                     <ColumnDefinition Width="*"/>
@@ -349,7 +396,9 @@
                                                 </StackPanel>
 
                                                 <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,10,0">
-                                                    <ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}" Maximum="100" Height="6" Margin="0,0,0,3"/>
+                                                    <ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}"
+                                                                 Foreground="{Binding ProgressPercent, Mode=OneWay, Converter={StaticResource ProgressToBrush}}"
+                                                                 Maximum="100" Height="6" Margin="0,0,0,3"/>
                                                     <TextBlock Text="{Binding ProgressLabel}" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right"/>
                                                 </StackPanel>
 
@@ -474,6 +523,7 @@
                                          Margin="0,0,0,8"/>
                                 <ComboBox ItemsSource="{Binding TableCategories}"
                                           SelectedItem="{Binding SelectedTableCategory}"
+                                          ToolTip="Filter localization tables by group (Strings, Almanac, Editor, Enums, Modes)"
                                           FontSize="12"/>
                             </StackPanel>
 
@@ -484,7 +534,7 @@
                                      Padding="0">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <StackPanel Margin="0,2">
+                                        <StackPanel Margin="0,2" ToolTip="{Binding Description}">
                                             <DockPanel>
                                                 <TextBlock Text="{Binding Category}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource InfoBrush}"/>
                                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -502,7 +552,9 @@
                                                     <ColumnDefinition Width="*"/>
                                                     <ColumnDefinition Width="Auto"/>
                                                 </Grid.ColumnDefinitions>
-                                                <ProgressBar Grid.Column="0" Value="{Binding ProgressPercent, Mode=OneWay}" Maximum="100" Height="4" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <ProgressBar Grid.Column="0" Value="{Binding ProgressPercent, Mode=OneWay}"
+                                                             Foreground="{Binding ProgressPercent, Mode=OneWay, Converter={StaticResource ProgressToBrush}}"
+                                                             Maximum="100" Height="4" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                                 <TextBlock Grid.Column="1" Text="{Binding ProgressPercent, StringFormat={}{0:0}%}" FontSize="10" Foreground="{DynamicResource TextMutedBrush}"/>
                                             </Grid>
                                         </StackPanel>
@@ -1004,11 +1056,8 @@
                                             <DockPanel Visibility="{Binding IsStandardPreviewVisible, Converter={StaticResource BoolToVis}}">
                                                 <TextBlock DockPanel.Dock="Top" Text="UNITY RICH-TEXT PREVIEW" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,6"/>
                                                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                                    <TextBlock helpers:RichTextHelper.UnityText="{Binding SelectedEntry.TargetText}"
-                                                               TextWrapping="Wrap"
-                                                               FontSize="13"
-                                                               LineHeight="19"
-                                                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                    <StackPanel helpers:RichTextHelper.RichBlocksText="{Binding SelectedEntry.TargetText}"
+                                                                helpers:RichTextHelper.BlockFontSize="13"/>
                                                 </ScrollViewer>
                                             </DockPanel>
 
@@ -1020,24 +1069,34 @@
                                                     </Border>
                                                     <TextBlock Text="ALMANAC CARD PREVIEW" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center"/>
                                                 </DockPanel>
-                                                <Border Background="#F3E2BA" BorderBrush="#8A5A2B" BorderThickness="2" CornerRadius="8" Padding="12">
-                                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                                        <StackPanel>
-                                                            <Border Background="#6E421B" CornerRadius="5" Padding="9,4" Margin="0,0,0,8">
-                                                                <DockPanel>
-                                                                    <TextBlock DockPanel.Dock="Right" Text="{Binding AlmanacPreviewType, StringFormat=[{0}]}" Foreground="#FDE68A" FontSize="11" VerticalAlignment="Center" Margin="8,0,0,0"/>
-                                                                    <TextBlock Text="{Binding AlmanacPreviewTitle}" Foreground="#FFFBEB" FontSize="14.5" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
-                                                                </DockPanel>
-                                                            </Border>
-                                                            <TextBlock helpers:RichTextHelper.UnityText="{Binding AlmanacPreviewInfo}"
-                                                                       helpers:RichTextHelper.LightSurface="True"
-                                                                       TextWrapping="Wrap" FontSize="12.5" LineHeight="18" Foreground="#2B1808" Margin="0,0,0,8"/>
-                                                            <Border Height="1" Background="#C7A972" Margin="0,0,0,8"/>
-                                                            <TextBlock helpers:RichTextHelper.UnityText="{Binding AlmanacPreviewIntroduce}"
-                                                                       helpers:RichTextHelper.LightSurface="True"
-                                                                       TextWrapping="Wrap" FontSize="12" LineHeight="17" Foreground="#3B230E"/>
-                                                        </StackPanel>
-                                                    </ScrollViewer>
+                                                <Border Background="{Binding AlmanacOuterBg}" BorderBrush="{Binding AlmanacOuterBorder}" BorderThickness="2" CornerRadius="10" Padding="12,10,12,12">
+                                                    <DockPanel>
+                                                        <TextBlock DockPanel.Dock="Top"
+                                                                   Text="{Binding AlmanacCardHeaderText}"
+                                                                   Foreground="{Binding AlmanacTitleFg}"
+                                                                   FontSize="16.5"
+                                                                   FontWeight="Bold"
+                                                                   HorizontalAlignment="Center"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   Margin="0,0,0,8">
+                                                            <TextBlock.Effect>
+                                                                <DropShadowEffect BlurRadius="2" ShadowDepth="1.5" Color="#000000" Opacity="0.8"/>
+                                                            </TextBlock.Effect>
+                                                        </TextBlock>
+                                                        <Border Background="{Binding AlmanacInnerBg}" BorderBrush="{Binding AlmanacInnerBorder}" BorderThickness="2" CornerRadius="6" Padding="11">
+                                                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                                <StackPanel>
+                                                                    <StackPanel helpers:RichTextHelper.RichBlocksText="{Binding AlmanacPreviewInfo}"
+                                                                                helpers:RichTextHelper.LightSurface="True"
+                                                                                helpers:RichTextHelper.BlockFontSize="12.5"
+                                                                                Margin="0,0,0,10"/>
+                                                                    <StackPanel helpers:RichTextHelper.RichBlocksText="{Binding AlmanacPreviewIntroduce}"
+                                                                                helpers:RichTextHelper.LightSurface="True"
+                                                                                helpers:RichTextHelper.BlockFontSize="12.5"/>
+                                                                </StackPanel>
+                                                            </ScrollViewer>
+                                                        </Border>
+                                                    </DockPanel>
                                                 </Border>
                                             </DockPanel>
 
@@ -1335,8 +1394,8 @@
                                         <DockPanel Visibility="{Binding IsStandardPreviewVisible, Converter={StaticResource BoolToVis}}">
                                             <TextBlock DockPanel.Dock="Top" Text="UNITY RICH-TEXT PREVIEW" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
                                             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                                <TextBlock helpers:RichTextHelper.UnityText="{Binding SelectedEntry.TargetText}"
-                                                           TextWrapping="Wrap" FontSize="14" LineHeight="21" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <StackPanel helpers:RichTextHelper.RichBlocksText="{Binding SelectedEntry.TargetText}"
+                                                            helpers:RichTextHelper.BlockFontSize="14"/>
                                             </ScrollViewer>
                                         </DockPanel>
 
@@ -1347,24 +1406,34 @@
                                                 </Border>
                                                 <TextBlock Text="ALMANAC CARD PREVIEW" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center"/>
                                             </DockPanel>
-                                            <Border Background="#F3E2BA" BorderBrush="#8A5A2B" BorderThickness="2" CornerRadius="8" Padding="14">
-                                                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                                    <StackPanel>
-                                                        <Border Background="#6E421B" CornerRadius="5" Padding="10,5" Margin="0,0,0,10">
-                                                            <DockPanel>
-                                                                <TextBlock DockPanel.Dock="Right" Text="{Binding AlmanacPreviewType, StringFormat=[{0}]}" Foreground="#FDE68A" FontSize="11.5" VerticalAlignment="Center" Margin="8,0,0,0"/>
-                                                                <TextBlock Text="{Binding AlmanacPreviewTitle}" Foreground="#FFFBEB" FontSize="15.5" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
-                                                            </DockPanel>
-                                                        </Border>
-                                                        <TextBlock helpers:RichTextHelper.UnityText="{Binding AlmanacPreviewInfo}"
-                                                                   helpers:RichTextHelper.LightSurface="True"
-                                                                   TextWrapping="Wrap" FontSize="13" LineHeight="19" Foreground="#2B1808" Margin="0,0,0,10"/>
-                                                        <Border Height="1" Background="#C7A972" Margin="0,0,0,10"/>
-                                                        <TextBlock helpers:RichTextHelper.UnityText="{Binding AlmanacPreviewIntroduce}"
-                                                                   helpers:RichTextHelper.LightSurface="True"
-                                                                   TextWrapping="Wrap" FontSize="12.5" LineHeight="18" Foreground="#3B230E"/>
-                                                    </StackPanel>
-                                                </ScrollViewer>
+                                            <Border Background="{Binding AlmanacOuterBg}" BorderBrush="{Binding AlmanacOuterBorder}" BorderThickness="2" CornerRadius="10" Padding="14,12,14,14">
+                                                <DockPanel>
+                                                    <TextBlock DockPanel.Dock="Top"
+                                                               Text="{Binding AlmanacCardHeaderText}"
+                                                               Foreground="{Binding AlmanacTitleFg}"
+                                                               FontSize="18"
+                                                               FontWeight="Bold"
+                                                               HorizontalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               Margin="0,0,0,10">
+                                                        <TextBlock.Effect>
+                                                            <DropShadowEffect BlurRadius="2" ShadowDepth="1.5" Color="#000000" Opacity="0.8"/>
+                                                        </TextBlock.Effect>
+                                                    </TextBlock>
+                                                    <Border Background="{Binding AlmanacInnerBg}" BorderBrush="{Binding AlmanacInnerBorder}" BorderThickness="2" CornerRadius="6" Padding="12">
+                                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                            <StackPanel>
+                                                                <StackPanel helpers:RichTextHelper.RichBlocksText="{Binding AlmanacPreviewInfo}"
+                                                                            helpers:RichTextHelper.LightSurface="True"
+                                                                            helpers:RichTextHelper.BlockFontSize="13"
+                                                                            Margin="0,0,0,10"/>
+                                                                <StackPanel helpers:RichTextHelper.RichBlocksText="{Binding AlmanacPreviewIntroduce}"
+                                                                            helpers:RichTextHelper.LightSurface="True"
+                                                                            helpers:RichTextHelper.BlockFontSize="13"/>
+                                                            </StackPanel>
+                                                        </ScrollViewer>
+                                                    </Border>
+                                                </DockPanel>
                                             </Border>
                                         </DockPanel>
 
@@ -1405,7 +1474,7 @@
                                 <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
                                     <DockPanel Margin="2,0,2,8">
                                         <TextBlock DockPanel.Dock="Right" Text="{Binding TextureCoverageLabel}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
-                                        <TextBlock Text="UI Textures" FontSize="14" FontWeight="Bold"/>
+                                        <TextBlock Text="Textures" FontSize="14" FontWeight="Bold"/>
                                     </DockPanel>
                                     <TextBox Text="{Binding TextureSearchText, UpdateSourceTrigger=PropertyChanged}"
                                              helpers:TextBoxPlaceholder.Text="Search textures..."
@@ -1849,13 +1918,7 @@
                         <!-- Credits & Attribution -->
                         <Border Style="{StaticResource CardBorder}">
                             <StackPanel>
-                                <DockPanel Margin="0,0,0,10">
-                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                        <Button Content="Report Untranslated" Click="OnReportUntranslatedClick" Margin="0,0,8,0" Padding="10,5" FontSize="11.5"/>
-                                        <Button Content="Send Feedback" Click="OnSendFeedbackClick" Padding="10,5" FontSize="11.5"/>
-                                    </StackPanel>
-                                    <TextBlock Text="Credits &amp; Attribution" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
-                                </DockPanel>
+                                <TextBlock Text="Credits &amp; Attribution" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
@@ -1869,6 +1932,67 @@
                                     <StackPanel Grid.Column="2">
                                         <TextBlock Text="• Android Translation Research: silvershadow, Joseph Franci, and aha" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,6"/>
                                         <TextBlock Text="• PvZ Fusion Localizer v2.0 &amp; Toolkit: Built by Tproplay &amp; contributors (.NET 10 WPF + stdio MCP)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ========================================================= -->
+                <!-- SECTION 7: HELP & FEEDBACK                                -->
+                <!-- ========================================================= -->
+                <ScrollViewer Visibility="{Binding ActiveSection, Converter={StaticResource EqToVis}, ConverterParameter=Help}"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Help &amp; Feedback" FontSize="22" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <TextBlock Text="Report untranslated in-game strings, submit bug reports, or share suggestions with the translation team."
+                                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,14"/>
+
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Style="{StaticResource CardBorder}">
+                                <StackPanel>
+                                    <TextBlock Text="Report Untranslated Text" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
+                                    <TextBlock Text="Spotted Chinese or untranslated text in-game? Open a pre-filled GitHub issue with the exact string, location, or screenshot so we can add it to the translation tables."
+                                               FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                                    <Button Content="Report Untranslated" Style="{StaticResource PrimaryButton}" Click="OnReportUntranslatedClick" HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Style="{StaticResource CardBorder}">
+                                <StackPanel>
+                                    <TextBlock Text="Send Feedback" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
+                                    <TextBlock Text="Found a bug in PvZ Fusion Localizer, have a UI improvement idea, or want to suggest a feature? Send feedback directly via GitHub Issues."
+                                               FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                                    <Button Content="Send Feedback" Click="OnSendFeedbackClick" HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <TextBlock Text="Keyboard Shortcuts &amp; Quick Tips" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="• Ctrl+1 .. Ctrl+7 — Switch workspace sections" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="• Ctrl+S / Ctrl+Shift+S — Save current table / Save all modified tables" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="• Ctrl+F — Toggle Find &amp; Replace in String Tables" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="• Ctrl+Enter / Alt+Down — Jump to next entry (or next untranslated)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="• F11 — Toggle Zen Mode fullscreen when editing" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="• Mouse Wheel — Zoom in/out on Textures preview; Right-click row to copy ZH/EN/Target" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </StackPanel>
                                 </Grid>
                             </StackPanel>
