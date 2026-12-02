@@ -129,7 +129,7 @@ public sealed class RepoSyncService
                 "No repository loaded.", "Repository directory not found.");
         }
 
-        bool isGit = Directory.Exists(Path.Combine(repoRoot, ".git"));
+        bool isGit = IsGitRepoDir(repoRoot);
         bool dirty = false;
         string localSha = string.Empty;
 
@@ -200,6 +200,29 @@ public sealed class RepoSyncService
         return new TranslationUpdateStatus(true, true, isGit, dirty, localSha, remote.Sha, 1, summary, null);
     }
 
+    private static bool IsGitRepoDir(string repoRoot)
+    {
+        var gitPath = Path.Combine(repoRoot, ".git");
+        return Directory.Exists(gitPath) || File.Exists(gitPath);
+    }
+
+    private static bool IsAllowedSyncRelativePath(string relPath)
+    {
+        var norm = relPath.Replace('\\', '/').TrimStart('/');
+        if (norm.StartsWith("localization/", StringComparison.OrdinalIgnoreCase) ||
+            norm.StartsWith("scripts/", StringComparison.OrdinalIgnoreCase) ||
+            norm.StartsWith("tests/", StringComparison.OrdinalIgnoreCase) ||
+            norm.StartsWith("docs/", StringComparison.OrdinalIgnoreCase) ||
+            norm.StartsWith(".github/", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+        return norm.Equals("README.md", StringComparison.OrdinalIgnoreCase) ||
+               norm.Equals("CONTRIBUTING.md", StringComparison.OrdinalIgnoreCase) ||
+               norm.Equals("requirements.txt", StringComparison.OrdinalIgnoreCase) ||
+               norm.Equals("GEMINI.md", StringComparison.OrdinalIgnoreCase);
+    }
+
     public async Task<RepoSyncResult> DownloadUpdatesAsync(
         string repoRoot,
         bool stashIfDirty,
@@ -210,13 +233,146 @@ public sealed class RepoSyncService
             return new RepoSyncResult(false, "Repository directory not found.");
         }
 
-        bool isGit = Directory.Exists(Path.Combine(repoRoot, ".git"));
-        if (isGit && await IsGitAvailableAsync())
+        if (IsGitRepoDir(repoRoot) && await IsGitAvailableAsync())
         {
             return await PullGitUpdatesAsync(repoRoot, stashIfDirty, onProgress);
         }
 
+        var localSha = ReadSyncManifestSha(repoRoot);
+        if (!string.IsNullOrEmpty(localSha))
+        {
+            onProgress?.Invoke("Checking changed files since last sync...");
+            var remote = await GetLatestRemoteCommitAsync();
+            if (!string.IsNullOrEmpty(remote.Sha))
+            {
+                if (string.Equals(localSha, remote.Sha, StringComparison.OrdinalIgnoreCase))
+                {
+                    var shortSha = remote.Sha.Length >= 7 ? remote.Sha[..7] : remote.Sha;
+                    return new RepoSyncResult(true, $"Translations are already up to date ({shortSha}).", repoRoot);
+                }
+
+                var incremental = await TrySyncIncrementalViaCompareAsync(repoRoot, localSha, remote, onProgress);
+                if (incremental != null)
+                {
+                    return incremental;
+                }
+            }
+        }
+
         return await SyncZipSnapshotAsync(repoRoot, onProgress);
+    }
+
+    private async Task<RepoSyncResult?> TrySyncIncrementalViaCompareAsync(
+        string repoRoot,
+        string localSha,
+        RemoteCommitInfo remote,
+        Action<string>? onProgress)
+    {
+        try
+        {
+            using var resp = await Http.GetAsync(
+                $"https://api.github.com/repos/{DefaultRepoSlug}/compare/{Uri.EscapeDataString(localSha)}...{Uri.EscapeDataString(remote.Sha)}");
+            if (!resp.IsSuccessStatusCode)
+            {
+                return null;
+            }
+
+            var json = await resp.Content.ReadAsStringAsync();
+            using var doc = JsonDocument.Parse(json);
+            var root = doc.RootElement;
+
+            if (!root.TryGetProperty("files", out var filesProp) || filesProp.ValueKind != JsonValueKind.Array)
+            {
+                return null;
+            }
+
+            // GitHub Compare API truncates at 300 files; fall back to full archive if diff is huge
+            if (filesProp.GetArrayLength() >= 250)
+            {
+                return null;
+            }
+
+            var entries = filesProp.EnumerateArray().ToList();
+            var relevant = entries
+                .Where(f => f.TryGetProperty("filename", out var fn) && IsAllowedSyncRelativePath(fn.GetString() ?? ""))
+                .ToList();
+
+            int total = relevant.Count;
+            int processed = 0;
+            int updatedCount = 0;
+            var repoRootFull = Path.GetFullPath(repoRoot);
+
+            foreach (var fileObj in relevant)
+            {
+                processed++;
+                var relPath = fileObj.GetProperty("filename").GetString() ?? string.Empty;
+                var status = fileObj.TryGetProperty("status", out var st) ? st.GetString() ?? "modified" : "modified";
+                var destPath = Path.GetFullPath(Path.Combine(repoRootFull, relPath.Replace('/', Path.DirectorySeparatorChar)));
+
+                // Path-traversal guard
+                if (!destPath.StartsWith(repoRootFull, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                if (status.Equals("removed", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (File.Exists(destPath))
+                    {
+                        File.Delete(destPath);
+                        updatedCount++;
+                    }
+                    continue;
+                }
+
+                if (status.Equals("renamed", StringComparison.OrdinalIgnoreCase) &&
+                    fileObj.TryGetProperty("previous_filename", out var prevProp))
+                {
+                    var prevRel = prevProp.GetString() ?? string.Empty;
+                    if (IsAllowedSyncRelativePath(prevRel))
+                    {
+                        var prevPath = Path.GetFullPath(Path.Combine(repoRootFull, prevRel.Replace('/', Path.DirectorySeparatorChar)));
+                        if (prevPath.StartsWith(repoRootFull, StringComparison.OrdinalIgnoreCase) && File.Exists(prevPath))
+                        {
+                            File.Delete(prevPath);
+                        }
+                    }
+                }
+
+                onProgress?.Invoke($"Downloading changed file {processed}/{total}: {Path.GetFileName(relPath)}");
+                var escapedPath = string.Join("/", relPath.Split('/').Select(Uri.EscapeDataString));
+                var rawUrl = $"https://raw.githubusercontent.com/{DefaultRepoSlug}/{remote.Sha}/{escapedPath}";
+
+                using var fileResp = await Http.GetAsync(rawUrl);
+                if (!fileResp.IsSuccessStatusCode)
+                {
+                    return null;
+                }
+
+                var parent = Path.GetDirectoryName(destPath);
+                if (!string.IsNullOrEmpty(parent))
+                {
+                    Directory.CreateDirectory(parent);
+                }
+                await using var netStream = await fileResp.Content.ReadAsStreamAsync();
+                await using var fs = new FileStream(destPath, FileMode.Create, FileAccess.Write, FileShare.None);
+                await netStream.CopyToAsync(fs);
+                updatedCount++;
+            }
+
+            WriteSyncManifestSha(repoRoot, remote.Sha, remote.ShortMessage);
+            var shortSha = remote.Sha.Length >= 7 ? remote.Sha[..7] : remote.Sha;
+            return new RepoSyncResult(
+                true,
+                updatedCount == 0
+                    ? $"Already up to date ({shortSha}; no translation files changed)."
+                    : $"Downloaded {updatedCount} changed file(s) ({shortSha}).",
+                repoRoot);
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private async Task<RepoSyncResult> PullGitUpdatesAsync(
