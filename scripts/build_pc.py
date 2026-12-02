@@ -58,9 +58,13 @@ def build_pc(
     meta_orig = pc_dir / "PlantsVsZombiesRH_Data/il2cpp_data/Metadata/global-metadata.dat.orig"
     bundle_target = pc_dir / "PlantsVsZombiesRH_Data/data.unity3d"
     bundle_orig = pc_dir / "PlantsVsZombiesRH_Data/data.unity3d.orig"
+    res_target = pc_dir / "PlantsVsZombiesRH_Data/resources.resource"
+    res_orig = pc_dir / "PlantsVsZombiesRH_Data/resources.resource.orig"
 
     ensure_orig_backup(meta_target, meta_orig)
     ensure_orig_backup(bundle_target, bundle_orig)
+    if variant == "enhanced" and res_target.exists():
+        ensure_orig_backup(res_target, res_orig)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     meta_report = output_dir / "metadata-report.json"
@@ -98,11 +102,15 @@ def build_pc(
             "--variant", variant,
             "--packer", "lz4",
         ]
+        if variant == "enhanced" and res_orig.exists():
+            cmd_bundle.extend(["--base-resources", str(res_orig), "--output-resources", str(res_target)])
         res = subprocess.run(cmd_bundle)
         if res.returncode != 0:
             print(f"ERROR: Bundle build failed with code {res.returncode}", file=sys.stderr)
             return res.returncode
         shutil.copy2(bundle_target, output_dir / "data.unity3d")
+        if variant == "enhanced" and res_target.exists():
+            shutil.copy2(res_target, output_dir / "resources.resource")
         print(f"-> Bundle built successfully: {bundle_target}")
     else:
         print("\n[2/2] Skipping bundle build (--skip-bundle)")

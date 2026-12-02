@@ -1035,6 +1035,118 @@ def patch_textures(
     return stats
 
 
+def patch_audio(
+    env: UnityPy.Environment,
+    data_dir: Path,
+    platform: str = "pc",
+    variant: str = "lite",
+    base_resources: Path | None = None,
+    output_resources: Path | None = None,
+) -> dict[str, Any]:
+    """Replace matching AudioClips from Enhanced/Audio AssetBundle when variant=='enhanced'."""
+    stats: dict[str, Any] = {"variant": variant, "audio_replaced": []}
+    if variant != "enhanced":
+        return stats
+
+    ab_name = "musicAB_android" if platform == "android" else "musicAB_windows"
+    ab_path = data_dir / "Enhanced" / "Audio" / ab_name
+    if not ab_path.is_file():
+        print(f"Note: enhanced audio AssetBundle not found at {ab_path}; skipping audio patch.")
+        return stats
+    if base_resources is None or output_resources is None or not base_resources.is_file():
+        raise FileNotFoundError(
+            f"Enhanced audio requires valid --base-resources and --output-resources (got {base_resources})"
+        )
+
+    ab_env = UnityPy.load(str(ab_path))
+    ab_res_bytes: bytes | None = None
+    for fobj in ab_env.files.values():
+        if hasattr(fobj, "files"):
+            for cab_name, cab_file in fobj.files.items():
+                if cab_name.endswith(".resource") and hasattr(cab_file, "bytes"):
+                    ab_res_bytes = bytes(cab_file.bytes)
+                    break
+        if ab_res_bytes is not None:
+            break
+    if ab_res_bytes is None:
+        raise RuntimeError(f"Could not find .resource stream inside {ab_path}")
+
+    ab_clips: dict[str, Any] = {}
+    for obj in ab_env.objects:
+        if obj.type.name == "AudioClip":
+            clip = obj.read()
+            ab_clips[clip.m_Name.lower()] = clip
+
+    out_res = bytearray(base_resources.read_bytes())
+    copy_fields = (
+        "m_LoadType",
+        "m_Channels",
+        "m_Frequency",
+        "m_BitsPerSample",
+        "m_Length",
+        "m_IsTrackerFormat",
+        "m_Ambisonic",
+        "m_SubsoundIndex",
+        "m_PreloadAudioData",
+        "m_LoadInBackground",
+        "m_Legacy3D",
+        "m_CompressionFormat",
+    )
+
+    for obj in env.objects:
+        if obj.type.name != "AudioClip":
+            continue
+        clip_name = obj.peek_name()
+        ab_clip = ab_clips.get(clip_name.lower())
+        if ab_clip is None:
+            continue
+
+        ab_res = getattr(ab_clip, "m_Resource", None)
+        if ab_res is None or not ab_res.m_Size:
+            continue
+
+        pad = (-len(out_res)) % 32
+        if pad:
+            out_res.extend(b"\x00" * pad)
+        new_offset = len(out_res)
+        fsb_slice = ab_res_bytes[ab_res.m_Offset : ab_res.m_Offset + ab_res.m_Size]
+        if len(fsb_slice) != ab_res.m_Size:
+            raise ValueError(f"Truncated FSB5 slice for AudioClip {clip_name}")
+        out_res.extend(fsb_slice)
+
+        game_clip = obj.read()
+        for field in copy_fields:
+            if hasattr(ab_clip, field) and hasattr(game_clip, field):
+                setattr(game_clip, field, getattr(ab_clip, field))
+        game_clip.m_Resource.m_Source = "resources.resource"
+        game_clip.m_Resource.m_Offset = new_offset
+        game_clip.m_Resource.m_Size = len(fsb_slice)
+        game_clip.save()
+
+        stats["audio_replaced"].append(
+            {
+                "name": clip_name,
+                "path_id": obj.path_id,
+                "offset": new_offset,
+                "size": len(fsb_slice),
+                "frequency": game_clip.m_Frequency,
+                "channels": game_clip.m_Channels,
+                "length": round(float(game_clip.m_Length), 3),
+            }
+        )
+
+    output_resources.parent.mkdir(parents=True, exist_ok=True)
+    temp_res = output_resources.with_suffix(".resource.tmp")
+    temp_res.write_bytes(out_res)
+    temp_res.replace(output_resources)
+    stats["resources_output_size"] = len(out_res)
+    print(
+        f"Patched {len(stats['audio_replaced'])} AudioClip(s) from {ab_path.name} "
+        f"-> {output_resources} ({len(out_res) / (1024 * 1024):.2f} MB)"
+    )
+    return stats
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-bundle", required=True, type=Path)
@@ -1043,6 +1155,8 @@ def main() -> int:
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--platform", choices=("pc", "android"), default="pc")
     parser.add_argument("--variant", choices=("lite", "enhanced"), default="lite")
+    parser.add_argument("--base-resources", default=None, type=Path)
+    parser.add_argument("--output-resources", default=None, type=Path)
     parser.add_argument("--packer", choices=("original", "lz4", "none"), default="lz4")
     args = parser.parse_args()
 
@@ -1061,6 +1175,16 @@ def main() -> int:
 
     print(f"Patching textures (variant={args.variant})...")
     tex_stats = patch_textures(env, args.data_dir, args.platform, args.variant)
+
+    print(f"Patching audio (variant={args.variant})...")
+    audio_stats = patch_audio(
+        env,
+        args.data_dir,
+        args.platform,
+        args.variant,
+        args.base_resources,
+        args.output_resources,
+    )
 
     print(f"Saving output bundle to {args.output} (packer={args.packer})...")
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -1081,6 +1205,7 @@ def main() -> int:
         "ui_stats": ui_stats,
         "font_stats": font_stats,
         "texture_stats": tex_stats,
+        "audio_stats": audio_stats,
     }
     write_json_atomic(args.report, report)
     print(f"Build complete in {duration:.2f}s! Report written to {args.report}")

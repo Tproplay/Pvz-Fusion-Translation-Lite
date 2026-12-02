@@ -62,8 +62,10 @@ def build_android(
 
     meta_orig = android_output / "global-metadata.dat.orig"
     bundle_orig = android_output / "base-data.unity3d"
+    res_orig = android_output / "base-resources.resource"
 
-    if not meta_orig.exists() or not bundle_orig.exists():
+    need_res = variant == "enhanced"
+    if not meta_orig.exists() or not bundle_orig.exists() or (need_res and not res_orig.exists()):
         if not base_apk.exists():
             raise FileNotFoundError(f"Base APK not found at {base_apk}")
         print(f"Extracting base data files from {base_apk}...")
@@ -74,6 +76,9 @@ def build_android(
             if not bundle_orig.exists():
                 bundle_orig.write_bytes(zf.read("assets/bin/Data/data.unity3d"))
                 print(f"Extracted {bundle_orig}")
+            if need_res and not res_orig.exists():
+                res_orig.write_bytes(zf.read("assets/bin/Data/resources.resource"))
+                print(f"Extracted {res_orig}")
 
     # 1. Android Metadata
     meta_target = android_output / "global-metadata.dat"
@@ -93,36 +98,37 @@ def build_android(
     # 2. Android Unity Bundle
     bundle_target = android_output / "data.unity3d"
     bundle_report = android_output / "bundle-report.json"
-    run_command(
-        [
-            py_exe,
-            str(scripts_dir / "build_bundle.py"),
-            "--base-bundle", str(bundle_orig),
-            "--data-dir", str(data_dir),
-            "--output", str(bundle_target),
-            "--report", str(bundle_report),
-            "--platform", "android",
-            "--variant", variant,
-            "--packer", "lz4",
-        ],
-        "Building Android data.unity3d",
-    )
+    res_target = android_output / "resources.resource"
+    cmd_bundle = [
+        py_exe,
+        str(scripts_dir / "build_bundle.py"),
+        "--base-bundle", str(bundle_orig),
+        "--data-dir", str(data_dir),
+        "--output", str(bundle_target),
+        "--report", str(bundle_report),
+        "--platform", "android",
+        "--variant", variant,
+        "--packer", "lz4",
+    ]
+    if variant == "enhanced":
+        cmd_bundle.extend(["--base-resources", str(res_orig), "--output-resources", str(res_target)])
+    run_command(cmd_bundle, "Building Android data.unity3d")
 
     # 3. Package Unsigned APK
     unsigned_apk = android_output / f"unsigned-pvzrh{version_tag}.apk"
     pkg_report = android_output / "package-report.json"
-    run_command(
-        [
-            py_exe,
-            str(scripts_dir / "package_apk_payload.py"),
-            "--base-apk", str(base_apk),
-            "--data-bundle", str(bundle_target),
-            "--metadata", str(meta_target),
-            "--output", str(unsigned_apk),
-            "--report", str(pkg_report),
-        ],
-        "Packaging APK payload (data.unity3d + metadata)",
-    )
+    cmd_pkg = [
+        py_exe,
+        str(scripts_dir / "package_apk_payload.py"),
+        "--base-apk", str(base_apk),
+        "--data-bundle", str(bundle_target),
+        "--metadata", str(meta_target),
+        "--output", str(unsigned_apk),
+        "--report", str(pkg_report),
+    ]
+    if variant == "enhanced" and res_target.exists():
+        cmd_pkg.extend(["--resources", str(res_target)])
+    run_command(cmd_pkg, "Packaging APK payload (data.unity3d + metadata)")
 
     # 4. Sign APK
     signer_jar = tools_dir / "uber-apk-signer.jar"
