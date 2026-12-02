@@ -1065,7 +1065,24 @@ public partial class MainWindow : Window
         }
     }
 
-    private async void OnBuildClick(object sender, RoutedEventArgs e) => await Vm.RunBuildAsync();
+    private async void OnBuildClick(object sender, RoutedEventArgs e)
+    {
+        if (Vm.HasAnyUnsavedChanges)
+        {
+            var choice = MessageBox.Show(
+                this,
+                $"You have {Vm.TotalUnsavedCount} unsaved edit(s) in memory.\n\nSave all changes before building so your latest translations are included?",
+                "Unsaved Changes",
+                MessageBoxButton.YesNoCancel,
+                MessageBoxImage.Warning);
+            if (choice == MessageBoxResult.Cancel) return;
+            if (choice == MessageBoxResult.Yes)
+            {
+                Vm.SaveAllModifiedTables();
+            }
+        }
+        await Vm.RunBuildAsync();
+    }
     private async void OnAuditClick(object sender, RoutedEventArgs e) => await Vm.RunAuditAsync();
     private void OnStopBuildClick(object sender, RoutedEventArgs e) => Vm.StopBuild();
     private void OnClearLogClick(object sender, RoutedEventArgs e) => Vm.ClearLog();
