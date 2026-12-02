@@ -25,6 +25,18 @@ This project provides automated tools to build, test, and package complete Engli
 
 ---
 
+## 🛠️ Dev Tools & Localization Workbench (Pinned Tools Release)
+
+Want to translate *PvZ: Fusion* into another language, fix strings/textures, test regex rules, or connect an AI agent via MCP? Download the **[Dev Tools Release (`dev-tools`)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/dev-tools)**:
+
+| Tool | Download (GitHub `dev-tools`) | Documentation |
+|---|---|---|
+| **PvZ Fusion Localizer v2.0 (Standalone)** | [PvzFusionLocalizer-v2.0-win-x64-standalone.zip](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/dev-tools/PvzFusionLocalizer-v2.0-win-x64-standalone.zip) | [Localizer & MCP Guide](docs/LOCALIZER.md) |
+| **PvZ Fusion Localizer v2.0 (.NET 10 Lightweight)** | [PvzFusionLocalizer-v2.0-win-x64-net10.zip](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/dev-tools/PvzFusionLocalizer-v2.0-win-x64-net10.zip) | [Dev Tools Release Notes](docs/release-notes/DEV-TOOLS.md) |
+| **Custom Level Port Converter** | [PvZ-Fusion-Custom-Level-Converter.zip](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/dev-tools/PvZ-Fusion-Custom-Level-Converter.zip) | [Custom Level Converter Guide](docs/CUSTOM-LEVEL-CONVERTER.md) |
+
+---
+
 ## Architecture & Translation Policy
 
 ### Two-Payload Strategy
@@ -100,6 +112,8 @@ python scripts/tools/convert_custom_level.py level.json --in-place --backup
 
 ## Documentation & Reference Links
 
+- [PvZ Fusion Localizer v2.0 & MCP Guide](docs/LOCALIZER.md)
+- [Dev Tools Release Notes & Checksums](docs/release-notes/DEV-TOOLS.md)
 - [Architecture & Developer Guide (Build Commands & Repo Structure)](docs/ARCHITECTURE.md)
 - [Custom Level Port Converter Guide](docs/CUSTOM-LEVEL-CONVERTER.md)
 - [Android Release Signing Key & Verification](docs/signing/SIGNING-KEY.md)
