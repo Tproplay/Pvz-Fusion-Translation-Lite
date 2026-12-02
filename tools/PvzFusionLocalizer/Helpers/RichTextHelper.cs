@@ -58,6 +58,13 @@ public static partial class RichTextHelper
             typeof(RichTextHelper),
             new PropertyMetadata(false, OnRenderPropsChanged));
 
+    public static readonly DependencyProperty HighlightSyntaxProperty =
+        DependencyProperty.RegisterAttached(
+            "HighlightSyntax",
+            typeof(bool),
+            typeof(RichTextHelper),
+            new PropertyMetadata(false, OnRenderPropsChanged));
+
     public static string GetUnityText(DependencyObject obj) => (string)obj.GetValue(UnityTextProperty);
     public static void SetUnityText(DependencyObject obj, string value) => obj.SetValue(UnityTextProperty, value);
 
@@ -70,11 +77,27 @@ public static partial class RichTextHelper
     public static bool GetCompactPreview(DependencyObject obj) => (bool)obj.GetValue(CompactPreviewProperty);
     public static void SetCompactPreview(DependencyObject obj, bool value) => obj.SetValue(CompactPreviewProperty, value);
 
+    public static bool GetHighlightSyntax(DependencyObject obj) => (bool)obj.GetValue(HighlightSyntaxProperty);
+    public static void SetHighlightSyntax(DependencyObject obj, bool value) => obj.SetValue(HighlightSyntaxProperty, value);
+
     [GeneratedRegex(@"<(/?)(color|b|i|u|size|align|alpha)(?:=([^>]+))?>", RegexOptions.IgnoreCase)]
     private static partial Regex TagRegex();
 
     [GeneratedRegex(@"(?:[ \t]*\n[ \t]*){2,}")]
     private static partial Regex MultiNewlineRegex();
+
+    [GeneratedRegex(@"(<(?:/?)(?:color|b|i|u|size|align|alpha)(?:=[^>]+)?>)|(\{\d+\}|\$\d+|\\(?:d|D|s|S|w|W|b|B|n|r|t)|[\^\$\(\)\[\]\*\+\?\|])", RegexOptions.IgnoreCase)]
+    private static partial Regex SyntaxTokenRegex();
+
+    private static readonly Brush TagSyntaxBrush = CreateFrozenBrush("#F59E0B");
+    private static readonly Brush RegexSyntaxBrush = CreateFrozenBrush("#38BDF8");
+
+    private static Brush CreateFrozenBrush(string hex)
+    {
+        var b = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+        b.Freeze();
+        return b;
+    }
 
     [GeneratedRegex(@"(\{\d+\}|\$\d+|<color=[^>]+>|</color>|<b>|</b>|<i>|</i>|<u>|</u>|<size=[^>]+>|</size>|<align=[^>]+>|\\n)", RegexOptions.IgnoreCase)]
     private static partial Regex TokenRegex();
@@ -117,7 +140,14 @@ public static partial class RichTextHelper
 
         if (!GetRenderRichText(tb))
         {
-            tb.Text = compact ? normalized : raw;
+            var plain = compact ? normalized : raw;
+            if (!GetHighlightSyntax(tb))
+            {
+                tb.Text = plain;
+                return;
+            }
+
+            RenderSyntaxHighlighted(tb, plain);
             return;
         }
 
@@ -195,6 +225,31 @@ public static partial class RichTextHelper
                 boldDepth > 0,
                 italicDepth > 0,
                 underlineDepth > 0);
+        }
+    }
+
+    private static void RenderSyntaxHighlighted(TextBlock tb, string text)
+    {
+        int pos = 0;
+        foreach (Match match in SyntaxTokenRegex().Matches(text))
+        {
+            if (match.Index > pos)
+            {
+                tb.Inlines.Add(new Run(text[pos..match.Index]));
+            }
+
+            var run = new Run(match.Value)
+            {
+                Foreground = match.Groups[1].Success ? TagSyntaxBrush : RegexSyntaxBrush,
+                FontWeight = FontWeights.SemiBold
+            };
+            tb.Inlines.Add(run);
+            pos = match.Index + match.Length;
+        }
+
+        if (pos < text.Length)
+        {
+            tb.Inlines.Add(new Run(text[pos..]));
         }
     }
 

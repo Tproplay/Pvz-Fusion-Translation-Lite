@@ -430,18 +430,41 @@ public sealed class LocaleRepository
         var tgtTypes = tgtTypePath != null && File.Exists(tgtTypePath) ? ReadFlatDict(tgtTypePath) : new Dictionary<string, string>();
 
         var seenTypeIds = new HashSet<string>(StringComparer.Ordinal);
-        var list = new List<TranslationEntry>(enMap.Count * 4);
+        var list = new List<TranslationEntry>(enMap.Count + 16);
         foreach (var id in enMap.Keys)
         {
             dumpMap.TryGetValue(id, out var srcObj);
             enMap.TryGetValue(id, out var enObj);
             tgtMap.TryGetValue(id, out var tgtObj);
 
-            if (enTypes.TryGetValue(id, out var enTypeVal) || tgtTypes.ContainsKey(id))
+            var srcName = srcObj?["name"]?.GetValue<string>() ?? string.Empty;
+            var srcInfo = srcObj?["info"]?.GetValue<string>() ?? string.Empty;
+            var srcIntro = srcObj?["introduce"]?.GetValue<string>() ?? string.Empty;
+
+            var enName = enObj?["name"]?.GetValue<string>() ?? string.Empty;
+            var enInfo = enObj?["info"]?.GetValue<string>() ?? string.Empty;
+            var enIntro = enObj?["introduce"]?.GetValue<string>() ?? string.Empty;
+
+            var tgtName = tgtObj?["name"]?.GetValue<string>() ?? string.Empty;
+            var tgtInfo = tgtObj?["info"]?.GetValue<string>() ?? string.Empty;
+            var tgtIntro = tgtObj?["introduce"]?.GetValue<string>() ?? string.Empty;
+
+            bool hasTypeEntry = enTypes.TryGetValue(id, out var enTypeVal) || tgtTypes.ContainsKey(id);
+            string? tgtTypeVal = null;
+            if (hasTypeEntry)
             {
                 seenTypeIds.Add(id);
-                tgtTypes.TryGetValue(id, out var tgtTypeVal);
-                var srcTypeVal = srcObj?["name"]?.GetValue<string>() ?? enTypeVal ?? id;
+                tgtTypes.TryGetValue(id, out tgtTypeVal);
+            }
+
+            // Combine name + type when identical; only keep a separate .type entry if they differ
+            bool typeMatchesName = !hasTypeEntry
+                || (string.Equals(enTypeVal ?? string.Empty, enName, StringComparison.Ordinal)
+                    && string.Equals(tgtTypeVal ?? string.Empty, tgtName, StringComparison.Ordinal));
+
+            if (hasTypeEntry && !typeMatchesName)
+            {
+                var srcTypeVal = !string.IsNullOrEmpty(srcName) ? srcName : (enTypeVal ?? id);
                 var typeEntry = new TranslationEntry
                 {
                     Key = $"{id}.type",
@@ -453,26 +476,30 @@ public sealed class LocaleRepository
                 list.Add(typeEntry);
             }
 
-            foreach (var field in new[] { "name", "info", "introduce" })
+            if (string.IsNullOrEmpty(srcName) && string.IsNullOrEmpty(srcInfo) && string.IsNullOrEmpty(srcIntro)
+                && string.IsNullOrEmpty(enName) && string.IsNullOrEmpty(enInfo) && string.IsNullOrEmpty(enIntro)
+                && string.IsNullOrEmpty(tgtName) && string.IsNullOrEmpty(tgtInfo) && string.IsNullOrEmpty(tgtIntro))
             {
-                var srcVal = srcObj?[field]?.GetValue<string>() ?? string.Empty;
-                var enVal = enObj?[field]?.GetValue<string>() ?? string.Empty;
-                var tgtVal = tgtObj?[field]?.GetValue<string>() ?? string.Empty;
-                if (string.IsNullOrEmpty(srcVal) && string.IsNullOrEmpty(enVal) && string.IsNullOrEmpty(tgtVal))
-                {
-                    continue;
-                }
-
-                var entry = new TranslationEntry
-                {
-                    Key = $"{id}.{field}",
-                    SourceChinese = srcVal,
-                    EnglishReference = enVal
-                };
-                entry.SetTargetSilently(tgtVal);
-                entry.Warning = TranslationLinter.Validate(entry, TableKind.AlmanacPlants, localeCode);
-                list.Add(entry);
+                continue;
             }
+
+            var combinedEntry = new TranslationEntry
+            {
+                Key = id,
+                IsCombinedAlmanac = true,
+                HasSeparateType = hasTypeEntry && !typeMatchesName,
+                AlmanacSourceName = srcName,
+                AlmanacSourceInfo = srcInfo,
+                AlmanacSourceIntroduce = srcIntro,
+                AlmanacEnglishName = enName,
+                AlmanacEnglishInfo = enInfo,
+                AlmanacEnglishIntroduce = enIntro,
+                SourceChinese = TranslationEntry.FormatCombinedAlmanac(srcName, srcInfo, srcIntro),
+                EnglishReference = TranslationEntry.FormatCombinedAlmanac(enName, enInfo, enIntro)
+            };
+            combinedEntry.SetCombinedAlmanacSilently(tgtName, tgtInfo, tgtIntro);
+            combinedEntry.Warning = TranslationLinter.Validate(combinedEntry, TableKind.AlmanacPlants, localeCode);
+            list.Add(combinedEntry);
         }
 
         foreach (var id in enTypes.Keys.Concat(tgtTypes.Keys).Distinct(StringComparer.Ordinal))
@@ -521,14 +548,25 @@ public sealed class LocaleRepository
 
                 foreach (var entry in entries)
                 {
+                    if (entry.IsCombinedAlmanac)
+                    {
+                        if (lookup.TryGetValue(entry.Key, out var obj))
+                        {
+                            obj["name"] = entry.AlmanacName;
+                            obj["info"] = entry.AlmanacInfo;
+                            obj["introduce"] = entry.AlmanacIntroduce;
+                        }
+                        continue;
+                    }
+
                     var dot = entry.Key.LastIndexOf('.');
                     if (dot <= 0) continue;
                     var id = entry.Key[..dot];
                     var field = entry.Key[(dot + 1)..];
                     if (field == "type") continue;
-                    if (lookup.TryGetValue(id, out var obj))
+                    if (lookup.TryGetValue(id, out var legacyObj))
                     {
-                        obj[field] = entry.TargetText;
+                        legacyObj[field] = entry.TargetText;
                     }
                 }
 
@@ -544,6 +582,16 @@ public sealed class LocaleRepository
             bool anyTypeWritten = false;
             foreach (var entry in entries)
             {
+                if (entry.IsCombinedAlmanac && !entry.HasSeparateType)
+                {
+                    if (typeDict.ContainsKey(entry.Key) || !string.IsNullOrEmpty(entry.AlmanacName))
+                    {
+                        typeDict[entry.Key] = entry.AlmanacName;
+                        anyTypeWritten = true;
+                    }
+                    continue;
+                }
+
                 if (!entry.Key.EndsWith(".type", StringComparison.Ordinal)) continue;
                 var id = entry.Key[..^5];
                 typeDict[id] = entry.TargetText;

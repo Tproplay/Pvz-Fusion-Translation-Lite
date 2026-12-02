@@ -19,6 +19,11 @@ public static partial class TranslationLinter
 
     public static string Validate(TranslationEntry entry, TableKind kind, string localeCode = "")
     {
+        if (entry.IsCombinedAlmanac)
+        {
+            return ValidateCombinedAlmanac(entry, localeCode);
+        }
+
         // Protected keys (shooting_group_names.json): must remain identical to source, skip all other checks including CJK
         if (entry.IsProtected)
         {
@@ -97,6 +102,37 @@ public static partial class TranslationLinter
         }
 
         return string.Join(" ", warnings);
+    }
+
+    private static string ValidateCombinedAlmanac(TranslationEntry entry, string localeCode)
+    {
+        if (string.IsNullOrWhiteSpace(entry.TargetText)) return string.Empty;
+
+        var fields = new (string Label, string Src, string Tgt)[]
+        {
+            ("Name", entry.AlmanacSourceName, entry.AlmanacName),
+            ("Info", entry.AlmanacSourceInfo, entry.AlmanacInfo),
+            ("Introduce", entry.AlmanacSourceIntroduce, entry.AlmanacIntroduce)
+        };
+
+        var parts = new List<string>();
+        foreach (var (label, src, tgt) in fields)
+        {
+            if (string.IsNullOrWhiteSpace(tgt)) continue;
+            var tmp = new TranslationEntry
+            {
+                Key = $"{entry.Key}.{label.ToLowerInvariant()}",
+                SourceChinese = src,
+                EnglishReference = string.Empty
+            };
+            tmp.SetTargetSilently(tgt);
+            var msg = Validate(tmp, TableKind.AlmanacPlants, localeCode);
+            if (!string.IsNullOrEmpty(msg))
+            {
+                parts.Add($"[{label}] {msg}");
+            }
+        }
+        return string.Join(" ", parts);
     }
 
     public static bool IsCjkLocale(string localeCode)

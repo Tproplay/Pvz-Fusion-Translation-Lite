@@ -7,11 +7,23 @@ public sealed class TranslationEntry : INotifyPropertyChanged
 {
     private string _targetText = string.Empty;
     private string _originalTargetText = string.Empty;
+    private string _almanacName = string.Empty;
+    private string _almanacInfo = string.Empty;
+    private string _almanacIntroduce = string.Empty;
     private string _warning = string.Empty;
     private bool _isModified;
     private bool _sourceHasCjk;
 
     public required string Key { get; init; }
+
+    public bool IsCombinedAlmanac { get; init; }
+    public bool HasSeparateType { get; init; }
+    public string AlmanacSourceName { get; init; } = string.Empty;
+    public string AlmanacSourceInfo { get; init; } = string.Empty;
+    public string AlmanacSourceIntroduce { get; init; } = string.Empty;
+    public string AlmanacEnglishName { get; init; } = string.Empty;
+    public string AlmanacEnglishInfo { get; init; } = string.Empty;
+    public string AlmanacEnglishIntroduce { get; init; } = string.Empty;
 
     public required string SourceChinese
     {
@@ -36,6 +48,16 @@ public sealed class TranslationEntry : INotifyPropertyChanged
         {
             if (_targetText == value) return;
             _targetText = value;
+            if (IsCombinedAlmanac)
+            {
+                var (n, inf, intro) = ParseCombinedAlmanac(value);
+                _almanacName = n;
+                _almanacInfo = inf;
+                _almanacIntroduce = intro;
+                OnPropertyChanged(nameof(AlmanacName));
+                OnPropertyChanged(nameof(AlmanacInfo));
+                OnPropertyChanged(nameof(AlmanacIntroduce));
+            }
             IsModified = !string.Equals(_targetText, _originalTargetText, StringComparison.Ordinal);
             OnPropertyChanged();
             OnPropertyChanged(nameof(IsUntranslated));
@@ -43,6 +65,88 @@ public sealed class TranslationEntry : INotifyPropertyChanged
             OnPropertyChanged(nameof(TargetLength));
             OnPropertyChanged(nameof(LengthSummary));
         }
+    }
+
+    public string AlmanacName
+    {
+        get => _almanacName;
+        set
+        {
+            if (_almanacName == value) return;
+            _almanacName = value;
+            OnPropertyChanged();
+            SyncTargetFromAlmanacFields();
+        }
+    }
+
+    public string AlmanacInfo
+    {
+        get => _almanacInfo;
+        set
+        {
+            if (_almanacInfo == value) return;
+            _almanacInfo = value;
+            OnPropertyChanged();
+            SyncTargetFromAlmanacFields();
+        }
+    }
+
+    public string AlmanacIntroduce
+    {
+        get => _almanacIntroduce;
+        set
+        {
+            if (_almanacIntroduce == value) return;
+            _almanacIntroduce = value;
+            OnPropertyChanged();
+            SyncTargetFromAlmanacFields();
+        }
+    }
+
+    private void SyncTargetFromAlmanacFields()
+    {
+        if (!IsCombinedAlmanac) return;
+        _targetText = FormatCombinedAlmanac(_almanacName, _almanacInfo, _almanacIntroduce);
+        IsModified = !string.Equals(_targetText, _originalTargetText, StringComparison.Ordinal);
+        OnPropertyChanged(nameof(TargetText));
+        OnPropertyChanged(nameof(IsUntranslated));
+        OnPropertyChanged(nameof(StatusLabel));
+        OnPropertyChanged(nameof(TargetLength));
+        OnPropertyChanged(nameof(LengthSummary));
+    }
+
+    public static string FormatCombinedAlmanac(string name, string info, string introduce) =>
+        $"[Name]\n{name}\n\n[Info]\n{info}\n\n[Introduce]\n{introduce}";
+
+    public static (string Name, string Info, string Introduce) ParseCombinedAlmanac(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return (string.Empty, string.Empty, string.Empty);
+
+        int nIdx = text.IndexOf("[Name]", StringComparison.Ordinal);
+        int iIdx = text.IndexOf("[Info]", StringComparison.Ordinal);
+        int dIdx = text.IndexOf("[Introduce]", StringComparison.Ordinal);
+        if (nIdx < 0 || iIdx < 0 || dIdx < 0)
+        {
+            return (text.Trim(), string.Empty, string.Empty);
+        }
+
+        string Slice(int startMarker, int markerLen, int endMarker)
+        {
+            int s = startMarker + markerLen;
+            if (s < endMarker && text[s] == '\r') s++;
+            if (s < endMarker && text[s] == '\n') s++;
+            int e = endMarker;
+            while (e > s && (text[e - 1] == '\n' || text[e - 1] == '\r')) e--;
+            return e >= s ? text[s..e] : string.Empty;
+        }
+
+        string name = Slice(nIdx, "[Name]".Length, iIdx);
+        string info = Slice(iIdx, "[Info]".Length, dIdx);
+        int dStart = dIdx + "[Introduce]".Length;
+        if (dStart < text.Length && text[dStart] == '\r') dStart++;
+        if (dStart < text.Length && text[dStart] == '\n') dStart++;
+        string introduce = dStart <= text.Length ? text[dStart..] : string.Empty;
+        return (name, info, introduce);
     }
 
     public string Warning
@@ -106,7 +210,39 @@ public sealed class TranslationEntry : INotifyPropertyChanged
     {
         _targetText = value;
         _originalTargetText = value;
+        if (IsCombinedAlmanac)
+        {
+            var (n, inf, intro) = ParseCombinedAlmanac(value);
+            _almanacName = n;
+            _almanacInfo = inf;
+            _almanacIntroduce = intro;
+            OnPropertyChanged(nameof(AlmanacName));
+            OnPropertyChanged(nameof(AlmanacInfo));
+            OnPropertyChanged(nameof(AlmanacIntroduce));
+        }
         _isModified = false;
+        OnPropertyChanged(nameof(TargetText));
+        OnPropertyChanged(nameof(IsUntranslated));
+        OnPropertyChanged(nameof(IsModified));
+        OnPropertyChanged(nameof(StatusLabel));
+        OnPropertyChanged(nameof(TargetLength));
+        OnPropertyChanged(nameof(LengthSummary));
+    }
+
+    public void SetCombinedAlmanacSilently(string name, string info, string introduce)
+    {
+        _almanacName = name;
+        _almanacInfo = info;
+        _almanacIntroduce = introduce;
+        var combined = (string.IsNullOrEmpty(name) && string.IsNullOrEmpty(info) && string.IsNullOrEmpty(introduce))
+            ? string.Empty
+            : FormatCombinedAlmanac(name, info, introduce);
+        _targetText = combined;
+        _originalTargetText = combined;
+        _isModified = false;
+        OnPropertyChanged(nameof(AlmanacName));
+        OnPropertyChanged(nameof(AlmanacInfo));
+        OnPropertyChanged(nameof(AlmanacIntroduce));
         OnPropertyChanged(nameof(TargetText));
         OnPropertyChanged(nameof(IsUntranslated));
         OnPropertyChanged(nameof(IsModified));

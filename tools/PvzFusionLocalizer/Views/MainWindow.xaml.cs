@@ -145,6 +145,12 @@ public partial class MainWindow : Window
         else if (mods == ModifierKeys.Control && (key == Key.D5 || key == Key.NumPad5))
         {
             Vm.IsZenMode = false;
+            Vm.ActiveSection = "Locales";
+            e.Handled = true;
+        }
+        else if (mods == ModifierKeys.Control && (key == Key.D6 || key == Key.NumPad6))
+        {
+            Vm.IsZenMode = false;
             Vm.ActiveSection = "Settings";
             e.Handled = true;
         }

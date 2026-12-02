@@ -23,6 +23,7 @@ public sealed class AppSettings
     public bool ShowWarningColumn { get; set; } = true;
     public bool ShowRichTextInGrid { get; set; } = false;
     public bool WrapGridText { get; set; } = true;
+    public bool ColorTagRegexPatterns { get; set; } = true;
     public bool EnableTagAutocomplete { get; set; } = true;
     public bool ShowEntryInspector { get; set; } = true;
     public bool ShowInspectorPreview { get; set; } = true;

@@ -87,7 +87,7 @@ def zip_directory(src_dir: Path, zip_path: Path) -> None:
 
 
 def package_localizer(output_dir: Path, version: str) -> list[Path]:
-    net10_dir = output_dir / "PvzFusionLocalizer"
+    net10_dir = output_dir / "PvzFusionLocalizer-net10"
     standalone_dir = output_dir / "PvzFusionLocalizer-standalone"
 
     run_publish(net10_dir, self_contained=False)

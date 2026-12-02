@@ -139,6 +139,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _buildAudios;
     private bool _showRichTextInGrid;
     private bool _wrapGridText = true;
+    private bool _colorTagRegexPatterns = true;
     private bool _enableTagAutocomplete = true;
     private string _pcDir = @"build\PC_PVZ-Fusion-4.2";
     private string _baseApk = @"build\pvzrh4.2.apk";
@@ -186,6 +187,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _buildAudios = _settings.BuildAudios;
         _showRichTextInGrid = _settings.ShowRichTextInGrid;
         _wrapGridText = _settings.WrapGridText;
+        _colorTagRegexPatterns = _settings.ColorTagRegexPatterns;
         _enableTagAutocomplete = _settings.EnableTagAutocomplete;
         _pcDir = _settings.PcDir;
         _baseApk = _settings.BaseApk;
@@ -550,6 +552,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         get
         {
             if (SelectedEntry == null || !IsAlmanacTableSelected) return string.Empty;
+            if (SelectedEntry.IsCombinedAlmanac) return "Full Entry";
             int dot = SelectedEntry.Key.LastIndexOf('.');
             return dot > 0 ? SelectedEntry.Key[(dot + 1)..] : string.Empty;
         }
@@ -867,6 +870,18 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             if (_enableTagAutocomplete == value) return;
             _enableTagAutocomplete = value;
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
+
+    public bool ColorTagRegexPatterns
+    {
+        get => _colorTagRegexPatterns;
+        set
+        {
+            if (_colorTagRegexPatterns == value) return;
+            _colorTagRegexPatterns = value;
             OnPropertyChanged();
             PersistSettings();
         }
@@ -1740,7 +1755,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
             var byId = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
             foreach (var entry in entries)
             {
-                if (entry.Key.EndsWith(".type", StringComparison.Ordinal))
+                if (entry.IsCombinedAlmanac)
+                {
+                    byId.TryAdd(entry.Key, entry);
+                }
+                else if (entry.Key.EndsWith(".type", StringComparison.Ordinal))
                 {
                     byId[entry.Key[..^5]] = entry;
                 }
@@ -1752,13 +1771,16 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
             foreach (var entry in byId.Values)
             {
-                if (string.IsNullOrWhiteSpace(entry.EnglishReference) && string.IsNullOrWhiteSpace(entry.SourceChinese)) continue;
+                string srcName = entry.IsCombinedAlmanac ? entry.AlmanacSourceName : entry.SourceChinese;
+                string enName = entry.IsCombinedAlmanac ? entry.AlmanacEnglishName : entry.EnglishReference;
+                string tgtName = entry.IsCombinedAlmanac ? entry.AlmanacName : entry.TargetText;
+                if (string.IsNullOrWhiteSpace(enName) && string.IsNullOrWhiteSpace(srcName)) continue;
                 var g = new GlossaryEntry
                 {
                     Category = category,
-                    SourceChinese = entry.SourceChinese,
-                    EnglishReference = entry.EnglishReference,
-                    TargetName = entry.TargetText
+                    SourceChinese = srcName,
+                    EnglishReference = enName,
+                    TargetName = tgtName
                 };
                 _glossarySyncMap[entry] = g;
                 items.Add(g);
@@ -1802,7 +1824,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             // Live-sync PlantType / ZombieType edits into the Glossary Panel
             if (_glossarySyncMap.TryGetValue(entry, out var glossaryItem))
             {
-                glossaryItem.TargetName = entry.TargetText;
+                glossaryItem.TargetName = entry.IsCombinedAlmanac ? entry.AlmanacName : entry.TargetText;
             }
 
             NotifyAggregateStats();
@@ -2002,6 +2024,36 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         if (!IsAlmanacTableSelected || SelectedTable == null || SelectedEntry == null) return string.Empty;
         if (!_tableCache.TryGetValue(SelectedTable.Id, out var list)) return string.Empty;
+
+        if (SelectedEntry.IsCombinedAlmanac)
+        {
+            if (field == "type" && SelectedEntry.HasSeparateType)
+            {
+                var sep = list.FirstOrDefault(e => e.Key == $"{SelectedEntry.Key}.type");
+                if (sep != null)
+                {
+                    if (!string.IsNullOrWhiteSpace(sep.TargetText)) return sep.TargetText;
+                    if (fallbackToEnglish) return sep.EnglishReference;
+                }
+            }
+
+            var val = field switch
+            {
+                "name" or "type" => SelectedEntry.AlmanacName,
+                "info" => SelectedEntry.AlmanacInfo,
+                "introduce" => SelectedEntry.AlmanacIntroduce,
+                _ => string.Empty
+            };
+            if (!string.IsNullOrWhiteSpace(val)) return val;
+            if (!fallbackToEnglish) return string.Empty;
+            return field switch
+            {
+                "name" or "type" => SelectedEntry.AlmanacEnglishName,
+                "info" => SelectedEntry.AlmanacEnglishInfo,
+                "introduce" => SelectedEntry.AlmanacEnglishIntroduce,
+                _ => string.Empty
+            };
+        }
 
         int dot = SelectedEntry.Key.LastIndexOf('.');
         if (dot <= 0) return string.Empty;
@@ -2333,6 +2385,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.BuildAudios = BuildAudios;
         _settings.ShowRichTextInGrid = ShowRichTextInGrid;
         _settings.WrapGridText = WrapGridText;
+        _settings.ColorTagRegexPatterns = ColorTagRegexPatterns;
         _settings.EnableTagAutocomplete = EnableTagAutocomplete;
         _settings.PageSize = SelectedPageSizeOption.Size;
         _settings.ShowKeyColumn = ShowKeyColumn;
