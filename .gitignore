@@ -14,8 +14,13 @@
 !/docs/**
 !/scripts/
 !/scripts/**
-!/scripts//tools/
-!/scripts//tools/**
+!/scripts/tools/
+!/scripts/tools/**
+!/tools/
+!/tools/PvzFusionLocalizer/
+!/tools/PvzFusionLocalizer/**
+tools/PvzFusionLocalizer/bin/
+tools/PvzFusionLocalizer/obj/
 !/tests/
 !/tests/**
 !/assets/
@@ -55,7 +60,6 @@ artifacts/
 decoded/
 extracted/
 generated/
-/tools/
 vendor/
 translator-source/
 il2cpp/
