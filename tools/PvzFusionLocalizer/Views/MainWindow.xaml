@@ -261,7 +261,11 @@
                                 <Run Text="{Binding SelectedLocale.GameVersion, Mode=OneWay, FallbackValue='4.2'}"/>
                             </TextBlock>
                         </StackPanel>
-                        <Button Grid.Column="1" Content="Open Editor →" Style="{StaticResource PrimaryButton}" Click="OnGoToEditorClick" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button Content="Report Untranslated" Click="OnReportUntranslatedClick" Margin="0,0,8,0" ToolTip="Open GitHub issue pre-filled to report untranslated text"/>
+                            <Button Content="Send Feedback" Click="OnSendFeedbackClick" Margin="0,0,10,0" ToolTip="Send feedback or bug report for PvZ Fusion Localizer"/>
+                            <Button Content="Open Editor →" Style="{StaticResource PrimaryButton}" Click="OnGoToEditorClick"/>
+                        </StackPanel>
                     </Grid>
 
                     <!-- 4 KPI Cards -->
@@ -1437,7 +1441,7 @@
                             <Border DockPanel.Dock="Top" Style="{StaticResource CardBorder}" Padding="12,8" Margin="0,0,0,10">
                                 <DockPanel>
                                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="Ctrl+Scroll Zoom · RMB Drag Pan" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Scroll Zoom · RMB Drag Pan" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
                                         <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="6" Padding="8,3" Margin="0,0,6,0">
                                             <TextBlock x:Name="TextureZoomReadout" Text="Fit (100%)" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}"/>
                                         </Border>
@@ -1845,7 +1849,13 @@
                         <!-- Credits & Attribution -->
                         <Border Style="{StaticResource CardBorder}">
                             <StackPanel>
-                                <TextBlock Text="Credits &amp; Attribution" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+                                <DockPanel Margin="0,0,0,10">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Content="Report Untranslated" Click="OnReportUntranslatedClick" Margin="0,0,8,0" Padding="10,5" FontSize="11.5"/>
+                                        <Button Content="Send Feedback" Click="OnSendFeedbackClick" Padding="10,5" FontSize="11.5"/>
+                                    </StackPanel>
+                                    <TextBlock Text="Credits &amp; Attribution" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
+                                </DockPanel>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>

@@ -706,7 +706,6 @@ public partial class MainWindow : Window
 
     private void OnTextureViewportWheel(object sender, MouseWheelEventArgs e)
     {
-        if ((Keyboard.Modifiers & ModifierKeys.Control) == 0) return;
         e.Handled = true;
 
         double factor = e.Delta > 0 ? 1.15 : 1.0 / 1.15;
@@ -933,6 +932,47 @@ public partial class MainWindow : Window
         if (dlg.ShowDialog(this) == true)
         {
             Vm.ExportLog(dlg.FileName);
+        }
+    }
+
+    private void OnReportUntranslatedClick(object sender, RoutedEventArgs e)
+    {
+        var locale = Vm.SelectedLocale?.Code ?? "en";
+        var table = Vm.SelectedTable?.ShortName ?? "N/A";
+        var entryKey = Vm.SelectedEntry?.EffectiveDisplayKey ?? "N/A";
+        var sourceSnippet = Vm.SelectedEntry?.SourceChinese ?? string.Empty;
+        if (sourceSnippet.Length > 200) sourceSnippet = sourceSnippet[..200] + "...";
+
+        var title = Uri.EscapeDataString($"[Untranslated] ({locale}) Missing text in {table}");
+        var body = Uri.EscapeDataString(
+            $"**Locale:** `{locale}`\n" +
+            $"**Table:** `{table}`\n" +
+            $"**Entry:** `{entryKey}`\n\n" +
+            $"**Chinese / Source Text:**\n```\n{sourceSnippet}\n```\n\n" +
+            $"**Where it appears in-game / Screenshot:**\n(Describe or attach screenshot here)\n");
+        OpenGitHubUrl($"https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/issues/new?title={title}&body={body}");
+    }
+
+    private void OnSendFeedbackClick(object sender, RoutedEventArgs e)
+    {
+        var locale = Vm.SelectedLocale?.Code ?? "en";
+        var title = Uri.EscapeDataString("[Feedback] PvZ Fusion Localizer v2.0");
+        var body = Uri.EscapeDataString(
+            $"**Tool:** PvZ Fusion Localizer v2.0\n" +
+            $"**Active Locale:** `{locale}`\n\n" +
+            $"**Feedback / Bug Description:**\n(Write your feedback or feature request here)\n");
+        OpenGitHubUrl($"https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/issues/new?title={title}&body={body}");
+    }
+
+    private void OpenGitHubUrl(string url)
+    {
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, $"Could not open browser: {ex.Message}", "Open Link", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
