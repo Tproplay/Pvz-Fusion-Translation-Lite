@@ -1,0 +1,61 @@
+name: "📝 Report Untranslated Text"
+description: "Report untranslated Chinese text or missing strings spotted in PvZ Fusion or PvZ Fusion Localizer."
+title: "[Untranslated]: "
+labels: ["translation", "untranslated"]
+assignees:
+  - Tproplay
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting untranslated text! If you opened this from **PvZ Fusion Localizer**, the active locale, table, and entry details are pre-filled below.
+
+  - type: input
+    id: locale
+    attributes:
+      label: Locale
+      description: Target locale code (e.g. `en`).
+      placeholder: "en"
+    validations:
+      required: true
+
+  - type: input
+    id: table
+    attributes:
+      label: Table / Area
+      description: Translation table name or in-game screen where the text appears.
+      placeholder: "translation_strings.json / Odyssey Mode"
+    validations:
+      required: true
+
+  - type: input
+    id: entry
+    attributes:
+      label: Entry Key / ID
+      description: Key or entry ID from PvZ Fusion Localizer (if applicable).
+      placeholder: "N/A"
+
+  - type: textarea
+    id: source_text
+    attributes:
+      label: Untranslated / Chinese Text
+      description: Paste the untranslated Chinese text (or describe what appears on screen).
+      placeholder: "Paste untranslated text here..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested_translation
+    attributes:
+      label: Suggested Translation (Optional)
+      description: If you have a suggested English translation, enter it here.
+      placeholder: "Suggested English text..."
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Where It Appears / Screenshot
+      description: Describe where this text appears in-game and drag & drop a screenshot if available.
+      placeholder: "Describe or attach screenshot here..."
+    validations:
+      required: false

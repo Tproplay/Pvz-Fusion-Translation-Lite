@@ -1,0 +1,56 @@
+name: "💬 Send Feedback (Localizer)"
+description: "Share feedback, feature suggestions, or bug reports for PvZ Fusion Localizer."
+title: "[Feedback]: PvZ Fusion Localizer v2.0 — "
+labels: ["feedback", "localizer"]
+assignees:
+  - Tproplay
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **PvZ Fusion Localizer**! Share feature ideas, UI/UX suggestions, or bug reports below.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feedback Type
+      description: What kind of feedback are you sharing?
+      options:
+        - "UI / UX Improvement"
+        - "Feature Request"
+        - "Bug / Crash in Localizer"
+        - "Performance / Workflow"
+        - "Other"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Localizer Version
+      description: Version of PvZ Fusion Localizer you are using.
+      value: "PvZ Fusion Localizer v2.0"
+    validations:
+      required: true
+
+  - type: input
+    id: locale
+    attributes:
+      label: Active Locale
+      description: The locale you were working on (if applicable).
+      placeholder: "en"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Feedback / Bug Description
+      description: Describe your suggestion, workflow friction, or the bug you encountered.
+      placeholder: "Write your feedback or bug report here..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / Logs (Optional)
+      description: Drag and drop screenshots or paste any error output if reporting a bug.

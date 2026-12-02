@@ -950,25 +950,28 @@ public partial class MainWindow : Window
         var sourceSnippet = Vm.SelectedEntry?.SourceChinese ?? string.Empty;
         if (sourceSnippet.Length > 200) sourceSnippet = sourceSnippet[..200] + "...";
 
-        var title = Uri.EscapeDataString($"[Untranslated] ({locale}) Missing text in {table}");
-        var body = Uri.EscapeDataString(
-            $"**Locale:** `{locale}`\n" +
-            $"**Table:** `{table}`\n" +
-            $"**Entry:** `{entryKey}`\n\n" +
-            $"**Chinese / Source Text:**\n```\n{sourceSnippet}\n```\n\n" +
-            $"**Where it appears in-game / Screenshot:**\n(Describe or attach screenshot here)\n");
-        OpenGitHubUrl($"https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/issues/new?title={title}&body={body}");
+        var title = Uri.EscapeDataString($"[Untranslated]: ({locale}) Missing text in {table}");
+        var url =
+            $"https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/issues/new" +
+            $"?template=report_untranslated.yml" +
+            $"&title={title}" +
+            $"&locale={Uri.EscapeDataString(locale)}" +
+            $"&table={Uri.EscapeDataString(table)}" +
+            $"&entry={Uri.EscapeDataString(entryKey)}" +
+            $"&source_text={Uri.EscapeDataString(sourceSnippet)}";
+        OpenGitHubUrl(url);
     }
 
     private void OnSendFeedbackClick(object sender, RoutedEventArgs e)
     {
         var locale = Vm.SelectedLocale?.Code ?? "en";
-        var title = Uri.EscapeDataString("[Feedback] PvZ Fusion Localizer v2.0");
-        var body = Uri.EscapeDataString(
-            $"**Tool:** PvZ Fusion Localizer v2.0\n" +
-            $"**Active Locale:** `{locale}`\n\n" +
-            $"**Feedback / Bug Description:**\n(Write your feedback or feature request here)\n");
-        OpenGitHubUrl($"https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/issues/new?title={title}&body={body}");
+        var title = Uri.EscapeDataString("[Feedback]: PvZ Fusion Localizer v2.0 — ");
+        var url =
+            $"https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/issues/new" +
+            $"?template=localizer_feedback.yml" +
+            $"&title={title}" +
+            $"&locale={Uri.EscapeDataString(locale)}";
+        OpenGitHubUrl(url);
     }
 
     private void OpenGitHubUrl(string url)
