@@ -862,12 +862,69 @@ def patch_fonts(
     return stats
 
 
+def _load_scoped_texture_targets(manifest_path: Path) -> dict[str, dict[str, Any]]:
+    """Load optional texture_targets.json with size/path_id scoping."""
+    target_manifest = read_json_optional(manifest_path, default={}) or {}
+    if not target_manifest:
+        return {}
+    if not isinstance(target_manifest, dict):
+        raise ValueError(f"Texture target manifest must be an object: {manifest_path}")
+
+    scoped_targets: dict[str, dict[str, Any]] = {}
+    for texture_name, spec in target_manifest.items():
+        if not isinstance(texture_name, str) or not isinstance(spec, dict):
+            raise ValueError(f"Invalid texture target in {manifest_path}: {texture_name!r}")
+
+        source = spec.get("source")
+        expected_size = spec.get("expected_size")
+        expected_source_size = spec.get("expected_source_size")
+        path_ids = spec.get("path_ids")
+
+        if not isinstance(source, str):
+            raise ValueError(f"Missing 'source' for {texture_name!r} in {manifest_path}")
+        if (
+            not isinstance(expected_size, list)
+            or len(expected_size) != 2
+            or not all(isinstance(value, int) and value > 0 for value in expected_size)
+        ):
+            raise ValueError(f"Invalid 'expected_size' for {texture_name!r} in {manifest_path}")
+
+        parsed_source_size: tuple[int, int] | None = None
+        if expected_source_size is not None:
+            if (
+                not isinstance(expected_source_size, list)
+                or len(expected_source_size) != 2
+                or not all(isinstance(value, int) and value > 0 for value in expected_source_size)
+            ):
+                raise ValueError(f"Invalid 'expected_source_size' for {texture_name!r} in {manifest_path}")
+            parsed_source_size = (expected_source_size[0], expected_source_size[1])
+
+        parsed_path_ids: frozenset[int] | None = None
+        if path_ids is not None:
+            if not isinstance(path_ids, list) or not path_ids or not all(isinstance(pid, int) for pid in path_ids):
+                raise ValueError(f"Invalid 'path_ids' for {texture_name!r} in {manifest_path}")
+            parsed_path_ids = frozenset(path_ids)
+
+        source_path = manifest_path.parent / source
+        if not source_path.is_file():
+            raise FileNotFoundError(f"Missing scoped texture source for {texture_name!r}: {source_path}")
+
+        scoped_targets[texture_name] = {
+            "path_ids": parsed_path_ids,
+            "source": source_path,
+            "expected_size": (expected_size[0], expected_size[1]),
+            "expected_source_size": parsed_source_size,
+        }
+    return scoped_targets
+
+
 def patch_textures(
     env: UnityPy.Environment,
     data_dir: Path,
     platform: str = "pc",
+    variant: str = "lite",
 ) -> dict[str, Any]:
-    stats: dict[str, Any] = {"textures_replaced": []}
+    stats: dict[str, Any] = {"variant": variant, "textures_replaced": []}
     textures_dir = data_dir / "Textures"
     if not textures_dir.is_dir():
         return stats
@@ -877,44 +934,15 @@ def patch_textures(
         for p in textures_dir.rglob(ext):
             texture_files[p.stem] = p
 
-    # Some replacements must be pinned to a specific asset rather than merely
-    # to its name.  Unity bundles can contain duplicate Texture2D names; the
-    # Almanac frame pack deliberately lists its v4.2 PathIDs so it cannot
-    # modify an identically named texture used elsewhere in the game.
-    target_manifest_path = textures_dir / "Almanac" / "texture_targets.json"
-    target_manifest = read_json_optional(target_manifest_path, default={}) or {}
     scoped_targets: dict[str, dict[str, Any]] = {}
-    if target_manifest:
-        if not isinstance(target_manifest, dict):
-            raise ValueError(f"Texture target manifest must be an object: {target_manifest_path}")
-        for texture_name, spec in target_manifest.items():
-            if not isinstance(texture_name, str) or not isinstance(spec, dict):
-                raise ValueError(f"Invalid texture target in {target_manifest_path}: {texture_name!r}")
-            path_ids = spec.get("path_ids")
-            source = spec.get("source")
-            expected_size = spec.get("expected_size")
-            if (
-                not isinstance(path_ids, list)
-                or not path_ids
-                or not all(isinstance(path_id, int) for path_id in path_ids)
-                or not isinstance(source, str)
-                or not isinstance(expected_size, list)
-                or len(expected_size) != 2
-                or not all(isinstance(value, int) and value > 0 for value in expected_size)
-            ):
-                raise ValueError(
-                    f"Invalid target specification for {texture_name!r} in {target_manifest_path}"
-                )
-            source_path = target_manifest_path.parent / source
-            if not source_path.is_file():
-                raise FileNotFoundError(
-                    f"Missing scoped texture source for {texture_name!r}: {source_path}"
-                )
-            scoped_targets[texture_name] = {
-                "path_ids": frozenset(path_ids),
-                "source": source_path,
-                "expected_size": tuple(expected_size),
-            }
+    if variant == "enhanced":
+        enhanced_tex_dir = data_dir / "Enhanced" / "Textures"
+        if enhanced_tex_dir.is_dir():
+            for ext in ("*.png", "*.jpg"):
+                for p in enhanced_tex_dir.rglob(ext):
+                    texture_files[p.stem] = p
+            for manifest_path in sorted(enhanced_tex_dir.rglob("texture_targets.json")):
+                scoped_targets.update(_load_scoped_texture_targets(manifest_path))
 
     patched_scoped_targets: set[str] = set()
     for obj in env.objects:
@@ -923,7 +951,7 @@ def patch_textures(
         name = obj.peek_name()
         scoped_target = scoped_targets.get(name)
         if scoped_target is not None:
-            if obj.path_id not in scoped_target["path_ids"]:
+            if scoped_target["path_ids"] is not None and obj.path_id not in scoped_target["path_ids"]:
                 continue
             file_path = scoped_target["source"]
         elif name in texture_files:
@@ -939,6 +967,12 @@ def patch_textures(
                     f"expected {scoped_target['expected_size']}, got {img.size}"
                 )
             data = obj.read()
+            if (
+                scoped_target is not None
+                and scoped_target["expected_source_size"] is not None
+                and (data.m_Width, data.m_Height) != scoped_target["expected_source_size"]
+            ):
+                continue
             if platform == "pc" and name in (
                 "SelectorScreen_WoodSign1",
                 "SelectorScreen_WoodSign2",
@@ -964,13 +998,10 @@ def patch_textures(
     missing_scoped_targets = sorted(set(scoped_targets) - patched_scoped_targets)
     if missing_scoped_targets:
         raise RuntimeError(
-            "Scoped texture target(s) were not patched; verify the game version and PathIDs: "
-            + ", ".join(missing_scoped_targets)
+            "Scoped texture target(s) were not patched: " + ", ".join(missing_scoped_targets)
         )
     if scoped_targets:
-        stats["scoped_texture_targets"] = {
-            name: sorted(spec["path_ids"]) for name, spec in scoped_targets.items()
-        }
+        stats["scoped_texture_targets"] = sorted(scoped_targets)
 
     # Patch Sprite 'thanks' by name if thanks texture was replaced with 2800x1200
     if "thanks" in texture_files:
@@ -1011,6 +1042,7 @@ def main() -> int:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--platform", choices=("pc", "android"), default="pc")
+    parser.add_argument("--variant", choices=("lite", "enhanced"), default="lite")
     parser.add_argument("--packer", choices=("original", "lz4", "none"), default="lz4")
     args = parser.parse_args()
 
@@ -1027,8 +1059,8 @@ def main() -> int:
     print("Patching Fonts (English.ttf)...")
     font_stats = patch_fonts(env, args.data_dir)
 
-    print("Patching textures...")
-    tex_stats = patch_textures(env, args.data_dir, args.platform)
+    print(f"Patching textures (variant={args.variant})...")
+    tex_stats = patch_textures(env, args.data_dir, args.platform, args.variant)
 
     print(f"Saving output bundle to {args.output} (packer={args.packer})...")
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -1043,6 +1075,7 @@ def main() -> int:
         "base_bundle": str(args.base_bundle),
         "output_bundle": str(args.output),
         "platform": args.platform,
+        "variant": args.variant,
         "duration_seconds": round(duration, 2),
         "text_asset_stats": text_stats,
         "ui_stats": ui_stats,

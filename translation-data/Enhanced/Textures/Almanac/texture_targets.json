@@ -1,47 +1,39 @@
 {
   "Almanac_PlantCard": {
-    "path_ids": [2635],
     "source": "Almanac_PlantCard.png",
     "expected_size": [324, 484]
   },
   "Almanac_ZombieBack": {
-    "path_ids": [2535],
     "source": "Almanac_ZombieBack.png",
     "expected_size": [1600, 900]
   },
   "Almanac_ZombieCard": {
-    "path_ids": [1110],
     "source": "Almanac_ZombieCard.png",
     "expected_size": [324, 500]
   },
   "Almanac_ZombieWindow": {
-    "path_ids": [2644],
     "source": "Almanac_ZombieWindow.png",
     "expected_size": [76, 76]
   },
   "Almanac_ZombieWindow2": {
-    "path_ids": [3857],
     "source": "Almanac_ZombieWindow2.png",
     "expected_size": [76, 76]
   },
   "Almanac_PlantBack": {
-    "path_ids": [1122],
     "source": "Almanac_PlantBack.png",
     "expected_size": [1920, 1080]
   },
   "Almanac_GroundPool": {
-    "path_ids": [1400],
     "source": "Almanac_GroundPool.png",
     "expected_size": [200, 200]
   },
   "Almanac_GroundNightPool": {
-    "path_ids": [4025],
     "source": "Almanac_GroundNightPool.png",
     "expected_size": [200, 200]
   },
   "SeedChooser_Background": {
-    "path_ids": [2043],
     "source": "SeedChooser_Background.png",
+    "expected_source_size": [468, 516],
     "expected_size": [468, 516]
   }
 }

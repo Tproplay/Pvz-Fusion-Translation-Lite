@@ -43,19 +43,21 @@ def build_android(
     base_apk: Path,
     output_dir: Path,
     tools_dir: Path,
+    variant: str = "lite",
 ) -> int:
     total_start = time.time()
     version_tag = extract_version_tag(base_apk.name, default="custom") or "custom"
     version_slug = version_to_slug(version_tag)
+    variant_suffix = f"-{variant}" if variant != "lite" else ""
 
     print("=" * 70)
-    print(f"PvZ Fusion {version_tag} — Android Translation Release Builder")
+    print(f"PvZ Fusion {version_tag} ({variant}) — Android Translation Release Builder")
     print("=" * 70)
 
     py_exe = sys.executable
     scripts_dir = Path(__file__).resolve().parent
 
-    android_output = output_dir / f"android-{version_slug}"
+    android_output = output_dir / f"android-{version_slug}{variant_suffix}"
     android_output.mkdir(parents=True, exist_ok=True)
 
     meta_orig = android_output / "global-metadata.dat.orig"
@@ -100,6 +102,7 @@ def build_android(
             "--output", str(bundle_target),
             "--report", str(bundle_report),
             "--platform", "android",
+            "--variant", variant,
             "--packer", "lz4",
         ],
         "Building Android data.unity3d",
@@ -150,7 +153,8 @@ def build_android(
     run_command(cmd_sign, "Signing Android APK (v1, v2, v3)")
 
     # 5. Move and name final signed APK
-    final_signed_path = android_output / f"PvZ-Fusion-{version_tag}-English-Android.apk"
+    apk_suffix = "-Enhanced" if variant == "enhanced" else ""
+    final_signed_path = android_output / f"PvZ-Fusion-{version_tag}-English{apk_suffix}-Android.apk"
     matched_apks = sorted(signed_dir.glob("*-aligned-*.apk"))
     if matched_apks:
         shutil.move(str(matched_apks[0]), str(final_signed_path))
@@ -192,6 +196,12 @@ def main() -> int:
         default=Path("build/tools"),
         help="Path to tools directory containing uber-apk-signer.jar (default: build/tools)",
     )
+    parser.add_argument(
+        "--variant",
+        choices=("lite", "enhanced"),
+        default="lite",
+        help="Build variant: lite (English only) or enhanced (custom Almanac textures/audio)",
+    )
 
     args = parser.parse_args()
     try:
@@ -200,6 +210,7 @@ def main() -> int:
             base_apk=args.base_apk,
             output_dir=args.output_dir,
             tools_dir=args.tools_dir,
+            variant=args.variant,
         )
     except Exception as exc:
         print(f"Build failed: {exc}", file=sys.stderr)

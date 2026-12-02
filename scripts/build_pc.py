@@ -43,11 +43,12 @@ def build_pc(
     output_dir: Path,
     skip_bundle: bool = False,
     skip_metadata: bool = False,
+    variant: str = "lite",
 ) -> int:
     start_time = time.time()
     version_tag = extract_version_tag(pc_dir.name, default=DEFAULT_GAME_VERSION)
     print("=" * 60)
-    print(f"PvZ Fusion {version_tag} — PC Translation Builder")
+    print(f"PvZ Fusion {version_tag} ({variant}) — PC Translation Builder")
     print("=" * 60)
 
     py_exe = sys.executable
@@ -94,6 +95,7 @@ def build_pc(
             "--output", str(bundle_target),
             "--report", str(bundle_report),
             "--platform", "pc",
+            "--variant", variant,
             "--packer", "lz4",
         ]
         res = subprocess.run(cmd_bundle)
@@ -136,18 +138,30 @@ def main() -> int:
     )
     parser.add_argument("--skip-bundle", action="store_true", help="Skip rebuilding data.unity3d")
     parser.add_argument("--skip-metadata", action="store_true", help="Skip rebuilding global-metadata.dat")
+    parser.add_argument(
+        "--variant",
+        choices=("lite", "enhanced"),
+        default="lite",
+        help="Build variant: lite (English only) or enhanced (custom Almanac textures/audio)",
+    )
 
     args = parser.parse_args()
     output_dir = args.output_dir
     if output_dir is None:
         ver_tag = extract_version_tag(args.pc_dir.name)
-        output_dir = Path(f"build/pc-{version_to_slug(ver_tag)}") if ver_tag else Path("build/patched_files")
+        suffix = f"-{args.variant}" if args.variant != "lite" else ""
+        output_dir = (
+            Path(f"build/pc-{version_to_slug(ver_tag)}{suffix}")
+            if ver_tag
+            else Path(f"build/patched_files{suffix}")
+        )
     return build_pc(
         pc_dir=args.pc_dir,
         data_dir=args.data_dir,
         output_dir=output_dir,
         skip_bundle=args.skip_bundle,
         skip_metadata=args.skip_metadata,
+        variant=args.variant,
     )
 
 
