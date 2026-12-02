@@ -490,27 +490,6 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnResetTableTranslationsClick(object sender, RoutedEventArgs e)
-    {
-        var table = Vm.SelectedTable;
-        var locale = Vm.SelectedLocale?.Code;
-        if (table == null || string.IsNullOrWhiteSpace(locale)) return;
-
-        var choice = MessageBox.Show(
-            this,
-            $"Reset ALL translations in '{table.ShortName}' ({locale})?\n\n" +
-            $"This will clear every translated entry in {table.RelativePath}. " +
-            "Changes stay in memory until you click Save Table (Ctrl+S), so you can still Revert Table if needed.",
-            "Reset Table Translations",
-            MessageBoxButton.YesNo,
-            MessageBoxImage.Warning);
-
-        if (choice == MessageBoxResult.Yes)
-        {
-            Vm.ResetTableTranslations(table);
-        }
-    }
-
     private void OnSubmitPrClick(object sender, RoutedEventArgs e)
     {
         if (string.IsNullOrWhiteSpace(Vm.RepoRoot) || Vm.SelectedLocale == null)

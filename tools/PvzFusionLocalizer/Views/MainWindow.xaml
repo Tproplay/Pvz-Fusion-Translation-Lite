@@ -611,8 +611,6 @@
                                      PreviewMouseRightButtonDown="OnTablesListPreviewRightClick">
                                 <ListBox.ContextMenu>
                                     <ContextMenu>
-                                        <MenuItem Header="Reset All Translations..." Click="OnResetTableTranslationsClick"/>
-                                        <Separator/>
                                         <MenuItem Header="Save Table (Ctrl+S)" Click="OnSaveClick"/>
                                         <MenuItem Header="Revert Unsaved Edits" Click="OnRevertTableClick"/>
                                     </ContextMenu>

@@ -1058,10 +1058,12 @@ def main() -> int:
     all_enum_fields: dict[int, tuple[str, str]] = {}
     synergy_fields: dict[int, tuple[str, str]] = {}
     invest_fields: dict[int, tuple[str, str]] = {}
-    enum_names: list[str] = sorted({
-        *(p.name for p in enums_dir.glob("*.json") if enums_dir.is_dir()),
-        *(p.name for p in en_enums_dir.glob("*.json") if en_enums_dir is not None and en_enums_dir.is_dir()),
-    })
+    enum_name_set: set[str] = set()
+    if enums_dir.is_dir():
+        enum_name_set.update(p.name for p in enums_dir.glob("*.json"))
+    if en_enums_dir is not None and en_enums_dir.is_dir():
+        enum_name_set.update(p.name for p in en_enums_dir.glob("*.json"))
+    enum_names: list[str] = sorted(enum_name_set)
     for enum_name in enum_names:
         enum_stem = Path(enum_name).stem
         enum_data = read_json_with_english_fallback(enums_dir, enum_name, default=None, warn=False)
