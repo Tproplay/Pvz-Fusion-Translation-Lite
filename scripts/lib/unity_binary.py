@@ -6,6 +6,7 @@ import struct
 from typing import Any
 
 from .common import NORMALIZE_PERCENT_SIZE_RE, clean_size_tags, normalize_almanac_text
+from .rtl_shaping import shape_rtl_for_unity
 
 TEXT_OFFSET = 88
 UI_TEXT_OFFSET = 144
@@ -121,20 +122,21 @@ def replace_runtime_backing_text(
     for source, target in backing_map.items():
         source_field = serialized_string(source)
         if raw.endswith(source_field):
-            return raw[: -len(source_field)] + serialized_string(target), source, target
+            return raw[: -len(source_field)] + serialized_string(shape_rtl_for_unity(target)), source, target
     return None
 
 
 def format_ui_text_for_platform(text: str, *, platform: str, is_ui_text: bool) -> str:
-    """Apply platform-specific TMP/UI size-tag formatting rules."""
+    """Apply platform-specific TMP/UI size-tag formatting and RTL shaping rules."""
     if "Credits" in text and "蓝飘飘fly" in text:
         clean_val = clean_size_tags(text)
-        return f"<size=80%>{clean_val}</size>" if platform == "pc" else f"<size=16>{clean_val}</size>"
+        formatted = f"<size=80%>{clean_val}</size>" if platform == "pc" else f"<size=16>{clean_val}</size>"
+        return shape_rtl_for_unity(formatted)
     if is_ui_text:
-        return clean_size_tags(text, keep_percent=False)
+        return shape_rtl_for_unity(clean_size_tags(text, keep_percent=False))
     if platform == "pc":
-        return clean_size_tags(text, keep_percent=True)
-    return NORMALIZE_PERCENT_SIZE_RE.sub(r"<size=\1>", text)
+        return shape_rtl_for_unity(clean_size_tags(text, keep_percent=True))
+    return shape_rtl_for_unity(NORMALIZE_PERCENT_SIZE_RE.sub(r"<size=\1>", text))
 
 
 def patch_almanac_text_asset(
@@ -186,7 +188,7 @@ def patch_almanac_text_asset(
                 val = val.lstrip("\r\n")
                 if not val.endswith("\n"):
                     val = val + "\n"
-            item[field_name] = val
+            item[field_name] = shape_rtl_for_unity(val)
             fields_updated += 1
             entry_touched = True
 

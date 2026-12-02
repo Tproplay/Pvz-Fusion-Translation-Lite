@@ -51,20 +51,34 @@ def find_shared_dir(data_dir: Path, *subpath: str) -> Path:
 def resolve_locale_font(data_dir: Path) -> Path:
     """Resolve the TTF font path for *data_dir* from ``locale.json`` or ``Fonts/``."""
     manifest = read_json_optional(data_dir / "locale.json", default={}, warn=False)
+    manifest_font: Path | None = None
     if isinstance(manifest, dict):
         font_rel = manifest.get("font")
         if isinstance(font_rel, str) and font_rel.strip():
             candidate = data_dir / font_rel
             if candidate.is_file():
-                return candidate
-    default_ttf = data_dir / "Fonts" / "English.ttf"
-    if default_ttf.is_file():
-        return default_ttf
+                manifest_font = candidate
+
     fonts_dir = data_dir / "Fonts"
+    if manifest_font is not None and manifest_font.name.lower() != "english.ttf":
+        return manifest_font
+
     if fonts_dir.is_dir():
         ttfs = sorted(fonts_dir.glob("*.ttf"))
+        custom_ttfs = [p for p in ttfs if p.name.lower() != "english.ttf"]
+        if custom_ttfs:
+            return custom_ttfs[0]
+        if manifest_font is not None:
+            return manifest_font
         if ttfs:
             return ttfs[0]
+
+    if manifest_font is not None:
+        return manifest_font
+
+    default_ttf = fonts_dir / "English.ttf"
+    if default_ttf.is_file():
+        return default_ttf
     en_base = resolve_english_base_dir(data_dir)
     if en_base is not None:
         return resolve_locale_font(en_base)

@@ -44,6 +44,7 @@ from lib.common import (  # noqa: E402
     resolve_locale_font,
     write_json_atomic,
 )
+from lib.rtl_shaping import shape_rtl_for_unity  # noqa: E402
 from lib.unity_binary import (  # noqa: E402
     TEXT_OFFSET,
     UI_TEXT_OFFSET,
@@ -383,6 +384,11 @@ def patch_text_assets(
         elif name == "LevelCreatorHelp":
             help_json = read_json_with_english_fallback(almanac_dir, "LevelCreatorHelpTranslate.json", default=None, warn=False)
             if isinstance(help_json, dict):
+                for topic in help_json.get("topics", []):
+                    if isinstance(topic, dict):
+                        for k in ("title", "body"):
+                            if isinstance(topic.get(k), str):
+                                topic[k] = shape_rtl_for_unity(topic[k])
                 data = obj.read()
                 data.m_Script = json.dumps(help_json, ensure_ascii=False, indent=2)
                 data.save()
@@ -1225,7 +1231,7 @@ def main() -> int:
         print("Patching serialized TextMesh Pro UI strings (with 1-based regex formatting)...")
         ui_stats = patch_ui_strings(env, args.data_dir, args.platform)
 
-        print("Patching Fonts (English.ttf)...")
+        print(f"Patching Fonts ({resolve_locale_font(data_dir).name})...")
         font_stats = patch_fonts(env, args.data_dir)
     else:
         print("Skipping TextAssets, UI strings, and Fonts (--skip-strings)...")

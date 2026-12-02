@@ -26,6 +26,7 @@ from lib.common import (  # noqa: E402
     read_json_with_english_fallback,
     render_regex_template,
     resolve_english_base_dir,
+    resolve_locale_font,
     translate_regex_group,
     version_to_slug,
 )
@@ -34,6 +35,7 @@ from lib.il2cpp_metadata import (  # noqa: E402
     build_metadata,
     parse_metadata,
 )
+from lib.rtl_shaping import reshape_arabic_text, shape_rtl_for_unity  # noqa: E402
 from lib.unity_binary import (  # noqa: E402
     TEXT_OFFSET,
     UI_TEXT_OFFSET,
@@ -322,6 +324,33 @@ class TestMetadataRoundTripAndRules(unittest.TestCase):
                 {"section": {"0": {"name": "باف الف", "desc": ""}}},
             )
             self.assertEqual(nested["section"]["0"], {"name": "باف الف", "desc": "English desc"})
+
+    def test_resolve_locale_font_prefers_custom_ttf(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fa_dir = Path(tmp) / "localization" / "fa"
+            fonts = fa_dir / "Fonts"
+            fonts.mkdir(parents=True)
+            (fonts / "English.ttf").write_bytes(b"en")
+            (fonts / "Vazirmatn.ttf").write_bytes(b"fa")
+            (fa_dir / "locale.json").write_text('{"code":"fa","font":"Fonts/English.ttf"}', encoding="utf-8")
+            self.assertEqual(resolve_locale_font(fa_dir).name, "Vazirmatn.ttf")
+
+    def test_rtl_shaping_and_tag_preservation(self) -> None:
+        # Pure ASCII/Latin passes through unchanged
+        self.assertEqual(shape_rtl_for_unity("Peashooter 20/1.5s"), "Peashooter 20/1.5s")
+
+        # Persian text shapes into Presentation Forms and reorders visually LTR
+        shaped = shape_rtl_for_unity("نخود")
+        self.assertNotEqual(shaped, "نخود")
+        self.assertTrue(all("\uFB50" <= ch <= "\uFEFF" for ch in shaped))
+
+        # Lam-Alef ligature
+        self.assertEqual(reshape_arabic_text("سلام"), "\uFEB3\uFEFC\uFEE1")
+
+        # Rich-text tags stay balanced (<open> before </close>) and {0} stays intact
+        tagged = shape_rtl_for_unity("<color=#F87171>آسیب:</color> {0}")
+        self.assertIn("{0}", tagged)
+        self.assertLess(tagged.index("<color=#F87171>"), tagged.index("</color>"))
 
 
 class TestAllScriptsCompile(unittest.TestCase):

@@ -38,6 +38,7 @@ from lib.common import (  # noqa: E402
     translate_regex_group,
     write_json_atomic,
 )
+from lib.rtl_shaping import shape_rtl_for_unity  # noqa: E402
 from lib.il2cpp_metadata import (  # noqa: E402
     MAGIC,
     DefinitionLayout,
@@ -1036,7 +1037,7 @@ def main() -> int:
                 }
             )
 
-        translated_text = translated_text.replace("\u2014", "-")
+        translated_text = shape_rtl_for_unity(translated_text.replace("\u2014", "-"))
         final_methods.append(method)
         if CJK_RE.search(translated_text):
             cjk_after += 1
