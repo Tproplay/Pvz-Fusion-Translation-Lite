@@ -877,30 +877,100 @@ def patch_textures(
         for p in textures_dir.rglob(ext):
             texture_files[p.stem] = p
 
+    # Some replacements must be pinned to a specific asset rather than merely
+    # to its name.  Unity bundles can contain duplicate Texture2D names; the
+    # Almanac frame pack deliberately lists its v4.2 PathIDs so it cannot
+    # modify an identically named texture used elsewhere in the game.
+    target_manifest_path = textures_dir / "Almanac" / "texture_targets.json"
+    target_manifest = read_json_optional(target_manifest_path, default={}) or {}
+    scoped_targets: dict[str, dict[str, Any]] = {}
+    if target_manifest:
+        if not isinstance(target_manifest, dict):
+            raise ValueError(f"Texture target manifest must be an object: {target_manifest_path}")
+        for texture_name, spec in target_manifest.items():
+            if not isinstance(texture_name, str) or not isinstance(spec, dict):
+                raise ValueError(f"Invalid texture target in {target_manifest_path}: {texture_name!r}")
+            path_ids = spec.get("path_ids")
+            source = spec.get("source")
+            expected_size = spec.get("expected_size")
+            if (
+                not isinstance(path_ids, list)
+                or not path_ids
+                or not all(isinstance(path_id, int) for path_id in path_ids)
+                or not isinstance(source, str)
+                or not isinstance(expected_size, list)
+                or len(expected_size) != 2
+                or not all(isinstance(value, int) and value > 0 for value in expected_size)
+            ):
+                raise ValueError(
+                    f"Invalid target specification for {texture_name!r} in {target_manifest_path}"
+                )
+            source_path = target_manifest_path.parent / source
+            if not source_path.is_file():
+                raise FileNotFoundError(
+                    f"Missing scoped texture source for {texture_name!r}: {source_path}"
+                )
+            scoped_targets[texture_name] = {
+                "path_ids": frozenset(path_ids),
+                "source": source_path,
+                "expected_size": tuple(expected_size),
+            }
+
+    patched_scoped_targets: set[str] = set()
     for obj in env.objects:
         if obj.type.name != "Texture2D":
             continue
         name = obj.peek_name()
-        if name in texture_files:
+        scoped_target = scoped_targets.get(name)
+        if scoped_target is not None:
+            if obj.path_id not in scoped_target["path_ids"]:
+                continue
+            file_path = scoped_target["source"]
+        elif name in texture_files:
             file_path = texture_files[name]
-            try:
-                with Image.open(file_path) as opened_img:
-                    img = opened_img.convert("RGBA")
-                data = obj.read()
-                if platform == "pc" and name in (
-                    "SelectorScreen_WoodSign1",
-                    "SelectorScreen_WoodSign2",
-                    "SelectorScreen_WoodSign2_press",
-                    "thanks",
-                ):
-                    data.m_TextureFormat = TextureFormat.RGBA32
-                data.image = img
-                data.save()
-                stats["textures_replaced"].append(
-                    {"name": name, "size": list(img.size), "source": str(file_path.name)}
+        else:
+            continue
+
+        try:
+            with Image.open(file_path) as opened_img:
+                img = opened_img.convert("RGBA")
+            if scoped_target is not None and img.size != scoped_target["expected_size"]:
+                raise ValueError(
+                    f"expected {scoped_target['expected_size']}, got {img.size}"
                 )
-            except Exception as exc:
-                print(f"Warning: failed to patch texture {name}: {exc}", file=sys.stderr)
+            data = obj.read()
+            if platform == "pc" and name in (
+                "SelectorScreen_WoodSign1",
+                "SelectorScreen_WoodSign2",
+                "SelectorScreen_WoodSign2_press",
+                "thanks",
+            ):
+                data.m_TextureFormat = TextureFormat.RGBA32
+            data.image = img
+            data.save()
+            stats["textures_replaced"].append(
+                {
+                    "name": name,
+                    "path_id": obj.path_id,
+                    "size": list(img.size),
+                    "source": str(file_path.relative_to(data_dir)),
+                }
+            )
+            if scoped_target is not None:
+                patched_scoped_targets.add(name)
+        except Exception as exc:
+            print(f"Warning: failed to patch texture {name}: {exc}", file=sys.stderr)
+
+    missing_scoped_targets = sorted(set(scoped_targets) - patched_scoped_targets)
+    if missing_scoped_targets:
+        raise RuntimeError(
+            "Scoped texture target(s) were not patched; verify the game version and PathIDs: "
+            + ", ".join(missing_scoped_targets)
+        )
+    if scoped_targets:
+        stats["scoped_texture_targets"] = {
+            name: sorted(spec["path_ids"]) for name, spec in scoped_targets.items()
+        }
 
     # Patch Sprite 'thanks' by name if thanks texture was replaced with 2800x1200
     if "thanks" in texture_files:
