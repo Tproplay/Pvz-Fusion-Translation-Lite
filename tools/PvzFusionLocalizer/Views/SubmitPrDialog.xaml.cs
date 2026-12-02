@@ -1,8 +1,32 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Controls;
+using PvzFusionLocalizer.Helpers;
 using PvzFusionLocalizer.Services;
 
 namespace PvzFusionLocalizer.Views;
+
+public sealed class SelectablePrFile : INotifyPropertyChanged
+{
+    private bool _isSelected = true;
+
+    public required string Path { get; init; }
+
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            if (_isSelected == value) return;
+            _isSelected = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsSelected)));
+        }
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+}
 
 public partial class SubmitPrDialog : Window
 {
@@ -10,7 +34,10 @@ public partial class SubmitPrDialog : Window
     private readonly string _repoRoot;
     private readonly string _localeCode;
     private readonly int _warningCount;
+    private readonly ObservableCollection<SelectablePrFile> _files = new();
     private string? _prUrl;
+    private string _remoteSlug = string.Empty;
+    private string _currentBranch = string.Empty;
 
     public SubmitPrDialog(string repoRoot, string localeCode, int warningCount)
     {
@@ -18,6 +45,8 @@ public partial class SubmitPrDialog : Window
         _repoRoot = repoRoot;
         _localeCode = localeCode;
         _warningCount = warningCount;
+
+        ChangedFilesList.ItemsSource = _files;
 
         var stamp = DateTime.Now.ToString("yyyyMMdd-HHmm");
         BranchBox.Text = $"l10n/{localeCode}-{stamp}";
@@ -30,41 +59,113 @@ public partial class SubmitPrDialog : Window
             WarningBannerText.Text = $"Warning: There are still {_warningCount} linter warning(s) in this locale. Reviewers may ask to resolve them before merging.";
         }
 
+        SourceInitialized += (_, _) => WindowChromeHelper.ApplyWindowTheme(this, true);
         Loaded += async (_, _) => await RefreshStatusAsync();
     }
+
+    private string CurrentScopeMode =>
+        (ScopeCombo.SelectedItem as ComboBoxItem)?.Tag as string ?? "locale";
 
     private async Task RefreshStatusAsync()
     {
         SubmitBtn.IsEnabled = false;
-        var snap = await _git.InspectStatusAsync(_repoRoot, _localeCode);
+        var snap = await _git.InspectStatusAsync(_repoRoot, _localeCode, CurrentScopeMode);
         if (!snap.IsGitRepo)
         {
             StatusText.Text = snap.ErrorMessage ?? "Not a git repository.";
             return;
         }
 
-        FilesHeaderText.Text = $"Changed Files in localization/{_localeCode}/ ({snap.ChangedFiles.Count})";
-        ChangedFilesList.ItemsSource = snap.ChangedFiles;
-
-        if (snap.ChangedFiles.Count == 0)
+        _remoteSlug = snap.RemoteSlug;
+        _currentBranch = snap.CurrentBranch;
+        _files.Clear();
+        foreach (var path in snap.ChangedFiles)
         {
-            StatusText.Text = $"No uncommitted changes found in localization/{_localeCode}/ (on branch '{snap.CurrentBranch}'). Save your edits first.";
+            _files.Add(new SelectablePrFile { Path = path, IsSelected = true });
+        }
+
+        UpdateSelectionSummary();
+    }
+
+    private void UpdateSelectionSummary()
+    {
+        int selected = _files.Count(f => f.IsSelected);
+        FilesHeaderText.Text = $"Files to Include ({selected} of {_files.Count} selected)";
+
+        if (_files.Count == 0)
+        {
+            StatusText.Text = $"No uncommitted changes found for this scope (on branch '{_currentBranch}'). Save your edits or switch scope above.";
+            SubmitBtn.IsEnabled = false;
             return;
         }
 
-        StatusText.Text = string.IsNullOrEmpty(snap.RemoteSlug)
-            ? $"Ready to commit {snap.ChangedFiles.Count} file(s) from '{snap.CurrentBranch}'."
-            : $"Ready to submit PR to {snap.RemoteSlug} ({snap.ChangedFiles.Count} file(s)).";
+        if (selected == 0)
+        {
+            StatusText.Text = "Select at least one file to include in the commit.";
+            SubmitBtn.IsEnabled = false;
+            return;
+        }
+
+        StatusText.Text = string.IsNullOrEmpty(_remoteSlug)
+            ? $"Ready to commit {selected} selected file(s) from '{_currentBranch}'."
+            : $"Ready to submit {selected} selected file(s) to {_remoteSlug}.";
         SubmitBtn.IsEnabled = true;
+    }
+
+    private async void OnScopeChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!IsLoaded) return;
+        await RefreshStatusAsync();
+    }
+
+    private void OnFileCheckChanged(object sender, RoutedEventArgs e) => UpdateSelectionSummary();
+
+    private void OnSelectAllFilesClick(object sender, RoutedEventArgs e)
+    {
+        foreach (var f in _files) f.IsSelected = true;
+        UpdateSelectionSummary();
+    }
+
+    private void OnSelectNoneFilesClick(object sender, RoutedEventArgs e)
+    {
+        foreach (var f in _files) f.IsSelected = false;
+        UpdateSelectionSummary();
+    }
+
+    private void OnSelectJsonOnlyClick(object sender, RoutedEventArgs e)
+    {
+        foreach (var f in _files)
+        {
+            f.IsSelected = f.Path.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
+                           || f.Path.EndsWith(".txt", StringComparison.OrdinalIgnoreCase);
+        }
+        UpdateSelectionSummary();
+    }
+
+    private void OnSelectTexturesOnlyClick(object sender, RoutedEventArgs e)
+    {
+        foreach (var f in _files)
+        {
+            f.IsSelected = f.Path.EndsWith(".png", StringComparison.OrdinalIgnoreCase)
+                           || f.Path.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase);
+        }
+        UpdateSelectionSummary();
     }
 
     private async void OnSubmitClick(object sender, RoutedEventArgs e)
     {
         var branch = BranchBox.Text.Trim();
         var title = TitleBox.Text.Trim();
+        var selectedFiles = _files.Where(f => f.IsSelected).Select(f => f.Path).ToList();
+
         if (string.IsNullOrWhiteSpace(branch) || string.IsNullOrWhiteSpace(title))
         {
             MessageBox.Show(this, "Branch name and PR title are required.", "Missing Fields", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        if (selectedFiles.Count == 0)
+        {
+            MessageBox.Show(this, "Select at least one modified file to commit.", "No Files Selected", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -77,6 +178,8 @@ public partial class SubmitPrDialog : Window
             branch,
             title,
             BodyBox.Text.Trim(),
+            selectedFiles,
+            CreatePrCheck.IsChecked == true,
             msg => Dispatcher.Invoke(() => StatusText.Text = msg));
 
         StatusText.Text = res.Message + (string.IsNullOrWhiteSpace(res.PullRequestUrl) ? string.Empty : $"\n{res.PullRequestUrl}");

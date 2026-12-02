@@ -27,7 +27,7 @@ public sealed partial class GitPrService
     [GeneratedRegex(@"github\.com[:/]([^/]+)/([^/.]+)(?:\.git)?$", RegexOptions.IgnoreCase)]
     private static partial Regex GitHubRemoteRegex();
 
-    public async Task<GitStatusSnapshot> InspectStatusAsync(string repoRoot, string localeCode)
+    public async Task<GitStatusSnapshot> InspectStatusAsync(string repoRoot, string localeCode, string scopeMode = "locale")
     {
         if (string.IsNullOrWhiteSpace(repoRoot) || !Directory.Exists(repoRoot))
         {
@@ -43,8 +43,16 @@ public sealed partial class GitPrService
 
         var branchRes = await RunProcessAsync("git", "rev-parse --abbrev-ref HEAD", repoRoot);
         var remoteRes = await RunProcessAsync("git", "remote get-url origin", repoRoot);
-        var scopePath = string.IsNullOrWhiteSpace(localeCode) ? "localization/" : $"localization/{localeCode}/";
-        var statusRes = await RunProcessAsync("git", $"status --porcelain -- \"{scopePath}\"", repoRoot);
+
+        string statusArgs = scopeMode switch
+        {
+            "all" => "status --porcelain",
+            "localization" => "status --porcelain -- \"localization/\"",
+            _ => string.IsNullOrWhiteSpace(localeCode)
+                ? "status --porcelain -- \"localization/\""
+                : $"status --porcelain -- \"localization/{localeCode}/\""
+        };
+        var statusRes = await RunProcessAsync("git", statusArgs, repoRoot);
 
         var files = statusRes.Stdout
             .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
@@ -76,17 +84,20 @@ public sealed partial class GitPrService
         string branchName,
         string prTitle,
         string prBody,
+        IReadOnlyList<string>? selectedFiles = null,
+        bool createPullRequest = true,
         Action<string>? onProgress = null)
     {
-        var scopePath = string.IsNullOrWhiteSpace(localeCode) ? "localization/" : $"localization/{localeCode}/";
-        var snapshot = await InspectStatusAsync(repoRoot, localeCode);
+        var filesToStage = selectedFiles?.Where(f => !string.IsNullOrWhiteSpace(f)).Distinct(StringComparer.Ordinal).ToList()
+                           ?? new List<string>();
+        var snapshot = await InspectStatusAsync(repoRoot, localeCode, "all");
         if (!snapshot.IsGitRepo)
         {
             return new PrSubmissionResult(false, branchName, null, false, snapshot.ErrorMessage ?? "Not a git repository.");
         }
-        if (snapshot.ChangedFiles.Count == 0)
+        if (filesToStage.Count == 0)
         {
-            return new PrSubmissionResult(false, branchName, null, false, $"No modified files found under {scopePath}.");
+            return new PrSubmissionResult(false, branchName, null, false, "Select at least one modified file to commit.");
         }
 
         onProgress?.Invoke($"Creating branch '{branchName}'...");
@@ -96,11 +107,14 @@ public sealed partial class GitPrService
             return new PrSubmissionResult(false, branchName, null, false, $"git checkout failed: {checkout.Stderr}");
         }
 
-        onProgress?.Invoke($"Staging changes under {scopePath}...");
-        var addRes = await RunProcessAsync("git", $"add -- \"{scopePath}\"", repoRoot);
-        if (addRes.ExitCode != 0)
+        onProgress?.Invoke($"Staging {filesToStage.Count} selected file(s)...");
+        foreach (var file in filesToStage)
         {
-            return new PrSubmissionResult(false, branchName, null, false, $"git add failed: {addRes.Stderr}");
+            var addRes = await RunProcessAsync("git", $"add -- \"{file.Replace("\"", "\\\"")}\"", repoRoot);
+            if (addRes.ExitCode != 0)
+            {
+                return new PrSubmissionResult(false, branchName, null, false, $"git add failed for '{file}': {addRes.Stderr}");
+            }
         }
 
         onProgress?.Invoke("Creating commit...");
@@ -116,6 +130,12 @@ public sealed partial class GitPrService
         if (pushRes.ExitCode != 0)
         {
             return new PrSubmissionResult(false, branchName, null, false, $"git push failed: {pushRes.Stderr}");
+        }
+
+        if (!createPullRequest)
+        {
+            return new PrSubmissionResult(true, branchName, null, false,
+                $"Committed {filesToStage.Count} file(s) and pushed branch '{branchName}' to origin.");
         }
 
         onProgress?.Invoke("Opening Pull Request on GitHub...");

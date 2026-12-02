@@ -3,8 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:helpers="clr-namespace:PvzFusionLocalizer.Helpers"
         Title="Submit Translation Pull Request"
-        Height="560" Width="620"
-        MinHeight="460" MinWidth="520"
+        Height="640" Width="680"
+        MinHeight="500" MinWidth="560"
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource AppBgBrush}"
         Foreground="{DynamicResource TextPrimaryBrush}">
@@ -17,12 +17,13 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="0,0,0,12">
             <TextBlock Text="Submit Changes via Pull Request" FontSize="19" FontWeight="Bold"/>
             <TextBlock x:Name="SubtitleText"
-                       Text="Creates a localization branch, commits only your locale folder, pushes to GitHub, and opens a Pull Request against main."
+                       Text="Choose which modified files to include, create a branch, push to GitHub, and optionally open a Pull Request against main."
                        Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"/>
         </StackPanel>
 
@@ -58,26 +59,53 @@
         <!-- PR Description -->
         <StackPanel Grid.Row="3" Margin="0,0,0,10">
             <TextBlock Text="Pull Request Summary (optional)" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-            <TextBox x:Name="BodyBox" AcceptsReturn="True" TextWrapping="Wrap" Height="64" VerticalContentAlignment="Top"
+            <TextBox x:Name="BodyBox" AcceptsReturn="True" TextWrapping="Wrap" Height="58" VerticalContentAlignment="Top"
                      VerticalScrollBarVisibility="Auto" helpers:TextBoxPlaceholder.Text="Describe what was translated or fixed..."/>
         </StackPanel>
 
-        <!-- Modified Files List -->
+        <!-- Modified Files List + Scope & Quick Selection -->
         <DockPanel Grid.Row="4" Margin="0,0,0,10">
-            <TextBlock x:Name="FilesHeaderText" DockPanel.Dock="Top" Text="Changed Files (localization/)"
-                       FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-            <ListBox x:Name="ChangedFilesList" FontFamily="Cascadia Code, Consolas, monospace" FontSize="11.5"/>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <ComboBox x:Name="ScopeCombo" Width="180" FontSize="11.5" Margin="0,0,6,0" SelectionChanged="OnScopeChanged">
+                        <ComboBoxItem Content="Active Locale Only" Tag="locale" IsSelected="True"/>
+                        <ComboBoxItem Content="All Locales (localization/)" Tag="localization"/>
+                        <ComboBoxItem Content="All Repo Changes" Tag="all"/>
+                    </ComboBox>
+                    <Button Content="All" Click="OnSelectAllFilesClick" Padding="8,3" FontSize="11" Margin="0,0,4,0"/>
+                    <Button Content="None" Click="OnSelectNoneFilesClick" Padding="8,3" FontSize="11" Margin="0,0,4,0"/>
+                    <Button Content="JSON Only" Click="OnSelectJsonOnlyClick" Padding="8,3" FontSize="11" Margin="0,0,4,0"/>
+                    <Button Content="Textures" Click="OnSelectTexturesOnlyClick" Padding="8,3" FontSize="11"/>
+                </StackPanel>
+                <TextBlock x:Name="FilesHeaderText" Text="Files to Include (0 selected)"
+                           FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+            </DockPanel>
+            <ListBox x:Name="ChangedFilesList" FontFamily="Cascadia Code, Consolas, monospace" FontSize="11.5">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Path}"
+                                  Foreground="{DynamicResource TextPrimaryBrush}"
+                                  Checked="OnFileCheckChanged" Unchecked="OnFileCheckChanged"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
         </DockPanel>
 
+        <!-- PR Options -->
+        <StackPanel Grid.Row="5" Margin="0,0,0,10">
+            <CheckBox x:Name="CreatePrCheck" IsChecked="True"
+                      Content="Open Pull Request on GitHub after pushing branch (uncheck to push branch only)"/>
+        </StackPanel>
+
         <!-- Live Result / Status -->
-        <Border Grid.Row="5" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,12">
+        <Border Grid.Row="6" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,12">
             <DockPanel>
                 <Button x:Name="OpenPrBtn" DockPanel.Dock="Right" Content="Open PR in Browser" Click="OnOpenPrUrlClick" Visibility="Collapsed" Style="{StaticResource AccentButton}" Padding="10,4" FontSize="11.5" Margin="8,0,0,0"/>
                 <TextBlock x:Name="StatusText" Text="Inspecting git status..." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" TextWrapping="Wrap"/>
             </DockPanel>
         </Border>
 
-        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right">
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Content="Close" Width="90" Margin="0,0,10,0" IsCancel="True"/>
             <Button x:Name="SubmitBtn" Content="Commit, Push &amp; Create PR" Style="{StaticResource PrimaryButton}" Padding="16,8" Click="OnSubmitClick"/>
         </StackPanel>

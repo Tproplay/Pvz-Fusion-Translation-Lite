@@ -1601,6 +1601,37 @@ public sealed class MainViewModel : INotifyPropertyChanged
         StatusMessage = count > 0 ? $"Reverted {count} unsaved change(s) in {SelectedTable.ShortName}." : "No unsaved changes to revert.";
     }
 
+    public int ResetTableTranslations(TableDescriptor table)
+    {
+        if (_repo == null || SelectedLocale == null) return 0;
+        if (!_tableCache.TryGetValue(table.Id, out var entries)) return 0;
+
+        int cleared = 0;
+        foreach (var entry in entries)
+        {
+            if (entry.IsProtected || entry.Key.StartsWith("-------", StringComparison.Ordinal)) continue;
+
+            var emptyVal = entry.IsCombinedAlmanac
+                ? TranslationEntry.FormatCombinedAlmanac(string.Empty, string.Empty, string.Empty)
+                : string.Empty;
+
+            if (!string.Equals(entry.TargetText, emptyVal, StringComparison.Ordinal))
+            {
+                entry.TargetText = emptyVal;
+                cleared++;
+            }
+        }
+
+        RecalculateTableStats(table, entries);
+        RecalculateOverallStats();
+        if (SelectedTable == table)
+        {
+            RefreshEntriesView();
+        }
+        StatusMessage = $"Cleared {cleared} translation(s) in {table.ShortName} (unsaved — click Save Table to write to disk).";
+        return cleared;
+    }
+
     public int FillEmptyVisibleFromEnglish()
     {
         int count = 0;

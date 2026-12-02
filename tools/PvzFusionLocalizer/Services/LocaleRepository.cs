@@ -386,7 +386,6 @@ public sealed class LocaleRepository
         int rowNum = 0;
         foreach (var key in keys)
         {
-            rowNum++;
             enDict.TryGetValue(key, out var enVal);
             targetDict.TryGetValue(key, out var tgtVal);
 
@@ -406,6 +405,14 @@ public sealed class LocaleRepository
                     sourceVal = mappedDumpVal;
                 }
             }
+
+            // Skip bare numeric entries (e.g. "950") that do not require translation
+            if (IsPureNumericText(key) && IsPureNumericText(sourceVal))
+            {
+                continue;
+            }
+
+            rowNum++;
 
             var entry = new TranslationEntry
             {
@@ -430,6 +437,25 @@ public sealed class LocaleRepository
             dict[entry.Key] = entry.TargetText;
         }
         WriteTextAtomic(targetPath, JsonSerializer.Serialize(dict, JsonWriteOptions));
+    }
+
+    private static bool IsPureNumericText(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return false;
+        var span = value.AsSpan().Trim();
+        bool hasDigit = false;
+        foreach (char c in span)
+        {
+            if (char.IsDigit(c))
+            {
+                hasDigit = true;
+            }
+            else if (c is not ('.' or ',' or '+' or '-' or '%' or ' '))
+            {
+                return false;
+            }
+        }
+        return hasDigit;
     }
 
     private static List<TranslationEntry> LoadAlmanacEntries(
