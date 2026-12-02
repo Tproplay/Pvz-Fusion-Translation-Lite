@@ -69,6 +69,7 @@
                         <TextBlock x:Name="FullscreenBtnText" Text="Fullscreen"/>
                     </Button>
 
+                    <Button Content="Submit PR..." Click="OnSubmitPrClick" Margin="0,0,6,0" ToolTip="Commit locale changes to a branch and create a Pull Request"/>
                     <Button Content="Save Table" Click="OnSaveClick" Margin="0,0,6,0" ToolTip="Save active table (Ctrl+S)"/>
                     <Button Style="{StaticResource PrimaryButton}" Click="OnSaveAllClick" ToolTip="Save all modified tables (Ctrl+Shift+S)">
                         <StackPanel Orientation="Horizontal">
@@ -742,13 +743,11 @@
                                             </ContextMenu>
                                         </DataGrid.ContextMenu>
                                         <DataGrid.Columns>
-                                            <DataGridTemplateColumn Header="Key" IsReadOnly="True" SortMemberPath="Key" Width="140"
+                                            <DataGridTemplateColumn Header="Key" IsReadOnly="True" SortMemberPath="Key" Width="80"
                                                                     Visibility="{Binding Data.ShowKeyColumn, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <TextBlock helpers:RichTextHelper.UnityText="{Binding Key}"
-                                                                   helpers:RichTextHelper.RenderRichText="False"
-                                                                   helpers:RichTextHelper.HighlightSyntax="{Binding Data.ColorTagRegexPatterns, Source={StaticResource VmProxy}}"
+                                                        <TextBlock Text="{Binding EffectiveDisplayKey}"
                                                                    FontFamily="Cascadia Code, Consolas, monospace"
                                                                    FontSize="11.5"
                                                                    Foreground="{DynamicResource TextMutedBrush}"
@@ -767,6 +766,7 @@
                                                         <TextBlock helpers:RichTextHelper.UnityText="{Binding SourceChinese}"
                                                                    helpers:RichTextHelper.RenderRichText="{Binding Data.ShowRichTextInGrid, Source={StaticResource VmProxy}}"
                                                                    helpers:RichTextHelper.HighlightSyntax="{Binding Data.ColorTagRegexPatterns, Source={StaticResource VmProxy}}"
+                                                                   helpers:RichTextHelper.IsRegexSyntax="{Binding Data.IsRegexTableSelected, Source={StaticResource VmProxy}}"
                                                                    helpers:RichTextHelper.CompactPreview="True"
                                                                    TextWrapping="{Binding Data.GridTextWrapping, Source={StaticResource VmProxy}}"
                                                                    TextTrimming="CharacterEllipsis"
@@ -784,6 +784,7 @@
                                                         <TextBlock helpers:RichTextHelper.UnityText="{Binding EnglishReference}"
                                                                    helpers:RichTextHelper.RenderRichText="{Binding Data.ShowRichTextInGrid, Source={StaticResource VmProxy}}"
                                                                    helpers:RichTextHelper.HighlightSyntax="{Binding Data.ColorTagRegexPatterns, Source={StaticResource VmProxy}}"
+                                                                   helpers:RichTextHelper.IsRegexSyntax="{Binding Data.IsRegexTableSelected, Source={StaticResource VmProxy}}"
                                                                    helpers:RichTextHelper.CompactPreview="True"
                                                                    TextWrapping="{Binding Data.GridTextWrapping, Source={StaticResource VmProxy}}"
                                                                    TextTrimming="CharacterEllipsis"
@@ -802,6 +803,7 @@
                                                         <TextBlock helpers:RichTextHelper.UnityText="{Binding TargetText}"
                                                                    helpers:RichTextHelper.RenderRichText="{Binding Data.ShowRichTextInGrid, Source={StaticResource VmProxy}}"
                                                                    helpers:RichTextHelper.HighlightSyntax="{Binding Data.ColorTagRegexPatterns, Source={StaticResource VmProxy}}"
+                                                                   helpers:RichTextHelper.IsRegexSyntax="{Binding Data.IsRegexTableSelected, Source={StaticResource VmProxy}}"
                                                                    helpers:RichTextHelper.CompactPreview="True"
                                                                    TextWrapping="{Binding Data.GridTextWrapping, Source={StaticResource VmProxy}}"
                                                                    TextTrimming="CharacterEllipsis"
@@ -899,7 +901,7 @@
 
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="Entry Inspector" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,10,0"/>
-                                        <TextBlock Text="{Binding SelectedEntry.Key}" FontFamily="Cascadia Code, Consolas, monospace" FontSize="11.5"
+                                        <TextBlock Text="{Binding SelectedEntry.EffectiveDisplayKey}" FontFamily="Cascadia Code, Consolas, monospace" FontSize="11.5"
                                                    Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" MaxWidth="320" TextTrimming="CharacterEllipsis"/>
                                         <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="6" Padding="7,2" Margin="10,0,0,0"
                                                 Visibility="{Binding SelectedEntry, Converter={StaticResource NullToVis}}">
@@ -1162,7 +1164,7 @@
                                         <TextBlock Text="ZEN MODE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}"/>
                                     </Border>
                                     <TextBlock Text="{Binding SelectedTable.ShortName}" FontSize="15" FontWeight="Bold" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{Binding SelectedEntry.Key}" FontFamily="Cascadia Code, Consolas, monospace" FontSize="12"
+                                    <TextBlock Text="{Binding SelectedEntry.EffectiveDisplayKey}" FontFamily="Cascadia Code, Consolas, monospace" FontSize="12"
                                                Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" MaxWidth="260" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
                                     <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="6" Padding="8,2">
                                         <TextBlock Text="{Binding ZenProgressLabel}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}"/>
@@ -1815,7 +1817,7 @@
                         </Grid>
 
                         <!-- Built-in MCP Server Integration -->
-                        <Border Style="{StaticResource CardBorder}">
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,8">
                                     <Button DockPanel.Dock="Right" Content="Copy MCP Config JSON" Style="{StaticResource PrimaryButton}" Click="OnCopyMcpConfigClick"/>
@@ -1837,6 +1839,28 @@
 
                                 <TextBlock Text="Available MCP tools: list_locales, list_tables, get_entries, get_glossary, update_translations, create_locale. After an AI agent finishes editing, click 'Reload Disk' in Locales."
                                            FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Credits & Attribution -->
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <TextBlock Text="Credits &amp; Attribution" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="• Original Game: LanPiaoPiaoFly &amp; the PvZ Fusion team (机鱼, 梦珞, 蓝蝶, and contributors)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                        <TextBlock Text="• English Translation &amp; Terminology: Teyliu (Teyliu/PVZF-Translation), MamoruKun, Cassidy, Revo, and the PC Translation Community" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="• Android Translation Research: silvershadow, Joseph Franci, and aha" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                        <TextBlock Text="• PvZ Fusion Localizer v2.0 &amp; Toolkit: Built by Tproplay &amp; contributors (.NET 10 WPF + stdio MCP)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Grid>
                             </StackPanel>
                         </Border>
                     </StackPanel>

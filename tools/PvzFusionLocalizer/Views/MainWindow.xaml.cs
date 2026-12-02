@@ -318,6 +318,36 @@ public partial class MainWindow : Window
     private void OnSaveCommand(object sender, ExecutedRoutedEventArgs e) => Vm.SaveCurrentTable();
     private void OnSaveClick(object sender, RoutedEventArgs e) => Vm.SaveCurrentTable();
     private void OnSaveAllClick(object sender, RoutedEventArgs e) => Vm.SaveAllModifiedTables();
+
+    private void OnSubmitPrClick(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(Vm.RepoRoot) || Vm.SelectedLocale == null)
+        {
+            MessageBox.Show(this, "Open a localization repository and select a locale first.", "Submit Pull Request", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        if (Vm.HasAnyUnsavedChanges)
+        {
+            var choice = MessageBox.Show(
+                this,
+                $"You have {Vm.TotalUnsavedCount} unsaved edit(s) in memory.\n\nSave all modified tables before creating a Pull Request?",
+                "Unsaved Edits",
+                MessageBoxButton.YesNoCancel,
+                MessageBoxImage.Question);
+            if (choice == MessageBoxResult.Cancel) return;
+            if (choice == MessageBoxResult.Yes)
+            {
+                Vm.SaveAllModifiedTables();
+            }
+        }
+
+        var dlg = new SubmitPrDialog(Vm.RepoRoot, Vm.SelectedLocale.Code, Vm.OverallWarningCount)
+        {
+            Owner = this
+        };
+        dlg.ShowDialog();
+    }
     private void OnToggleThemeClick(object sender, RoutedEventArgs e) => Vm.IsLightTheme = !Vm.IsLightTheme;
     private void OnGoToEditorClick(object sender, RoutedEventArgs e) => Vm.ActiveSection = "Editor";
     private void OnGoToSettingsClick(object sender, RoutedEventArgs e) => Vm.ActiveSection = "Settings";

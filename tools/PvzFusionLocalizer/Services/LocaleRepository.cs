@@ -369,14 +369,18 @@ public sealed class LocaleRepository
         var keys = targetDict.Count > 0 ? targetDict.Keys.Union(enDict.Keys) : enDict.Keys;
 
         var list = new List<TranslationEntry>(Math.Max(enDict.Count, targetDict.Count));
+        int rowNum = 0;
         foreach (var key in keys)
         {
+            rowNum++;
             enDict.TryGetValue(key, out var enVal);
             targetDict.TryGetValue(key, out var tgtVal);
 
             string sourceVal = key;
+            bool keyIsChineseSource = true;
             if (dumpDict != null)
             {
+                keyIsChineseSource = false;
                 if (dumpDict.TryGetValue(key, out var dumpVal))
                 {
                     sourceVal = dumpVal;
@@ -392,6 +396,7 @@ public sealed class LocaleRepository
             var entry = new TranslationEntry
             {
                 Key = key,
+                DisplayKey = keyIsChineseSource ? $"#{rowNum}" : key,
                 SourceChinese = sourceVal,
                 EnglishReference = enVal ?? string.Empty,
                 IsProtected = protectedKeys.Contains(key)

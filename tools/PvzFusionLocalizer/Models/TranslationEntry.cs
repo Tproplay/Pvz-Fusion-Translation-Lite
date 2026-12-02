@@ -15,6 +15,8 @@ public sealed class TranslationEntry : INotifyPropertyChanged
     private bool _sourceHasCjk;
 
     public required string Key { get; init; }
+    public string DisplayKey { get; init; } = string.Empty;
+    public string EffectiveDisplayKey => string.IsNullOrEmpty(DisplayKey) ? Key : DisplayKey;
 
     public bool IsCombinedAlmanac { get; init; }
     public bool HasSeparateType { get; init; }

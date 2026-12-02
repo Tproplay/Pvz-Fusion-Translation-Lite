@@ -58,6 +58,13 @@ public static partial class RichTextHelper
             typeof(RichTextHelper),
             new PropertyMetadata(false, OnRenderPropsChanged));
 
+    public static readonly DependencyProperty IsRegexSyntaxProperty =
+        DependencyProperty.RegisterAttached(
+            "IsRegexSyntax",
+            typeof(bool),
+            typeof(RichTextHelper),
+            new PropertyMetadata(false, OnRenderPropsChanged));
+
     public static string GetUnityText(DependencyObject obj) => (string)obj.GetValue(UnityTextProperty);
     public static void SetUnityText(DependencyObject obj, string value) => obj.SetValue(UnityTextProperty, value);
 
@@ -73,14 +80,20 @@ public static partial class RichTextHelper
     public static bool GetHighlightSyntax(DependencyObject obj) => (bool)obj.GetValue(HighlightSyntaxProperty);
     public static void SetHighlightSyntax(DependencyObject obj, bool value) => obj.SetValue(HighlightSyntaxProperty, value);
 
+    public static bool GetIsRegexSyntax(DependencyObject obj) => (bool)obj.GetValue(IsRegexSyntaxProperty);
+    public static void SetIsRegexSyntax(DependencyObject obj, bool value) => obj.SetValue(IsRegexSyntaxProperty, value);
+
     [GeneratedRegex(@"<(/?)(color|b|i|u|size|align|alpha)(?:=([^>]+))?>", RegexOptions.IgnoreCase)]
     private static partial Regex TagRegex();
 
     [GeneratedRegex(@"(?:[ \t]*\n[ \t]*){2,}")]
     private static partial Regex MultiNewlineRegex();
 
+    [GeneratedRegex(@"(<(?:/?)(?:color|b|i|u|size|align|alpha)(?:=[^>]+)?>)|(\{\d+\})", RegexOptions.IgnoreCase)]
+    private static partial Regex TagAndPlaceholderRegex();
+
     [GeneratedRegex(@"(<(?:/?)(?:color|b|i|u|size|align|alpha)(?:=[^>]+)?>)|(\{\d+\}|\$\d+|\\(?:d|D|s|S|w|W|b|B|n|r|t)|[\^\$\(\)\[\]\*\+\?\|])", RegexOptions.IgnoreCase)]
-    private static partial Regex SyntaxTokenRegex();
+    private static partial Regex RegexSyntaxTokenRegex();
 
     private static readonly Brush TagSyntaxBrush = CreateFrozenBrush("#F59E0B");
     private static readonly Brush RegexSyntaxBrush = CreateFrozenBrush("#38BDF8");
@@ -140,7 +153,7 @@ public static partial class RichTextHelper
                 return;
             }
 
-            RenderSyntaxHighlighted(tb, plain);
+            RenderSyntaxHighlighted(tb, plain, GetIsRegexSyntax(tb));
             return;
         }
 
@@ -221,10 +234,11 @@ public static partial class RichTextHelper
         }
     }
 
-    private static void RenderSyntaxHighlighted(TextBlock tb, string text)
+    private static void RenderSyntaxHighlighted(TextBlock tb, string text, bool isRegexMode)
     {
+        var rx = isRegexMode ? RegexSyntaxTokenRegex() : TagAndPlaceholderRegex();
         int pos = 0;
-        foreach (Match match in SyntaxTokenRegex().Matches(text))
+        foreach (Match match in rx.Matches(text))
         {
             if (match.Index > pos)
             {
