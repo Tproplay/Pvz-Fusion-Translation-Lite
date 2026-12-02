@@ -21,7 +21,6 @@ if hasattr(sys.stdout, "reconfigure"):
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CSPROJ_PATH = REPO_ROOT / "tools" / "PvzFusionLocalizer" / "PvzFusionLocalizer.csproj"
-DOCS_PATH = REPO_ROOT / "docs" / "LOCALIZER.md"
 
 
 def sha256_file(path: Path) -> str:
@@ -81,8 +80,6 @@ def zip_directory(src_dir: Path, zip_path: Path) -> None:
             if not item.is_file() or item.suffix.lower() == ".pdb":
                 continue
             zf.write(item, arcname=item.relative_to(src_dir).as_posix())
-        if DOCS_PATH.is_file():
-            zf.write(DOCS_PATH, arcname="LOCALIZER.md")
 
     digest = sha256_file(zip_path)
     size_mb = zip_path.stat().st_size / (1024 * 1024)
