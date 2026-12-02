@@ -15,19 +15,12 @@ public static partial class RichTextHelper
 {
     public static IReadOnlyList<RichTagSuggestion> DefaultSuggestions { get; } = new RichTagSuggestion[]
     {
-        new("<color=#8B0000>", "<color=#8B0000>", "</color>", "Almanac Dark Red"),
-        new("<color=#4B0082>", "<color=#4B0082>", "</color>", "Zombie Indigo"),
-        new("<color=#3D1400>", "<color=#3D1400>", "</color>", "Almanac Deep Brown"),
-        new("<color=#AF4900>", "<color=#AF4900>", "</color>", "Travel Buff Orange"),
-        new("<color=red>", "<color=red>", "</color>", "Red"),
-        new("<color=black>", "<color=black>", "</color>", "Black (Label)"),
-        new("<color=yellow>", "<color=yellow>", "</color>", "Yellow"),
-        new("<color=#00FF00>", "<color=#00FF00>", "</color>", "Bright Green"),
+        new("<color>", "<color=", "></color>", "Text Color"),
         new("<b>", "<b>", "</b>", "Bold"),
         new("<i>", "<i>", "</i>", "Italic"),
         new("<u>", "<u>", "</u>", "Underline"),
-        new("<size=36>", "<size=36>", "</size>", "Font Size 36"),
-        new("<align=left>", "<align=left>", "", "Align Left (No closing tag)")
+        new("<size>", "<size=", "></size>", "Font Size"),
+        new("<align>", "<align=", ">", "Alignment")
     };
 
     public static readonly DependencyProperty UnityTextProperty =

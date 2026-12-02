@@ -41,6 +41,7 @@ public partial class MainWindow : Window
         SourceInitialized += (_, _) =>
         {
             WindowChromeHelper.ApplyWindowTheme(this, !vm.IsLightTheme);
+            ClampWindowToWorkArea();
         };
 
         vm.PropertyChanged += (_, e) =>
@@ -54,6 +55,18 @@ public partial class MainWindow : Window
                 ResetTextureZoom();
             }
         };
+    }
+
+    private void ClampWindowToWorkArea()
+    {
+        var work = SystemParameters.WorkArea;
+        if (work.Width <= 0 || work.Height <= 0) return;
+
+        if (Width > work.Width - 16) Width = Math.Max(MinWidth, work.Width - 16);
+        if (Height > work.Height - 16) Height = Math.Max(MinHeight, work.Height - 16);
+
+        Left = Math.Clamp(Left, work.Left, Math.Max(work.Left, work.Right - Width));
+        Top = Math.Clamp(Top, work.Top, Math.Max(work.Top, work.Bottom - Height));
     }
 
     private void OnWindowClosing(object? sender, CancelEventArgs e)
