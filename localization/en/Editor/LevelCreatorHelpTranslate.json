@@ -1732,6 +1732,13 @@
       "usage": "Create list in Level Variables panel, choose element type, fill initial values, then drag to canvas.",
       "example": "Integer List -> List Length; Trigger -> Append to list -> Read length again.",
       "warning": "0-indexed, max 512 items. Element type must match operating node."
+    },
+    {
+      "type": "WhileLoopNode",
+      "purpose": "Repeatedly executes the loop body within the same frame while the condition is true.",
+      "usage": "Connect event to Trigger, boolean to Condition, and actions to Loop Body; re-checks Condition before each iteration, and the current index inside the loop body starts at 0.",
+      "example": "Integer variable initialized to 0, (Variable < 3) connected to Condition; Loop Body increments the integer variable by 1, stopping once it reaches 3.",
+      "warning": "Defaults to false if Condition is unconnected, skipping the loop body. Index increments by 1 after each iteration; does not wait for async tasks in the loop body to finish. If Condition stays true, execution protection will trigger; for timed intervals, use Periodic Toggle or Loop Until Condition Met."
     }
   ]
 }
