@@ -19,17 +19,9 @@
     "source": "Almanac_ZombieWindow2.png",
     "expected_size": [76, 76]
   },
-  "Almanac_PlantBack": {
-    "source": "Almanac_PlantBack.png",
+  "plant": {
+    "source": "plant.png",
     "expected_size": [1920, 1080]
-  },
-  "Almanac_GroundPool": {
-    "source": "Almanac_GroundPool.png",
-    "expected_size": [200, 200]
-  },
-  "Almanac_GroundNightPool": {
-    "source": "Almanac_GroundNightPool.png",
-    "expected_size": [200, 200]
   },
   "SeedChooser_Background": {
     "source": "SeedChooser_Background.png",
