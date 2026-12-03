@@ -166,9 +166,27 @@ public sealed class TranslationEntry : INotifyPropertyChanged
 
     public bool HasWarning => !string.IsNullOrEmpty(_warning);
 
-    public bool IsUntranslated =>
-        string.IsNullOrWhiteSpace(_targetText)
-        || (!IsProtected && _sourceHasCjk && _targetText == _sourceChinese);
+    public bool IsUntranslated
+    {
+        get
+        {
+            if (IsCombinedAlmanac)
+            {
+                bool allEmpty = string.IsNullOrWhiteSpace(_almanacName)
+                    && string.IsNullOrWhiteSpace(_almanacInfo)
+                    && string.IsNullOrWhiteSpace(_almanacIntroduce);
+                if (allEmpty) return true;
+
+                return !string.IsNullOrWhiteSpace(AlmanacSourceName)
+                    && string.Equals(_almanacName, AlmanacSourceName, StringComparison.Ordinal)
+                    && string.Equals(_almanacInfo, AlmanacSourceInfo, StringComparison.Ordinal)
+                    && string.Equals(_almanacIntroduce, AlmanacSourceIntroduce, StringComparison.Ordinal);
+            }
+
+            return string.IsNullOrWhiteSpace(_targetText)
+                || (!IsProtected && _sourceHasCjk && _targetText == _sourceChinese);
+        }
+    }
 
     public int TargetLength => _targetText?.Length ?? 0;
 

@@ -1231,7 +1231,7 @@ def main() -> int:
         print("Patching serialized TextMesh Pro UI strings (with 1-based regex formatting)...")
         ui_stats = patch_ui_strings(env, args.data_dir, args.platform)
 
-        print(f"Patching Fonts ({resolve_locale_font(data_dir).name})...")
+        print(f"Patching Fonts ({resolve_locale_font(args.data_dir).name})...")
         font_stats = patch_fonts(env, args.data_dir)
     else:
         print("Skipping TextAssets, UI strings, and Fonts (--skip-strings)...")
