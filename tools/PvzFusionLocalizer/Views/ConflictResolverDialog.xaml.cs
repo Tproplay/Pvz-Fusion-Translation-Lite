@@ -61,6 +61,7 @@ public partial class ConflictResolverDialog : Window
 
         SelectedFileText.Text = item.FilePath;
         SelectedKeyText.Text = item.KeyPath;
+        BaseBox.Text = item.BaseText;
         MineBox.Text = item.MineText;
         TheirBox.Text = item.TheirText;
 

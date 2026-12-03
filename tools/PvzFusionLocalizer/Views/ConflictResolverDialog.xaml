@@ -66,9 +66,10 @@
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="0.75*"/>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="*"/>
-                        <RowDefinition Height="1.15*"/>
+                        <RowDefinition Height="1.1*"/>
                     </Grid.RowDefinitions>
 
                     <StackPanel Grid.Row="0" Margin="0,0,0,10">
@@ -76,8 +77,17 @@
                         <TextBlock x:Name="SelectedKeyText" FontSize="14.5" FontWeight="Bold" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                     </StackPanel>
 
-                    <!-- Mine -->
+                    <!-- Base (Common Ancestor) -->
                     <DockPanel Grid.Row="1" Margin="0,0,0,10">
+                        <TextBlock DockPanel.Dock="Top" Text="BASE (ORIGINAL COMMON ANCESTOR)" FontSize="10" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
+                        <TextBox x:Name="BaseBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Padding="8"
+                                 Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </DockPanel>
+
+                    <!-- Mine -->
+                    <DockPanel Grid.Row="2" Margin="0,0,0,10">
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                             <Button DockPanel.Dock="Right" Content="Keep Mine" Click="OnKeepMineClick" Padding="10,3" FontSize="11"/>
                             <TextBlock Text="YOUR LOCAL EDIT (MINE)" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource WarningTextBrush}" VerticalAlignment="Center"/>
@@ -87,7 +97,7 @@
                     </DockPanel>
 
                     <!-- Theirs -->
-                    <DockPanel Grid.Row="2" Margin="0,0,0,10">
+                    <DockPanel Grid.Row="3" Margin="0,0,0,10">
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                             <Button DockPanel.Dock="Right" Content="Use Upstream" Style="{StaticResource AccentButton}" Click="OnUseTheirsClick" Padding="10,3" FontSize="11"/>
                             <TextBlock Text="INCOMING FROM GITHUB (UPSTREAM)" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center"/>
@@ -97,7 +107,7 @@
                     </DockPanel>
 
                     <!-- Resolved Output -->
-                    <DockPanel Grid.Row="3">
+                    <DockPanel Grid.Row="4">
                         <TextBlock DockPanel.Dock="Top" Text="FINAL RESOLVED TEXT (Editable)" FontSize="10.5" FontWeight="Bold"
                                    Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,4"/>
                         <TextBox x:Name="ResolvedBox" AcceptsReturn="True" TextWrapping="Wrap"
