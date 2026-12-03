@@ -1,6 +1,18 @@
 # Plants vs. Zombies: Fusion v4.2 — English Release (PC & Android)
 
-A complete English translation release of **Plants vs. Zombies: Fusion (植物大战僵尸: 融合版) v4.2** for both Windows PC and Android.
+A complete English translation release of **Plants vs. Zombies: Fusion (植物大战僵尸: 融合版) v4.2** for both Windows PC and Android (available in **Lite** and **Enhanced** editions).
+
+---
+
+## 🚨 Hotfix 5 (Dec 3, 2026)
+- **Enhanced Edition (PC & Android)**:
+  - Added official **Enhanced** builds alongside **Lite**, bundling custom Almanac textures (`plant.png`, `Almanac_PlantCard.png`, `Almanac_ZombieBack.png`, `Almanac_ZombieCard.png`, `Almanac_ZombieWindow.png`, `Almanac_ZombieWindow2.png`, `SeedChooser_Background.png`) and `19` enhanced `AudioClip` tracks.
+  - Updated `texture_targets.json` to map `plant.png` (`1920×1080`) directly to the game's `plant` texture and removed unused pool ground overrides.
+- **Almanac, Travel Buffs & Mode Stat Accuracy**:
+  - Audited all gameplay info entries against the live v4.2 Chinese bundle (`data.unity3d.orig`), updating outdated stats, cooldowns, radii, and mechanics across **156 Plant Almanac** entries (`LawnStringsTranslate.json`) and **41 Zombie Almanac** entries (`ZombieStringsTranslate.json`).
+  - Fixed **17** stat/mechanic discrepancies in `travel_buffs.json`, added **27** missing evolution route names in `odyssey_evolution.json`, added missing `WhileLoopNode` help in `LevelCreatorHelpTranslate.json`, cleaned up redundant tags in `tips_iz.json`, and translated remaining Credits/Shortcuts rules in `translation_regexs.json`.
+- **Pipeline & Validation**:
+  - Refreshed `localization/Dumps/` from the live v4.2 bundle and added CI validation (`.github/workflows/validate.yml` + `scripts/tools/validate_localization.py`).
 
 ---
 
@@ -85,9 +97,11 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
 
 | Platform | File | Size | SHA-256 Checksum | Google Drive Mirror |
 | :--- | :--- | :--- | :--- | :--- |
-| **PC (Windows)** | [`PvZ-Fusion-4.2-English-PC.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 494.51 MB | `fc8062a8a736047ea07c503af7e393c5b60e4c38845f1c30bd9f7cab3252aedf` | [PC Drive Mirror](https://drive.google.com/file/d/144wpRsiN0O4dCPFkzwcwrfFgXONGgCq4/view?usp=sharing) |
-| **Android** | [`PvZ-Fusion-4.2-English-Android.apk`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/tag/v4.2) | 640.18 MB | `daf3e5469ce794e3008ceefcc27d07a0fd1d16f072968988711099e5f2cc82cb` | [Android Drive Mirror](https://drive.google.com/file/d/1xLQUsHAmRqggBsJV7WXIbdWJKRurUkSH/view?usp=sharing) |
-| **Custom Level Converter** | [`PvZ-Fusion-Custom-Level-Converter.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-Custom-Level-Converter.zip) | 34.46 KB | `4b5ee4c6c42e5b75f711d2f3124a664327253782fd91f2fc9988f28283a78df8` | [Converter Drive Mirror](https://drive.google.com/file/d/1-IDkf0dmqLkaIBYpWeSGc36VwwVnNsDd/view?usp=sharing) |
+| **PC (Windows — Lite)** | [`PvZ-Fusion-4.2-English-PC.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-PC.zip) | 494.38 MB | `3c6374b715a7c75f2c8c430732207226fd10ad5727716dcd065e3a98251827a6` | [PC Lite Drive Mirror](https://drive.google.com/file/d/144wpRsiN0O4dCPFkzwcwrfFgXONGgCq4/view?usp=sharing) |
+| **PC (Windows — Enhanced)** | [`PvZ-Fusion-4.2-English-Enhanced-PC.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-PC.zip) | 564.83 MB | `609ac576bfaa69df50f403c43401959b89da5df51d17c4d32cb1805725280306` | [PC Enhanced Drive Mirror](https://drive.google.com/file/d/1D5P2gl2S7CM0XSKDiYgwDYf5cqttyyCj/view?usp=sharing) |
+| **Android (Lite)** | [`PvZ-Fusion-4.2-English-Android.apk`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Android.apk) | 640.07 MB | `e9e02794c1410664355482ee77b3547fe48d089e2ea7ef1cc5582b8682cc21b5` | [Android Lite Drive Mirror](https://drive.google.com/file/d/1xLQUsHAmRqggBsJV7WXIbdWJKRurUkSH/view?usp=sharing) |
+| **Android (Enhanced)** | [`PvZ-Fusion-4.2-English-Enhanced-Android.apk`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-Android.apk) | 710.84 MB | `bbf5384ba5c22ab70c3b9fc872b69bf4a32965aafe5b2368664c03160c2835c6` | [Android Enhanced Drive Mirror](https://drive.google.com/file/d/1gxgoQ1r9K0nkC3HpS16Um_aFYM3yC5jP/view?usp=sharing) |
+| **Custom Level Converter** | [`PvZ-Fusion-Custom-Level-Converter.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-Custom-Level-Converter.zip) | 26.22 KB | `46b389ca9f49602ddc76d81756ae8abec892e6e4411a8d580a51ae7a438df9e0` | [Converter Drive Mirror](https://drive.google.com/file/d/1-IDkf0dmqLkaIBYpWeSGc36VwwVnNsDd/view?usp=sharing) |
 
 ### 🌐 Google Drive Release Folder
 - [Version 4.2 Folder](https://drive.google.com/drive/folders/1wY730XxCc7oFpocK8AUOBmIa4r5t9MpB?usp=sharing)
