@@ -565,14 +565,31 @@ public partial class MainWindow : Window
     private void OnSaveClick(object sender, RoutedEventArgs e) => Vm.SaveCurrentTable();
     private void OnSaveAllClick(object sender, RoutedEventArgs e) => Vm.SaveAllModifiedTables();
 
+    private static T? FindVisualOrLogicalAncestor<T>(DependencyObject? current) where T : DependencyObject
+    {
+        while (current != null)
+        {
+            if (current is T match) return match;
+            if (current is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D)
+            {
+                current = VisualTreeHelper.GetParent(current);
+            }
+            else if (current is ContentElement ce)
+            {
+                current = ContentOperations.GetParent(ce) ?? LogicalTreeHelper.GetParent(current);
+            }
+            else
+            {
+                current = LogicalTreeHelper.GetParent(current);
+            }
+        }
+        return null;
+    }
+
     private void OnTablesListPreviewRightClick(object sender, MouseButtonEventArgs e)
     {
-        var dep = e.OriginalSource as DependencyObject;
-        while (dep != null && dep is not ListBoxItem)
-        {
-            dep = VisualTreeHelper.GetParent(dep);
-        }
-        if (dep is ListBoxItem item)
+        var item = FindVisualOrLogicalAncestor<ListBoxItem>(e.OriginalSource as DependencyObject);
+        if (item != null)
         {
             item.IsSelected = true;
             item.Focus();
@@ -728,12 +745,8 @@ public partial class MainWindow : Window
 
     private void OnEntriesGridPreviewRightClick(object sender, MouseButtonEventArgs e)
     {
-        var dep = e.OriginalSource as DependencyObject;
-        while (dep != null && dep is not DataGridRow)
-        {
-            dep = VisualTreeHelper.GetParent(dep);
-        }
-        if (dep is DataGridRow row)
+        var row = FindVisualOrLogicalAncestor<DataGridRow>(e.OriginalSource as DependencyObject);
+        if (row != null)
         {
             row.IsSelected = true;
             if (row.Item is TranslationEntry entry)
@@ -746,8 +759,21 @@ public partial class MainWindow : Window
     private void CopyTextToClipboard(string? text, string label)
     {
         if (Vm.SelectedEntry == null) return;
-        Clipboard.SetText(text ?? string.Empty);
-        Vm.StatusMessage = $"Copied {label} to clipboard ({Vm.SelectedEntry.Key}).";
+        if (string.IsNullOrEmpty(text))
+        {
+            Vm.StatusMessage = $"Nothing to copy — {label} is empty ({Vm.SelectedEntry.Key}).";
+            return;
+        }
+        try
+        {
+            Clipboard.SetText(text);
+            Vm.StatusMessage = $"Copied {label} to clipboard ({Vm.SelectedEntry.Key}).";
+        }
+        catch (Exception ex)
+        {
+            Vm.LogDebug("Clipboard", ex.ToString());
+            Vm.StatusMessage = $"Clipboard busy — could not copy {label}: {ex.Message}";
+        }
     }
 
     private void OnCopyRowChineseClick(object sender, RoutedEventArgs e) => CopyTextToClipboard(Vm.SelectedEntry?.SourceChinese, "Source (Chinese)");
