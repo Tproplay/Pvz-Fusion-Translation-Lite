@@ -8,7 +8,7 @@
       "source": {
         "name": "僵尸",
         "introduce": "<color=#3D1400>普通僵尸讨厌他名字里的“普通”这个字眼。他不认为自己是什么不配拥有姓名的敌人抑或是随处可见的普通尸体。他是一个独立的个体，该死的，他打算做出点不普通的事，即使这会杀了你。\n</color>",
-        "info": "平平无奇的僵尸。\n\n<color=#3D1400>啃咬伤害：</color><color=red>50</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>韧性：</color><color=red>270</color>\n<color=#3D1400>小贴士：</color><color=red>啃咬：默认每0.5秒一次\n临界值：血量低于临界值时（掉头）死亡。临界值一般为本体韧性的1/3，载具、巨型僵尸的临界值为0\n移速：出场时速度默认在1~1.4倍，在难度4、5时则为1.1~1.5、1.2~1.6倍，在IZ模式中固定1.3倍</color>"
+        "info": "平平无奇的僵尸。\n\n<color=#3D1400>啃咬伤害：</color><color=red>50</color>\n<color=#3D1400>韧性：</color><color=red>270</color>\n<color=#3D1400>小贴士：</color><color=red>僵尸默认每0.5秒啃咬一次。血量低于临界值时死亡。临界值一般为韧性的1/3，载具、巨人僵尸和雕像的临界值为0</color>"
       }
     },
     {
@@ -30,7 +30,7 @@
       "source": {
         "name": "路障僵尸",
         "introduce": "<color=#3D1400>路障僵尸其实并不知道路障是什么东西，它只是觉得这玩意很像冰激凌筒，发现啃不动之后就顺手搁到了头上。\n</color>",
-        "info": "装备着路障的僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+370<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>"
+        "info": "装备着路障的僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+370（一类）</color>"
       }
     },
     {
@@ -52,7 +52,7 @@
       "source": {
         "name": "铁桶僵尸",
         "introduce": "<color=#3D1400>几曾何时，本来只是个油漆工的铁桶僵尸因其创新的铁桶策略被誉为僵尸中的天才。几年过去了，僵尸们怀疑他还有什么秘密的杀手锏。江郎才尽还是暗藏绝技？谁知道呢？\n</color>",
-        "info": "装备着铁桶的僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>弱点：</color><color=red>铁桶可以被磁力菇吸取</color>"
+        "info": "装备着铁桶的僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+1100（一类）</color>\n<color=#3D1400>弱点：</color><color=red>铁桶可以被磁力菇吸取</color>"
       }
     },
     {
@@ -63,7 +63,7 @@
       "source": {
         "name": "读报僵尸",
         "introduce": "<color=#3D1400>你真不能怪他这么暴躁，他就差这么一点就完成这个纵横字谜了（第23号纵向词是“Brains（大脑）”），这也是为什么他把报纸反过来拿。\n</color>",
-        "info": "最讨厌别人打断他读报。\n\n<color=#3D1400>韧性：</color><color=red>270+200<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>失去报纸后移速x2.5，攻速x1.5</color>"
+        "info": "最讨厌别人打断他读报。\n\n<color=#3D1400>韧性：</color><color=red>270+200（二类）</color>\n<color=#3D1400>特点：</color><color=red>失去报纸后移速x2.5，攻速x1.5</color>"
       }
     },
     {
@@ -96,7 +96,7 @@
       "source": {
         "name": "铁门僵尸",
         "introduce": "<color=#3D1400>铁门僵尸曾经是一个fbi特遣队员，他的脾气暴躁但有一颗正义的心，从不和劫匪商量，直接拆门进去拯救人质。他变成僵尸后善良的内心依然没变，他看到有一群僵尸绑架了一个小鬼僵尸焦急的想破门进去，但由于僵尸们知道他的性格所以提前在门上涂上了胶水，导致他不能把手从门上拿下来。\n</color>",
-        "info": "手持铁门的僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[二类]</sup></color>\n<color=#3D1400>弱点：</color><color=red>铁门可以被磁力菇吸取</color>"
+        "info": "手持铁门的僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+1100（二类）</color>\n<color=#3D1400>弱点：</color><color=red>铁门可以被磁力菇吸取</color>"
       }
     },
     {
@@ -107,7 +107,7 @@
       "source": {
         "name": "橄榄球僵尸",
         "introduce": "<color=#3D1400>橄榄球僵尸是僵尸中的体育明星，他在球场上驰骋的英姿受到很多僵尸的崇拜，好多公司都想雇佣橄榄球僵尸。不过他对工资的要求也太高了吧，年薪一万个脑子？\n</color>",
-        "info": "职业橄榄球员，装备着橄榄帽。\n\n<color=#3D1400>韧性：</color><color=red>270+1400<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>弱点：</color><color=red>橄榄帽可以被磁力菇吸取</color>"
+        "info": "职业橄榄球员，装备着橄榄帽。\n\n<color=#3D1400>韧性：</color><color=red>270+1400（一类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>弱点：</color><color=red>橄榄帽可以被磁力菇吸取</color>"
       }
     },
     {
@@ -140,7 +140,7 @@
       "source": {
         "name": "鸭子救生圈路障僵尸",
         "introduce": "<color=#3D1400>都说差生文具多，但是鸭子救生圈路障僵尸并不这么认为，毕竟他不想承认他是个差生。\n</color>",
-        "info": "可在水路行进的路障僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+370<sup>[一类]</sup></color>"
+        "info": "可在水路行进的路障僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+370（一类）</color>"
       }
     },
     {
@@ -151,7 +151,7 @@
       "source": {
         "name": "鸭子救生圈铁桶僵尸",
         "introduce": "<color=#3D1400>鸭子救生圈铁桶僵尸本不想带上那个漏气的游泳圈的，但是没办法，谁叫他戴着那个容易生锈的铁桶呢。\n</color>",
-        "info": "可在水路行进的铁桶僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>"
+        "info": "可在水路行进的铁桶僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+1100（一类）</color>"
       }
     },
     {
@@ -173,7 +173,7 @@
       "source": {
         "name": "学者僵尸",
         "introduce": "<color=#3D1400>学者僵尸是学术界的权威，你可以经常在图书馆见到他的身影，他真的很喜欢读书，因此在读书时被打扰会令他怒不可遏，随后这位老先生就会让你明白什么叫做“知识就是力量”。\n</color>",
-        "info": "有学问的僵尸，最讨厌别人打断他阅读。\n\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>韧性：</color><color=red>720+1100<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>持有书籍时本体无敌，不会因冻结值增加进入寒冷状态。失去书籍后短暂无敌（免疫新的控制效果），然后移速x10，攻速x3</color>"
+        "info": "有学问的僵尸，最讨厌别人打断他阅读。\n\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>韧性：</color><color=red>720+1100（二类）</color>\n<color=#3D1400>特点：</color><color=red>持有书籍时本体无敌，不会因冻结值增加进入寒冷状态。失去书籍后短暂无敌（免疫新的控制效果），然后移速x10，攻速x3</color>"
       }
     },
     {
@@ -184,7 +184,7 @@
       "source": {
         "name": "雪橇车僵尸",
         "introduce": "<color=#3D1400>雪橇车僵尸的车技很好，毕竟能从滑冰场开到草地的僵尸已经不多见了，他总是这么安慰着自己，然后去交罚款。他开的不是Zamboni牌浇冰机，而是Z公司出品的Zomboni牌浇冰机。\n</color>",
-        "info": "其实是Zomboni牌造冰车。\n\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>免疫寒冷、冻结、定身。出场时速度较快，逐渐减速到正常速度。会在身后留下持续30秒的冰道，冰道上无法种植植物。受到火爆辣椒效果时，立即死亡</color>"
+        "info": "其实是Zomboni牌造冰车。\n\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>免疫寒冷、冻结、定身。出场时速度较快，逐渐减速到正常速度。会持续留下冰道</color>"
       }
     },
     {
@@ -206,7 +206,7 @@
       "source": {
         "name": "雪橇冰车僵尸",
         "introduce": "<color=#3D1400>这辆车是经过滑雪运动爱好者们改造的，可以轻松于雪地和冰面上行驶，甚至能比在草地上开得更快。不过目前有个缺陷，那就是只有在冰道上才能发动起来。\n</color>",
-        "info": "滑雪爱好者改装的雪橇车，在冰道上能快速滑行。\n\n<color=#3D1400>韧性：</color><color=red>2700</color>\n<color=#3D1400>标准移速：</color><color=red>约0.15格/1秒</color>\n<color=#3D1400>冰道移速：</color><color=red>约0.6格/1秒</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>免疫寒冷、冻结、定身。血量高于50%时，以受到50%韧性的伤害为代价，免疫扎胎效果。受到火爆辣椒效果时，立即死亡</color>"
+        "info": "滑雪爱好者改装的雪橇车，平地速度很慢。\n\n<color=#3D1400>韧性：</color><color=red>2700</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>免疫寒冷、冻结、定身。在冰道上移动速度更快</color>"
       }
     },
     {
@@ -235,44 +235,44 @@
       "theZombieType": 21,
       "name": "Diamond-box",
       "introduce": "<align=left><size=36><color=black>Tonight, Diamond-box Zombies will unveil their dazzling world. Their eyes shine like the brightest stars in the night sky, and the golden light appears to flow like a river through time, illuminating the uncertain path ahead. Each time the lid of the box is gently opened, it feels like unlocking a door to another realm.</color>",
-      "info": "<size=36>Is this.. a Conehead Zombie? \n\n<color=black>Toughness: </color><color=#4B0082>2000 + 4400 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Turns into a Gold-box Zombie upon losing its armor.</color>",
+      "info": "<size=36>Is this.. a Conehead Zombie? \n\n<color=black>Toughness: </color><color=#4B0082>2000 + 3000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Turns into a Gold-box Zombie upon losing its armor.</color>",
       "source": {
         "name": "钻石套娃僵尸",
         "introduce": "<color=#3D1400>钻石套娃僵尸，今晚将会开启它们那闪耀的银色世界。它们的眼睛是夜空中最明亮的星辰，金色的光辉仿佛流淌在时间的河流中，照亮了前方不确定的道路。每当我轻轻拆开盒盖，就像是打开了通往另一个世界的神秘门扉。\n</color>",
-        "info": "钻石制成的套娃，里面有什么呢？\n\n<color=#3D1400>韧性：</color><color=red>2000+3000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防具损坏时退场，生成黄金套娃僵尸</color>"
+        "info": "钻石制成的套娃，里面有什么呢？\n\n<color=#3D1400>韧性：</color><color=red>2000+3000（一类）</color>\n<color=#3D1400>特点：</color><color=red>防具损坏时退场，生成黄金套娃僵尸</color>"
       }
     },
     {
       "theZombieType": 22,
       "name": "Gold-box",
       "introduce": "<align=left><size=36><color=black>\"Underneath the golden box, other boxes in different colors await. Can you guess what the box inside is made from?\"</color>",
-      "info": "<size=36>Is this.. a Conehead Zombie? \n\n<color=black>Toughness: </color><color=#4B0082>2000 + 2200 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Turns into a Silver-box Zombie upon losing its armor.</color>",
+      "info": "<size=36>Is this.. a Conehead Zombie? \n\n<color=black>Toughness: </color><color=#4B0082>2000 + 1350 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Turns into a Silver-box Zombie upon losing its armor.</color>",
       "source": {
         "name": "黄金套娃僵尸",
         "introduce": "<color=#3D1400>金色的盒子下面还有其他颜色的盒子，你猜猜更里面的盒子是什么材质的？\n</color>",
-        "info": "黄金制成的套娃，里面有什么呢？\n\n<color=#3D1400>韧性：</color><color=red>2000+1350<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防具损坏时退场，生成白银套娃僵尸</color>"
+        "info": "黄金制成的套娃，里面有什么呢？\n\n<color=#3D1400>韧性：</color><color=red>2000+1350（一类）</color>\n<color=#3D1400>特点：</color><color=red>防具损坏时退场，生成白银套娃僵尸</color>"
       }
     },
     {
       "theZombieType": 23,
       "name": "Silver-box",
       "introduce": "<align=left><size=36><color=black>Silver-box Zombie thinks of the box on his head as a pot, so it must be one. Given his mindset, why don't you grasp his perspective? And you do see the exclamation mark on his box, right?</color>",
-      "info": "<size=36>Is this.. a Conehead Zombie? \n\n<color=black>Toughness: </color><color=#4B0082>2000 + 1100 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Turns into a Conehead Zombie upon losing its armor.</color>",
+      "info": "<size=36>Is this.. a Conehead Zombie? \n\n<color=black>Toughness: </color><color=#4B0082>2000 + 720 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Turns into a Conehead Zombie upon losing its armor.</color>",
       "source": {
         "name": "白银套娃僵尸",
         "introduce": "<color=#3D1400>其实并没有多少人好奇白银盲盒下是什么东西，因为一共就给这几种僵尸分发这种帽子。\n</color>",
-        "info": "白银制成的套娃，里面有什么呢？\n\n<color=#3D1400>韧性：</color><color=red>2000+720<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防具损坏时退场，生成路障僵尸</color>"
+        "info": "白银制成的套娃，里面有什么呢？\n\n<color=#3D1400>韧性：</color><color=red>2000+720（一类）</color>\n<color=#3D1400>特点：</color><color=red>防具损坏时退场，生成路障僵尸</color>"
       }
     },
     {
       "theZombieType": 24,
       "name": "Jack-in-the-Box Zombie",
       "introduce": "<align=left><size=36><color=black>Although Jack-in-the-Box Zombie is a mental patient, the circus welcomed his application. Be wary of what's in his toy box; it's sure to scare you.</color>",
-      "info": "<size=36>This zombie carries an explosive surprise.\n\n<color=black>Explosion Damage: </color><color=#4B0082>1 Million</color>\n<color=black>Explosion Radius: </color><color=#4B0082>1.375 Tiles (≈ 3×3)</color>\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Will sometimes explode and insta-kill surrounding plants.</color>",
+      "info": "<size=36>This zombie carries an explosive surprise.\n\n<color=black>Explosion Damage: </color><color=#4B0082>1 Million</color>\n<color=black>Explosion Radius: </color><color=#4B0082>1.5 Tiles (≈ 3×3)</color>\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Will sometimes explode and insta-kill surrounding plants.</color>",
       "source": {
         "name": "玩偶匣僵尸",
         "introduce": "<color=#3D1400>玩偶匣僵尸其实是个精神病人，但马戏团还是接受了他的入职申请，不要好奇他的玩偶匣里装着的是什么，那东西保证会吓你一大跳。\n</color>",
-        "info": "玩偶匣在转动中发出美妙的音乐，啊？！\n\n<color=#3D1400>爆炸范围：</color><color=red>3x3（半径1.5格的圆）</color>\n<color=#3D1400>韧性：</color><color=red>720</color>\n<color=#3D1400>特点：</color><color=red>行动一段时间<sup>[1]</sup>后自爆，释放玩偶匣爆炸，对范围内的植物造成100万伤害</color>\n<color=#3D1400>[1]：</color><color=red>5%概率为4.4~7.5秒，否则为13.2~22.7秒</color>\n"
+        "info": "玩偶匣在转动中发出美妙的音乐，啊？！\n\n<color=#3D1400>爆炸伤害：</color><color=red>100万</color>\n<color=#3D1400>范围：</color><color=red>3x3（半径1.5格的圆）</color>\n<color=#3D1400>韧性：</color><color=red>720</color>\n<color=#3D1400>特点：</color><color=red>有概率自爆，释放玩偶匣爆炸，秒杀范围内的植物</color>"
       }
     },
     {
@@ -283,7 +283,7 @@
       "source": {
         "name": "气球僵尸",
         "introduce": "<color=#3D1400>作为基洛夫的创造者之一，气球僵尸总是被问为何会把气球绑在自己身上。“那是我智慧造就的结论。”其实只是气球不小心缠上去了而已。\n</color>",
-        "info": "在空中悄悄地潜入防线。\n\n<color=#3D1400>韧性：</color><color=red>270+20<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>飞行（持有气球）</color>\n<color=#3D1400>特点：</color><color=red>不会被大部分地面植物攻击。飞行时本体不会受到伤害</color>"
+        "info": "在空中悄悄地潜入防线。\n\n<color=#3D1400>韧性：</color><color=red>270+20（一类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>飞行（持有气球）</color>\n<color=#3D1400>特点：</color><color=red>不会被大部分地面植物攻击。飞行时本体不会受到伤害</color>"
       }
     },
     {
@@ -327,7 +327,7 @@
       "source": {
         "name": "铁桶坚果气球僵尸",
         "introduce": "<color=#3D1400>“朋友们，你们听过柏林飞艇的故事吗，我就是从那台机器得到了灵感……”所有僵尸都想躲着铁桶坚果气球僵尸，倒不是因为他总是把飞艇的故事喋喋不休讲个不停，而是因为，它气球上的螺旋桨实在是太吵了。\n</color>",
-        "info": "拥有精密的翼片调节系统，不怕三叶草！\n\n<color=#3D1400>韧性：</color><color=red>270+500<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>飞行（持有气球）</color>\n<color=#3D1400>特点：</color><color=red>飞行时，本体不会受到伤害且免疫三叶草效果。落地后，获得2200韧性的一类防具（该防具被磁力菇吸引后死亡）。被击杀时掉落铁桶</color>"
+        "info": "拥有精密的翼片调节系统，不怕三叶草！\n\n<color=#3D1400>韧性：</color><color=red>270+500（一类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>飞行（持有气球）</color>\n<color=#3D1400>特点：</color><color=red>飞行时，本体不会受到伤害且免疫三叶草效果。落地后，获得2200韧性的一类防具（该防具被磁力菇吸引后死亡）。被击杀时掉落铁桶</color>"
       }
     },
     {
@@ -338,7 +338,7 @@
       "source": {
         "name": "小丑王僵尸",
         "introduce": "<color=#3D1400>自爆是每一位小丑僵尸的终极艺术，而小丑王更是其中的佼佼者。“小丑王从不会摘下他的面具，更不会放下他手中的礼盒！”这句口号极大的鼓舞着僵尸们的士气。这导致小丑王死前一定会引爆他的礼盒，不然他就把两个都弄没了。\n</color>",
-        "info": "要结束了吗？嘿嘿——还没完！\n\n<color=#3D1400>韧性：</color><color=red>720+370<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>行动一段时间后，释放玩偶匣爆炸并使自身移速翻倍。死亡时若持有玩偶匣，则有概率释放玩偶匣爆炸并变为玩偶匣僵尸，存在时间越长概率越高</color>"
+        "info": "要结束了吗？嘿嘿——还没完！\n\n<color=#3D1400>韧性：</color><color=red>720+370（一类）</color>\n<color=#3D1400>特点：</color><color=red>有概率自爆，释放玩偶匣爆炸。此后仍存活且移速翻倍。死亡时若持有玩偶匣，则有概率释放玩偶匣爆炸并变为玩偶匣僵尸，存在时间越长概率越高</color>"
       }
     },
     {
@@ -371,18 +371,18 @@
       "source": {
         "name": "扶梯僵尸",
         "introduce": "<color=#3D1400>扶梯僵尸听网上说，只要拿着梯子，扮作工人，任何地方都能进去。于是他买了梯子，穿上工服，准备靠这个穿过植物防线。\n“没人跟他说他的僵尸皮肤很显眼吗？”豌豆射手说，“我确定我们不会请一个僵尸来维修屋子。”\n</color>",
-        "info": "扶梯可以让僵尸翻越植物。\n\n<color=#3D1400>韧性：</color><color=red>720+720<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>靠近坚实植物后放置扶梯，僵尸可以走上扶梯翻越植物。扶梯所在格的植物不能被手套移动，且融合或死亡时移除扶梯。放置的扶梯会被灰烬伤害移除。所有扶梯都可以被磁力菇吸取</color>"
+        "info": "扶梯可以让僵尸翻越植物。\n\n<color=#3D1400>韧性：</color><color=red>720+720（二类）</color>\n<color=#3D1400>特点：</color><color=red>靠近坚实植物后放置扶梯，僵尸可以走上扶梯翻越植物。扶梯所在格的植物不能被手套移动，且融合或死亡时移除扶梯。放置的扶梯会被灰烬伤害移除。所有扶梯都可以被磁力菇吸取</color>"
       }
     },
     {
       "theZombieType": 34,
       "name": "Melon Pogo",
       "introduce": "<align=left><size=36><color=black>Quote: \"It's highly unlikely for shells to explode in the same crater twice! This is what 'Crater Theory' states.\" Melon Pogo Zombie says while adjusting his melon peel hat. However, no one told him that his red-and-green color scheme stands out a bit too much in a crowd of zombies.</color>",
-      "info": "<size=36>This zombie charges up and leaps into your defenses!\n\n<color=black>Toughness: </color><color=#4B0082>270 + 2200 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>If in the right side of the lawn, charges up for 5s, then performs a big jump (about 4 Tiles long). Only does this once.</color>\n<color=black>Weakness: </color><color=#4B0082>Umbrella Fusions</color>",
+      "info": "<size=36>This zombie charges up and leaps into your defenses!\n\n<color=black>Toughness: </color><color=#4B0082>720 + 1100 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>If in the right side of the lawn, charges up for 5s, then performs a big jump (about 4 Tiles long). Only does this once.</color>\n<color=black>Weakness: </color><color=#4B0082>Umbrella Fusions</color>",
       "source": {
         "name": "瓜跳僵尸",
         "introduce": "<color=#3D1400>“炮弹不太可能两次炸在同一个弹坑内！《弹坑理论》是这么写的。”瓜跳僵尸边说边摆弄着他的瓜皮帽。但是没有僵尸告诉他，红绿配色在尸群里有点过于显眼了。\n</color>",
-        "info": "利用弹韧的西瓜跳杆，一次越过较长距离。\n\n<color=#3D1400>韧性：</color><color=red>720+1100<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>在原地蓄力5秒后，大跳约4格远（不会被高大植物阻挡）。此效果只能触发一次，在左半场时不会触发</color>\n<color=#3D1400>弱点：</color><color=red>保护伞类融合植物</color>"
+        "info": "利用弹韧的西瓜跳杆，一次越过较长距离。\n\n<color=#3D1400>韧性：</color><color=red>720+1100（一类）</color>\n<color=#3D1400>特点：</color><color=red>在原地蓄力5秒后，大跳约4格远（不会被高大植物阻挡）。此效果只能触发一次，在左半场时不会触发</color>\n<color=#3D1400>弱点：</color><color=red>保护伞类融合植物</color>"
       }
     },
     {
@@ -422,7 +422,7 @@
       "theZombieType": 38,
       "name": "Mecha Gargantuar",
       "introduce": "<align=left><size=36><color=black>A zombie from the popular Plant Girls vs Zombies.</color>",
-      "info": "<size=36>Another invention by Dr. Gargantuar, full-metal and will stomp on your defenses without hesitation.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Giant zombie. Immune to most status effects.\n<color=black>•</color> Crushes plants, deals 500 Damage to anti-crush plants and 150 Damage to Spike Rocks. Deals 1000 Damage to hypnotized zombies every second.</color>\n<color=black>Weakness: </color><color=#4B0082>Magnet-shroom</color>",
+      "info": "<size=36>Another invention by Dr. Gargantuar, full-metal and will stomp on your defenses without hesitation.\n\n<color=black>Toughness: </color><color=#4B0082>3000 (first 2/3 is the mechanical head)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Giant zombie. Immune to Hypnotized, Chill, Freeze, Enflamed, Poison, Stun, and Ember.\n<color=black>•</color> Crushes plants (including Spikeweeds), or deals 150 one-time damage to Spikerocks. Losing its mechanical head does not kill it.</color>\n<color=black>Weakness: </color><color=#4B0082>Magnet-shroom (mechanical head can be removed)</color>",
       "source": {
         "name": "机械巨人僵尸",
         "introduce": "<color=#3D1400>机械巨人僵尸，埃德加博士的最新发明，继飞艇之后又一大战争武器。“老实说，它们并没有思想。”埃德加博士如是说道，“因此，它们也更和平，不会给植物留下心灵创伤，反映了我族一贯爱好和平的立场。”不过，被压扁的坚果可就没那么好说话了。\n</color>",
@@ -433,7 +433,7 @@
       "theZombieType": 39,
       "name": "Giga Mecha Gargantuar",
       "introduce": "<align=left><size=36><color=black>A zombie from the popular Plant Girls vs Zombies.</color>",
-      "info": "<size=36>A latest creation by Dr. Gargantuar, this machinery of doom slowly approaches with steady steps.\n\n<color=black>Toughness: </color><color=#4B0082>6000</color>\n<color=black>Traits: </color><color=#4B0082>Inherits all Traits from regular Mecha Gargantuars.</color>",
+      "info": "<size=36>A latest creation by Dr. Gargantuar, this machinery of doom slowly approaches with steady steps.\n\n<color=black>Toughness: </color><color=#4B0082>6000 (first 2/3 is the mechanical head)</color>\n<color=black>Traits: </color><color=#4B0082>Inherits all Traits from regular Mecha Gargantuars.</color>\n<color=black>Weakness: </color><color=#4B0082>Magnet-shroom (mechanical head can be removed)</color>",
       "source": {
         "name": "红眼机械巨人僵尸",
         "introduce": "<color=#3D1400>历时数月，僵王博士的最新作品-第二代机械巨人闪亮登场。和前作相比，新型号的机械巨兽换装了更坚固的合金装甲，更稳定的钢制架构，以及便于区分型号而在眼睛里安装的红色LED灯泡。\n</color>",
@@ -444,7 +444,7 @@
       "theZombieType": 40,
       "name": "Mecha-nut",
       "introduce": "<align=left><size=36><color=black>Mecha-nut Zombie doesn’t have time for small talk—literally. With every turn, crash, and slope-assisted sprint, it’s all about momentum. \"Gotta keep rolling, gotta keep crushing,\" it mutters in a tinny, robotic voice, steam hissing from its joints. Plants unlucky enough to be in its path? Flattened. But even machines have limits—when it finally grinds to a halt, the Imps inside spill out, ready to pick up where their rolling fortress left off.</color>",
-      "info": "<size=36>A rolling bowling ball on the zombies' side.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Switches lanes when hitting plants, speeds up on slopes. Slows down after switching lanes.\n<color=black>•</color>Crushes plants that has less than or equal to 1000 Toughness, and deals 1000 damage to tougher plants.\n<color=black>•</color> When the Mecha-nut Zombie has red or blue eyes, spawns a fireball or ice ball respectively, and 5 Imps upon death.\n<color=black>•</color> When its eyes are yellow, spawns a Mecha-nut Fragment instead.\n<color=black>•</color> The balls can crush plants, block up to 30 bullets, and last 30 seconds. Can be countered by Ice-/Fire-based plant fusions.</color>\n<color=black>Weakness: </color><color=#4B0082>Umbrella Fusions</color>",
+      "info": "<size=36>A rolling bowling ball on the zombies' side.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to Butter and Poison. Switches lanes when hitting plants, speeds up on slopes. Slows down after switching lanes.\n<color=black>•</color>Crushes plants that has less than or equal to 1000 Toughness, and deals 1000 damage to tougher plants.\n<color=black>•</color> When the Mecha-nut Zombie has red or blue eyes, spawns a fireball or ice ball respectively, and 5 Imps upon death.\n<color=black>•</color> When its eyes are yellow, spawns a Mecha-nut Fragment instead.\n<color=black>•</color> The balls can crush plants, deal 500 damage to sturdy plants that block them, block up to 30 bullets, and last 30 seconds. Can be countered by Ice-/Fire-based plant fusions.</color>\n<color=black>Weakness: </color><color=#4B0082>Umbrella Fusions</color>",
       "source": {
         "name": "机械保龄球僵尸",
         "introduce": "<color=#3D1400>启动保龄球可是个麻烦的事——首先要加好油、上好润滑，然后还得把它搬到弹射装置上，之后才能启动。小鬼可搬不动保龄球，这些都是巨人帮忙干的。。\n</color>",
@@ -481,14 +481,14 @@
       "source": {
         "name": "武装巨人僵尸",
         "introduce": "<color=#3D1400>武装巨人僵尸非常喜欢他最经常玩的游戏内一款名为“骑士”的皮肤，所以他斥巨资为自己量身订购了一款中世纪铠甲，不过当他想脱下来这铠甲时就脱不下来了......然后他就获得了骑“尸”的永久皮肤。\n</color>",
-        "info": "冒险尽头的巨人。\n\n<color=#3D1400>韧性：</color><color=red>8000+24000<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>极慢</color>\n<color=#3D1400>特性：</color><color=red>BOSS，巨型</color>\n<color=#3D1400>特点：</color><color=red>免疫击退，受到控制时间减半。本体半血时扔出机械保龄球僵尸。锤击对僵尸伤害3600。锤击时召唤1~3个小鬼僵尸。未通关[冒险模式 第45关]时，固定在难度5的四旗及以上关卡的最后一波出场</color>"
+        "info": "冒险尽头的巨人。\n\n<color=#3D1400>韧性：</color><color=red>8000+24000（一类）</color>\n<color=#3D1400>移速：</color><color=red>极慢</color>\n<color=#3D1400>特性：</color><color=red>BOSS，巨型</color>\n<color=#3D1400>特点：</color><color=red>免疫击退，受到控制时间减半。本体半血时扔出机械保龄球僵尸。锤击对僵尸伤害3600。锤击时召唤1~3个小鬼僵尸。未通关[冒险模式 第45关]时，固定在难度5的四旗及以上关卡的最后一波出场</color>"
       }
     },
     {
       "theZombieType": 44,
       "name": "Dr. Zomboss",
       "introduce": "<align=left><size=36><color=black>Edgar George Zomboss achieved his Doctorate in Thanatology in only two years. Quickly mastering thanatological technology, he built his fearsome Zombot and set about establishing absolute dominance of his local subdivision.</color>",
-      "info": "<size=36>Dr. Zomboss rules them all.\n\n<color=black>Toughness: </color><color=#4B0082>60000</color>\n<color=black>Traits: </color><color=#4B0082>Drops a trophy upon defeat. Incoming damage is capped at 5000 before reduction. Immune to most status effects, except Chill, Freeze, and Enflamed. Has multiple attack modes:\n<color=black>•</color> Deploys regular zombies on the right half of the lawn.\n<color=black>•</color> Stomps on plants in the rightmost 4 columns.\n<color=black>•</color> Releases rolling ice and fireballs that crush plants in a lane.\n<color=black>•</color> Drops 3 Bungee Zombies on the left half of the lawn.\n<color=black>•</color> At half health, starts to throw campers that crush all plants in a 2x3 area.</color>",
+      "info": "<size=36>Dr. Zomboss rules them all.\n\n<color=black>Toughness: </color><color=#4B0082>45000</color>\n<color=black>Traits: </color><color=#4B0082>Drops a trophy upon defeat. Incoming damage is capped at 5000 before reduction. Immune to most status effects, except Chill, Freeze, and Enflamed. Has multiple attack modes:\n<color=black>•</color> Deploys random zombies on the right half of the lawn 4~7 times.\n<color=black>•</color> Stomps on ground plants in a 2×4 area in the rightmost 4 columns.\n<color=black>•</color> Releases rolling ice and fireballs that crush plants in a lane.\n<color=black>•</color> Drops 3 Bungee Zombies on random tiles in columns 2–4.\n<color=black>•</color> At half health, starts to throw campers that crush all plants in a 2x3 area.</color>",
       "source": {
         "name": "<BOSS>僵王博士",
         "introduce": "<color=#3D1400>僵王博士乔治·埃德加只花了两年就获得了死亡学博士学位。在迅速掌握死亡学的技术后，他制造了一只恐怖的僵尸机器人（无畏者），并着手建立起一个独裁的地方势力。\n</color>",
@@ -510,7 +510,7 @@
       "theZombieType": 46,
       "name": "Dr. Zomboss Auric Prime",
       "introduce": "<align=left><size=36><color=black>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In non consectetur odio, ac consectetur dui.</color>",
-      "info": "<size=36>I'm watching you every step of the way.\n\n<color=black>Toughness: </color><color=#4B0082>60000</color>\n<color=black>Traits: </color><color=#4B0082>Inherits all traits from Dr. Zomboss. Additionally, disables player's gloves and mallet on appearance. Mallet is unlocked at 2/3 health. Gloves are unlocked at 1/3 health. Thrown campers also clears the conveyor belt.</color>\n<size=36>Fusion Recipe: <color=#4B0082>Dr. Zomboss + Trophy</color>",
+      "info": "<size=36>I'm watching you every step of the way.\n\n<color=black>Toughness: </color><color=#4B0082>45000</color>\n<color=black>Traits: </color><color=#4B0082>Inherits all traits from Dr. Zomboss. Additionally, disables player's gloves and mallet on appearance. Mallet is unlocked at 2/3 health. Gloves are unlocked at 1/3 health. Thrown campers also clears the conveyor belt.</color>\n<size=36>Fusion Recipe: <color=#4B0082>Dr. Zomboss + Trophy</color>",
       "source": {
         "name": "<BOSS>奖杯僵王博士",
         "introduce": "<color=#3D1400>\n</color>",
@@ -525,7 +525,7 @@
       "source": {
         "name": "雪人僵尸",
         "introduce": "<color=#3D1400>关于雪人僵尸的资料很少，除了他的名字、出生日期、社保号、受教育程度、工作履历以及喜爱夹心三明治（烤牛肉味）。\n</color>",
-        "info": "身边环绕着厚重的寒气，一段时间后会逃跑。\n\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>出场一段时间后反向前进。会冻结半径1.5格内的植物。进化模式中，有概率携带拼图礼盒出场</color>"
+        "info": "身边环绕着厚重的寒气，一段时间后会逃跑。\n\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>出场一段时间后反向前进。会冻结3x3范围内的植物。进化模式中，有概率携带拼图礼盒出场</color>"
       }
     },
     {
@@ -536,7 +536,7 @@
       "source": {
         "name": "年兽僵尸",
         "introduce": "<color=#3D1400>为了过新年，僵尸方派出了富有浓厚过年气息的年兽僵尸，“看看我这身新买的衣裳，是不是很像舞狮，好看极了，我现在就去给植物们拜年！”年兽僵尸如是说到，但植物们太客气了，经过一番“推谢”后，年兽僵尸被扫地出门。\n</color>",
-        "info": "皮糙肉厚，但惧怕樱桃辣椒。\n\n<color=#3D1400>韧性：</color><color=red>8888+8888<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>弱点：</color><color=red>樱桃辣椒、烈焰爆竹会对年兽额外造成15倍伤害</color>"
+        "info": "皮糙肉厚，但惧怕樱桃辣椒。\n\n<color=#3D1400>韧性：</color><color=red>8888+8888（一类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>弱点：</color><color=red>樱桃辣椒、烈焰爆竹会对年兽额外造成15倍伤害</color>"
       }
     },
     {
@@ -554,11 +554,11 @@
       "theZombieType": 50,
       "name": "Frost Legion Shieldbearer",
       "introduce": "<align=left><size=36><color=black>Frost Legion Shieldbearer was once an elite soldier on the battlefield. Now retired, he’s the reigning champion of the graveyard snowball fight tournament. He treasures the shield that brought him so much glory, constantly checking it for scratches—though some say that very habit might be what got him injured and retired in the first place.</color>",
-      "info": "<size=36>A shieldbearer from the snowy plains, he deflects straight-firing projectiles and returns them as snowballs.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 2200 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to Chill and Freeze. Vulnerable to Deep Chill.\n<color=black>•</color> Raises shield every 1.35s to reflect straight-firing projectiles as snowballs. Takes 20 damage when reflecting and does not block the projectile. Delivers shield bashes instead of biting when holding the shield, dealing 50 damage.</color>",
+      "info": "<size=36>A shieldbearer from the snowy plains, he deflects straight-firing projectiles and returns them as snowballs.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 2200 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Immune to Chill and Freeze. Vulnerable to Deep Chill.\n<color=black>•</color> When on the right half of the lawn, raises shield every 1.35s to reflect straight-firing projectiles as snowballs. Takes 20 damage when reflecting and does not block the projectile. Delivers shield bashes instead of biting when holding the shield, dealing 50 damage.</color>",
       "source": {
         "name": "雪盾僵尸",
         "introduce": "<color=#3D1400>雪盾僵尸曾是战场上精锐的士兵，如今退役后是墓园打雪仗比赛的蝉联冠军。他非常珍惜这面为他带来荣耀的盾牌，总是摸一摸看有没有损坏，或许他受伤退役也和这个习惯有关。\n</color>",
-        "info": "居于雪原的持盾者，会弹开平射子弹并回敬雪球。\n\n<color=#3D1400>韧性：</color><color=red>720+2200<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防寒等级1。在右半场时，可以每1.35秒长推盾牌，将平射子弹反弹为白雪球，每发消耗盾牌20耐久。优先用盾击造成非啃咬伤害</color>"
+        "info": "居于雪原的持盾者，会弹开平射子弹并回敬雪球。\n\n<color=#3D1400>韧性：</color><color=red>720+2200（二类）</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1。在右半场时，可以每1.35秒长推盾牌，将平射子弹反弹为白雪球，每发消耗盾牌20耐久。优先用盾击造成非啃咬伤害</color>"
       }
     },
     {
@@ -580,7 +580,7 @@
       "source": {
         "name": "超时空豌豆射手僵尸",
         "introduce": "<color=#3D1400>超时空豌豆射手僵尸手里的门到底是什么？没有僵尸知道，也不想知道，但当看见老伙计们陆续从门里钻出来的时候，他们很愿意上前问问里面有没有新鲜的脑子。\n</color>",
-        "info": "超越时间与空间，世界之外的力量。\n\n<color=#3D1400>子弹伤害：</color><color=red>20</color>\n<color=#3D1400>韧性：</color><color=red>270+200<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>每1.5秒发射一颗超时空豌豆。每6秒，从传送门中随机召唤1个普僵/路障/铁桶/铁门僵尸。被击杀时掉落时空碎片</color>"
+        "info": "超越时间与空间，世界之外的力量。\n\n<color=#3D1400>子弹伤害：</color><color=red>20</color>\n<color=#3D1400>韧性：</color><color=red>270+200（二类）</color>\n<color=#3D1400>特点：</color><color=red>每1.5秒发射一颗超时空豌豆。每6秒，从传送门中随机召唤1个普僵/路障/铁桶/铁门僵尸。被击杀时掉落时空碎片</color>"
       }
     },
     {
@@ -598,7 +598,7 @@
       "theZombieType": 54,
       "name": "Dummy",
       "introduce": "<align=left><size=36><color=black>I cannot die.</color>",
-      "info": "<size=36>Literally testing dummy.\n\n<color=black>Toughness: </color><color=#4B0082>10000 (Invincible)</color>\n<color=black>Traits: </color><color=#4B0082>Shows last received damage, received damage dps and total received damage.</color>",
+      "info": "<size=36>Literally testing dummy.\n\n<color=black>Toughness: </color><color=#4B0082>10000 (Invincible)</color>\n<color=black>Traits: </color><color=#4B0082>Shows last received damage, average DPS over 10s and total received damage.</color>",
       "source": {
         "name": "木桩僵尸",
         "introduce": "<color=#3D1400>\n</color>",
@@ -609,11 +609,11 @@
       "theZombieType": 55,
       "name": "Frost Legion Blockhead",
       "introduce": "<align=left><size=36><color=black>\"In the freezing Snowy Plains, keeping warm is essential. In fact, ice makes a great insulator,\" Blockhead Zombie proudly tells the others—but no one takes his advice. He doesn't seem to notice that ice is also a great soundproofing material.</color>",
-      "info": "<size=36>A legionnaire zombie wearing an iceblock helmet.\n\n<color=black>Toughness: </color><color=#4B0082>500 + 370 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Chill and Freeze. Vulnerable to Deep Chill.</color>",
+      "info": "<size=36>A legionnaire zombie wearing an iceblock helmet.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 370 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Immune to Chill and Freeze. Vulnerable to Deep Chill.</color>",
       "source": {
         "name": "冰块僵尸",
         "introduce": "<color=#3D1400>“在寒冷的雪原，更要注意保暖工作。事实上，冰块也是很好的保温材料。”冰块僵尸骄傲地向其他僵尸推荐自己的方法，但没人尝试。他似乎没有发现，冰块的隔音效果同样很好。\n</color>",
-        "info": "用冰块当作护具的雪原僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+370<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防寒等级1</color>"
+        "info": "用冰块当作护具的雪原僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+370（一类）</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1</color>"
       }
     },
     {
@@ -646,7 +646,7 @@
       "source": {
         "name": "勘探者僵尸",
         "introduce": "<color=#3D1400>“我不要在这个世界生活，”勘探者僵尸从单调的生活中得不到一点快乐，他只想挖掘足够的黑曜石造出传送门，离开这个地方。且不说传送门的另一端更加危险单调，他根本就没有点亮传送门的可能——僵尸界唯一已知的点火工具正在神秘的金字塔里。\n</color>",
-        "info": "使用随机材质的矿镐破坏你的前排。\n\n<color=#3D1400>韧性：</color><color=red>720+1400<sup>[一类]</sup></color>\n<color=#3D1400>伤害：</color><color=red>50（非啃咬）</color>\n<color=#3D1400>特点：</color><color=red>攻击会为坚实植物累计挖掘进度，达到100%后强制秒杀，挖掘进度=(攻击次数×挖掘值)/植物血量。出场时随机获得挖掘能力不同的镐子，针对不高于特定韧性的植物时，挖掘值×5。\n金镐：挖掘值150，韧性4000\n铁镐：挖掘值50，韧性16000\n钻石镐：挖掘值100，韧性32000</color>\n<color=#3D1400>坚实植物：</color><color=red>坚果类、南瓜类、汉堡王、冻梨</color>"
+        "info": "使用随机材质的矿镐破坏你的前排。\n\n<color=#3D1400>韧性：</color><color=red>720+1400（一类）</color>\n<color=#3D1400>伤害：</color><color=red>50（非啃咬）</color>\n<color=#3D1400>特点：</color><color=red>攻击会为坚实植物累计挖掘进度，达到100%后强制秒杀，挖掘进度=(攻击次数×挖掘值)/植物血量。出场时随机获得挖掘能力不同的镐子，针对不高于特定韧性的植物时，挖掘值×5。\n金镐：挖掘值150，韧性4000\n铁镐：挖掘值50，韧性16000\n钻石镐：挖掘值100，韧性32000</color>\n<color=#3D1400>坚实植物：</color><color=red>坚果类、南瓜类、汉堡王、冻梨</color>"
       }
     },
     {
@@ -657,7 +657,7 @@
       "source": {
         "name": "海豚读报僵尸",
         "introduce": "<color=#3D1400>“以前他的梦想是成为美人鱼，但负责给他整容的医师把应该给他的上下半身搞反了。”\n</color>",
-        "info": "阅读被打扰时会发怒，然后…回家再取一份报纸。\n\n<color=#3D1400>韧性：</color><color=red>720+720<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>失去报纸后速度大增，并掉转方向前进，在右侧离场后，取得新的报纸并恢复至满状态重新入场。因魅惑而离场不会触发该效果</color>"
+        "info": "阅读被打扰时会发怒，然后…回家再取一份报纸。\n\n<color=#3D1400>韧性：</color><color=red>720+720（二类）</color>\n<color=#3D1400>特点：</color><color=red>失去报纸后速度大增，并掉转方向前进，在右侧离场后，取得新的报纸并恢复至满状态重新入场。因魅惑而离场不会触发该效果</color>"
       }
     },
     {
@@ -679,7 +679,7 @@
       "source": {
         "name": "海豚橄榄球僵尸",
         "introduce": "<color=#3D1400>这家伙在橄榄球赛场上简直如鱼得水。等会，这是个比喻，我没让你们真的往赛场里灌水！\n</color>",
-        "info": "为展示最爱的头盔款式，精巧地在场上来回穿梭。\n\n<color=#3D1400>韧性：</color><color=red>720+1400<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>拥有头盔时无视植物阻挡。前进至第一列或后退至离场时，回满血量并换上新的头盔，然后掉转方向移动</color>"
+        "info": "为展示最爱的头盔款式，精巧地在场上来回穿梭。\n\n<color=#3D1400>韧性：</color><color=red>720+1400（一类）</color>\n<color=#3D1400>特点：</color><color=red>拥有头盔时无视植物阻挡。前进至第一列或后退至离场时，回满血量并换上新的头盔，然后掉转方向移动</color>"
       }
     },
     {
@@ -708,11 +708,11 @@
       "theZombieType": 64,
       "name": "Beach Michael",
       "introduce": "<align=left><size=36><color=black>Beach Michael Zombie is unmatched when it comes to unearthing hidden relics. Always coming first in competitions, many other zombies look up to his talent. Only Dr. Edgar Zomboss finds it unsettling that every relic looks unnervingly similar to Beach Michael Zombie, though.</color>",
-      "info": "<size=36>Michael is on vacation with a newfound passion for uncovering stone statues from lost coastal civilizations!\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Summons 4 Dancing Statues with 500 HP. If not destroyed after 15s, each Statue breaks and spawns a Beach Michael with HP equal to the statue's remaining HP.\n<color=black>•</color> In non-TD modes, Statues appear in the same spots where a regular Michael would summon Dancing Pole Vaulters.</color>",
+      "info": "<size=36>Michael is on vacation with a newfound passion for uncovering stone statues from lost coastal civilizations!\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Moonwalks in over 3s, then summons 4 Dancing Statues with 500 HP. If not destroyed after 15s, each Statue breaks and spawns a Beach Michael with HP equal to the statue's remaining HP.\n<color=black>•</color> In non-TD modes, Statues appear in the same spots where a regular Michael would summon Dancing Pole Vaulters.</color>",
       "source": {
         "name": "沙滩舞王僵尸",
         "introduce": "<color=#3D1400>沙滩舞王即将举办他的第一场演出，为此他借走了白舞王的演出设备。“演出结束我就还回去。现在，你们俩搬音响，你们俩搬麦克风，嘿！快点！动起来，不要像石像一样呆站着！”\n</color>",
-        "info": "召唤分身石像，为自身伴舞。\n\n<color=#3D1400>韧性：</color><color=red>720</color>\n<color=#3D1400>特点：</color><color=red>出场3秒内太空步入场，随后在附近（塔防模式为原地）根据剩余血量的50%，生成4个同等韧性的伴舞石像</color>\n<color=#3D1400>伴舞石像：</color><color=red>不会移动。存在15秒后会自动破损，并根据剩余血量生成1个相同韧性的沙滩舞王僵尸</color>"
+        "info": "召唤分身石像，为自身伴舞。\n\n<color=#3D1400>韧性：</color><color=red>720</color>\n<color=#3D1400>特点：</color><color=red>出场3秒内太空步入场，随后在附近（塔防模式为原地）生成4个韧性500的伴舞石像</color>\n<color=#3D1400>伴舞石像：</color><color=red>不会移动。存在15秒后会自动破损，并根据剩余血量生成1个相同韧性的沙滩舞王僵尸</color>"
       }
     },
     {
@@ -730,11 +730,11 @@
       "theZombieType": 66,
       "name": "Acrobat Football",
       "introduce": "<align=left><size=36><color=black>\"We both wear football uniforms and carry banners. But I can roll, and he can't.\" Acrobat Football Zombie compared himself seriously to the Giga Football-nut Zombie and confidently concluded he was stronger. This confidence helps - now he runs faster to escape the Giga Football-nut Zombie's pursuit.</color>",
-      "info": "<size=36>Can perform dodge rolls.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 1400 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082> Upon first contact with a plant, rolls two tiles forward ignoring obstacles.</color>",
+      "info": "<size=36>Can perform dodge rolls.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 1400 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082> Upon first contact with a plant, rolls 2.7 tiles forward ignoring obstacles.</color>",
       "source": {
         "name": "旗帜橄榄球队长",
         "introduce": "<color=#3D1400>旗帜橄榄球队长在球类运动上有过人的天赋，他学习任何动作都非常快，尤其是带球过人这个动作。\n</color>",
-        "info": "精锐橄榄球员，向前翻滚拿下首攻。\n\n<color=#3D1400>韧性：</color><color=red>720+1400<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>首次啃咬后进行翻滚，向前无视植物移动2.7格</color>"
+        "info": "精锐橄榄球员，向前翻滚拿下首攻。\n\n<color=#3D1400>韧性：</color><color=red>720+1400（一类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>首次啃咬后进行翻滚，向前无视植物移动2.7格</color>"
       }
     },
     {
@@ -778,7 +778,7 @@
       "source": {
         "name": "机枪橄榄球骑兵团长",
         "introduce": "<color=#3D1400>杰德和他的爱马竖毛是七大洲僵尸橄榄球联赛的超级巨星，依靠竖毛的速度和他高价从植物那里买来的橄榄球发球器，他们所向披靡。虽然这种操作严重犯规，甚至他发射的也不是橄榄球，但无人在意，只要他先瞄准仅有的几个懂橄榄球的裁判就好了。\n</color>",
-        "info": "驾驭着铁骑稳步推进，情势不利时，会更加激进进攻。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>韧性：</color><color=red>本体1800+战马1400<sup>[二类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>仅在旗帜波出场。免疫击退。每1.5秒发射4发铁豌豆。本体会在血量首次低于50%时在每行召唤1个僵尸马骑士作为团员，并为其提供66%减伤。如果本体在骑乘战马时被击杀，掉落橄榄帽。战马死亡（失去二类防具）时，保留本体血量，变为机枪黑橄榄僵尸</color>"
+        "info": "驾驭着铁骑稳步推进，情势不利时，会更加激进进攻。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>韧性：</color><color=red>本体1800+战马1400（二类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>仅在旗帜波出场。免疫击退。每1.5秒发射4发铁豌豆。本体会在血量首次低于50%时在每行召唤1个僵尸马骑士作为团员，并为其提供66%减伤。如果本体在骑乘战马时被击杀，掉落橄榄帽。战马死亡（失去二类防具）时，保留本体血量，变为机枪黑橄榄僵尸</color>"
       }
     },
     {
@@ -796,18 +796,18 @@
       "theZombieType": 72,
       "name": "Lifelink Ladder",
       "introduce": "<align=left><size=36><color=black>\"The strong never complain about their environment, and I never rely on ladders!\" says Lifelink Ladder Zombie while gripping the ladder. \"This bad boy in my hand is a defensive tool, and the one I set down is still my weapon against damage!\" He sets down the ladder and listens to nuts cracking.</color>",
-      "info": "<size=36>Wields a wooden ladder imbued with a lifelink curse that will silently destroy plants.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 1350 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> After placing the Lifelink Ladder, apply [0.1 × (Plant HP + Toughness)/2] curse stacks. The ladder applies 100 curse stacks to plants whose curse stacks are zero.\n<color=black>•</color> The Lifelink Ladder can only be attracted by a Tesla Magnet that has its 2nd Modifier unlocked.\n\n<color=black>Curse: </color>Damages a plant at full health. When stacks are not zero, increases by 1 stack every 0.1 seconds. If the plant's HP is lower than the stack count, the plant dies immediately. Healing first cancels an equal number of stacks, then restores HP.</color>",
+      "info": "<size=36>Wields a wooden ladder imbued with a lifelink curse that will silently destroy plants.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 1350 (Type 2)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> After placing the Lifelink Ladder, apply [0.1 × (Plant HP + Toughness)/2] curse stacks. The ladder applies 100 curse stacks to plants whose curse stacks are not zero.\n<color=black>•</color> The Lifelink Ladder can only be attracted by a Tesla Magnet that has its 2nd Modifier unlocked.\n\n<color=black>Curse: </color>Damages a plant at full health. When stacks are not zero, increases by 1 stack every 0.1 seconds. If the plant's HP is lower than the stack count, the plant dies immediately. Healing first cancels an equal number of stacks, then restores HP.</color>",
       "source": {
         "name": "咒梯僵尸",
         "introduce": "<color=#3D1400>“强者从不抱怨环境，而我也从不依赖梯子！”咒梯僵尸稳稳地抓着扶梯。“手中的梯子是我的防御工具，而放下的梯子依旧是我的抗伤利器！”说罢他放下扶梯，聆听着坚果破碎的声音。\n</color>",
-        "info": "扶梯上附着的诅咒，会悄无声息地摧毁植物。\n\n<color=#3D1400>韧性：</color><color=red>720+1350<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>搭梯时，施加[10%×(植物血量+韧性)/2]层诅咒。咒梯每1秒为诅咒层数不为0的植物施加100层诅咒。咒梯仅能被拥有“万磁王”词条的磁力菇王吸取</color>\n<color=#3D1400>诅咒状态：</color><color=red>使满血植物受伤。层数不为0时，每0.1秒增加1层。植物血量低于层数时，立即死亡。治疗会优先抵消等量层数，再回复血量</color>"
+        "info": "扶梯上附着的诅咒，会悄无声息地摧毁植物。\n\n<color=#3D1400>韧性：</color><color=red>720+1350（二类）</color>\n<color=#3D1400>特点：</color><color=red>搭梯时，施加[10%×(植物血量+韧性)/2]层诅咒。咒梯每1秒为诅咒层数不为0的植物施加100层诅咒。咒梯仅能被拥有“万磁王”词条的磁力菇王吸取</color>\n<color=#3D1400>诅咒状态：</color><color=red>使满血植物受伤。层数不为0时，每0.1秒增加1层。植物血量低于层数时，立即死亡。治疗会优先抵消等量层数，再回复血量</color>"
       }
     },
     {
       "theZombieType": 73,
       "name": "Necroflame",
       "introduce": "<align=left><size=36><color=black>No one knows why she appears among the undead, nor how she can summon endless waves of zombies. Some say she is the gravestone of Endoflame; others call her a traitor among plants. Whatever the truth, Necroflame keeps it buried deep within. Perhaps she once tried to explain, but no one could understand.</color>",
-      "info": "<size=36>An evil flower that summons zombies and can replace plants like a gravestone.\n\n<color=black>Toughness: </color><color=#4B0082>300</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Appears only in the 5 rightmost columns of the lawn. Prefers empty tiles; otherwise replaces a random plant.\n<color=black>•</color> Cannot be shoveled or moved with gloves. Ignored by Zombies.\n<color=black>•</color> Absorbs plant-side projectiles that pass through it, taking 30 damage each time.\n<color=black>•</color> 10s after appearance, summons a random Zombotany; summons another every 15s thereafter, and once more upon death.\n<color=black>•</color> Also drops Zombie Fertilizer on death.\n<color=black>•</color> When fertilized, drops a Plant Giftbox and disappears.</color>",
+      "info": "<size=36>An evil flower that summons zombies and can replace plants like a gravestone.\n\n<color=black>Toughness: </color><color=#4B0082>300</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Appears only in the 5 rightmost columns of the lawn. Prefers empty tiles; otherwise replaces a random plant.\n<color=black>•</color> Cannot be shoveled or moved with gloves. Ignored by Zombies.\n<color=black>•</color> Absorbs plant-side projectiles that pass through it, taking 30 damage each time.\n<color=black>•</color> 10s after appearance, summons a random Zombotany; summons another every 15s thereafter, and once more upon death.\n<color=black>•</color> Also drops Zombie Fertilizer on death (Wisps a tile of plants; if unused for 5s, automatically targets a random primary plant. Wisped plants cannot be interacted with until absorbing 25 projectiles or being fertilized; Giant, Fire, and Mega Mecha-nut plants are immune).\n<color=black>•</color> When fertilized, drops a Plant Giftbox and disappears.</color>",
       "source": {
         "name": "僵尸火红莲",
         "introduce": "<color=#3D1400>没有人知道他为什么出现在僵尸聚集的地方、也没有人知道他为什么能召唤源源不断的僵尸。有人说他是火红莲的墓碑，也有人说他是植物中的叛徒。僵尸火红莲把一切都埋藏在心底，或许他曾经解释过，但没有人能听懂。\n</color>",
@@ -866,7 +866,7 @@
       "source": {
         "name": "无色橄榄球僵尸",
         "introduce": "<color=#3D1400>无色橄榄球僵尸的职业生涯从未有过一次败绩，这是众多橄榄球僵尸难以到达的高度，而他取胜的方式也十分简单，只需要在对手胜利的时候换上对方的队服就行了。\n</color>",
-        "info": "会根据面临的进攻强度换上不同颜色的队服。\n\n<color=#3D1400>韧性：</color><color=red>270+1400<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>出场15秒后，如果仍佩戴橄榄帽，则变为（红色）橄榄球僵尸，否则，变为无视植物阻挡的黄色橄榄球僵尸。如果出场3秒内就被击杀，则变为韧性较高、橄榄帽不会被吸取的黑橄榄僵尸</color>\n<color=#3D1400>弱点：</color><color=red>磁力菇类植物（橄榄帽会被其吸取）</color>"
+        "info": "会根据面临的进攻强度换上不同颜色的队服。\n\n<color=#3D1400>韧性：</color><color=red>270+1400（一类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>出场15秒后，如果仍佩戴橄榄帽，则变为（红色）橄榄球僵尸，否则，变为无视植物阻挡的黄色橄榄球僵尸。如果出场3秒内就被击杀，则变为韧性较高、橄榄帽不会被吸取的黑橄榄僵尸</color>\n<color=#3D1400>弱点：</color><color=red>磁力菇类植物（橄榄帽会被其吸取）</color>"
       }
     },
     {
@@ -877,7 +877,7 @@
       "source": {
         "name": "黄色橄榄球僵尸",
         "introduce": "<color=#3D1400>比起强硬地突破对手的防守，黄色橄榄球僵尸更擅长利用自身的敏捷直接越过对方，而令他困惑的是，哪怕他能够轻松越过无数道防守，他也依旧无法越过那个看着毫不起眼的除草机。\n</color>",
-        "info": "以精巧的步伐避开植物前进。\n\n<color=#3D1400>韧性：</color><color=red>270+1400<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>无视植物阻挡</color>\n<color=#3D1400>弱点：</color><color=red>磁力菇类植物（橄榄帽会被其吸取）</color>"
+        "info": "以精巧的步伐避开植物前进。\n\n<color=#3D1400>韧性：</color><color=red>270+1400（一类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>无视植物阻挡</color>\n<color=#3D1400>弱点：</color><color=red>磁力菇类植物（橄榄帽会被其吸取）</color>"
       }
     },
     {
@@ -888,7 +888,7 @@
       "source": {
         "name": "超时空撑杆僵尸",
         "introduce": "<color=#3D1400>依靠自己独有的传送能力，超时空撑杆僵尸可以轻易挑战任何高度的撑杆跳，并且能百分百越过横杆。现在唯一令他头大的问题是，他经常落在观众席上。\n</color>",
-        "info": "用撑杆打开时空乱流，翻越到意想不到的地方。\n\n<color=#3D1400>韧性：</color><color=red>720+1100<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等</color>\n<color=#3D1400>特点：</color><color=red>翻越植物时传送向3×3范围内的随机一格。被击杀时，掉落时空碎片</color>"
+        "info": "用撑杆打开时空乱流，翻越到意想不到的地方。\n\n<color=#3D1400>韧性：</color><color=red>720+1100（一类）</color>\n<color=#3D1400>移速：</color><color=red>中等</color>\n<color=#3D1400>特点：</color><color=red>翻越植物时传送向3×3范围内的随机一格。被击杀时，掉落时空碎片</color>"
       }
     },
     {
@@ -899,7 +899,7 @@
       "source": {
         "name": "撑杆教练僵尸",
         "introduce": "<color=#3D1400>“别走好吗，”多么感人的一句话啊，可惜是从撑杆教练僵尸嘴里说出来的。每名撑杆僵尸都能猜到他接下来会说什么。“别走好吗，都跑起来！”\n</color>",
-        "info": "指导着撑杆跳远，教材被毁则会喝令学员并亲身上前指挥。\n\n<color=#3D1400>韧性：</color><color=red>720+720<sup>[二类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢，破报后变为中等偏快</color>\n<color=#3D1400>特点：</color><color=red>使本行的撑杆类僵尸的跳跃距离增加1格。破报后，距离提升幅度增加至1.5格，并在本行召唤一只撑杆僵尸。距离提升效果取较大值且不可叠加</color>"
+        "info": "指导着撑杆跳远，教材被毁则会喝令学员并亲身上前指挥。\n\n<color=#3D1400>韧性：</color><color=red>720+720（二类）</color>\n<color=#3D1400>移速：</color><color=red>慢，破报后变为中等偏快</color>\n<color=#3D1400>特点：</color><color=red>使本行的撑杆类僵尸的跳跃距离增加1格。破报后，距离提升幅度增加至1.5格，并在本行召唤一只撑杆僵尸。距离提升效果取较大值且不可叠加</color>"
       }
     },
     {
@@ -910,7 +910,7 @@
       "source": {
         "name": "铁桶读报僵尸",
         "introduce": "<color=#3D1400>花园的手推车、爆米花机和铁桶读报僵尸有什么共同点？他们都像铁一样硬，都用着红色油漆，都很老，而且动起来都会嘎吱嘎吱响。\n</color>",
-        "info": "深信铁制品的防护力，还会通过报纸向同僚分享经验。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup>+1100<sup>[二类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢，破报后变为中等偏快</color>\n<color=#3D1400>特点：</color><color=red>出场时，自身和本行其他种类的读报僵尸获得50点护甲。破报后，该加成提升至100点</color>\n<color=#3D1400>弱点：</color><color=red>磁力菇类植物（铁桶会被其吸取）</color>"
+        "info": "深信铁制品的防护力，还会通过报纸向同僚分享经验。\n\n<color=#3D1400>韧性：</color><color=red>270+1100（一类）+1100（二类）</color>\n<color=#3D1400>移速：</color><color=red>慢，破报后变为中等偏快</color>\n<color=#3D1400>特点：</color><color=red>出场时，自身和本行其他种类的读报僵尸获得50点护甲。破报后，该加成提升至100点</color>\n<color=#3D1400>弱点：</color><color=red>磁力菇类植物（铁桶会被其吸取）</color>"
       }
     },
     {
@@ -943,7 +943,7 @@
       "source": {
         "name": "蓝冰僵尸",
         "introduce": "<color=#3D1400>放心，就算内层的冰块全部融化，他也不会脑子进水的。\n</color>",
-        "info": "用层叠的冰块当作护具的雪原僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1</color>"
+        "info": "用层叠的冰块当作护具的雪原僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+1100（一类）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1</color>"
       }
     },
     {
@@ -965,7 +965,7 @@
       "source": {
         "name": "复合路障僵尸",
         "introduce": "<color=#3D1400>他对磁力菇无法吸取他的防具这件事很是高兴，但又有些不解，毕竟银灰色又坚硬的东西就是铁，这可是僵尸的常识。什么？铝是什么东西？\n</color>",
-        "info": "头戴坚固且绝缘的复合防具。\n\n<color=#3D1400>韧性：</color><color=red>270+1470<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>"
+        "info": "头戴坚固且绝缘的复合防具。\n\n<color=#3D1400>韧性：</color><color=red>270+1470（一类）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>"
       }
     },
     {
@@ -1009,7 +1009,7 @@
       "source": {
         "name": "撑杆橄榄球僵尸",
         "introduce": "<color=#3D1400>没有谁知道撑杆橄榄球僵尸为什么要拿着撑杆参加橄榄球比赛，但根据他的解释，那似乎是因为他想要用撑杆躲开那匹穿着球衣的马。\n</color>",
-        "info": "会撑杆跳的橄榄球员。\n\n<color=#3D1400>韧性：</color><color=red>720+1400<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>越过遇到的首个植物（会被高大植物阻挡），然后失去撑杆</color>"
+        "info": "会撑杆跳的橄榄球员。\n\n<color=#3D1400>韧性：</color><color=red>720+1400（一类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>越过遇到的首个植物（会被高大植物阻挡），然后失去撑杆</color>"
       }
     },
     {
@@ -1031,18 +1031,18 @@
       "source": {
         "name": "失落机关-盾构型",
         "introduce": "<color=#3D1400>维持一个能量盾牌、相比较其他机关而言需要更多的能量，因此盾构型机关的充能舱也比其他机关更大一点，里面经常会有小雪兽嬉戏打闹。\n</color>",
-        "info": "绿色信号标示了坚韧的屏障。\n\n<color=#3D1400>韧性：</color><color=red>500+500<sup>[二类]</sup></color>\n<color=#3D1400>伤害：</color><color=red>50（非啃咬）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1。拥有失落机关的特点。拥有的屏障能提供400点护甲，并使本体免疫伤害。拥有绿色信号，被破坏时会眩晕4秒并失去屏障</color>"
+        "info": "绿色信号标示了坚韧的屏障。\n\n<color=#3D1400>韧性：</color><color=red>500+500（二类）</color>\n<color=#3D1400>伤害：</color><color=red>50（非啃咬）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1。拥有失落机关的特点。拥有的屏障能提供400点护甲，并使本体免疫伤害。拥有绿色信号，被破坏时会眩晕4秒并失去屏障</color>"
       }
     },
     {
       "theZombieType": 94,
       "name": "Vibroblade Automaton",
       "introduce": "<align=left><size=36><color=black>It detected an unusual sound in the distance. A red glow lit up within its remaining programs, and slashing was the only instinct it had left.</color>",
-      "info": "<size=36>The red signal marks its powerful vibroblade.\n\n<color=black>Toughness: </color>500 + 500 (Type 2)\n<color=black>Damage: </color><color=#4B0082>400 (Non-bite)</color>\n<color=black>Movement Speed: </color>Slow\n<color=black>Traits: </color><color=#4B0082> Inherits the traits of Lost Automaton. Its force shield provides 400 DR Value and makes the Automaton itself immune to damage. It has a red signal. When the signal is countered, it is stunned for 4s and loses its vibroblade.</color>",
+      "info": "<size=36>The red signal marks its powerful vibroblade.\n\n<color=black>Toughness: </color>500 + 500 (Type 2)\n<color=black>Damage: </color><color=#4B0082>400 (Non-bite)</color>\n<color=black>Movement Speed: </color>Slow\n<color=black>Traits: </color><color=#4B0082> Inherits the traits of Lost Automaton. It has a red signal. When the signal is countered, it is stunned for 4s and loses its vibroblade.</color>",
       "source": {
         "name": "失落机关-强袭型",
         "introduce": "<color=#3D1400>它捕捉到了远处的异响，红色的光芒自其残存的程序中亮起，劈砍已是它唯一保留的本能。\n</color>",
-        "info": "红色信号标示了锐利的臂刃。\n\n<color=#3D1400>韧性：</color><color=red>500+500<sup>[二类]</sup></color>\n<color=#3D1400>伤害：</color><color=red>400（非啃咬）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1。拥有失落机关的特点。拥有红色信号，被破坏时会眩晕4秒并失去臂刃</color>"
+        "info": "红色信号标示了锐利的臂刃。\n\n<color=#3D1400>韧性：</color><color=red>500+500（二类）</color>\n<color=#3D1400>伤害：</color><color=red>400（非啃咬）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1。拥有失落机关的特点。拥有红色信号，被破坏时会眩晕4秒并失去臂刃</color>"
       }
     },
     {
@@ -1064,7 +1064,7 @@
       "source": {
         "name": "失落机关雪兽",
         "introduce": "<color=#3D1400>在古文明衰落消亡之前，这种雪兽非常受雪原居民喜爱。人们往往会聚在一起，把它围在中间，以获得更好的移动信号。\n</color>",
-        "info": "绿色信号下迅速冲锋，信号失灵后躲入尸群等待恢复。\n\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>移速：</color><color=red>快，信号损坏时变为中等</color>\n<color=#3D1400>伤害：</color><color=red>50（非啃咬）</color>\n<color=#3D1400>特点：</color><color=red>拥有绿色信号，被破坏时眩晕4秒，再过6秒后恢复信号，期间无视植物缓慢后撤</color>"
+        "info": "绿色信号下迅速冲锋，信号失灵后躲入尸群等待恢复。\r\n\r\n<color=#3D1400>韧性：</color><color=red>1350</color>\r\n<color=#3D1400>移速：</color><color=red>快，信号损坏时变为中等</color>\r\n<color=#3D1400>伤害：</color><color=red>50（非啃咬）</color>\r\n<color=#3D1400>特点：</color><color=red>拥有绿色信号，被破坏时眩晕4秒，再过6秒后恢复信号，期间无视植物缓慢后撤</color>"
       }
     },
     {
@@ -1126,7 +1126,7 @@
       "theZombieType": 102,
       "name": "Explode-o-shooter",
       "introduce": "<align=left><size=36><color=black>Explode-o-shooter Zombie loves listening to \"Cherry Bomb\" by The Runaways, which might explain his fiery passion. However, no one knows how he learned to ignite fireworks with his mouth.</color>",
-      "info": "<size=36>Shoots explosive cherries to attack your plants.\n\n<color=black>Damage: </color><color=#4B0082>1000/6s</color>\n<color=black>Toughness: </color><color=#4B0082>720</color>",
+      "info": "<size=36>Shoots explosive cherries to attack your plants.\n\n<color=black>Damage: </color><color=#4B0082>1000/6s</color>\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Fires an Explosive Cherry every 6s (1000 damage with unattenuated cross splash; Wall-nuts at Difficulty 4 or lower and Pumpkins prevent splash).</color>",
       "source": {
         "name": "超级樱桃射手僵尸",
         "introduce": "<color=#3D1400>超级樱桃射手僵尸刚刚听了The Runaways的歌曲《Cherry Bomb》，这或许就是他如此激情澎湃的原因吧。只是没人知道他是怎么学会用嘴来放烟花的。\n</color>",
@@ -1141,7 +1141,7 @@
       "source": {
         "name": "坚果僵尸",
         "introduce": "<color=#3D1400>坚果僵尸在被植物攻击后头上并没有一个个的弹坑，反而是被啃咬的痕迹，接受采访的坚果僵尸如是的说道：“可能是我的战友们饿了吧。”\n</color>",
-        "info": "就是一个会动的坚果。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>"
+        "info": "就是一个会动的坚果。\n\n<color=#3D1400>韧性：</color><color=red>270+1100（一类）</color>"
       }
     },
     {
@@ -1152,18 +1152,18 @@
       "source": {
         "name": "樱桃读报僵尸",
         "introduce": "<color=#3D1400>樱桃读报僵尸最喜欢的水果是樱桃，就连他的报纸都是樱桃口味的，而他手中的报纸也是唯一能抑制他的暴怒的东西。樱桃读报僵尸总是在读报纸时吃樱桃，而在读完报纸之后他会上演一场川剧变脸，随后把之前吃掉的樱桃都吐出去。\n</color>",
-        "info": "因为阅读被打断而十分愤怒，吐出大量爆炸樱桃。\n\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>1500+200<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>拥有读报僵尸的特点。失去报纸后，每0.75秒发射1颗爆炸樱桃子弹</color>\n<color=#3D1400>僵尸爆炸樱桃子弹：</color><color=red>对植物伤害1000，十字形无衰减溅射，坚果类（难度4及以下）和南瓜类可以防止产生溅射。对魅惑僵尸效果同植物的爆炸樱桃子弹</color>"
+        "info": "因为阅读被打断而十分愤怒，吐出大量爆炸樱桃。\n\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>1500+200（二类）</color>\n<color=#3D1400>特点：</color><color=red>拥有读报僵尸的特点。失去报纸后，每0.75秒发射1颗爆炸樱桃子弹</color>\n<color=#3D1400>僵尸爆炸樱桃子弹：</color><color=red>对植物伤害1000，十字形无衰减溅射，坚果类（难度4及以下）和南瓜类可以防止产生溅射。对魅惑僵尸效果同植物的爆炸樱桃子弹</color>"
       }
     },
     {
       "theZombieType": 105,
       "name": "Mystery-box",
       "introduce": "<align=left><size=36><color=black>Mystery-box Zombie came to be when an unassuming zombie put on a tattered cardboard box. It quickly realized there was a set of clothes waiting to be used, but couldn't quite put them on because the box didn't have eyeholes.\n\n- Written by Hazy</color>",
-      "info": "<size=36>No one knows what's hiding inside the box.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 370 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> After the box falls off, spawns a random non-Odyssey zombie with 20/40/60/80/100/120% of the original zombie's Toughness.\n<color=black>•</color> There is a 1% chance that a random Odyssey Modifier will drop when its box is dropped, up to 1 per minute.</color>",
+      "info": "<size=36>No one knows what's hiding inside the box.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 370 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> After the box falls off, spawns a random non-Odyssey zombie with 20/40/60/80/100/120% of the original zombie's Toughness.\n<color=black>•</color> There is a 1% chance that a random Odyssey Modifier will drop when its box is dropped, then enters a 60s cooldown shared across Mystery-box zombies.</color>",
       "source": {
         "name": "盲盒僵尸",
         "introduce": "<color=#3D1400>？？？\n</color>",
-        "info": "盒子里面是什么呢，应该没人知道。\n\n<color=#3D1400>韧性：</color><color=red>270+370<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防具损坏或本体死亡时退场，召唤随机的非究极僵尸，血量随机为0.2/0.4/0.6/0.8/1/1.2倍。防具损坏时有1%概率开出随机词条，然后冷却60秒，盲盒类僵尸共用冷却</color>"
+        "info": "盒子里面是什么呢，应该没人知道。\n\n<color=#3D1400>韧性：</color><color=red>270+370（一类）</color>\n<color=#3D1400>特点：</color><color=red>防具损坏或本体死亡时退场，召唤随机的非究极僵尸，血量随机为0.2/0.4/0.6/0.8/1/1.2倍。防具损坏时有1%概率开出随机词条，然后冷却60秒，盲盒类僵尸共用冷却</color>"
       }
     },
     {
@@ -1174,7 +1174,7 @@
       "source": {
         "name": "铁桶坚果僵尸",
         "introduce": "<color=#3D1400>为什么铁桶坚果僵尸的头这么铁？其实是因为大家都说吃核桃补脑，但是他没注意到他吃的核桃含铁量太高。不过情况也许没那么糟，至少现在他练成了铁头功。\n</color>",
-        "info": "铁桶坚果也能动起来？\n\n<color=#3D1400>韧性：</color><color=red>270+2200<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防具被磁力菇吸引后死亡。被击杀时掉落铁桶</color>"
+        "info": "铁桶坚果也能动起来？\n\n<color=#3D1400>韧性：</color><color=red>270+2200（一类）</color>\n<color=#3D1400>特点：</color><color=red>防具被磁力菇吸引后死亡。被击杀时掉落铁桶</color>"
       }
     },
     {
@@ -1185,7 +1185,7 @@
       "source": {
         "name": "樱桃坚果僵尸",
         "introduce": "<color=#3D1400>真男人从不回头看爆炸，至少樱桃坚果僵尸就从不回头，因为它一般都是用脸接炸弹的。\n</color>",
-        "info": "喜欢吃爆浆樱桃，已经吃习惯了。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>受到所有的樱桃爆炸伤害减半</color>"
+        "info": "喜欢吃爆浆樱桃，已经吃习惯了。\n\n<color=#3D1400>韧性：</color><color=red>270+1100（一类）</color>\n<color=#3D1400>特点：</color><color=red>受到所有的樱桃爆炸伤害减半</color>"
       }
     },
     {
@@ -1207,18 +1207,18 @@
       "source": {
         "name": "橄榄高坚果僵尸",
         "introduce": "<color=#3D1400>橄榄高坚果僵尸原本只是一只普通的橄榄球僵尸，直到有一天他一头创在了正在撒肥料的坚果身上。\n“我也不知道怎么回事这家伙还就长我头上了，闷死我了要……”橄榄高坚果僵尸如是说道。\n</color>",
-        "info": "相当抗打的橄榄高坚果僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+4400<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防具被磁力菇吸引后死亡，被击杀时掉落橄榄帽</color>"
+        "info": "相当抗打的橄榄高坚果僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+4400（一类）</color>\n<color=#3D1400>特点：</color><color=red>防具被磁力菇吸引后死亡，被击杀时掉落橄榄帽</color>"
       }
     },
     {
       "theZombieType": 110,
       "name": "Golden Mystery-box",
       "introduce": "<align=left><size=36><color=black>Golden Mystery-box Zombie just can't make up his mind. One moment, he wants to dress up as a Buck-nut Zombie. The next, he's invested in reading like Scholar Zombie. Perhaps swatting that box off his head will help him make a decision...\n\n-Written by Hazy</color>",
-      "info": "<size=36>A golden one!? I wonder what's inside this Mystery-box...\n\n<color=black>Toughness: </color><color=#4B0082>270 + 720 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>After the box falls off, spawns a random non-Odyssey zombie with full Toughness. Also has a chance to unlock an Odyssey Modifier when defeated, up to 1 per minute.</color>",
+      "info": "<size=36>A golden one!? I wonder what's inside this Mystery-box...\n\n<color=black>Toughness: </color><color=#4B0082>270 + 720 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>After the box falls off, spawns a random non-Odyssey zombie with full Toughness. Also has a 1% chance to unlock an Odyssey Modifier when its box breaks, then enters a 60s cooldown shared across Mystery-box zombies.</color>",
       "source": {
         "name": "黄金盲盒僵尸",
         "introduce": "<color=#3D1400>？？！\n</color>",
-        "info": "金色的盲盒，里面也许有更加神秘的东西？\n\n<color=#3D1400>韧性：</color><color=red>270+720<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防具损坏或本体死亡时退场，召唤随机的满血非究极僵尸。防具损坏时有1%概率开出随机词条，然后该效果冷却60秒，盲盒类僵尸共用冷却</color>"
+        "info": "金色的盲盒，里面也许有更加神秘的东西？\n\n<color=#3D1400>韧性：</color><color=red>270+720（一类）</color>\n<color=#3D1400>特点：</color><color=red>防具损坏或本体死亡时退场，召唤随机的满血非究极僵尸。防具损坏时有1%概率开出随机词条，然后该效果冷却60秒，盲盒类僵尸共用冷却</color>"
       }
     },
     {
@@ -1229,7 +1229,7 @@
       "source": {
         "name": "寒冰高坚果僵尸",
         "introduce": "<color=#3D1400>关于寒冰高坚果僵尸的脑袋，僵尸界众说纷纭，有人认为他是为了隔绝这个冷漠的世界，也有人认为这涉及埃德加博士的疯狂实验。但只有他自己知道，这个头套在他吃下某个蓝色蘑菇之后就出现在自己头上。\n</color>",
-        "info": "无惧严寒，但辣椒火焰是其弱点。\n\n<color=#3D1400>韧性：</color><color=red>270+2200<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1。免疫寒冰菇效果。受到的火爆辣椒效果会转化为1/3倍韧性的真实伤害</color>"
+        "info": "无惧严寒，但辣椒火焰是其弱点。\n\n<color=#3D1400>韧性：</color><color=red>270+2200（一类）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1。免疫寒冰菇效果。受到的火爆辣椒效果会转化为1/3倍韧性的真实伤害</color>"
       }
     },
     {
@@ -1262,7 +1262,7 @@
       "source": {
         "name": "武装铁桶豌豆僵尸",
         "introduce": "<color=#3D1400>戴上坚固的铁制帽子，拿上定制的不锈钢门，铁豆僵尸把自己全身上下都武装了起来。现在，他很有信心击败面前的植物——一个平平无奇的大嘴花。\n</color>",
-        "info": "全副武装的铁豌豆射手僵尸。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>韧性：</color><color=red>1350+1100<sup>[一类]</sup>+1100<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>每1.5秒发射一颗铁豌豆，会击退魅惑僵尸</color>"
+        "info": "全副武装的铁豌豆射手僵尸。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>韧性：</color><color=red>1350+1100（一类）+1100（二类）</color>\n<color=#3D1400>特点：</color><color=red>每1.5秒发射一颗铁豌豆，会击退魅惑僵尸</color>"
       }
     },
     {
@@ -1306,7 +1306,7 @@
       "source": {
         "name": "机枪橄榄球僵尸",
         "introduce": "<color=#3D1400>“呼…呼……”机枪橄榄结束了一天的晨跑，回到家中补充豌豆电解质，而这却让跟在他身后的僵尸苦不堪言。“本来晨跑跑不过他也就算了，还要接一脸的豌豆，这有理吗？”\n</color>",
-        "info": "持续发射大量豌豆攻击你的植物！\n\n<color=#3D1400>伤害：</color><color=red>20</color>\n<color=#3D1400>韧性：</color><color=red>270+1400<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>每0.1秒发射一颗豌豆</color>"
+        "info": "持续发射大量豌豆攻击你的植物！\n\n<color=#3D1400>伤害：</color><color=red>20</color>\n<color=#3D1400>韧性：</color><color=red>270+1400（一类）</color>\n<color=#3D1400>特点：</color><color=red>每0.1秒发射一颗豌豆</color>"
       }
     },
     {
@@ -1317,7 +1317,7 @@
       "source": {
         "name": "铁桶豌豆气球僵尸",
         "introduce": "<color=#3D1400>面对僵尸们的质疑，铁桶豌豆气球僵尸企图用僵尸集体照来证明自己的元老身份。“可是”，众僵尸说，“你在哪儿呢？”他拿着黑白胶片，也疑惑着。\n</color>",
-        "info": "装备了铁气球装置的铁豌豆射手僵尸。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>韧性：</color><color=red>1350+500<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>飞行（持有气球）</color>\n<color=#3D1400>特点：</color><color=red>飞行时，本体不会受到伤害且免疫三叶草效果。每1.5秒发射一颗铁豌豆，可击退魅惑僵尸。死亡时掉落铁桶</color>"
+        "info": "装备了铁气球装置的铁豌豆射手僵尸。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>韧性：</color><color=red>1350+500（一类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>飞行（持有气球）</color>\n<color=#3D1400>特点：</color><color=red>飞行时，本体不会受到伤害且免疫三叶草效果。每1.5秒发射一颗铁豌豆，可击退魅惑僵尸。死亡时掉落铁桶</color>"
       }
     },
     {
@@ -1339,7 +1339,7 @@
       "source": {
         "name": "盲盒巨人僵尸",
         "introduce": "<color=#3D1400>想找到一个让巨人顺利套在头上的纸袋子可不容易，毕竟巨人连小心翼翼地拿起纸袋都很难做到，不过作为一个巨人，蛮力谁都有，相比之下精准更为重要，因此这个纸袋便成了精英们的象征，直到某一天，巨人学会了让小鬼帮忙。\n</color>",
-        "info": "头戴的盲盒隐藏了巨人僵尸的眼睛颜色。\n\n<color=#3D1400>韧性：</color><color=red>3000+1100<sup>[一类]</sup></color>\n<color=#3D1400>特性：</color><color=red>巨型</color>\n<color=#3D1400>特点：</color><color=red>盲盒破碎后随机出现一个巨人僵尸</color>"
+        "info": "头戴的盲盒隐藏了巨人僵尸的眼睛颜色。\n\n<color=#3D1400>韧性：</color><color=red>3000+1100（一类）</color>\n<color=#3D1400>特性：</color><color=red>巨型</color>\n<color=#3D1400>特点：</color><color=red>盲盒破碎后随机出现一个巨人僵尸</color>"
       }
     },
     {
@@ -1368,7 +1368,7 @@
       "theZombieType": 124,
       "name": "Volley Gargantuar",
       "introduce": "<align=left><size=36><color=black>Volley Gargantuar is a descendant of the Sloth Gargantuar from the Frostbite Caves. Those before him have thrown different things, from throwing Jack-in-the-box Zombies to throwing other Gargantuars. He thought he should go back to the roots and throw more Imps, 5 to be exact, a testament to his lineage.\n\n-Written by Medineer Gaming</color>",
-      "info": "<size=36>Gargantuar with more Imps hiding on his back.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Giant zombie. Throws 5 Imps at once.</color>",
+      "info": "<size=36>Gargantuar with more Imps hiding on his back.\n\n<color=black>Toughness: </color><color=#4B0082>3000</color>\n<color=black>Traits: </color><color=#4B0082>Giant zombie. When HP is below 50%, throws 5 Imps at once.</color>",
       "source": {
         "name": "黄眼巨人僵尸",
         "introduce": "<color=#3D1400>黄眼巨人僵尸在进攻花园前，是高杆绣球满分选手，“我的五个绣球都能完美的穿过圆环！”由于习惯，黄眼巨人僵尸还是更喜欢背着五个小鬼僵尸，时刻准备再创纪录。\n</color>",
@@ -1394,7 +1394,7 @@
       "source": {
         "name": "火焰高坚果僵尸",
         "introduce": "<color=#3D1400>火焰高坚果僵尸怒气冲冲，这并非是他脾气暴躁或者参加了吃辣椒比赛，而是他和他的兄弟寒冰高坚果僵尸发生了分歧。他的兄弟喜欢生吃冰冷的蘑菇，而他认为蘑菇需要烤熟了再吃。\n</color>",
-        "info": "无惧烈焰，但冰菇之寒是其弱点。\n\n<color=#3D1400>韧性：</color><color=red>270+2200<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢，逐渐加快至中等</color>\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>特点：</color><color=red>免疫红温。免疫火爆辣椒效果。受到的寒冰菇效果会转化为1/3倍韧性的真实伤害。移速会随着行动时间而增加，最多增加至初始移速的2倍</color>"
+        "info": "无惧烈焰，但冰菇之寒是其弱点。\n\n<color=#3D1400>韧性：</color><color=red>270+2200（一类）</color>\n<color=#3D1400>移速：</color><color=red>慢，逐渐加快至中等</color>\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>特点：</color><color=red>免疫红温。免疫火爆辣椒效果。受到的寒冰菇效果会转化为1/3倍韧性的真实伤害。移速会随着行动时间而增加，最多增加至初始移速的2倍</color>"
       }
     },
     {
@@ -1405,7 +1405,7 @@
       "source": {
         "name": "黑曜石高坚果僵尸",
         "introduce": "<color=#3D1400>经过冰霜与火焰的淬炼，黑曜石高坚果僵尸的头变得坚不可摧！\n……当然，前提是温度变化不要太快。\n</color>",
-        "info": "冰火交融使其坚硬无比，但辣椒和寒冰菇仍是其弱点。\n\n<color=#3D1400>韧性：</color><color=red>1500+4500<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>啃咬伤害：</color><color=red>200</color>\n<color=#3D1400>特点：</color><color=red>免疫红温、寒冷、冻结。拥有900点护甲。受到的寒冰菇效果和火爆辣椒效果会转化为1/3倍韧性的真实伤害</color>\n<color=#3D1400>融合要素及场景：</color><color=red>寒冰高坚果僵尸+火焰高坚果僵尸。两者位于同一格时会产生融合</color>"
+        "info": "冰火交融使其坚硬无比，但辣椒和寒冰菇仍是其弱点。\n\n<color=#3D1400>韧性：</color><color=red>1500+4500（一类）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>啃咬伤害：</color><color=red>200</color>\n<color=#3D1400>特点：</color><color=red>免疫红温、寒冷、冻结。拥有900点护甲。受到的寒冰菇效果和火爆辣椒效果会转化为1/3倍韧性的真实伤害</color>\n<color=#3D1400>融合要素及场景：</color><color=red>寒冰高坚果僵尸+火焰高坚果僵尸。两者位于同一格时会产生融合</color>"
       }
     },
     {
@@ -1416,7 +1416,7 @@
       "source": {
         "name": "阳光坚果僵尸",
         "introduce": "<color=#3D1400>不同于其他僵尸，阳光坚果僵尸只需要晒晒太阳就能够满足自己绝大部分的生理需求，至于阳光坚果僵尸为什么还要像其他僵尸那样狂热地追求大脑，大概是因为食脑对于僵尸的意义远大于正常的生理需求吧。\n</color>",
-        "info": "定期消耗你的阳光。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>每行动15秒，扣除25阳光</color>"
+        "info": "定期消耗你的阳光。\n\n<color=#3D1400>韧性：</color><color=red>270+1100（一类）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>每行动15秒，扣除25阳光</color>"
       }
     },
     {
@@ -1427,7 +1427,7 @@
       "source": {
         "name": "阳光帝果僵尸",
         "introduce": "<color=#3D1400>比起周围的同伴，阳光帝果僵尸拥有更加华丽的长相、更加坚硬的头颅、更加强大的能力，这一切都让他鹤立鸡群。但最让他骄傲、并且帮他夺得了“墓碑节最特殊僵尸”奖项的优点的是，他有四只眼睛。\n</color>",
-        "info": "消耗你的阳光来限制受到的伤害。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>免疫灰烬斩杀。每行动15秒，扣除25阳光。受伤时，免疫该伤害，固定受伤20并扣除5阳光</color>\n<color=#3D1400>融合要素及场景：</color><color=red>阳光坚果僵尸+坚果僵尸。两者位于同一格时会产生融合</color>"
+        "info": "消耗你的阳光来限制受到的伤害。\n\n<color=#3D1400>韧性：</color><color=red>270+1100（一类）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>免疫灰烬斩杀。每行动15秒，扣除25阳光。受伤时，免疫该伤害，固定受伤20并扣除5阳光</color>\n<color=#3D1400>融合要素及场景：</color><color=red>阳光坚果僵尸+坚果僵尸。两者位于同一格时会产生融合</color>"
       }
     },
     {
@@ -1460,7 +1460,7 @@
       "source": {
         "name": "不朽高坚果雪人僵尸",
         "introduce": "<color=#3D1400>不朽高坚果雪人僵尸很后悔自己当初的好奇心，他只是顺手把这颗高坚果戴在头上，却再也摘不下来，现在他永远只能透过高坚果看世界。雪上加霜的是，这株高坚果的眼睛是闭上的。\n</color>",
-        "info": "以绝对的防御力在场上闲庭信步，离场时会留下礼物。\n\n<color=#3D1400>韧性：</color><color=red>160000</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>免疫伤害、击退、寒冷、冻结、定身。出场一段时间后逃跑，处于地图左半场时立即逃跑。被魅惑后伤害×10，血量降低至1%且失去免疫伤害的能力。死亡时，有75%概率掉落惊喜礼盒卡牌，否则掉落模仿者卡牌</color>"
+        "info": "以绝对的防御力在场上闲庭信步，离场时会留下礼物。\n\n<color=#3D1400>韧性：</color><color=red>160000</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>免疫伤害。出场一段时间后逃跑，处于地图左半场时立即逃跑。被魅惑后伤害×10，血量降低至1%且失去免疫伤害的能力。死亡时，有75%概率掉落惊喜礼盒卡牌，否则掉落模仿者卡牌</color>"
       }
     },
     {
@@ -1482,7 +1482,7 @@
       "source": {
         "name": "海豚橄榄高坚果僵尸",
         "introduce": "<color=#3D1400>辛勤的锻炼给了海豚橄榄高坚果僵尸强健的体魄，但也给了他尖尖的头顶。虽然他坚称这是为了减少风阻，但僵尸们一致认为是他从海里爬出来时没进化完全。\n</color>",
-        "info": "在场上来回穿梭造成干扰，状态良好时步伐更加精巧。\n\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>韧性：</color><color=red>3000+12000<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>快</color>\n<color=#3D1400>特点：</color><color=red>免疫定身、击退。在第一列右侧来回移动。接触植物时，施加潮湿状态。一类防具血量高于2/3时，无视植物移动</color>"
+        "info": "在场上来回穿梭造成干扰，状态良好时步伐更加精巧。\n\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>韧性：</color><color=red>3000+12000（一类）</color>\n<color=#3D1400>移速：</color><color=red>快</color>\n<color=#3D1400>特点：</color><color=red>免疫定身、击退。在第一列右侧来回移动。接触植物时，施加潮湿状态。一类防具血量高于2/3时，无视植物移动</color>"
       }
     },
     {
@@ -1526,7 +1526,7 @@
       "source": {
         "name": "舞王冰车僵尸",
         "introduce": "<color=#3D1400>舞王冰车上其实不止一只僵尸，它们是一个团队，冰车僵尸制造场地，雪橇车僵尸提供出场效果，至于舞王僵尸嘛…它因为没有驾驶证所以被迫下车，迎接他那狂热的植物粉丝们，不过他们的豌豆似乎有些太过热情了。\n</color>",
-        "info": "一台由滑雪爱好者和舞王僵尸共驶的雪橇冰车。\n\n<color=#3D1400>韧性：</color><color=red>12000</color>\n<color=#3D1400>标准移速：</color><color=red>约0.37格/1秒</color>\n<color=#3D1400>冰道移速：</color><color=red>约0.6格/1秒</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>免疫寒冷、冻结、定身。血量高于50%时，以受到50%韧性的伤害为代价，免疫扎胎效果。死亡时生成雪橇车、舞王、雪橇冰车僵尸各1个。受到火爆辣椒效果时，立即死亡</color>\n<color=#3D1400>词条1：</color><color=red>巡游车队：每轮都会出现舞王冰车，且死亡时额外召唤1个舞王指挥官</color>\n<color=#3D1400>词条2：</color><color=red>风驰电掣：舞王冰车和舞台巡演车速度提升至标准移速的5倍</color>"
+        "info": "驾驶特制雪橇冰车的舞王僵尸。\n\n<color=#3D1400>韧性：</color><color=red>12000</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>拥有雪橇冰车僵尸的特点。死亡时始终生成雪橇车、舞王、雪橇冰车僵尸各1个</color>\n<color=#3D1400>弱点：</color><color=red>火爆辣椒、地刺</color>\n<color=#3D1400>词条1：</color><color=red>巡游车队：每轮都会出现舞王冰车，且死亡时额外召唤1个舞王指挥官</color>\n<color=#3D1400>词条2：</color><color=red>风驰电掣：舞王冰车和舞台巡演车速度x5</color>"
       }
     },
     {
@@ -1537,7 +1537,7 @@
       "source": {
         "name": "超级三叉戟僵尸",
         "introduce": "<color=#3D1400>超级三叉戟僵尸是名渔夫，他抛出的四支三叉戟精准无比，因此成为了渔王。“其实我之前还兼职过标枪运动员来着……”超级三叉戟僵尸如是说到。\n</color>",
-        "info": "一轮投射出四发三叉戟。\n\n<color=#3D1400>韧性：</color><color=red>720+7500<sup>[一类]</sup></color>\n<color=#3D1400>投射范围：</color><color=red>前方3列外最近的植物</color>\n<color=#3D1400>特点：</color><color=red>出场6~9秒或被植物阻挡后，连续投射4发三叉戟，每发施加潮湿状态（5秒内速度降低25%），造成植物当前血量20%的伤害，最小伤害60</color>\n<color=#3D1400>词条1：</color><color=red>饱和投射：额外向目标附近植物投射2发三叉戟</color>\n<color=#3D1400>词条2：</color><color=red>轨迹多端：依次投射范围内最近、血量最高、血量最低的植物</color>"
+        "info": "一轮投射出四发三叉戟。\n\n<color=#3D1400>韧性：</color><color=red>720+7500（一类）</color>\n<color=#3D1400>投射范围：</color><color=red>前方3列外最近的植物</color>\n<color=#3D1400>特点：</color><color=red>出场6~9秒或被植物阻挡后，连续投射4发三叉戟，每发施加潮湿状态，造成植物当前血量20%的伤害，最小伤害60</color>\n<color=#3D1400>词条1：</color><color=red>饱和投射：额外向前方3、5列外最近的植物投射三叉戟，究极渊海三叉戟扔出巨型三叉戟×3</color>\n<color=#3D1400>词条2：</color><color=red>轨迹多端：依次投射范围内最近、血量最高、血量最低的植物</color>"
       }
     },
     {
@@ -1548,7 +1548,7 @@
       "source": {
         "name": "樱桃机枪读报僵尸",
         "introduce": "<color=#3D1400>“老了老了……” 樱桃机枪读报僵尸念叨着走在路上，而他身上的威压即使封锁千万，那残留的一丝亦压的场上的植物与僵尸抬不起头。“也就那家伙还能让我有战斗的欲望了……”收起报纸，走在街道，不自喃喃……\n</color>",
-        "info": "专注阅读的博学者，极度危险，请勿打扰。\n\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>1500+1500<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>拥有学者僵尸的特点。失去报纸后，每0.5秒发射4颗爆炸樱桃子弹</color>\n<color=#3D1400>词条1：</color><color=red>势不可挡：失去报纸后移动无视植物阻挡</color>\n<color=#3D1400>词条2：</color><color=red>怒不可遏：免疫状态异常</color>"
+        "info": "专注阅读的博学者，极度危险，请勿打扰。\n\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>1500+1500（二类）</color>\n<color=#3D1400>特点：</color><color=red>拥有学者僵尸的特点。失去报纸后，每0.5秒发射4颗爆炸樱桃子弹</color>\n<color=#3D1400>词条1：</color><color=red>势不可挡：失去报纸后移动无视植物阻挡</color>\n<color=#3D1400>词条2：</color><color=red>怒不可遏：免疫状态异常</color>"
       }
     },
     {
@@ -1559,7 +1559,7 @@
       "source": {
         "name": "黑橄榄高坚果僵尸",
         "introduce": "<color=#3D1400>从黑暗中走出的黑橄榄高坚果僵尸，强大、冷酷、邪恶，并且拒绝分享他强大的秘诀，自称只有在最黑暗的黑暗中才能造就他这样的强者。\n“我的油漆哪儿去了?”埃德加博士疑惑地看着自己的实验室。\n</color>",
-        "info": "黑夜中潜藏的无畏冲锋者，一个杀戮机器。\n\n<color=#3D1400>伤害：</color><color=red>100</color>\n<color=#3D1400>韧性：</color><color=red>3000+12000<sup>[一类]</sup></color>\n<color=#3D1400>词条1：</color><color=red>伤情恶化：黑橄榄或将军啃咬时使植物失去回血能力，持续1秒</color>\n<color=#3D1400>词条2：</color><color=red>深度创伤：黑橄榄或将军啃咬时使植物受到3倍伤害，持续1秒</color>"
+        "info": "黑夜中潜藏的无畏冲锋者，一个杀戮机器。\n\n<color=#3D1400>伤害：</color><color=red>100</color>\n<color=#3D1400>韧性：</color><color=red>3000+12000（一类）</color>\n<color=#3D1400>词条1：</color><color=red>伤情恶化：黑橄榄或将军啃咬时使植物失去回血能力，持续1秒</color>\n<color=#3D1400>词条2：</color><color=red>深度创伤：黑橄榄或将军啃咬时使植物受到3倍伤害，持续1秒</color>"
       }
     },
     {
@@ -1581,7 +1581,7 @@
       "source": {
         "name": "迷你基洛夫",
         "introduce": "<color=#3D1400>这不是一般的飞机，这是经过注水压缩后的特殊飞机。虽然不知道采取什么方式将其压缩，但在战场上的实力也不逊色于一般轰炸机。\n</color>",
-        "info": "小型轰炸机，向植物扔下小玩偶匣！\n\n<color=#3D1400>炸弹伤害：</color><color=red>500</color>\n<color=#3D1400>韧性：</color><color=red>500</color>\n<color=#3D1400>移速：</color><color=red>约0.37格/1秒</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：</color><color=red>免疫寒冷和三叶草效果。每3秒向下方植物扔下炸弹，造成玩偶匣爆炸伤害。被磁力仙人掌、究极杨桃大帝子弹击中3次后坠机</color>"
+        "info": "小型轰炸机，向植物扔下小玩偶匣！\n\n<color=#3D1400>炸弹伤害：</color><color=red>500</color>\n<color=#3D1400>韧性：</color><color=red>500</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：</color><color=red>免疫寒冷和三叶草效果。每3秒向下方植物扔下炸弹，造成玩偶匣爆炸伤害。被磁力仙人掌、究极杨桃大帝子弹击中3次后坠机</color>"
       }
     },
     {
@@ -1610,11 +1610,11 @@
       "theZombieType": 209,
       "name": "Clown-on-the-Pogo",
       "introduce": "<align=left><size=36><color=black>\"What, this? Just fashion, my friend,\" Clown-on-the-Pogo Zombie smirks whenever his appearance is brought up. But those who've known him long enough don't buy it. His look isn't just about style—it's a quiet, unspoken tribute to a love that once meant everything. Some trends fade, but some memories never do.</color></size>",
-      "info": "<size=36>The bomb is hidden in his pogo stick.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 4400 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Inherits traits from Melon Pogo Zombie. If he dies while holding his pogo stick, he'll explode and transform into a King Jack-in-the-Box Zombie.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. On-death explosion is now guaranteed | Melon Pogo Zombies and Clown-on-the-Pogo Zombies have their charge time reduced to 0.5s\n2. Jack-in-the-Box Zombies affected by the explosion will turn into Clown-on-the-Pogo Zombies\n<color=black>Weakness: </color>Umbrella fusions</color>",
+      "info": "<size=36>The bomb is hidden in his pogo stick.\n\n<color=black>Toughness: </color><color=#4B0082>720 + 4400 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Inherits traits from Melon Pogo Zombie. If he dies while holding his pogo stick, he'll explode and transform into a King Jack-in-the-Box Zombie. Turns into Clown-on-the-Jetski when spawned in water lanes.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. On-death explosion is now guaranteed | Melon Pogo Zombies and Clown-on-the-Pogo Zombies have their charge time reduced to 0.5s; Clown-on-the-Jetski bomb damage +500\n2. Jack-in-the-Box Zombies affected by the explosion will turn into Clown-on-the-Pogo Zombies; Clown-on-the-Jetski bomb damage +500\n<color=black>Weakness: </color>Umbrella fusions, Magnet King</color>",
       "source": {
         "name": "小丑跳跳王",
         "introduce": "<color=#3D1400>其实我的装扮只是想追寻潮流。在谈论到自己很酷的外形时，小丑跳跳王总是耸耸肩。但大家都知道，他曾有一段刻苦铭心的恋爱史。\n</color>",
-        "info": "跳杆里藏着一触即发的炸弹。\n\n<color=#3D1400>韧性：</color><color=red>720+4400<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>拥有瓜跳僵尸的特点。被击杀时，若持有跳杆则自爆变成小丑王僵尸并释放玩偶匣爆炸。在水路生成时变为小丑爆破王</color>\n<color=#3D1400>词条1：</color><color=red>在劫难逃：死亡时必定自爆，瓜跳僵尸和小丑跳跳王大跳蓄力时间降为0.5秒；小丑爆破王的炸弹伤害+500</color>\n<color=#3D1400>词条2：</color><color=red>连环爆炸：所有的玩偶匣爆炸会将小丑王和小丑僵尸变为小丑跳跳王；小丑爆破王的炸弹伤害+500</color>\n<color=#3D1400>弱点：</color><color=red>保护伞融合植物、磁力菇王</color>"
+        "info": "跳杆里藏着一触即发的炸弹。\n\n<color=#3D1400>韧性：</color><color=red>720+4400（一类）</color>\n<color=#3D1400>特点：</color><color=red>拥有瓜跳僵尸的特点。被击杀时，若持有跳杆则自爆变成小丑王僵尸并释放玩偶匣爆炸。在水路生成时变为小丑爆破王</color>\n<color=#3D1400>词条1：</color><color=red>在劫难逃：死亡时必定自爆，瓜跳僵尸和小丑跳跳王大跳蓄力时间降为0.5秒；小丑爆破王的炸弹伤害+500</color>\n<color=#3D1400>词条2：</color><color=red>连环爆炸：所有的玩偶匣爆炸会将小丑王和小丑僵尸变为小丑跳跳王；小丑爆破王的炸弹伤害+500</color>\n<color=#3D1400>弱点：</color><color=red>保护伞融合植物、磁力菇王</color>"
       }
     },
     {
@@ -1647,7 +1647,7 @@
       "source": {
         "name": "究极黑曜石巨人",
         "introduce": "<color=#3D1400>曾有僵尸言道：根据古老文献记载，那身暗紫铠甲，只有经历了极寒与炽热双重考验的身躯才能承受，每当僵尸一族处于水深火热之中，在最惨烈的战场中心就有可能出现他的身影。“动静太大了，小心把沉睡在大地中的巨人吵醒。”这是对植物们的忠告。\n</color>",
-        "info": "旅行尽头的巨人。身披黑曜重铠，令全军坚如磐石。\n\n<color=#3D1400>韧性：</color><color=red>32000+32000<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>极慢</color>\n<color=#3D1400>特性：</color><color=red>领袖，巨型</color>\n<color=#3D1400>特点：</color><color=red>免疫击退，受到控制异常的时间减半。在场时，全场僵尸获得500点护甲。锤击范围2.5格，对魅惑僵尸伤害7200。锤击时生成1~3个黑曜石小鬼僵尸。本体半血后扔出机械保龄球僵尸</color>\n<color=#3D1400>词条：</color><color=red>御驾亲征：死亡时召唤僵王博士</color>"
+        "info": "旅行尽头的巨人。身披黑曜重铠，令全军坚如磐石。\n\n<color=#3D1400>韧性：</color><color=red>32000+32000（一类）</color>\n<color=#3D1400>移速：</color><color=red>极慢</color>\n<color=#3D1400>特性：</color><color=red>领袖，巨型</color>\n<color=#3D1400>特点：</color><color=red>免疫击退，受到的控制时间减半。在场时，全场僵尸获得500点护甲。锤击范围2.5格，对魅惑僵尸伤害7200。锤击时生成1~3个黑曜石小鬼僵尸。本体半血后扔出机械保龄球僵尸</color>\n<color=#3D1400>词条：</color><color=red>御驾亲征：死亡时召唤僵王博士</color>"
       }
     },
     {
@@ -1680,7 +1680,7 @@
       "source": {
         "name": "钻石盲盒僵尸",
         "introduce": "<color=#3D1400>！！！\n</color>",
-        "info": "钻石光泽的盲盒，里面一定藏着不得了的东西！\n\n<color=#3D1400>韧性：</color><color=red>20000+1100<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防具损坏或本体死亡时退场，召唤随机的究极僵尸，随机血量为0.8/1/1.2倍。防具损坏时有1%概率开出随机词条，然后冷却60秒，盲盒类僵尸共用冷却</color>"
+        "info": "钻石光泽的盲盒，里面一定藏着不得了的东西！\n\n<color=#3D1400>韧性：</color><color=red>20000+1100（一类）</color>\n<color=#3D1400>特点：</color><color=red>防具损坏或本体死亡时退场，召唤随机的究极僵尸，随机血量为0.8/1/1.2倍。防具损坏时有1%概率开出随机词条，然后冷却60秒，盲盒类僵尸共用冷却</color>"
       }
     },
     {
@@ -1691,7 +1691,7 @@
       "source": {
         "name": "三叉戟冲车",
         "introduce": "<color=#3D1400>三叉戟冲车营是究极渊海三叉戟统帅的一支特殊部队。由于部队的三叉戟供应不足，他们不得不抢劫友军。“我们也是被逼无奈，”被送到军事法庭的他们说，“都怪那个抠门的发射架子。”\n</color>",
-        "info": "向你的防线倾泻三叉戟！\n\n<color=#3D1400>韧性：</color><color=red>1350+4400<sup>[一类]</sup></color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>每次攻击发射4个三叉戟，装填后可再发射一次，然后前进。三叉戟固定落点在前方5到7格</color>\n<color=#3D1400>词条1：</color><color=red>锋雨无阻：免疫控制，每次发射数量x5</color>\n<color=#3D1400>词条2：</color><color=red>先箭之明：提前发射三叉戟</color>"
+        "info": "向你的防线倾泻三叉戟！\n\n<color=#3D1400>韧性：</color><color=red>1350+4400（一类）</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>每次攻击发射4个三叉戟，装填后可再发射一次，然后前进。三叉戟固定落点在前方5到7格</color>\n<color=#3D1400>词条1：</color><color=red>锋雨无阻：免疫控制，每次发射数量x5</color>\n<color=#3D1400>词条2：</color><color=red>先箭之明：提前发射三叉戟</color>"
       }
     },
     {
@@ -1709,11 +1709,11 @@
       "theZombieType": 218,
       "name": "Pozeidon",
       "introduce": "<align=left><size=36><color=black>The sea splits apart as Pozeidon ascends, water cascading from his mighty form. His trident, crackling with the fury of the deep, is already poised to strike. \"The tides are mine to command,\" he roars, his voice carrying over the howling winds. With a swift motion, the weapon hurtles forward, crashing into enemy lines like a tidal wave. \"Run if you wish—but no one outruns the sea.\"</color>",
-      "info": "<size=36>King of the drowned.\n\n<color=black>Toughness: </color><color=#4B0082>24000 + 24000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knockback. Bites deal extra damage equal to a trident and apply Drenched. Can't be moved from the 10th column with the zombie glove if he is holding his Giant Trident.\n<color=black>•</color>Summons 1 column of Giga Trident-nut Zombies. In Purgatory or Cursed difficulty in Odyssey Survivals, summons 1 more column of Giga Trident-nut Zombies for each Giga Trident-nut Zombie modifier not selected.\n<color=black>•</color>While Pozeidon is on the field, summoned Giga Trident-nut Zombies attack non-stop and are constantly replenished. For each Pozeidon and Giant Trident on the field, thrown tridents deal 3x damage and Drenched slow amount +25%.\n<color=black>•</color>Giant Trident: Has toughness equal to the thrower and can be destroyed, will vanish if Pozeidon is killed. It is thrown at a fixed angle and deal 1M damage to plants it passes through. Every 10 seconds, generates a vortex with a 1.5 radius which continuously applies Drenched and absorbs plant projectiles.</color>",
+      "info": "<size=36>King of the drowned.\n\n<color=black>Toughness: </color><color=#4B0082>24000 + 24000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to knockback. Bites deal extra damage equal to a trident and apply Drenched. Can't be moved from the 10th column with the zombie glove if he is holding his Giant Trident.\n<color=black>•</color>Summons 1 column of Giga Trident-nut Zombies. In Purgatory or Cursed difficulty in Odyssey Survivals, summons 1 more column of Giga Trident-nut Zombies for each Giga Trident-nut Zombie modifier not selected.\n<color=black>•</color>While Pozeidon is on the field, summoned Giga Trident-nut Zombies attack non-stop and are constantly replenished. For each Pozeidon and Giant Trident on the field, thrown tridents deal 3x damage and Drenched slow amount +25%.\n<color=black>•</color>Giant Trident: Has toughness equal to the thrower and can be destroyed. It is thrown at a fixed angle and deal 1M damage to plants it passes through. Every 10 seconds, generates a vortex with a 1.5 radius which continuously applies Drenched and absorbs plant projectiles.</color>",
       "source": {
         "name": "究极渊海三叉戟",
         "introduce": "<color=#3D1400>它来自渊海，启于神话世代，所跨越的时间不可胜计；它是永恒的，不灭的，即使击毁它，也是暂时的胜利，它永远追随浪潮——这些都是说三叉戟，而不是它那一次性的发射架子。\n</color>",
-        "info": "溺水者之王降临后，连绵不绝的三叉戟雨将压制后场。\n\n<color=#3D1400>韧性：</color><color=red>24000+24000<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>快</color>\n<color=#3D1400>特性：</color><color=red>领袖</color>\n<color=#3D1400>特点：</color><color=red>免疫击退。啃咬会追加三叉戟的伤害和效果。渊海之威不可撼动，因此手持巨型三叉戟时，无法被僵尸手套挪动至第十列以内。本体在场时，三叉戟橄榄类僵尸不消耗武器。本体和巨型三叉戟每有一种在场，就使投射的三叉戟伤害×3、潮湿减速幅度+25%</color>\n<color=#A86A44>巨型三叉戟：</color><color=red>韧性等同于其投掷者。被掷出时，对穿过的植物造成100万伤害。落地后，每10秒生成半径1.5格的涡流，5秒内持续施加潮湿状态并吸引子弹。投掷者死亡时，自身亦随之消亡</color>\n<color=#A86A44>随从召唤：</color><color=red>拥有1列超级三叉戟僵尸作为随从，每行动1.5秒将其数量补齐。在旅行生存模式的炼狱或诅咒难度中，每少选取[饱和投射][轨迹多端]中的1个，就额外携带1列随从</color>"
+        "info": "溺水者之王降临后，连绵不绝的三叉戟雨将压制后场。\n\n<color=#3D1400>韧性：</color><color=red>24000+24000（一类）</color>\n<color=#3D1400>移速：</color><color=red>快</color>\n<color=#3D1400>特性：</color><color=red>领袖</color>\n<color=#3D1400>特点：</color><color=red>免疫击退。啃咬会追加三叉戟的伤害和效果。渊海之威不可撼动，因此手持巨型三叉戟时，无法被僵尸手套挪动至第十列以内。本体在场时，三叉戟橄榄类僵尸不消耗武器。本体和巨型三叉戟每有一种在场，就使投射的三叉戟伤害×3、潮湿减速幅度+25%</color>\n<color=#A86A44>巨型三叉戟：</color><color=red>韧性等同于其投掷者。被掷出时，对穿过的植物造成100万伤害。落地后，每10秒生成半径1.5格的涡流，5秒内持续施加潮湿状态并吸引子弹</color>\n<color=#A86A44>随从召唤：</color><color=red>拥有1列超级三叉戟僵尸作为随从，每行动1.5秒将其数量补齐。在旅行生存模式的炼狱或诅咒难度中，每少选取[饱和投射][轨迹多端]中的1个，就额外携带1列随从</color>"
       }
     },
     {
@@ -1735,7 +1735,7 @@
       "source": {
         "name": "究极黑橄榄将军",
         "introduce": "<color=#3D1400>他是经历尸山血海的将军，是僵尸一族的战神。他曾于败军之际率残部殊死抵抗，突出重围。身后的旗帜记录着那一战被消灭的敌军的姓名，也禁锢着他们的灵魂。\n</color>",
-        "info": "负旗陷阵的猛将，截断植物生机，致其坐困愁城。\n\n<color=#3D1400>啃咬伤害：</color><color=red>200</color>\n<color=#3D1400>韧性：</color><color=red>24000+24000<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>快</color>\n<color=#3D1400>特性：</color><color=red>领袖</color>\n<color=#3D1400>特点：</color><color=red>免疫击退。受到植物方回血量0.1倍且至多为1%韧性的伤害，以阻止植物回血。通过啃咬，可以将植物变为黑橄榄高坚果僵尸。每行动3秒，攻击力x2（最高100万），防具回血6000，速度增加0.3倍（最高3倍）</color>\n<color=#3D1400>词条：</color><color=red>战意激增：每次成长所需的行动时间减半</color>\n<color=#3D1400>不会被其啃咬转变的植物：</color>\n<color=#3D1400>①</color><color=red>坚实植物</color>\n<color=#3D1400>②</color><color=red>大蒜类植物，魅惑菇类植物</color>"
+        "info": "负旗陷阵的猛将，截断植物生机，致其坐困愁城。\n\n<color=#3D1400>啃咬伤害：</color><color=red>200</color>\n<color=#3D1400>韧性：</color><color=red>24000+24000（一类）</color>\n<color=#3D1400>移速：</color><color=red>快</color>\n<color=#3D1400>特性：</color><color=red>领袖</color>\n<color=#3D1400>特点：</color><color=red>免疫击退。受到植物方回血量0.1倍且至多为1%韧性的伤害，以阻止植物回血。通过啃咬，可以将植物变为黑橄榄高坚果僵尸。每行动3秒，攻击力x2（最高100万），防具回血6000，速度增加0.3倍（最高3倍）</color>\n<color=#3D1400>词条：</color><color=red>战意激增：每次成长所需的行动时间减半</color>\n<color=#3D1400>不会被其啃咬转变的植物：</color>\n<color=#3D1400>①</color><color=red>坚实植物</color>\n<color=#3D1400>②</color><color=red>大蒜类植物，魅惑菇类植物</color>"
       }
     },
     {
@@ -1768,14 +1768,14 @@
       "source": {
         "name": "究极Z教授",
         "introduce": "<color=#3D1400>作为埃德加博士的恩师，究极Z教授的谈吐都透露出一股儒雅随和的气质。你如果详备地问他问题，他是不会生气的。当然倘若是拿走他的报纸，那就另当别论了。\n</color>",
-        "info": "静坐读报的博学者，一旦触怒，便教化群樱授你一课。\n\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>6000+15000<sup>[一类]</sup>+3000<sup>[二类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快\n失去报纸后变为极快</color>\n<color=#3D1400>特性：</color><color=red>领袖，碾压</color>\n<color=#3D1400>特点：</color><color=red>免疫击退、换行。受到扎胎效果时，立即失去报纸，然后移速归零\n报纸会使本体和一类防具免疫伤害。失去报纸时，立即教化附近最多30个僵尸，随后自身发射、投掷爆炸樱桃攻击植物，期间会教化最多30个离场的僵尸，并使爆炸樱桃命中植物后额外产生十字爆炸，造成300物理伤害</color>\n<color=#A86A44>教化：</color><color=red>将僵尸转化为失去报纸的樱桃机枪读报僵尸（进化模式中会转化为樱桃机枪硕士僵尸）</color>\n<color=#A86A44>备案：</color><color=red>拥有1张备用报纸，本体血量低于50%时，取出报纸并重置自身状态。在旅行生存模式的炼狱或诅咒难度中，每少选取[势不可挡][怒不可遏]中的1个，就额外携带1张备用报纸</color>\n<color=#A86A44>教化对象：</color><color=red>可以是魅惑僵尸。不能是载具、巨型、BOSS和领袖、水生、飞行僵尸或毁灭机枪读报僵尸</color>"
+        "info": "静坐读报的博学者，一旦触怒，便教化群樱授你一课。\n\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>6000+15000（一类）+3000（二类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快\n失去报纸后变为极快</color>\n<color=#3D1400>特性：</color><color=red>领袖，碾压</color>\n<color=#3D1400>特点：</color><color=red>免疫击退、换行。受到扎胎效果时，立即失去报纸，然后移速归零\n报纸会使本体和一类防具免疫伤害。失去报纸时，立即教化附近最多30个僵尸，随后自身发射、投掷爆炸樱桃攻击植物，期间会教化最多30个离场的僵尸，并使爆炸樱桃命中植物后额外产生十字爆炸，造成300物理伤害</color>\n<color=#A86A44>教化：</color><color=red>将僵尸转化为失去报纸的樱桃机枪读报僵尸（进化模式中会转化为樱桃机枪硕士僵尸）</color>\n<color=#A86A44>备案：</color><color=red>拥有1张备用报纸，本体血量低于50%时，取出报纸并重置自身状态。在旅行生存模式的炼狱或诅咒难度中，每少选取[势不可挡][怒不可遏]中的1个，就额外携带1张备用报纸</color>\n<color=#A86A44>教化对象：</color><color=red>可以是魅惑僵尸。不能是载具、巨型、BOSS和领袖、水生、飞行僵尸或毁灭机枪读报僵尸</color>"
       }
     },
     {
       "theZombieType": 224,
       "name": "Queen Jill-in-the-Box",
       "introduce": "<align=left><size=36><color=black>The Queen's gaze alone is enough to make her servants tremble. None dare defy her. But power is not her only delight—she loves to give. Within her ornate gift box, toys and trinkets await young hands... along with bombs primed to surprise. And oh, how she loves surprises.</color>",
-      "info": "<size=36>Queen Jill-in-the-Box is very keen on creating \"explosive scenes.\"\n\n<color=black>Toughness: </color><color=#4B0082>48000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to freeze and stuns.\n<color=black>•</color> Crushes plants.\n<color=black>•</color> Explodes on death, dealing physical damage.\n<color=black>•</color> Emerges from her box at regular intervals, causing one of the following effects at random:\n1. Summons Clown-in-the-Box zombies on every tile of the fifth column and each column to its right.\n2. Same but summons Clown-on-the-Pogo Zombies instead.\n3. Releases an explosion in her column, dealing physical damage.</color>",
+      "info": "<size=36>Queen Jill-in-the-Box is very keen on creating \"explosive scenes.\"\n\n<color=black>Toughness: </color><color=#4B0082>48000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to freeze and stuns.\n<color=black>•</color> Crushes plants.\n<color=black>•</color> Explodes on death, dealing physical damage.\n<color=black>•</color> Emerges from her box every 8s, causing one of the following effects at random:\n1. Summons Clown-in-the-Box zombies on every tile of the fifth column and each column to its right.\n2. Same but summons Clown-on-the-Pogo Zombies instead.\n3. Releases an explosion in her column, dealing physical damage.</color>",
       "source": {
         "name": "究极玩偶匣皇后",
         "introduce": "<color=#3D1400>皇后的威仪不容置疑，只需一个眼神，周围的仆从者便已开始颤栗。但与此同时，究极玩偶匣皇后也很喜欢分享，她的礼物盒里除了炸弹还准备好了给小孩子们的礼物，而她已经迫不及待要把这些礼物送出去啦。\n</color>",
@@ -1790,7 +1790,7 @@
       "source": {
         "name": "机枪黑橄榄僵尸",
         "introduce": "<color=#3D1400>机枪黑橄榄僵尸是钢铁般的战士，拥有钢铁般的身躯、钢铁般的意志、钢铁般的子弹，以及被同事投诉后钢铁般的态度，他坚信僵尸们会被自己的子弹击退一定是因为没有经历钢铁般的训练。\n</color>",
-        "info": "无畏战士！不会停下他的脚步！\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>韧性：</color><color=red>3000+3000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>免疫击退。每0.1秒发射一颗铁豌豆，可击退魅惑僵尸</color>\n<color=#3D1400>词条1：</color><color=red>死亡行军：移动时会无视植物</color>\n<color=#3D1400>词条2：</color><color=red>帅令加身：改为发射诅咒铁豌豆</color>\n"
+        "info": "无畏战士！不会停下他的脚步！\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>韧性：</color><color=red>3000+3000（一类）</color>\n<color=#3D1400>特点：</color><color=red>免疫击退。每0.1秒发射一颗铁豌豆，可击退魅惑僵尸</color>\n<color=#3D1400>词条1：</color><color=red>死亡行军：移动时会无视植物</color>\n<color=#3D1400>词条2：</color><color=red>帅令加身：改为发射诅咒铁豌豆</color>\n"
       }
     },
     {
@@ -1801,18 +1801,18 @@
       "source": {
         "name": "见习阿尔法小队",
         "introduce": "<color=#3D1400>他们是僵尸特种部队的年轻血液。他们面对任何危险的敌人，他们踏足所有恶劣的环境，他们在战斗中相识，立志成为究极阿尔法小队的队长。他们吹奏战歌，在战场的迷雾中互相指引方向，约定的歌声一直吹奏到生命的尽头。\n</color>",
-        "info": "在同生共死的战友倒下前，可以多次死里求生并突进反击。\n\n<color=#3D1400>伤害：</color><color=red>500×2（非啃咬）</color>\n<color=#3D1400>韧性：</color><color=red>6000+6000<sup>[二类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>免疫魅惑。以队伍的形式出场，一队有2名队员。一名队员死亡时，另一名队员也会死亡。受到致命伤害时，可以保留1点血量并进行紧急休整</color>\n<color=#3D1400>紧急休整：①</color><color=red>原地蹲踞10秒，免疫击退且不会被索敌。结束后，回满本体血量，无视植物突进2.5格，对沿途的每个植物造成500伤害、释放一次延时的玩偶匣爆炸</color>\n<color=#3D1400>②</color><color=red>只能紧急休整2次。首次休整时，免疫伤害</color>\n<color=#3D1400>③</color><color=red>同一队的队员全都处于此状态时，全体死亡</color>\n<color=#3D1400>词条：</color><color=red>不屈：阿尔法小队的休整次数没有限制，休整时始终免疫伤害</color>"
+        "info": "在同生共死的战友倒下前，可以多次死里求生并突进反击。\n\n<color=#3D1400>伤害：</color><color=red>500×2（非啃咬）</color>\n<color=#3D1400>韧性：</color><color=red>6000+6000（二类）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>免疫魅惑。以队伍的形式出场，一队有2名队员。一名队员死亡时，另一名队员也会死亡。受到致命伤害时，可以保留1点血量并进行紧急休整</color>\n<color=#3D1400>紧急休整：①</color><color=red>原地蹲踞10秒，免疫击退且不会被索敌。结束后，回满本体血量，无视植物突进2.5格，对沿途的每个植物造成500伤害、释放一次延时的玩偶匣爆炸</color>\n<color=#3D1400>②</color><color=red>只能紧急休整2次。首次休整时，免疫伤害</color>\n<color=#3D1400>③</color><color=red>同一队的队员全都处于此状态时，全体死亡</color>\n<color=#3D1400>词条：</color><color=red>不屈：阿尔法小队的休整次数没有限制，休整时始终免疫伤害</color>"
       }
     },
     {
       "theZombieType": 227,
       "name": "Frost Tall-nut Iceclaw",
       "introduce": "<align=left><size=36><color=black>Unlike other zombies that live surrounding the snow, Frost Tall-nut Iceclaw Zombie doesn't like hiding in igloos to escape the freezing winds. Not because his consitution allows for resistance to the cold... but because his head's too big!</color>",
-      "info": "<size=36>Frost Tall-nut Zombies with icy claws. They pack a punch.\n\n<color=black>Toughness: </color><color=#4B0082>270 + 1100 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Inherits traits from Frost Tall-nut Zombie. Transformed from regular zombies by Doominator and Thornminator.</color>",
+      "info": "<size=36>Frost Tall-nut Zombies with icy claws. They pack a punch.\n\n<color=black>Damage: </color><color=#4B0082>300 (bite)</color>\n<color=black>Toughness: </color><color=#4B0082>270 + 1100 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>Inherits traits from Frost Tall-nut Zombie. Transformed from regular zombies by Doominator and Thornminator.</color>",
       "source": {
         "name": "寒冰雪爪僵尸",
         "introduce": "<color=#3D1400>与其他雪原僵尸不同，寒冰雪爪僵尸并不喜欢住在冰屋里躲避严寒。这不仅仅是因为他拥有寒冰高坚果的抗寒体质，最主要的原因其实是他硕大的头颅和狭小的冰屋并不相配。\n</color>",
-        "info": "拥有锋利的雪爪，伤害很高。\n\n<color=#3D1400>啃咬伤害：</color><color=red>300</color>\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>究极大喷菇和究极仙人掌攻击产生魅惑效果时，改为生成魅惑寒冰雪爪僵尸</color>"
+        "info": "拥有锋利的雪爪，伤害很高。\n\n<color=#3D1400>啃咬伤害：</color><color=red>300</color>\n<color=#3D1400>韧性：</color><color=red>270+1100（一类）</color>\n<color=#3D1400>特点：</color><color=red>究极大喷菇和究极仙人掌攻击产生魅惑效果时，改为生成魅惑寒冰雪爪僵尸</color>"
       }
     },
     {
@@ -1830,7 +1830,7 @@
       "theZombieType": 229,
       "name": "Archduke Deathrider",
       "introduce": "<align=left><size=36><color=black>Giga Football Striker and Archduke Deathrider have known each other for a long time. They have attacked gardens together, trained soldiers together, and competed for vice-generals. In their spare time, they also play a tense and exciting game of live-action Chinese chess, letting their subordinates act as the pieces while the two commanders direct from the center, although they always can't resist running out of the palace.</color>",
-      "info": "<size=36>Commands the calamitous wrath of the cursed iron cavalry.\n\n<color=black>Damage: </color><color=#4B0082>80/0.1s</color>\n<color=black>Movement Speed: </color><color=#4B0082>Fast; Extremely Fast during Charge</color>\n<color=black>Toughness: </color><color=#4B0082>36000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to chill, knockbacks and stuns. Crushes plants. \n<color=black>•</color> Heals for 200 HP every 0.1s.\n<color=black>•</color> Without plants blocking his way, he can appear in as far as the fifth column from the right and then charges, riding a warhorse that crushes plants.\n<color=black>•</color> When its charge hits a plant, it pauses for ~1.5s, then charges again every 10s.\n<color=black>Curse Application</color> Every 0.1s, 1/3 chance to apply [0.1%×(Plant HP + Toughness)] curse stacks to all plants. Bullet hits apply [0.25%×(Plant HP + Toughness)] stacks. Upon collision, applies [5%×(Plant HP + Toughness)] stacks to plants in a 5×5 area.\n<color=black>Curse: </color>Damages a plant at full health. When stacks are not zero, increases by 1 stack every 0.1s. If the plant's HP is lower than the stack count, the plant dies immediately. Healing first cancels an equal number of stacks, then restores HP.\n<color=black>Odyssey Modifier:</color> When dismounting, transforms the steed into a scythe. Recovers 200 HP for its armor every 0.1s. No longer bites plants, but attacks by swinging the scythe.\nSwing: Every 1.35s, causes plants in its current tile and the 5 tiles ahead (can be blocked by Pumpkins) to lose HP equal to its own bite damage, and reduces their Toughness by 50% of the damage dealt, while recovering 10% of the damage as HP for itself. For each plant this effect acts upon, all its damage permanently increases by 10%.\nCharge: Every 10 seconds, if in the 4th column or to its right on the map, it can leap to the 2nd column, sequentially releasing 1, 4, and 8 explosions with damages of 1500, 1200, and 1000 respectively (can be blocked by Pumpkins), then vaults to the rightmost column to repeat the aforementioned explosion sequence once.</color>",
+      "info": "<size=36>Commands the calamitous wrath of the cursed iron cavalry.\n\n<color=black>Damage: </color><color=#4B0082>80/0.1s</color>\n<color=black>Movement Speed: </color><color=#4B0082>Fast; Extremely Fast during Charge</color>\n<color=black>Toughness: </color><color=#4B0082>36000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to chill, knockbacks and stuns. Crushes plants. \n<color=black>•</color> Heals for 200 HP every 0.1s.\n<color=black>•</color> Without plants blocking his way, he can appear in as far as the fifth column from the right and then charges, riding a warhorse that crushes plants.\n<color=black>•</color> When its charge hits a plant, it pauses for ~1.5s, then charges again every 10s. When HP reaches 0, dismounts, clears Curse stacks while making plants lose HP equal to 100% of those stacks, then becomes Dismounted Archduke.\n<color=black>Curse Application</color> Every 0.1s, 1/3 chance to apply [0.1%×(Plant HP + Toughness)] curse stacks to all plants. Bullet hits apply [0.25%×(Plant HP + Toughness)] stacks. Upon collision, applies [5%×(Plant HP + Toughness)] stacks to plants in a 5×5 area.\n<color=black>Curse: </color>Damages a plant at full health. When stacks are not zero, increases by 1 stack every 1s. If the plant's HP is lower than the stack count, the plant dies immediately. Healing first cancels an equal number of stacks, then restores HP.\n<color=black>Odyssey Modifier:</color> When dismounting, transforms the steed into a scythe. Recovers 200 HP for its armor every 0.1s. No longer bites plants, but attacks by swinging the scythe.\nSwing: Every 1.35s, causes plants in its current tile and the 5 tiles ahead (can be blocked by Pumpkins) to lose HP equal to its own bite damage, and reduces their Toughness by 50% of the damage dealt, while recovering 10% of the damage as HP for itself. For each plant this effect acts upon, all its damage permanently increases by 10%.\nCharge: Every 10 seconds, if in the 4th column or to its right on the map, it can leap to the 2nd column, sequentially releasing 1, 4, and 8 explosions with damages of 1500, 1200, and 1000 respectively (can be blocked by Pumpkins), then vaults to the rightmost column to repeat the aforementioned explosion sequence once.</color>",
       "source": {
         "name": "究极黑橄榄大帅",
         "introduce": "<color=#3D1400>究极黑橄榄大帅与究极黑橄榄将军相识了很久，他们一起进攻花园，一起训练士兵，相互争夺副将。闲暇之余，他们也会来一盘紧张刺激的真人中国象棋，让下属扮演棋子，两位将帅居中指挥，虽然他们总是忍耐不住跑出九宫。\n</color>",
@@ -1841,11 +1841,11 @@
       "theZombieType": 230,
       "name": "Dismounted Archduke",
       "introduce": "<align=left><size=36><color=black>War is a brand etched into the Archduke's body; he is a born master of the battlefield, and nothing can stop his advance. If an impenetrable wall blocks his path, he fires tirelessly; if his troops are routed, he continues fighting alone; if his beloved steed falls, he personally steps onto the ground to avenge it. The scythe he grips is his weapon, and also the tombstone he has reserved for his steed.</color>",
-      "info": "<size=36>A fallen commander, no longer wielding power.\n\n<color=black>Damage: </color><color=#4B0082>100/0.1s; 500 (bite)</color>\n<color=black>Toughness: </color><color=#4B0082>18000 + 18000 (Type 1)</color>\n<color=black>Movement Speed: </color><color=#4B0082>Medium Fast</color>\n<color=black>Traits: </color><color=#4B0082>Immune to knockbacks, freeze, and stuns. Fires a bullet every 0.1s that applies [0.5×(HP + Toughness)/2] curse stacks and causes knockbacks.</color>",
+      "info": "<size=36>A fallen commander, no longer wielding power.\n\n<color=black>Damage: </color><color=#4B0082>100/0.1s; 500 (bite)</color>\n<color=black>Toughness: </color><color=#4B0082>18000 + 18000 (Type 1)</color>\n<color=black>Movement Speed: </color><color=#4B0082>Medium Fast</color>\n<color=black>Traits: </color><color=#4B0082>Immune to knockbacks, freeze, and stuns. Fires a bullet every 0.1s that applies [0.5%×(HP + Toughness)/2] curse stacks and causes knockbacks.</color>",
       "source": {
         "name": "机枪黑橄榄大帅",
         "introduce": "<color=#3D1400>战争，是刻在大帅身体里的烙印，他是天生的战场主宰，无论什么都无法阻拦他的进攻。铜墙铁壁拦截，便永不疲倦地射击，紧随的部下溃败，便孤身一人继续作战，心爱的坐骑倒下，便亲自踏上地面为它报仇。手中紧握的镰刀是他的武器，也是为爱马预订的墓碑。\n</color>",
-        "info": "虽是落马之帅，不负领袖之威。\n\n<color=#3D1400>子弹伤害：</color><color=red>100</color>\n<color=#3D1400>啃咬伤害：</color><color=red>500</color>\n<color=#3D1400>韧性：</color><color=red>18000+18000<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>领袖</color>\n<color=#3D1400>特点：</color><color=red>免疫击退、冻结、定身。每0.1秒发射一发诅咒铁豌豆，施加[0.5%×(血量+韧性)/2]层诅咒并造成击退</color>"
+        "info": "虽是落马之帅，不负领袖之威。\n\n<color=#3D1400>子弹伤害：</color><color=red>100</color>\n<color=#3D1400>啃咬伤害：</color><color=red>500</color>\n<color=#3D1400>韧性：</color><color=red>18000+18000（一类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>领袖</color>\n<color=#3D1400>特点：</color><color=red>免疫击退、冻结、定身。每0.1秒发射一发诅咒铁豌豆，施加[0.5%×(血量+韧性)/2]层诅咒并造成击退</color>"
       }
     },
     {
@@ -1878,14 +1878,14 @@
       "source": {
         "name": "特种武装巨人",
         "introduce": "<color=#3D1400>特种武装巨人们总表示他们的友谊坚不可摧，但蓝眼总受到他们的排斥。“我们刚好可以组成信号灯，他来就多余了！”绿眼这么说。\n</color>",
-        "info": "全副武装的巨人僵尸，不同的眼睛颜色标示不同的抗性与能力。\n\n<color=#3D1400>韧性：</color><color=red>16000+16000<sup>[一类]</sup></color>\n<color=#3D1400>特性：</color><color=red>巨型</color>\n<color=#3D1400>特点：</color><color=red>锤击对僵尸伤害为3600。出场时随机获得一种外表，拥有外表对应的能力和抗性</color>\n<color=#A86A44>红眼：</color><color=red>免疫红温。拥有200点护甲</color>\n<color=#A86A44>蓝眼：</color><color=red>免疫寒冷、冻结、击退。速度×2。每次锤击会对植物造成5次伤害判定</color>\n<color=#A86A44>黄眼：</color><color=red>免疫定身。锤击后，向前跳跃小段距离，并额外攻击一次</color>\n<color=#A86A44>绿眼：</color><color=red>免疫蒜毒。锤击后回复10%韧性的血量</color>\n<color=#3D1400>词条1：</color><color=red>武艺贯通：整合四种外表对应的特殊能力</color>\n<color=#3D1400>词条2：</color><color=red>震地呼唤：锤击每击中一株植物，就召唤一次外表对应的武装小鬼僵尸</color>"
+        "info": "全副武装的巨人僵尸，不同的眼睛颜色标示不同的抗性与能力。\n\n<color=#3D1400>韧性：</color><color=red>16000+16000（一类）</color>\n<color=#3D1400>特性：</color><color=red>巨型</color>\n<color=#3D1400>特点：</color><color=red>锤击对僵尸伤害为3600。出场时随机获得一种外表，拥有外表对应的能力和抗性</color>\n<color=#A86A44>红眼：</color><color=red>免疫红温。拥有200点护甲</color>\n<color=#A86A44>蓝眼：</color><color=red>免疫寒冷、冻结、击退。速度×2。每次锤击会对植物造成5次伤害判定</color>\n<color=#A86A44>黄眼：</color><color=red>免疫定身。锤击后，向前跳跃小段距离，并额外攻击一次</color>\n<color=#A86A44>绿眼：</color><color=red>免疫蒜毒。锤击后回复10%韧性的血量</color>\n<color=#3D1400>词条1：</color><color=red>武艺贯通：整合四种外表对应的特殊能力</color>\n<color=#3D1400>词条2：</color><color=red>震地呼唤：锤击每击中一株植物，就召唤一次外表对应的武装小鬼僵尸</color>"
       }
     },
     {
       "theZombieType": 234,
       "name": "Imperor's Ark of the Duck",
       "introduce": "<align=left><size=36><color=black>As the boss of all Imps, he reigns supreme in their world. No need to be as knowledgeable as Scholar Zombie, nor as elegant as Michael Zombie - he just does what delights him: riding his beloved golden speedboat nicknamed Ark of the Duck and causing major trouble for those pesky plants. There's no need for explanation: let's set sail and embrace the adventure!</color>",
-      "info": "<size=36>Final Imp at the end of your Odyssey. Pilots the luxurious Ark of the Duck, leading the undead fleet.\n\n<color=black>Toughness: </color><color=#4B0082>48000</color>\n<color=black>Movement Speed: </color><color=#4B0082>Medium; Extremely Fast on Land</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to stun and tangle.\n<color=black>•</color> Crushes plants rapidly.\n<color=black>•</color> While present, grants +400 DR value to all zombies.\n<color=black>•</color> When present, all zombies gain a 20% movement speed boost and a 33% chance to reduce incoming damage to 1.\n<color=black>•</color> Upon death, ejects the Imperor onto nearby land.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Now recovers 500 HP every time he dodges an attack</color>",
+      "info": "<size=36>Final Imp at the end of your Odyssey. Pilots the luxurious Ark of the Duck, leading the undead fleet.\n\n<color=black>Toughness: </color><color=#4B0082>48000</color>\n<color=black>Movement Speed: </color><color=#4B0082>Medium; Extremely Fast on Land</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to stun and tangle.\n<color=black>•</color> Crushes plants rapidly.\n<color=black>•</color> When present, all zombies gain a 20% movement speed boost and a 33% chance to reduce incoming damage to 1.\n<color=black>•</color> Upon death, ejects the Imperor onto nearby land.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#4B0082>1. Now recovers 500 HP every time he dodges an attack</color>",
       "source": {
         "name": "究极小鬼国王",
         "introduce": "<color=#3D1400>作为孩子们的老大，在小鬼头的世界里，他就是王。不必如学者僵尸一样知识渊博，无需像舞王僵尸一般风度翩翩，只要做让自己开心的事就好了：骑上心爱的快艇，给讨厌的植物们制造点大麻烦。那么，无需多言：出发，掌握你的冒险！\n</color>",
@@ -1896,7 +1896,7 @@
       "theZombieType": 235,
       "name": "Imperor",
       "introduce": "<align=left><size=36><color=black>Even amidst fierce battles, Imperor still wishes for some leisure time: no brains to chase, no plants to fight, just a quiet walk, pondering over what trick to perform on his subjects at Halloween. But the call of duty as a member of royalty always brings him back to the throne, ready to lead the next charge.</color>",
-      "info": "<size=36>Imperor in retreat, but once he escapes, he'll surely return.\n\n<color=black>Damage: </color><color=#4B0082>80/0.1s; 100 (bite)</color>\n<color=black>Toughness: </color><color=#4B0082>18000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to stun and knockback.\n<color=black>•</color> For every other mini-boss present, gains a 20% incoming damage reduction for himself.\n<color=black>•</color> Upon landing, turns around and retreats, ignoring plants.\n<color=black>•</color> Upon exiting the lawn, he re-enters on a new Ark of the Duck.</color>",
+      "info": "<size=36>Imperor in retreat, but once he escapes, he'll surely return.\n\n<color=black>Toughness: </color><color=#4B0082>12000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Mini-boss. Immune to stun and knockback.\n<color=black>•</color> For every other mini-boss present, gains a 20% incoming damage reduction for himself.\n<color=black>•</color> Upon landing, turns around and retreats, ignoring plants.\n<color=black>•</color> Upon exiting the lawn, he re-enters on a new Ark of the Duck.</color>",
       "source": {
         "name": "小鬼国王僵尸",
         "introduce": "<color=#3D1400>即便是在激烈的战争中，小鬼国王僵尸也想拥有一点空闲的时间，不去贪求脑子、也不用管那些讨厌的植物，一边散步、一边思考万圣节时给子民们表演什么节目。直到身为国王的责任让他重新坐上王座、再度发起进攻。\n</color>",
@@ -1918,7 +1918,7 @@
       "theZombieType": 237,
       "name": "Bombeluga Sub",
       "introduce": "<align=left><size=36><color=black>Painted pink, this massive vessel was meant to be hidden among the Sharkmarines, but all the pink paint was mistaken for brain juice and eaten by zombies. Not a single drop left.</color>",
-      "info": "<size=36>Harnesses allied cherry explosions to boost its own power.\n\n<color=black>Toughness: </color><color=#4B0082>9000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Sinks plants.\n<color=black>•</color> When a zombie-side cherry explosion hits plants and causes splash damage, any affected Bombeluga Sub restores 150 HP and gains 0.3× movement speed, stacking up to 8×.\n<color=black>•</color> Tangle value on this zombie will not exceed 10.</color>",
+      "info": "<size=36>Harnesses allied cherry explosions to boost its own power.\n\n<color=black>Toughness: </color><color=#4B0082>9000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Sinks plants. Takes only 30% knockback when its crush is resisted.\n<color=black>•</color> When a zombie-side cherry explosion hits plants and causes splash damage, any affected Bombeluga Sub restores 150 HP and gains 0.3× movement speed, stacking up to 8×.\n<color=black>•</color> Tangle value on this zombie will not exceed 10.</color>",
       "source": {
         "name": "樱桃鲸鱼重艇",
         "introduce": "<color=#3D1400>用粉色油漆涂抹，不是能让这艘有强大威胁性的重艇藏于超级机械海豚僵尸中，更不容易被发现吗？可惜，所有粉色油漆都被僵尸当成了脑汁，现在一罐也不剩了。\n</color>",
@@ -1966,7 +1966,7 @@
       "source": {
         "name": "特种黄金巨人",
         "introduce": "<color=#3D1400>特种黄金巨人很讨厌制式盔甲，他认为自己需要更加能彰显地位的装备、以便和其他铠甲巨人区分开。\n“这是不可能的。”埃德加博士断然拒绝了他的要求，“制式盔甲不仅制造方便，而且能有效防止你们这些巨人吃的太胖。”\n</color>",
-        "info": "重伤时变得诸法不侵，召唤分身，并在其掩护下获得震天撼地的力量。\n\n<color=#3D1400>韧性：</color><color=red>18000+18000<sup>[一类]</sup></color>\n<color=#3D1400>锤击伤害：</color><color=red>4800</color>\n<color=#3D1400>移速：</color><color=red>慢，巨化后变为极慢</color>\n<color=#3D1400>特性：</color><color=red>巨型</color>\n<color=#3D1400>特点：</color><color=red>免疫魅惑、击退。本体血量首次低于1%时，回复5%韧性的血量。本体血量首次低于50%时，净化身上的红温、余烬、中毒、寒冷、冻结状态，每净化一项，回复5%韧性的血量，随后永久免疫这五种异常和定身。同时在本列每行召唤一个韧性为自身1/3倍的特种武装巨人分身，分身存在期间本体免疫伤害。若15秒后仍有分身存在，将其全部吸收并巨化（韧性和攻击力翻倍），并重击一次：额外对全场所有植物造成攻击力20%×吸收分身数量的伤害</color>"
+        "info": "重伤时变得诸法不侵，召唤分身，并在其掩护下获得震天撼地的力量。\n\n<color=#3D1400>韧性：</color><color=red>18000+18000（一类）</color>\n<color=#3D1400>锤击伤害：</color><color=red>4800</color>\n<color=#3D1400>移速：</color><color=red>慢，巨化后变为极慢</color>\n<color=#3D1400>特性：</color><color=red>巨型</color>\n<color=#3D1400>特点：</color><color=red>免疫魅惑、击退。本体血量首次低于1%时，回复5%韧性的血量。本体血量首次低于50%时，净化身上的红温、余烬、中毒、寒冷、冻结状态，每净化一项，回复5%韧性的血量，随后永久免疫这五种异常和定身。同时在本列每行召唤一个韧性为自身1/3倍的特种武装巨人分身，分身存在期间本体免疫伤害。若15秒后仍有分身存在，将其全部吸收并巨化（韧性和攻击力翻倍），并重击一次：额外对全场所有植物造成攻击力20%×吸收分身数量的伤害</color>"
       }
     },
     {
@@ -1977,7 +1977,7 @@
       "source": {
         "name": "毁灭机枪读报僵尸",
         "introduce": "<color=#3D1400>毁灭机枪读报僵尸在爆炸学和原子物理学都颇有造诣，为科学奉献半生的他如今选择深藏功与名，现在只想好好享受他的纵横字谜。但如果有人想打扰他的读报时光，他也不介意展示下他当年的毕业设计。\n</color>",
-        "info": "发射难以熄灭的毁灭子弹，能通过削减寿命强行治疗自身。\n\n<color=#3D1400>韧性：</color><color=red>1500+1500<sup>[二类]</sup></color>\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>移速：</color><color=red>慢，破报后变为极快</color>\n<color=#3D1400>特点：</color><color=red>拥有学者僵尸的特点。失去报纸后，每0.5秒发射4发余烬毁灭菇子弹。子弹对植物会造成总计5次伤害，每次间隔1秒。受伤时，在对植物造成伤害后回复等量的血量，并削减自身1%的韧性</color>"
+        "info": "发射难以熄灭的毁灭子弹，能通过削减寿命强行治疗自身。\n\n<color=#3D1400>韧性：</color><color=red>1500+1500（二类）</color>\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>移速：</color><color=red>慢，破报后变为极快</color>\n<color=#3D1400>特点：</color><color=red>拥有学者僵尸的特点。失去报纸后，每0.5秒发射4发余烬毁灭菇子弹。子弹对植物会造成总计5次伤害，每次间隔1秒。受伤时，在对植物造成伤害后回复等量的血量，并削减自身1%的韧性</color>"
       }
     },
     {
@@ -1988,7 +1988,7 @@
       "source": {
         "name": "究极阿尔法小队",
         "introduce": "<color=#3D1400>他们的利刃无坚不摧，他们能够渗透进一切防线，他们彼此之间的默契与配合早已达到巅峰，当他们出动之时，便成为足以扫平一切障碍的军团，花园所谓坚不可摧的防线在他们面前形如虚设。\n</color>",
-        "info": "集结整编的精锐阿尔法小队。\n\n<color=#3D1400>伤害：</color><color=red>500×2（非啃咬）</color>\n<color=#3D1400>韧性：</color><color=red>30000+30000<sup>[二类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特性：</color><color=red>领袖</color>\n<color=#3D1400>特点：</color><color=red>不会对秒杀级伤害限伤。以队伍的形式出场，一队有(行数×5)名队员。受到致命伤害时，可以保留1点血量并进行紧急休整</color>\n<color=#3D1400>紧急休整：①</color><color=red>原地蹲踞10秒，免疫击退且不会被索敌。结束后，回满本体血量，无视植物突进2.5格，对沿途的每个植物造成500伤害、释放一次延时的玩偶匣爆炸</color>\n<color=#3D1400>②</color><color=red>只能紧急休整2次。首次休整时，免疫伤害</color>\n<color=#3D1400>③</color><color=red>同一队的队员全都处于此状态时，全体死亡</color>"
+        "info": "集结整编的精锐阿尔法小队。\n\n<color=#3D1400>伤害：</color><color=red>500×2（非啃咬）</color>\n<color=#3D1400>韧性：</color><color=red>30000+30000（二类）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特性：</color><color=red>领袖</color>\n<color=#3D1400>特点：</color><color=red>不会对秒杀级伤害限伤。以队伍的形式出场，一队有(行数×5)名队员。受到致命伤害时，可以保留1点血量并进行紧急休整</color>\n<color=#3D1400>紧急休整：①</color><color=red>原地蹲踞10秒，免疫击退且不会被索敌。结束后，回满本体血量，无视植物突进2.5格，对沿途的每个植物造成500伤害、释放一次延时的玩偶匣爆炸</color>\n<color=#3D1400>②</color><color=red>只能紧急休整2次。首次休整时，免疫伤害</color>\n<color=#3D1400>③</color><color=red>同一队的队员全都处于此状态时，全体死亡</color>"
       }
     },
     {
@@ -2021,7 +2021,7 @@
       "source": {
         "name": "阿尔法狙击手",
         "introduce": "<color=#3D1400>他是僵尸特种部队的阴影猎手。他蛰伏于最暗的角落，他瞄准于最静的瞬间，他决心成为究极阿尔法小队的爪牙。他倾听战歌，在迷雾的尽头为之接续余音，熟悉的旋律一直传唱到临终的刹那。\n</color>",
-        "info": "在远处盯梢后方植物，单独行动，六响毙命。\n\n<color=#3D1400>韧性：</color><color=red>3000+3000<sup>[一类]</sup></color>\n<color=#3D1400>远程伤害：</color><color=red>500</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>免疫魅惑、击退。移动到地图最右侧一列后开始攻击，每约2秒狙击本行最左侧的非载体植物（受南瓜保护和寒冷减速影响）。每第6次狙击造成强制击杀，受到换行效果时重置计数</color>"
+        "info": "在远处盯梢后方植物，单独行动，六响毙命。\n\n<color=#3D1400>韧性：</color><color=red>3000+3000（一类）</color>\n<color=#3D1400>远程伤害：</color><color=red>500</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>免疫魅惑、击退。移动到地图最右侧一列后开始攻击，每约2秒狙击本行最左侧的非载体植物（受南瓜保护和寒冷减速影响）。每第6次狙击造成强制击杀，受到换行效果时重置计数</color>"
       }
     },
     {
@@ -2038,7 +2038,7 @@
       "source": {
         "name": "黑曜石雪爪僵尸",
         "introduce": "<color=#3D1400>黑曜石雪爪僵尸喜欢沉思。他喜欢找个安静的地方坐下，用爪指轻抚自己饱经风霜的黑曜石脑袋，发出悦耳的沙沙声。任由思绪随时间飘散，又在某个时刻重新聚集，把他拉回现实。他看着自己刮下的黑曜石粉末，不由得感慨道：“哇哦，我帅到掉渣了！”\n</color>",
-        "info": "拥有锋利的黑曜石雪爪，伤害很高。\n\n<color=#3D1400>啃咬伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>720+4400<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1</color>"
+        "info": "拥有锋利的黑曜石雪爪，伤害很高。\n\n<color=#3D1400>啃咬伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>720+4400（一类）</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1</color>"
       }
     },
     {
@@ -2060,7 +2060,7 @@
       "source": {
         "name": "超时空气球僵尸",
         "introduce": "<color=#3D1400>在被时空乱流拍扁又吹圆无数次后，超时空气球僵尸终于从异时空带回了另一个自己。“请问您为什么宁愿把异时空的自己带来，也不愿意到异时空去吃脑子？”答案是——异时空的他正是这么想的，现在，那个他正在帮他吸引火力。\n</color>",
-        "info": "召唤同位体上前吸引火力，自身则在空中潜行干扰。\n\n<color=#3D1400>韧性：</color><color=red>3000+6000<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢，同位体则为快</color>\n<color=#3D1400>特性：</color><color=red>飞行（持有气球）</color>\n<color=#3D1400>特点：</color><color=red>出场时在本列生成一个时空同位体</color>\n<color=#3D1400>本体：</color><color=red>免疫三叶草效果。在空中时使3×3范围植物减少90%攻击力。被击落时在3×3范围内随机传送，获得韧性为2000的一类防具</color>\n<color=#3D1400>同位体：</color><color=red>免疫伤害，速度×3，被击落、吹走或移动到地图左侧第二列时直接消失</color>\n<color=#3D1400>弱点：</color><color=red>仙人掌坚果、仙人掌保护伞、究极黑曜石高坚果</color>"
+        "info": "召唤同位体上前吸引火力，自身则在空中潜行干扰。\n\n<color=#3D1400>韧性：</color><color=red>3000+6000（一类）</color>\n<color=#3D1400>移速：</color><color=red>慢，同位体则为快</color>\n<color=#3D1400>特性：</color><color=red>飞行（持有气球）</color>\n<color=#3D1400>特点：</color><color=red>出场时在本列生成一个时空同位体</color>\n<color=#3D1400>本体：</color><color=red>免疫三叶草效果。在空中时使3×3范围植物减少90%攻击力。被击落时在3×3范围内随机传送，获得韧性为2000的一类防具</color>\n<color=#3D1400>同位体：</color><color=red>免疫伤害，速度×3，被击落、吹走或移动到地图左侧第二列时直接消失</color>\n<color=#3D1400>弱点：</color><color=red>仙人掌坚果、仙人掌保护伞、究极黑曜石高坚果</color>"
       }
     },
     {
@@ -2071,7 +2071,7 @@
       "source": {
         "name": "黑橄榄骑兵僵尸",
         "introduce": "<color=#3D1400>“这不公平！橄榄球就是要对抗的！难道我仅仅因为撞人太狠就要被判犯规吗？”黑橄榄骑兵僵尸愤愤不平道。“哦，当然不是。犯规的是您的马，您还是可以继续参赛的。”\n</color>",
-        "info": "驾驭着诅咒铁骑，一鼓作气冲向植物。\n\n<color=#3D1400>韧性：</color><color=red>本体3000+战马6000<sup>[二类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快\n冲锋时变为极快</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>免疫击退。冲锋出场，撞到植物时施加该植物[5%×(植物血量+韧性)/2]的诅咒层数。随后稳步前进，碾压时施加[1%×(植物血量+韧性)/2]的诅咒层数。战马或本体被击杀时下马，回满并保留本体血量，变为黑橄榄僵尸</color>\n<color=#3D1400>词条1：</color><color=red>铁蹄荡川：冲锋结束时，施加诅咒的范围扩大至3×3</color>\n<color=#3D1400>词条2：</color><color=red>紧追不放：碾压类僵尸的碾压被抵抗时，受到的强制击退量减半</color>\n"
+        "info": "驾驭着诅咒铁骑，一鼓作气冲向植物。\n\n<color=#3D1400>韧性：</color><color=red>本体3000+战马6000（二类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快\n冲锋时变为极快</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>免疫击退。冲锋出场，撞到植物时施加该植物[5%×(植物血量+韧性)/2]的诅咒层数。随后稳步前进，碾压时施加[1%×(植物血量+韧性)/2]的诅咒层数。战马或本体被击杀时下马，回满并保留本体血量，变为黑橄榄僵尸</color>\n<color=#3D1400>词条1：</color><color=red>铁蹄荡川：冲锋结束时，施加诅咒的范围扩大至3×3</color>\n<color=#3D1400>词条2：</color><color=red>紧追不放：碾压类僵尸的碾压被抵抗时，受到的强制击退量减半</color>\n"
       }
     },
     {
@@ -2082,7 +2082,7 @@
       "source": {
         "name": "机枪黑橄榄骑兵团长",
         "introduce": "<color=#3D1400>装备射程超远的强力机枪，为自己和坐骑穿戴坚韧的橄榄球服，用三份脑套餐买来骑士爵位，用旗帜指挥配合自己的战友，机枪黑橄榄骑兵团长从身体到名字都已经全副武装。“或许我们应该给他起一个简单点的名字，叫做坦克。”埃德加博士说道。\n</color>",
-        "info": "驾驭着诅咒铁骑稳步推进，情势不利时召集部下进攻。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>韧性：</color><color=red>本体4500+战马9000<sup>[二类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>免疫击退。每1.5秒发射6发铁豌豆。碾压时，施加[1%×(植物血量+韧性)/2]的诅咒层数。本体血量低于50%时召唤一列黑橄榄骑兵僵尸。战马或本体被击杀时下马，回满并保留本体血量，变为机枪黑橄榄僵尸</color>"
+        "info": "驾驭着诅咒铁骑稳步推进，情势不利时召集部下进攻。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>韧性：</color><color=red>本体4500+战马9000（二类）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>免疫击退。每1.5秒发射6发铁豌豆。碾压时，施加[1%×(植物血量+韧性)/2]的诅咒层数。本体血量低于50%时召唤一列黑橄榄骑兵僵尸。战马或本体被击杀时下马，回满并保留本体血量，变为机枪黑橄榄僵尸</color>"
       }
     },
     {
@@ -2093,7 +2093,7 @@
       "source": {
         "name": "黑袍小丑王",
         "introduce": "<color=#3D1400>黑袍小丑王简直是墓园里的大忙人。她参加将军和大帅的棋局对弈，在每周末的中世纪歌剧表演中扮演铁面人，担任篮球队的中锋，假扮羊角魔鬼吓唬那些在河边乱跑的小鬼僵尸，剩下的时间都用来缝补自己在上述活动中扯破的衣服。\n</color>",
-        "info": "可以向你的后排投掷被诅咒的玩偶匣。\n\n<color=#3D1400>韧性：</color><color=red>720+4400<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>持有不可被吸取的炸弹，一段时间后小概率自爆，大概率向最后列植物投掷。炸弹爆炸时释放玩偶匣爆炸，被扔出时仅造成1000物理伤害。炸弹会对炸到的植物（可被南瓜阻挡），或对将其弹走的叶子保护伞，施加[10%×(植物血量+韧性)/2]层诅咒</color>\n<color=#3D1400>词条1：</color><color=red>恶贯满盈：炸弹施加的诅咒量翻倍，且投掷6秒后重新获得诅咒玩偶匣</color>\n<color=#3D1400>词条2：</color><color=red>大变活尸：炸弹不会被保护伞弹走，且落地时召唤一个黑袍小丑王</color>\n"
+        "info": "可以向你的后排投掷被诅咒的玩偶匣。\n\n<color=#3D1400>韧性：</color><color=red>720+4400（一类）</color>\n<color=#3D1400>特点：</color><color=red>持有不可被吸取的炸弹，一段时间后小概率自爆，大概率向最后列植物投掷。炸弹爆炸时释放玩偶匣爆炸，被扔出时仅造成1000物理伤害。炸弹会对炸到的植物（可被南瓜阻挡），或对将其弹走的叶子保护伞，施加[10%×(植物血量+韧性)/2]层诅咒</color>\n<color=#3D1400>词条1：</color><color=red>恶贯满盈：炸弹施加的诅咒量翻倍，且投掷6秒后重新获得诅咒玩偶匣</color>\n<color=#3D1400>词条2：</color><color=red>大变活尸：炸弹不会被保护伞弹走，且落地时召唤一个黑袍小丑王</color>\n"
       }
     },
     {
@@ -2126,18 +2126,18 @@
       "source": {
         "name": "旗帜黑橄榄武士",
         "introduce": "<color=#3D1400>从小，旗帜黑橄榄武士最大的梦想就是收集所有比赛、对手和战斗中赢得的旗帜，并将它们佩戴在身上，以此展现自己的力量和技巧。虽然他至今还没能收集齐所有旗帜，但有一点可以肯定：他已经拥有了不少，而且每一面旗帜背后都有一段关于他如何获得它的漫长故事。\n</color>",
-        "info": "以翻滚穿隙入阵，凭利爪撕碎防线。\n\n<color=#3D1400>韧性：</color><color=red>3000+6000<sup>[一类]</sup></color>\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>拥有80%击退抗性。啃咬会附加等于攻击力的诅咒层数。首次啃咬后进行翻滚，向前无视植物移动2.7格</color>\n<color=#3D1400>词条1：</color><color=red>先声夺魁：黑武士及团长出场时立即翻滚一次</color>\n<color=#3D1400>词条2：</color><color=red>乘胜追击：黑武士及团长每次翻滚后攻击力翻倍</color>"
+        "info": "以翻滚穿隙入阵，凭利爪撕碎防线。\n\n<color=#3D1400>韧性：</color><color=red>3000+6000（一类）</color>\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>拥有80%击退抗性。啃咬会附加等于攻击力的诅咒层数。首次啃咬后进行翻滚，向前无视植物移动2.7格</color>\n<color=#3D1400>词条1：</color><color=red>先声夺魁：黑武士及团长出场时立即翻滚一次</color>\n<color=#3D1400>词条2：</color><color=red>乘胜追击：黑武士及团长每次翻滚后攻击力翻倍</color>"
       }
     },
     {
       "theZombieType": 257,
       "name": "Giga Football-nut Acrobat",
       "introduce": "<align=left><size=36><color=black>What is the most important thing for learning how to roll? Talent, technique, or tireless practice day and night? \"None of those!\" Giga Football-nut Acrobat Zombie gave the final answer: \"What you need to learn how to roll is a head hard enough to withstand it!\"</color>",
-      "info": "<size=36>A stronger Football Acrobat Zombie who rallies his troops and launches attacks with his rolls.\n\n<color=black>Damage: </color><color=#4B0082>200 (bite)\n<color=black>Toughness: </color>3000 + 12000 (Type 1)\n<color=black>Movement Speed: </color>Medium Fast\n<color=black>Traits: </color>\n<color=black>•</color> Has 80% knockback resistance. Bites apply Curse stacks equal to his attack power.\n<color=black>•</color> After his first bite, performs a roll, moving forward 2.9 tiles while ignoring plants, and summons a column of Giga Football Acrobat Zombies.\n<color=black>Odyssey Modifiers:</color>\n1. Roll once immediately on appearance\n2. Deal ×2 damage after rolling</color>",
+      "info": "<size=36>A stronger Football Acrobat Zombie who rallies his troops and launches attacks with his rolls.\n\n<color=black>Damage: </color><color=#4B0082>200 (bite)\n<color=black>Toughness: </color>3000 + 12000 (Type 1)\n<color=black>Movement Speed: </color>Fast\n<color=black>Traits: </color>\n<color=black>•</color> Has 80% knockback resistance. Bites apply Curse stacks equal to his attack power.\n<color=black>•</color> After his first bite, performs a roll, moving forward 2.9 tiles while ignoring plants, and summons a column of Giga Football Acrobat Zombies.</color>",
       "source": {
         "name": "黑橄榄高坚果武士团长",
         "introduce": "<color=#3D1400>学习翻滚最需要的是什么？是天赋、技巧，还是夜以继日的苦练？“都不是！”黑橄榄高坚果武士团长给出了最终的答案，“学习翻滚需要的，是一颗足够坚硬的脑袋！”\n</color>",
-        "info": "更强劲的黑橄榄武士，会以翻滚为号，召集部下进攻。\n\n<color=#3D1400>韧性：</color><color=red>3000+12000<sup>[一类]</sup></color>\n<color=#3D1400>啃咬伤害：</color><color=red>200</color>\n<color=#3D1400>移速：</color><color=red>快</color>\n<color=#3D1400>特点：</color><color=red>拥有80%击退抗性。啃咬会附加等于攻击力的诅咒层数。首次啃咬后进行翻滚，向前无视植物移动2.9格并召唤一列旗帜黑橄榄武士</color>"
+        "info": "更强劲的黑橄榄武士，会以翻滚为号，召集部下进攻。\n\n<color=#3D1400>韧性：</color><color=red>3000+12000（一类）</color>\n<color=#3D1400>啃咬伤害：</color><color=red>200</color>\n<color=#3D1400>移速：</color><color=red>快</color>\n<color=#3D1400>特点：</color><color=red>拥有80%击退抗性。啃咬会附加等于攻击力的诅咒层数。首次啃咬后进行翻滚，向前无视植物移动2.9格并召唤一列旗帜黑橄榄武士</color>"
       }
     },
     {
@@ -2166,7 +2166,7 @@
       "theZombieType": 260,
       "name": "Last Striker",
       "introduce": "<align=left><size=36><color=red>War is a grand drama with no final act. This is Last Striker's promise to return to the battlefield. He frees the vengeful spirits bound within his war banners and unleashes the power buried within him. Revenge after defeat? Or pursuit after victory? He cares not. It is the war itself that he enjoys.</color>",
-      "info": "<color=red>Your towering walls are nothing but fleeting illusions.</color>\n\n<color=black>Toughness: </color>90000\n<color=black>Movement Speed: </color>Fast\n<color=black>Traits:</color>\n<color=black>•</color> Boss. Immune to freeze, knockback, stuns, and lane-switching effects. Instantly kills any hypnotized zombies it touches. Enters in Charge Formation state when spawned, then changes state each time he re-enters.\n<color=black>• Charge Formation:</color> Enters from the right side of the field, planting 3 banners ahead of himself. Each banner spawns a Football-type zombie every 5s for 5 and lasts 5 summons. Attacks convert plants into Giga Football-nut Leader Zombies. Retreats and re-enters the field upon reaching the 2nd column.\n<color=black>• Acrobat Formation:</color> Rolls back and forth across the lawn, changing lanes whenever he reaches the 2nd or rightmost column and converts all plants encountered into Giga Football Strikers. Retreats and re-enters the lawn after 20s.",
+      "info": "<color=red>Your towering walls are nothing but fleeting illusions.</color>\n\n<color=black>Toughness: </color>90000\n<color=black>Movement Speed: </color>Fast\n<color=black>Traits:</color>\n<color=black>•</color> Boss. Immune to freeze, knockback, stuns, and lane-switching effects. Instantly kills any hypnotized zombies it touches. Enters in Charge Formation state when spawned, then changes state each time he re-enters.\n<color=black>• Charge Formation:</color> Enters from the right side of the field, planting 3 banners ahead of himself. Each banner spawns a Football-type zombie every 5s for 5 summons. Attacks convert plants into Giga Football-nut Leader Zombies. Retreats and re-enters the field upon reaching the 2nd column.\n<color=black>• Acrobat Formation:</color> Rolls back and forth across the lawn, changing lanes whenever he reaches the 2nd or rightmost column and converts all plants encountered into Giga Football Strikers. Retreats and re-enters the lawn after 20s.",
       "source": {
         "name": "<BOSS>黑橄榄将军",
         "introduce": "<color=#3D1400>战争是永不落幕的盛大戏剧。这是将军重临战场的诺言。他解放禁锢在战旗中的冤魂，释放深藏于体内的力量。战败后的复仇？亦或是胜利后的追击？将军都不在意，他享受的，是战争本身。\n</color>",
@@ -2181,18 +2181,18 @@
       "source": {
         "name": "<BOSS>舞台巡演车",
         "introduce": "<color=#3D1400>这是世界巡演的终站，这是舞台传奇的绝唱，全世界的歌迷都聚集于此，参加这最后的疯狂。歌舞一遍遍重来，谁都不愿意就此结束，舞台的烟雾腾起，只为遮挡住不舍的目光。\n</color>",
-        "info": "在完美无瑕的舞台上，献上永不谢幕的巡演。\n\n<color=#3D1400>韧性：</color><color=red>90000</color>\n<color=#3D1400>特点：</color><color=red>免疫冻结、定身、扎胎。在地图右半场来回移动。秒杀接触的植物和魅惑僵尸，对地刺则持续造成伤害</color>\n<color=#A86A44>技能1：</color><color=red>以受到0.01%血量的伤害为代价，免疫寒冷、蒜毒、红温状态，其中免疫红温时受到的伤害为0.04%血量</color>\n<color=#A86A44>技能2：</color><color=red>在场时，使场上一株植物成为“高光植物”。每隔30秒或高光植物死亡时，转移高光。高光植物会获得50%攻速加成和伤害加成。自身对高光植物以外的攻击，拥有80%减伤</color>\n<color=#A86A44>技能3：</color><color=red>每5秒换行一次，并在随机行召唤1台舞装花车</color>\n<color=#A86A44>技能4：</color><color=red>每约10秒，在周围召唤4个舞王指挥官和4个白色撑杆舞王</color>"
+        "info": "在完美无瑕的舞台上，献上永不谢幕的巡演。\n\n<color=#3D1400>韧性：</color><color=red>90000</color>\n<color=#3D1400>特点：</color><color=red>免疫冻结、定身、扎胎。以受到0.01%血量的伤害为代价，免疫寒冷、蒜毒、红温状态，其中免疫红温时受到的伤害×4。秒杀植物和魅惑僵尸，对地刺则持续造成伤害。在地图右半场来回移动。每5秒换行一次。每约10秒，召唤4个舞王指挥官和4个白色撑杆舞王</color>"
       }
     },
     {
       "theZombieType": 262,
       "name": "Harpooneer Frost Tall-nut",
       "introduce": "<align=left><size=36><color=black>Harpooneer Frost Tall-nut Zombie is the most famous fisherman in the Arctic Circle. His harpoon is used to catch the freshest live fish beneath the ice, while his Tall-nut head is used to crack open frozen fish that have been preserved for decades.</color>",
-      "info": "<size=36>Launches Snow Harpoons to glaciate prey, then carves them up one by one with his spear.\n\n<color=black>Toughness: </color>3000 + 6000 (Type 1)\n<color=black>Movement Speed: </color>Medium Fast\n<color=black>Traits: </color>\n<color=black>•</color> Inherits Giga Trident-nut Zombie traits for his harpoon targetting. Immune to Chill, vulnerable to Deep chill.\n<color=black>•</color> 6-9s after entering or when blocked, throws 3 snow harpoons at one target, each causing damage to plants equal to 20% (minimum of 60) of their current HP and applying glaciation.\n<color=black>•</color> Attacks at close range afterwards, applying 1 second of Freeze and 10 Cryo Points to plants in the 2 tiles in front. Plants become glaciated after accumulating 100 Cryo Points.\n<color=black>Odyssey Modifiers:</color>\n1. Now throws 2 extra snow harpoons each attack",
+      "info": "<size=36>Launches Snow Harpoons to glaciate prey, then carves them up one by one with his spear.\n\n<color=black>Toughness: </color>3000 + 6000 (Type 1)\n<color=black>Damage: </color>200\n<color=black>Movement Speed: </color>Medium\n<color=black>Traits: </color>\n<color=black>•</color> Inherits Giga Trident-nut Zombie traits for his harpoon targetting. Immune to Chill, vulnerable to Deep chill.\n<color=black>•</color> 6-9s after entering or when blocked, throws 3 snow harpoons at one target, each causing damage to plants equal to 20% (minimum of 60) of their current HP and applying glaciation.\n<color=black>•</color> Attacks at close range afterwards, applying 1 second of Freeze and 10 Cryo Points to plants in the 2 tiles in front. Plants become glaciated after accumulating 100 Cryo Points.\n<color=black>Odyssey Modifiers:</color>\n1. Now throws 2 extra snow harpoons each attack",
       "source": {
         "name": "冰封三叉戟僵尸",
         "introduce": "<color=#3D1400>冰封三叉戟僵尸是生活在北极圈最著名的渔夫。他的鱼叉用来捕捉冰层下最新鲜的活鱼，高坚果脑袋用来敲开保存了几十年的冻鱼。\n</color>",
-        "info": "投射雪叉冰封猎物，再以刺击逐一宰割。\n\n<color=#3D1400>韧性：</color><color=red>3000+6000<sup>[一类]</sup></color>\n<color=#3D1400>伤害：</color><color=red>200</color>\n<color=#3D1400>移速：</color><color=red>中等</color>\n<color=#3D1400>投射对象：</color><color=red>前方3列外最近植物</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1。出场6~9秒或被植物阻挡后，投射3发雪叉，每发命中植物后造成[20%植物血量，最低60]伤害并施加冰封。之后近程攻击，对前方两格的植物施加1秒冻结和10冰封值。累积100冰封值后植物会被冰封</color>"
+        "info": "投射雪叉冰封猎物，再以刺击逐一宰割。\n\n<color=#3D1400>韧性：</color><color=red>3000+6000（一类）</color>\n<color=#3D1400>伤害：</color><color=red>200</color>\n<color=#3D1400>移速：</color><color=red>中等</color>\n<color=#3D1400>投射对象：</color><color=red>前方3列外最近植物</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1。出场6~9秒或被植物阻挡后，投射3发雪叉，每发命中植物后造成[20%植物血量，最低60]伤害并施加冰封。之后近程攻击，对前方两格的植物施加1秒冻结和10冰封值。累积100冰封值后植物会被冰封</color>"
       }
     },
     {
@@ -2203,7 +2203,7 @@
       "source": {
         "name": "樱桃机枪学者僵尸",
         "introduce": "<color=#3D1400>“总有什么比眼前的数学游戏更重要，比如楼外的蒹葭，比如今晚的夜色”，樱桃机枪学者僵尸喃喃道，“等我解决完这道数独，一定要去亲自感受。不过嘛，它实在是有些难度。”\n</color>",
-        "info": "发怒时会发生大量爆炸樱桃的学者僵尸。\n\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>1500+1500<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>1级僵尸。拥有学者僵尸的特点。失去报纸后，每0.5秒发射4颗爆炸樱桃子弹</color>"
+        "info": "发怒时会发生大量爆炸樱桃的学者僵尸。\n\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>1500+1500（二类）</color>\n<color=#3D1400>特点：</color><color=red>1级僵尸。拥有学者僵尸的特点。失去报纸后，每0.5秒发射4颗爆炸樱桃子弹</color>"
       }
     },
     {
@@ -2214,7 +2214,7 @@
       "source": {
         "name": "樱桃机枪学士僵尸",
         "introduce": "<color=#3D1400>樱桃机枪学士僵尸是僵尸国际大学的著名爆炸学讲师，如果不是Z教授一再邀请并且保证花园里有他喜欢的东西，他可不会放下身段来这里。“好在Z教授没说错，”樱桃机枪学士僵尸说，“我最喜欢的三样东西，樱桃派，爆破，以及玩祖玛，这里都能满足。”\n</color>",
-        "info": "不发怒时也能发射爆炸樱桃的学者僵尸。\n\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>3000+3000<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。拥有樱桃机枪学者僵尸的特点。失去报纸前，每1.5秒发射4发爆炸樱桃子弹</color>"
+        "info": "不发怒时也能发射爆炸樱桃的学者僵尸。\n\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>3000+3000（二类）</color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。拥有樱桃机枪学者僵尸的特点。失去报纸前，每1.5秒发射4发爆炸樱桃子弹</color>"
       }
     },
     {
@@ -2225,7 +2225,7 @@
       "source": {
         "name": "樱桃机枪硕士僵尸",
         "introduce": "<color=#3D1400>为了在爆炸学领域进一步发展，樱桃机枪硕士僵尸准备去遥远的地方求学，看他背后背着的一筐樱桃派就知道，他已经做好了背井离乡的准备。\n</color>",
-        "info": "背上乃是毕业所制，若有触怒后果自负。\n\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>6000+6000<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。拥有樱桃机枪学士僵尸的特点，破报时会抄起背后的弹匣，然后每0.5秒额外发射1发子弹</color>"
+        "info": "背上乃是毕业所制，若有触怒后果自负。\n\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>6000+6000（二类）</color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。拥有樱桃机枪学士僵尸的特点，破报时会抄起背后的弹匣，然后每0.5秒额外发射1发子弹</color>"
       }
     },
     {
@@ -2236,7 +2236,7 @@
       "source": {
         "name": "黑橄榄僵尸",
         "introduce": "<color=#3D1400>也许是厌倦了万众瞩目的感觉，黑橄榄僵尸刻意抹去了身上一切的鲜红，换上更易在黑夜中遁藏的黑色橄榄球服。不过这身装扮让他看起来不像什么好人，每当他路过银行的时候，门口的保安都会不自觉地攥紧了警棍。\n</color>",
-        "info": "装备着新式漆黑盔甲的橄榄球员。\n\n<color=#3D1400>韧性：</color><color=red>6000+6000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>1级僵尸</color>"
+        "info": "装备着新式漆黑盔甲的橄榄球员。\n\n<color=#3D1400>韧性：</color><color=red>6000+6000（一类）</color>\n<color=#3D1400>特点：</color><color=red>1级僵尸</color>"
       }
     },
     {
@@ -2247,18 +2247,18 @@
       "source": {
         "name": "黑橄榄队长",
         "introduce": "<color=#3D1400>从神秘而幽暗的诡境秘闻中走来，黑暗，凶险，混乱已成为黑橄榄队长深不可测的代名词。无人知晓他来自何方，无人敢于探听他的过往。对于这两点，他本人其实也不知之甚详，所谓的过去对他而言不过像一场长久的清醒梦，在天明日出之际，又如同雾霭般散去。\n</color>",
-        "info": "黑夜中无畏的冲锋者，一个精锐的战士。\n\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>韧性：</color><color=red>12000+12000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。每3秒回复5%韧性的血量</color>"
+        "info": "黑夜中无畏的冲锋者，一个精锐的战士。\n\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>韧性：</color><color=red>12000+12000（一类）</color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。每3秒回复5%韧性的血量</color>"
       }
     },
     {
       "theZombieType": 305,
       "name": "Giga Football-nut Leader",
       "introduce": "<align=left><size=36><color=black>Right-hand zombie to the Striker, Giga Football-nut Leader is admired by subordinates and trusted by command. He's loyal, skilled, and confused why commendations never come in the form of fresh brains.</color>",
-      "info": "<size=36>Tears through the frontlines with ruthless power.\n\n<color=black>Damage: </color><color=#4B0082>200 (bite)</color>\n<color=black>Toughness: </color><color=#4B0082>24000 + 24000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> Inherits traits from previous tier(s).\n<color=black>•</color> Immune to knockback, chill, freeze, and butter.\n<color=black>•</color> Bites disable plant healing and make victims receive triple damage for 1s.</color>",
+      "info": "<size=36>Tears through the frontlines with ruthless power.\n\n<color=black>Damage: </color><color=#4B0082>200 (bite)</color>\n<color=black>Toughness: </color><color=#4B0082>24000 + 24000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> Inherits traits from previous tier(s).\n<color=black>•</color> Immune to knockback, chill, freeze, and butter.\n<color=black>•</color> Regenerates 5% max HP every 3s.\n<color=black>•</color> Bites disable plant healing and make victims receive triple damage for 1s.</color>",
       "source": {
         "name": "黑橄榄副将",
         "introduce": "<color=#3D1400>作为黑橄榄将军最得力的辅助者，军队武官中的二号人物，黑橄榄副将一直备受上级的器重和下属的爱戴。他能力出群，忠心耿耿，对每一个指令都深信不疑，除了一件事：为什么表彰会上颁发的是勋章而不是新鲜的脑子？\n</color>",
-        "info": "将军的得力副手之一，近程攻击极其残忍。\n\n<color=#3D1400>啃咬伤害：</color><color=red>200</color>\n<color=#3D1400>韧性：</color><color=red>24000+24000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。免疫击退、寒冷、冻结、黄油。每3秒回复5%韧性的血量，啃咬会使植物1秒内无法回血且受到伤害×3</color>"
+        "info": "将军的得力副手之一，近程攻击极其残忍。\n\n<color=#3D1400>啃咬伤害：</color><color=red>200</color>\n<color=#3D1400>韧性：</color><color=red>24000+24000（一类）</color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。免疫击退、寒冷、冻结、黄油。每3秒回复5%韧性的血量，啃咬会使植物1秒内无法回血且受到伤害×3</color>"
       }
     },
     {
@@ -2269,7 +2269,7 @@
       "source": {
         "name": "黑橄榄机枪副将",
         "introduce": "<color=#3D1400>黑橄榄机枪副将在战场上所向披靡、铁面无私、令人生畏。而在战场外，他却是饱受士兵们喜爱的长官，他最喜欢向士兵们表演自己的绝技——旗帜藏子弹。\n</color>",
-        "info": "将军的得力副手之一，远程火力如雨倾泻。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>啃咬伤害：</color><color=red>200</color>\n<color=#3D1400>韧性：</color><color=red>24000+24000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。免疫击退、寒冷、冻结、黄油。每0.1秒发射一发铁豌豆子弹</color>"
+        "info": "将军的得力副手之一，远程火力如雨倾泻。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>啃咬伤害：</color><color=red>200</color>\n<color=#3D1400>韧性：</color><color=red>24000+24000（一类）</color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。免疫击退、寒冷、冻结、黄油。每0.1秒发射一发铁豌豆子弹</color>"
       }
     },
     {
@@ -2368,7 +2368,7 @@
       "source": {
         "name": "橄榄三叉戟僵尸",
         "introduce": "<color=#3D1400>穿上防水的渔衣，带上锋利的鱼叉，再细心擦拭干净代表好运的水靴，新一轮的捕鱼开始了。哦，别忘了戴上头盔，防备来自没捕到鱼的同行的背刺。\n</color>",
-        "info": "向最后排植物扔出三叉戟。\n\n<color=#3D1400>韧性：</color><color=red>3000+3000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>1级僵尸。出场6~9秒或被植物阻挡后，向最后一列植物连续投射共4发三叉戟。三叉戟施加潮湿状态，造成植物当前血量20%的伤害，最低60</color>"
+        "info": "向最后排植物扔出三叉戟。\n\n<color=#3D1400>韧性：</color><color=red>3000+3000（一类）</color>\n<color=#3D1400>特点：</color><color=red>1级僵尸。出场6~9秒或被植物阻挡后，向最后一列植物连续投射共4发三叉戟。三叉戟造成植物当前血量20%的伤害，最低60</color>"
       }
     },
     {
@@ -2379,7 +2379,7 @@
       "source": {
         "name": "碧海三叉戟僵尸",
         "introduce": "<color=#3D1400>带上增强视力的滴眼液，准备好足够数量的鱼叉，再戴上保护自己的高坚果头盔，新一轮的捕鱼开始了。捕鱼的诀窍在于背刺那些能捕到鱼的同行。\n</color>",
-        "info": "随机扔出三叉戟，被它瞧上也只好听天由命。\n\n<color=#3D1400>韧性：</color><color=red>6000+6000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。出场6~9秒或被植物阻挡后，向4格外植物连续随机投射共8发三叉戟。自身扔出的三叉戟基础伤害增加100</color>"
+        "info": "随机扔出三叉戟，被它瞧上也只好听天由命。\n\n<color=#3D1400>韧性：</color><color=red>6000+6000（一类）</color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。出场6~9秒或被植物阻挡后，向4格外植物连续随机投射共8发三叉戟（不会被宝石伞类吸引）。自身扔出的三叉戟基础伤害增加100</color>"
       }
     },
     {
@@ -2390,40 +2390,40 @@
       "source": {
         "name": "深海三叉戟骁将",
         "introduce": "<color=#3D1400>深海三叉戟骁将原本应该是驾驶冲车的精英部队，看他携带的三叉戟数量就知道。但他没能通过头部大小测试、有摇头导致冲车侧翻的危险，因此依然是一个步兵。\n</color>",
-        "info": "强而有力地扔出散射的集束三叉戟。\n\n<color=#3D1400>韧性：</color><color=red>12000+12000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。出场6~9秒或被植物阻挡后，奋力投射共12发集束三叉戟，掷出后会对4格外每格植物分裂出1发三叉戟。自身扔出的三叉戟基础伤害增加300</color>"
+        "info": "强而有力地扔出散射的集束三叉戟。\n\n<color=#3D1400>韧性：</color><color=red>12000+12000（一类）</color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。出场6~9秒或被植物阻挡后，奋力投射共12发集束三叉戟，掷出后会对4格外每格植物分裂出1发三叉戟。自身扔出的三叉戟基础伤害增加300</color>"
       }
     },
     {
       "theZombieType": 318,
       "name": "Netherite Miner",
       "introduce": "<align=left><size=36><color=black>With a netherite pickaxe and forged mining license, this zombie set off to strike a coal deal with Queen Endoflame — though Piglin Corp's Wither Skeleton trafficking ring might prove stiff competition.</color>",
-      "info": "<size=36>Fastest digger in the Nether mines.\n\n<color=black>Toughness: </color><color=#4B0082>3000 + 3000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 1 Evolved Zombie.\n<color=black>•</color> Each attack adds 2000 mining progress to the plant. If mining progress exceeds the plant's HP, the plant is instantly destroyed.</color>",
+      "info": "<size=36>Fastest digger in the Nether mines.\n\n<color=black>Toughness: </color><color=#4B0082>3000 + 3000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 1 Evolved Zombie.\n<color=black>•</color> Each attack adds 1000 mining progress to the plant. If mining progress exceeds the plant's HP, the plant is instantly destroyed.</color>",
       "source": {
         "name": "下界合金矿镐僵尸",
         "introduce": "<color=#3D1400>下界合金制造矿镐，下界合金制作的许可证，矿镐僵尸开始了他的煤炭事业，想在火红莲女王那里卖个高价。但是猪灵集团的凋零骷髅产业链似乎更胜一筹。\n</color>",
-        "info": "使用下界合金锻造的装备的矿镐僵尸，挖掘速度极快。\n\n<color=#3D1400>韧性：</color><color=red>3000+3000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>1级僵尸。每次攻击都会赋予植物1000挖掘值，累计挖掘值超过植物血量时将其秒杀</color>"
+        "info": "使用下界合金锻造的装备的矿镐僵尸，挖掘速度极快。\n\n<color=#3D1400>韧性：</color><color=red>3000+3000（一类）</color>\n<color=#3D1400>特点：</color><color=red>1级僵尸。每次攻击都会赋予植物1000挖掘值，累计挖掘值超过植物血量时将其秒杀</color>"
       }
     },
     {
       "theZombieType": 319,
       "name": "Netherite Driller",
       "introduce": "<align=left><size=36><color=black>Praised at excavation contests for his lava-fueled netherite drill. Though he always forgets to mention that his hoe is also netherite, the dedication!</color>",
-      "info": "<size=36>Digs tunnels but gets easily lost.\n\n<color=black>Toughness: </color><color=#4B0082>6000 + 6000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 2 Evolved Zombie.\n<color=black>•</color> Each attack adds 4000 mining progress to the plant.\n<color=black>•</color> Digs underground and his drill cannot be pulled by Magnet-shrooms while underground.\n<color=black>•</color> Emerges randomly between columns 2-8.</color>",
+      "info": "<size=36>Digs tunnels but gets easily lost.\n\n<color=black>Toughness: </color><color=#4B0082>6000 + 6000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 2 Evolved Zombie.\n<color=black>•</color> Each attack adds 2000 mining progress to the plant.\n<color=black>•</color> Digs underground and his drill cannot be pulled by Magnet-shrooms while underground.\n<color=black>•</color> Emerges randomly between columns 3-9.</color>",
       "source": {
         "name": "下界合金钻僵尸",
         "introduce": "<color=#3D1400>下界合金钻僵尸在最近的几次挖掘大赛上表现亮眼，他当众表扬了自己的装备——下界合金制造的、用岩浆驱动的钻头。不过他没有告诉大家的是，他的头盔也是下界合金制造的。\n</color>",
-        "info": "可以挖掘地道，只是容易找不着北。\n\n<color=#3D1400>韧性：</color><color=red>6000+6000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。每次攻击赋予2000挖掘值。在地下时，会在3~9列随机出土</color>"
+        "info": "可以挖掘地道，只是容易找不着北。\n\n<color=#3D1400>韧性：</color><color=red>6000+6000（一类）</color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。每次攻击赋予2000挖掘值。在地下时，会在3~9列随机出土</color>"
       }
     },
     {
       "theZombieType": 320,
       "name": "Netherite Excavator",
       "introduce": "<align=left><size=36><color=black>Head of the Zombie's Nether Mining Bureau followed by hundreds of eager, labor-worthy zombies, he dreams of a mining empire. Edgar scoffs: \"He just keeps tunneling into other zombies' graves since he's blinded by his helmet. That's why they're always chasing him.\"</color>",
-      "info": "<size=36>Leads other zombies underground in one big dig.\n\n<color=black>Toughness: </color><color=#4B0082>12000 + 12000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> Each attack adds 8000 mining progress to the plant.\n<color=black>•</color> Inherits traits from previous tier(s).\n<color=black>•</color> Enters underground with nearby non-vehicle zombies. They emerge together later.</color>",
+      "info": "<size=36>Leads other zombies underground in one big dig.\n\n<color=black>Toughness: </color><color=#4B0082>12000 + 12000 (Type 1)</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> Each attack adds 4000 mining progress to the plant.\n<color=black>•</color> Inherits traits from previous tier(s).\n<color=black>•</color> Enters underground with nearby non-vehicle zombies. They emerge together in columns 3-9.</color>",
       "source": {
         "name": "武装下界合金钻僵尸",
         "introduce": "<color=#3D1400>他是僵尸挖掘大队的队长，每次出场都前呼后拥，据说这家伙正野心勃勃地准备建造属于自己的挖掘帝国。但埃德加博士对这个说法不屑一顾：“那只是因为头盔遮住了视线，让他总是挖穿其他僵尸的墓地，所以僵尸才一直跟着他。”\n</color>",
-        "info": "可以携带其他僵尸在地道中前进。\n\n<color=#3D1400>韧性：</color><color=red>12000+12000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。每次攻击赋予4000挖掘值。出场时携带附近的非载具僵尸一起潜入地下，会与携带的僵尸一同在3~9列出土</color>"
+        "info": "可以携带其他僵尸在地道中前进。\n\n<color=#3D1400>韧性：</color><color=red>12000+12000（一类）</color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。每次攻击赋予4000挖掘值。出场时携带附近的非载具僵尸一起潜入地下，会与携带的僵尸一同在3~9列出土</color>"
       }
     },
     {
@@ -2467,7 +2467,7 @@
       "source": {
         "name": "玩偶匣跳跳僵尸",
         "introduce": "<color=#3D1400>不要去打扰他，这家伙最近正处在恋爱期，不要和他谈任何关于这场恋爱的悲观话题，不然的话，会收获爆炸一般的报复。\n</color>",
-        "info": "使用新式炸弹跳杆的跳跳僵尸，磁性偏弱且不易脱手。\n\n<color=#3D1400>韧性：</color><color=red>3000+3000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>1级僵尸。拥有跳跳僵尸的特点，弹跳杆不会因伞类击退而失去。被击杀时，若持有弹跳杆则释放玩偶匣爆炸</color>"
+        "info": "使用新式炸弹跳杆的跳跳僵尸，磁性偏弱且不易脱手。\n\n<color=#3D1400>韧性：</color><color=red>3000+3000（一类）</color>\n<color=#3D1400>特点：</color><color=red>1级僵尸。拥有跳跳僵尸的特点，弹跳杆不会因伞类击退而失去。被击杀时，若持有弹跳杆则释放玩偶匣爆炸</color>"
       }
     },
     {
@@ -2478,7 +2478,7 @@
       "source": {
         "name": "玩偶匣跳跳王",
         "introduce": "<color=#3D1400>他曾经面临着玩偶匣，西瓜，跳跳杆滞销的难题，于是向投篮车僵尸求教，“你得把西瓜与玩偶匣联系起来想一想。”看得出来，他获得了爆炸性的成功。\n</color>",
-        "info": "为炸弹跳杆加装了一次性蓄力弹射装置。\n\n<color=#3D1400>韧性：</color><color=red>6000+6000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。拥有玩偶匣跳跳僵尸的特点。在右半场生成时，蓄力5秒后，大跳约4格远</color>"
+        "info": "为炸弹跳杆加装了一次性蓄力弹射装置。\n\n<color=#3D1400>韧性：</color><color=red>6000+6000（一类）</color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。拥有玩偶匣跳跳僵尸的特点。在右半场生成时，蓄力5秒后，大跳约4格远</color>"
       }
     },
     {
@@ -2489,7 +2489,7 @@
       "source": {
         "name": "惊魂玩偶匣跳跳王",
         "introduce": "<color=#3D1400>在花费了许多时间后，他终于从失恋的痛苦中走出。现在这家伙打扮得花枝招展，正准备向新的女神献爱。可怜的家伙，他的新目标是究极玩偶匣皇后，希望他的承受能力比过去强。\n</color>",
-        "info": "改良了弹射装置，跳杆的爆炸硝烟是他替身乔装的遮幕。\n\n<color=#3D1400>韧性：</color><color=red>12000+12000<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。拥有玩偶匣跳跳王的特点。其蓄力间隔降至0.5秒，且持有弹跳杆死亡时会额外复活（最多3次）</color>"
+        "info": "改良了弹射装置，跳杆的爆炸硝烟是他替身乔装的遮幕。\n\n<color=#3D1400>韧性：</color><color=red>12000+12000（一类）</color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。拥有玩偶匣跳跳王的特点。其蓄力间隔降至0.5秒，且持有弹跳杆死亡时会额外复活（最多3次）</color>"
       }
     },
     {
@@ -2551,7 +2551,7 @@
       "theZombieType": 332,
       "name": "Eternal Wraith",
       "introduce": "<align=left><size=36><color=black>Li Chi-hsing, a native of Fengdu, once said as a boy, \"I can see a jade seal there — it belongs to my family.\" Everyone laughed. At 24, amid famine, he rose in rebellion and declared himself king of Fengdu. When he received the jade seal, it scorched his face. The next year brought another famine. He was ousted, barely escaping with his life. His tongue wounded by the seal, when asked his name, he could only mumble: \"I'm Li..ch..\"</color>",
-      "info": "<size=36>A wraith that phases through plants and strikes with imperial wrath.\n\n<color=black>Damage: </color><color=#4B0082>300/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>12000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> On the right side of the lawn, every 4-8 seconds, phases through up to 4 tiles ignoring plants, reaching as far into the row as possible and dealing damage along the way. If no bypassable plants are present, dashes forward 1 tile instead.\n<color=black>•</color> On the left side, attempting to phase disables this skill.\n<color=black>•</color> When killed by damage, deals 500 damage to all plants in a 3×3 area.</color>",
+      "info": "<size=36>A wraith that phases through plants and strikes with imperial wrath.\n\n<color=black>Damage: </color><color=#4B0082>1000 (Non-bite)</color>\n<color=black>Toughness: </color><color=#4B0082>12000</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>•</color> Tier 3 Evolved Zombie.\n<color=black>•</color> On the right side of the lawn, every 4-8 seconds, phases through up to 4 tiles ignoring plants, reaching as far into the row as possible and dealing damage along the way. If no bypassable plants are present, dashes forward 1 tile instead.\n<color=black>•</color> On the left side, attempting to phase disables this skill.\n<color=black>•</color> When killed by damage, deals 500 damage to all plants in a 3×3 area.</color>",
       "source": {
         "name": "万年尸皇",
         "introduce": "<color=#3D1400>史望者，酆都人也。幼时语人：“吾能见彼处玉玺，乃吾家之宝。”闻者皆笑。年二十四，岁大饥，史望揭竿而起，定酆都，自王。受玺，相玺脱手，绝面。彼岁又大饥，已而复为义军所逐，幸得亡走。其舌为玉玺所伤，人问名姓，讷讷言“尸皇”而已。\n</color>",
@@ -2577,7 +2577,7 @@
       "source": {
         "name": "重装三叉戟冲车",
         "introduce": "<color=#3D1400>冲车的三叉戟投掷训练十分特别。由于无法调整弹道，驾驶员只能调整冲车位置进行打靶训练。“微调……再微调……”啪！冲车翻进了旁边的池塘。\n</color>",
-        "info": "倾泻大量三叉戟。\n\n<color=#3D1400>韧性：</color><color=red>3000+3000<sup>[一类]</sup></color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。拥有轻装三叉戟冲车的特点，每次发射的三叉戟数量增至14发</color>"
+        "info": "倾泻大量三叉戟。\n\n<color=#3D1400>韧性：</color><color=red>3000+3000（一类）</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>2级僵尸。拥有轻装三叉戟冲车的特点，每次发射的三叉戟数量增至14发</color>"
       }
     },
     {
@@ -2588,7 +2588,7 @@
       "source": {
         "name": "殉爆三叉戟冲车",
         "introduce": "<color=#3D1400>一名精英三叉戟战士带着丰富的经验和优秀的战绩来到冲车营，作为新的驾驶员。他曾在雪原捕猎过雪兽，也曾在湿地与鳄鱼以命相搏。现在他来到了你的面前，准备与你大战一场。来吧！你可闪得过此一击？\n</color>",
-        "info": "倾泻大量三叉戟，装载的三叉戟拥有殉爆式散射能力。\n\n<color=#3D1400>韧性：</color><color=red>6000+6000<sup>[一类]</sup></color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。拥有重装三叉戟冲车的特点。死亡时，未投射的三叉戟会在本行半径约3.5格内随机散落并伤害植物</color>"
+        "info": "倾泻大量三叉戟，装载的三叉戟拥有殉爆式散射能力。\n\n<color=#3D1400>韧性：</color><color=red>6000+6000（一类）</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>3级僵尸。拥有重装三叉戟冲车的特点。死亡时，未投射的三叉戟会在本行半径约3.5格内随机散落并伤害植物</color>"
       }
     },
     {
