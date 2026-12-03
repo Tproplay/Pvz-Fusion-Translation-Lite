@@ -1,0 +1,125 @@
+<Window x:Class="PvzFusionLocalizer.Views.ConflictResolverDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:helpers="clr-namespace:PvzFusionLocalizer.Helpers"
+        Title="Merge Conflict Resolver"
+        Height="640" Width="920"
+        MinHeight="500" MinWidth="740"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource AppBgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header + Bulk Actions -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="Keep All Mine" Click="OnKeepAllMineClick" Margin="0,0,8,0" Padding="11,5"/>
+                <Button Content="Use All Upstream" Style="{StaticResource AccentButton}" Click="OnUseAllTheirsClick" Padding="11,5"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,16,0">
+                <TextBlock Text="Resolve Translation Conflicts" FontSize="19" FontWeight="Bold"/>
+                <TextBlock x:Name="SubtitleText"
+                           Text="Both you and GitHub edited the same entries. Choose which version to keep or edit the final result."
+                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Main Split: Conflict List | Side-by-Side Editor -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="290" MinWidth="220"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Conflict Items -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="10">
+                <DockPanel>
+                    <TextBlock x:Name="CountHeaderText" DockPanel.Dock="Top" Text="0 of 0 resolved"
+                               FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="2,0,0,8"/>
+                    <ListBox x:Name="ConflictsList" SelectionChanged="OnConflictSelected" BorderThickness="0" Background="Transparent" Padding="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,2">
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Right" Background="{DynamicResource ElevatedBgBrush}" CornerRadius="5" Padding="6,1" Margin="6,0,0,0">
+                                            <TextBlock Text="{Binding StatusBadge}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource InfoBrush}"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding KeyPath}" FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding FilePath}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- Right: Mine vs Upstream + Resolved -->
+            <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="1.15*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                        <TextBlock x:Name="SelectedFileText" FontFamily="Cascadia Code, Consolas, monospace" FontSize="11" Foreground="{DynamicResource InfoBrush}"/>
+                        <TextBlock x:Name="SelectedKeyText" FontSize="14.5" FontWeight="Bold" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <!-- Mine -->
+                    <DockPanel Grid.Row="1" Margin="0,0,0,10">
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                            <Button DockPanel.Dock="Right" Content="Keep Mine" Click="OnKeepMineClick" Padding="10,3" FontSize="11"/>
+                            <TextBlock Text="YOUR LOCAL EDIT (MINE)" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource WarningTextBrush}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBox x:Name="MineBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Padding="8"/>
+                    </DockPanel>
+
+                    <!-- Theirs -->
+                    <DockPanel Grid.Row="2" Margin="0,0,0,10">
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                            <Button DockPanel.Dock="Right" Content="Use Upstream" Style="{StaticResource AccentButton}" Click="OnUseTheirsClick" Padding="10,3" FontSize="11"/>
+                            <TextBlock Text="INCOMING FROM GITHUB (UPSTREAM)" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBox x:Name="TheirBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Padding="8"/>
+                    </DockPanel>
+
+                    <!-- Resolved Output -->
+                    <DockPanel Grid.Row="3">
+                        <TextBlock DockPanel.Dock="Top" Text="FINAL RESOLVED TEXT (Editable)" FontSize="10.5" FontWeight="Bold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,4"/>
+                        <TextBox x:Name="ResolvedBox" AcceptsReturn="True" TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Padding="8"
+                                 TextChanged="OnResolvedBoxChanged"/>
+                    </DockPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Status -->
+        <Border Grid.Row="2" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,12">
+            <TextBlock x:Name="StatusText" Text="Select each pending item and choose Mine, Upstream, or edit manually."
+                       FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Bottom Actions -->
+        <DockPanel Grid.Row="3">
+            <Button x:Name="AbortBtn" DockPanel.Dock="Left" Content="Abort Sync (Keep Repo Clean)" Click="OnAbortClick" Padding="12,7"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="ApplyBtn" Content="Apply Resolutions &amp; Finish Sync" Style="{StaticResource PrimaryButton}" Click="OnApplyClick" Padding="16,7"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

@@ -31,4 +31,5 @@ public sealed class AppSettings
     public bool AutoCheckTranslationUpdates { get; set; } = true;
     public bool AutoCheckAppUpdates { get; set; } = true;
     public bool SkipRepoSetupPrompt { get; set; } = false;
+    public bool IsDebugMode { get; set; } = false;
 }

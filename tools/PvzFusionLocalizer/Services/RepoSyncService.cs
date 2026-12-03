@@ -28,7 +28,10 @@ public sealed record TranslationUpdateStatus(
 public sealed record RepoSyncResult(
     bool Success,
     string Message,
-    string? RepoRoot = null);
+    string? RepoRoot = null,
+    bool HasMergeConflicts = false,
+    bool IsStashPopConflict = false,
+    IReadOnlyList<string>? ConflictedFiles = null);
 
 public sealed class RepoSyncService
 {
@@ -417,6 +420,18 @@ public sealed class RepoSyncService
             mergeRes = await RunProcessAsync("git", "merge FETCH_HEAD --no-edit", repoRoot);
             if (mergeRes.ExitCode != 0)
             {
+                var unmerged = await GetUnmergedFilesAsync(repoRoot);
+                if (unmerged.Count > 0)
+                {
+                    return new RepoSyncResult(
+                        false,
+                        $"Merge conflict in {unmerged.Count} file(s). Open the Merge Conflict Resolver to choose which translations to keep.",
+                        repoRoot,
+                        HasMergeConflicts: true,
+                        IsStashPopConflict: false,
+                        ConflictedFiles: unmerged);
+                }
+
                 await RunProcessAsync("git", "merge --abort", repoRoot);
                 if (stashed) await RunProcessAsync("git", "stash pop", repoRoot);
                 return new RepoSyncResult(false,
@@ -430,6 +445,18 @@ public sealed class RepoSyncService
             var popRes = await RunProcessAsync("git", "stash pop", repoRoot);
             if (popRes.ExitCode != 0)
             {
+                var unmerged = await GetUnmergedFilesAsync(repoRoot);
+                if (unmerged.Count > 0)
+                {
+                    return new RepoSyncResult(
+                        false,
+                        $"Updated from GitHub, but your local edits conflict in {unmerged.Count} file(s). Open the Merge Conflict Resolver to keep yours or use upstream.",
+                        repoRoot,
+                        HasMergeConflicts: true,
+                        IsStashPopConflict: true,
+                        ConflictedFiles: unmerged);
+                }
+
                 return new RepoSyncResult(true,
                     "Downloaded updates, but your local changes had a conflict when re-applying (kept safely in `git stash`).",
                     repoRoot);
@@ -437,6 +464,21 @@ public sealed class RepoSyncService
         }
 
         return new RepoSyncResult(true, "Downloaded and merged the latest translations.", repoRoot);
+    }
+
+    private static async Task<List<string>> GetUnmergedFilesAsync(string repoRoot)
+    {
+        var diffRes = await RunProcessAsync("git", "diff --name-only --diff-filter=U", repoRoot);
+        if (diffRes.ExitCode != 0 || string.IsNullOrWhiteSpace(diffRes.Stdout))
+        {
+            return new List<string>();
+        }
+        return diffRes.Stdout
+            .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+            .Select(s => s.Trim().Trim('"'))
+            .Where(s => !string.IsNullOrWhiteSpace(s))
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
     }
 
     public async Task<RepoSyncResult> CloneRepositoryAsync(

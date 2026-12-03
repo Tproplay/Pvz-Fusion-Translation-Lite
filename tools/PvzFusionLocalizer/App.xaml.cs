@@ -29,7 +29,18 @@ public partial class App : Application
         }
 
         base.OnStartup(e);
-        var mainWindow = new MainWindow();
+        bool debugMode = e.Args.Any(a => a.Equals("--debug", StringComparison.OrdinalIgnoreCase));
+#if DEBUG
+        debugMode = true;
+#endif
+        var mainWindow = new MainWindow(debugMode);
+        DispatcherUnhandledException += (_, args) =>
+        {
+            if (mainWindow.DataContext is ViewModels.MainViewModel vm)
+            {
+                vm.LogDebug("UnhandledException", args.Exception.ToString());
+            }
+        };
         mainWindow.Show();
     }
 

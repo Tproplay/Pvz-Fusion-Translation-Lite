@@ -8,6 +8,7 @@ using System.Windows.Media;
 using Microsoft.Win32;
 using PvzFusionLocalizer.Helpers;
 using PvzFusionLocalizer.Models;
+using PvzFusionLocalizer.Services;
 using PvzFusionLocalizer.ViewModels;
 
 namespace PvzFusionLocalizer.Views;
@@ -27,10 +28,10 @@ public partial class MainWindow : Window
     private double _panOriginY;
     private TextBox? _activeTagEditor;
 
-    public MainWindow()
+    public MainWindow(bool debugMode = false)
     {
         InitializeComponent();
-        var vm = new MainViewModel();
+        var vm = new MainViewModel(debugMode);
         DataContext = vm;
 
         if (vm.IsLightTheme && Application.Current is App app)
@@ -393,6 +394,54 @@ public partial class MainWindow : Window
             }
         }
 
+        if (res.HasMergeConflicts && res.ConflictedFiles is { Count: > 0 })
+        {
+            var conflictSvc = new MergeConflictService();
+            var report = await conflictSvc.InspectConflictsAsync(Vm.RepoRoot, res.ConflictedFiles, res.IsStashPopConflict);
+
+            if (report.Conflicts.Count == 0)
+            {
+                res = await conflictSvc.ApplyResolutionsAsync(
+                    Vm.RepoRoot,
+                    res.ConflictedFiles,
+                    Array.Empty<MergeConflictItem>(),
+                    res.IsStashPopConflict);
+                if (res.Success)
+                {
+                    Vm.ReloadLocaleFromDisk();
+                    _ = Vm.CheckForTranslationUpdatesAsync(manual: false);
+                }
+            }
+            else
+            {
+                var resolver = new ConflictResolverDialog(
+                    Vm.RepoRoot,
+                    res.ConflictedFiles,
+                    report.Conflicts,
+                    res.IsStashPopConflict,
+                    report.AutoResolvedFileCount,
+                    isSimulated: false,
+                    isDarkTheme: !Vm.IsLightTheme)
+                {
+                    Owner = this
+                };
+
+                bool? applied = resolver.ShowDialog();
+                res = resolver.FinalResult ?? new RepoSyncResult(false, "Sync cancelled.");
+                if (applied == true && res.Success)
+                {
+                    Vm.ReloadLocaleFromDisk();
+                    _ = Vm.CheckForTranslationUpdatesAsync(manual: false);
+                }
+                else
+                {
+                    Vm.StatusMessage = res.Message;
+                    MessageBox.Show(this, res.Message, "Merge Conflicts", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+            }
+        }
+
         MessageBox.Show(
             this,
             res.Message,
@@ -403,6 +452,46 @@ public partial class MainWindow : Window
 
     private void OnDismissUpdateBannerClick(object sender, RoutedEventArgs e) => Vm.DismissUpdateBanner();
     private void OnDismissAppUpdateBannerClick(object sender, RoutedEventArgs e) => Vm.DismissAppUpdateBanner();
+
+    private void OnSimulateConflictsClick(object sender, RoutedEventArgs e)
+    {
+        var items = MergeConflictService.CreateSimulatedConflicts();
+        var files = items.Select(i => i.FilePath).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        var dlg = new ConflictResolverDialog(
+            Vm.RepoRoot,
+            files,
+            items,
+            isStashPop: false,
+            autoMergedCount: 1,
+            isSimulated: true,
+            isDarkTheme: !Vm.IsLightTheme)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true && dlg.FinalResult != null)
+        {
+            Vm.LogDebug("ConflictTest", dlg.FinalResult.Message);
+            Vm.StatusMessage = dlg.FinalResult.Message;
+        }
+    }
+
+    private void OnOpenSettingsFolderClick(object sender, RoutedEventArgs e)
+    {
+        var dir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "PvzFusionLocalizer");
+        Directory.CreateDirectory(dir);
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", dir) { UseShellExecute = true });
+    }
+
+    private void OnCopyDiagnosticsClick(object sender, RoutedEventArgs e)
+    {
+        var payload = $"{Vm.DebugEnvironmentInfo}\n\n--- Debug Log ---\n{Vm.DebugLogText}";
+        Clipboard.SetText(payload);
+        Vm.StatusMessage = "Copied diagnostics & debug log to clipboard.";
+    }
+
+    private void OnClearDebugLogClick(object sender, RoutedEventArgs e) => Vm.ClearDebugLog();
 
     private async void OnCheckAppUpdateClick(object sender, RoutedEventArgs e)
     {

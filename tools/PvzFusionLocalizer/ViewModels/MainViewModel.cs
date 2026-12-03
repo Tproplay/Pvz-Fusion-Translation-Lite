@@ -34,6 +34,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private readonly Dictionary<TranslationEntry, EntryStatSnapshot> _entrySnapshots = new(ReferenceEqualityComparer.Instance);
     private readonly Dictionary<TranslationEntry, GlossaryEntry> _glossarySyncMap = new(ReferenceEqualityComparer.Instance);
     private readonly StringBuilder _logBuilder = new();
+    private readonly StringBuilder _debugLogBuilder = new();
     private readonly AppSettings _settings;
 
     private readonly DispatcherTimer _buildTimer;
@@ -82,6 +83,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _autoCheckTranslationUpdates = true;
     private bool _autoCheckAppUpdates = true;
     private bool _skipRepoSetupPrompt;
+    private bool _isDebugMode;
+    private readonly bool _launchedWithDebugFlag;
     private bool _isCheckingUpdates;
     private bool _isDownloadingUpdates;
     private bool _hasTranslationUpdate;
@@ -193,9 +196,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
         new(0, "All rows")
     };
 
-    public MainViewModel()
+    public MainViewModel(bool debugFlag = false)
     {
         _settings = SettingsService.Load();
+        _launchedWithDebugFlag = debugFlag;
+        _isDebugMode = _settings.IsDebugMode || debugFlag;
         _selectedPlatform = _settings.SelectedPlatform;
         _selectedVariant = _settings.SelectedVariant;
         _buildStrings = _settings.BuildStrings;
@@ -258,6 +263,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             LoadRepository(detected, _settings.LastLocaleCode);
         }
+        LogDebug("Startup", $"Initialized Localizer (DebugMode={_isDebugMode}, Repo={detected ?? "(none)"})");
     }
 
     private static DispatcherTimer CreateDebounceTimer(int milliseconds, Action callback)
@@ -428,6 +434,56 @@ public sealed class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged();
             PersistSettings();
         }
+    }
+
+    public bool IsDebugMode
+    {
+        get => _isDebugMode;
+        set
+        {
+            if (_isDebugMode == value) return;
+            _isDebugMode = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(DebugEnvironmentInfo));
+            OnPropertyChanged(nameof(DebugLogText));
+            LogDebug("Mode", value ? "Debug Mode enabled." : "Debug Mode disabled.");
+            PersistSettings();
+        }
+    }
+
+    public string DebugLogText => _debugLogBuilder.ToString();
+
+    public string DebugEnvironmentInfo
+    {
+        get
+        {
+            var (appDir, exePath, variant, isSourceDev) = AppUpdaterService.DetectInstallInfo();
+            var settingsFile = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "PvzFusionLocalizer", "settings.json");
+            return $"Process: {exePath}\n" +
+                   $"AppDir: {appDir} (variant={variant}, binDevBuild={isSourceDev}, cliDebug={_launchedWithDebugFlag})\n" +
+                   $"RepoRoot: {(string.IsNullOrEmpty(RepoRoot) ? "(none)" : RepoRoot)}\n" +
+                   $"ActiveLocale: {SelectedLocale?.Code ?? "(none)"} | PC Dir: {PcDir} | Base APK: {BaseApk}\n" +
+                   $"Settings: {settingsFile}";
+        }
+    }
+
+    public void LogDebug(string category, string message)
+    {
+        var line = $"[{DateTime.Now:HH:mm:ss}] [{category}] {message}";
+        _debugLogBuilder.AppendLine(line);
+        if (_debugLogBuilder.Length > 32000)
+        {
+            _debugLogBuilder.Remove(0, _debugLogBuilder.Length - 24000);
+        }
+        OnPropertyChanged(nameof(DebugLogText));
+    }
+
+    public void ClearDebugLog()
+    {
+        _debugLogBuilder.Clear();
+        OnPropertyChanged(nameof(DebugLogText));
     }
 
     public bool IsCheckingUpdates
@@ -1299,8 +1355,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public async Task<AppUpdateStatus> CheckForAppUpdateAsync(bool manual = false)
     {
+        if (!manual && IsDebugMode)
+        {
+            AppUpdateSummary = "Debug Mode active — startup app self-update check skipped for local build.";
+            LogDebug("AppUpdater", AppUpdateSummary);
+            return new AppUpdateStatus(false, false, true, "debug", string.Empty, string.Empty, string.Empty,
+                null, 0, AppUpdateSummary, null);
+        }
+
         IsCheckingAppUpdate = true;
         if (manual) StatusMessage = "Checking GitHub for PvZ Fusion Localizer app updates...";
+        LogDebug("AppUpdater", $"Checking dev-tools release (manual={manual})...");
         try
         {
             var status = await _appUpdater.CheckForAppUpdateAsync();
@@ -2746,6 +2811,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.AutoCheckTranslationUpdates = AutoCheckTranslationUpdates;
         _settings.AutoCheckAppUpdates = AutoCheckAppUpdates;
         _settings.SkipRepoSetupPrompt = SkipRepoSetupPrompt;
+        if (!_launchedWithDebugFlag)
+        {
+            _settings.IsDebugMode = IsDebugMode;
+        }
         _settings.IsGlossaryOpen = IsGlossaryOpen;
         _settings.BuildStrings = BuildStrings;
         _settings.BuildTextures = BuildTextures;
