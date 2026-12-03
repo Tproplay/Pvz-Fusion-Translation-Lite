@@ -26,7 +26,7 @@
     },
     "3": {
       "name": "Overkill",
-      "desc": "<color=red>Gatling Doom</color>: Now fires an Ultimate Doom Shell every round instead of every 4th round\n<color=red>Gatling Frenzy-shroom</color>: Now fires an Ultimate Doom Shell every 4 attacks\nEffects also apply to SP variants",
+      "desc": "<color=red>Gatling Doom</color>: Now fires an Ultimate Doom Shell every 4th shot\n<color=red>Gatling Frenzy-shroom</color>: Shares the above effect\nEffects also apply to SP variants",
       "source": {
         "name": "",
         "desc": "核能威慑：\n◆<color=red>毁灭菇机枪射手</color>：每第4发就能发射大型子弹\n◆<color=red>毁灭机枪胆小菇</color>：共享以上效果\n◆进阶形态共享以上效果"
@@ -290,7 +290,7 @@
     },
     "36": {
       "name": "Explosive Breath",
-      "desc": "<color=red>Pyroboros Pot</color> Subspecies Unlocked\n<color=red>Dragonbreath Torcher</color>: Explosion Frequency ×2",
+      "desc": "<color=red>Pyroboros Pot</color> Subspecies Unlocked\n<color=red>Dragonbreath Torcher</color>: Explosion Frequency ×2\n<color=red>Pyroboros Pot</color>: Speed boost duration ×2",
       "source": {
         "name": "",
         "desc": "爆裂连珠：\n<nobr>·解锁<color=red>烈焰盘龙盆</color></nobr>\n◆<color=red>烈焰竹龙</color>：吐息的爆炸频率翻倍\n◆<color=red>烈焰盘龙盆</color>：提供的速度加成时间翻倍"
@@ -298,7 +298,7 @@
     },
     "37": {
       "name": "Heat Momentum",
-      "desc": "<color=red>Dragonbreath Torcher</color>: Each zombie hit by <color=red>Dragonbreath Torcher</color>'s fire breath increases the damage of the next hit of that same attack by 1%, stacking up to 400%",
+      "desc": "<color=red>Dragonbreath Torcher</color>: Each zombie hit by <color=red>Dragonbreath Torcher</color>'s fire breath increases the damage of the next hit of that same attack by 1%, stacking up to 400%\n<color=red>Pyroboros Pot</color>: Triggers <color=red>Cherry Bomb</color> and <color=red>Jalapeno</color> effects every 4s",
       "source": {
         "name": "",
         "desc": "烈火锋芒：\n◆<color=red>烈焰竹龙</color>：一轮吐息中，每命中一个僵尸，下一段伤害增加1%，最高增加400%\n◆<color=red>烈焰盘龙盆</color>：每4秒会释放樱桃炸弹和火爆辣椒效果"
@@ -746,7 +746,7 @@
     },
     "4000": {
       "name": "Abyssal Chibi",
-      "desc": "Summons an Abyssal Chibi to fight for you (replaces current Pet). His hammer smash damages both nearby plants and zombies, grants damage reduction to affected plants, and deals increased damage to zombies based on nearby plants' HP. Hammer effects scale with XP level.",
+      "desc": "Summons an Abyssal Chibi to fight for you (replaces current Pet). His hammer smash damages both nearby plants and zombies, grants 90% damage reduction to affected plants, and deals increased damage to zombies based on nearby plants' HP. Hammer effects scale with XP level.",
       "source": {
         "name": "",
         "desc": "【缩小射线】：迷你黑曜石巨人将会随同作战。大范围锤击会损伤植物并暂时提供90%减伤，且以此增加对僵尸的威力。与原型领袖共场时，锤击频率提升。本系列词条只会生效一个"
@@ -762,7 +762,7 @@
     },
     "4002": {
       "name": "Prototype Iceborg",
-      "desc": "Summons a Prototype Iceborg to fight for you (replaces current Pet). She targets the highest-HP lane and fires ice projectiles. Damage increases based on the number of chilled/frozen zombies, and gains infinite pierce & bonus xp if the Iceborg Executrix is on the field. Projectile damage scale with xp level",
+      "desc": "Summons a Prototype Iceborg to fight for you (replaces current Pet). Every 3s, she targets the highest-HP lane and fires ice projectiles. Damage increases based on the number of chilled/frozen zombies, and gains infinite pierce & bonus xp if the Iceborg Executrix is on the field. Projectile damage scale with xp level",
       "source": {
         "name": "",
         "desc": "【缩小射线】：迷你雪原女皇将会随同作战。每3秒甩出雪球和小冰锥，伤害随场上寒冷与冻结的僵尸数量增加。与原型领袖共场时，发射的小冰锥无限穿透。本系列词条只会生效一个"
@@ -986,7 +986,7 @@
     },
     "10003": {
       "name": "Accelerator",
-      "desc": "Increase the speed of (1+n) random plants, where n is the number of Plant modifiers you currently have",
+      "desc": "Double the speed of (1+n) random plants, where n is the number of Plant modifiers you currently have",
       "source": {
         "name": "",
         "desc": "唯快不破：将1+x株随机植物的速度增加1倍，x为你当前已拥有植物词条的数量"
@@ -1746,7 +1746,7 @@
     },
     "13048": {
       "name": "Omnipotence - B",
-      "desc": "Increase Luck by 75, overall attack damage by 10%, 3 rerolls, and respawn timer reduction by 30%",
+      "desc": "Increase Luck by 75, overall attack damage by 30%, 3 rerolls, and respawn timer reduction by 30%",
       "source": {
         "name": "",
         "desc": "沉淀-全能：幸运提高75，全体伤害增幅提高30%，获得3次刷新机会，复活时间降低30%"
@@ -2180,7 +2180,7 @@
     },
     "40": {
       "name": "Target Lock",
-      "desc": "Maelonstrom: Nebula Rift now focuses on the zombie with the least HP for the first half of the barrage\n<color=red>Fungularity</color>: Now only creates one set of portals, but they spawn ×10 ice particle streams",
+      "desc": "Maelonstrom: Nebula Rift now focuses on the zombie with the least HP for the first half of the barrage\n<color=red>Fungularity</color>: Now only creates one set of portals, but they spawn ×2 ice particle streams",
       "source": {
         "name": "",
         "desc": "集中轰炸：\n◆<nobr><color=red>究极冰神西瓜</color></nobr>：召唤的星云命中效率大幅提高\n◆<nobr><color=red>究极冰神毁灭菇</color></nobr>：创建的传送门收束至一列，生成的时空冰流总数翻倍"
@@ -2268,7 +2268,7 @@
     },
     "51": {
       "name": "Focused Fire",
-      "desc": "<color=red>Buckshot Commando</color>: All Commandos Ultimate Damage ×2 and no longer spread, <color=red>Melancholy Commando</color>'s projectiles now seek zombies\n<color=red>Synchronizer Snipea</color>: All Snipeas required shots before triggering Headshot -3",
+      "desc": "<color=red>Buckshot Commando</color>: All Commandos Ultimate Damage ×2 and no longer spread, <color=red>Melancholy Commando</color>'s projectiles now seek zombies\n<color=red>Synchronizer Snipea</color>: All Snipeas required shots before triggering Headshot halved",
       "source": {
         "name": "",
         "desc": "精准射击：\n◆<nobr><color=red>究极流光射手</color></nobr>：大招子弹伤害x2，散布收束。超级机枪射手大都共享此效果，且超级机枪忧郁菇子弹可以追踪\n◆<nobr><color=red>究极影蚀射手</color></nobr>：爆头所需射击次数减半。锁定型狙击射手共享此效果"
@@ -3070,7 +3070,7 @@
     },
     "5002": {
       "name": "Pain Response",
-      "desc": "Zombies gain DR value equal to 1% of the incoming damage when they receive damage more than 100, up to +1000 DR value",
+      "desc": "Zombies gain 1 DR value when they receive more than 100 damage (after DR), up to +1000 DR value",
       "source": {
         "name": "",
         "desc": "适应之力：僵尸每次受到高于100（减伤后）的伤害时，获得1点护甲,最多获得1000"
@@ -3238,7 +3238,7 @@
     },
     "10018": {
       "name": "Counterstrike",
-      "desc": "When zombies take damage, they spawn a zombie-side curse projectile with damage equal to 10% of the zombie's attack power (at least 20) against the plants; this can trigger at most 10 times every 0.02s",
+      "desc": "When zombies take damage, they spawn a zombie-side curse projectile with damage equal to 50% of the zombie's attack power (at least 100) against the plants; this can trigger at most once every 0.02s",
       "source": {
         "name": "",
         "desc": "正当防卫：僵尸受到伤害时，原地生成一个僵尸方的诅咒子弹，伤害为自身攻击力的50%，最低100，0.02秒内最多触发1次"
@@ -3342,7 +3342,7 @@
     },
     "10031": {
       "name": "Desperate Detonation",
-      "desc": "Non-mini-boss zombies have a chance to self-explode immediately on hit when under 10% max HP",
+      "desc": "Non-mini-boss and non-boss zombies immediately self-explode on hit when under 5% max HP",
       "source": {
         "name": "",
         "desc": "小丑派对：僵尸血量低于5%时受击则立即自爆（对领袖和boss无效）"
@@ -3446,7 +3446,7 @@
     },
     "10044": {
       "name": "Whims of Fate",
-      "desc": "Each Modifier draw randomly rolls between -27 and +33 Luck",
+      "desc": "Each Modifier draw randomly rolls between -27 and +23 Luck",
       "source": {
         "name": "",
         "desc": "命运无常：每次抽取词条时，随机获得-27~23幸运"
@@ -3770,7 +3770,7 @@
     },
     "11": {
       "name": "",
-      "desc": "At the start of every round, the 6 plants with the most damage gain a 20% damage boost",
+      "desc": "At the start of every round, the 6 plants with the most damage gain a 30% damage boost",
       "source": {
         "name": "",
         "desc": "每一轮开始时，攻击力最高的6株植物获得30%伤害加成"
@@ -3818,7 +3818,7 @@
     },
     "1003": {
       "name": "",
-      "desc": "<color=#AF4900>At the start of every round, your plants gain 3% more HP and 6% more attack damage for every type of plant on the lawn</color>",
+      "desc": "<color=#AF4900>At the start of every round, your plants gain 2% more HP and 3% more attack damage for every type of plant on the lawn</color>",
       "source": {
         "name": "",
         "desc": "每一轮开始时，场上每有一种不同类型的植物，在场全体植物获得2%生命提高，3%伤害增幅"
@@ -3866,7 +3866,7 @@
     },
     "1009": {
       "name": "",
-      "desc": "<color=#AF4900>Your teams gain a 10% attack damage boost. At the start of every round, if there are 200 or more plants in your teams, all plants gain an additional 50% attack damage boost</color>",
+      "desc": "<color=#AF4900>Your teams gain a 20% attack damage boost. At the start of every round, if there are 200 or more plants in your teams, all plants gain an additional 50% attack damage boost</color>",
       "source": {
         "name": "",
         "desc": "我方小队获得20%攻击力加成，每一轮开始时，若我方小队的植物数量大于200，全场植物获得50%攻击力加成"
@@ -3898,7 +3898,7 @@
     },
     "1013": {
       "name": "",
-      "desc": "<color=#AF4900>Your plants do 40% more damage in the last 50% of the round</color>",
+      "desc": "<color=#AF4900>Your plants do 120% more damage in the last 50% of the round</color>",
       "source": {
         "name": "",
         "desc": "在关卡进度后50%时，植物攻击力增加120%"
