@@ -186,32 +186,23 @@
 
                     <!-- Navigation Links -->
                     <StackPanel Margin="0,12,0,0">
-                        <DockPanel Margin="10,0,10,8">
-                            <Button DockPanel.Dock="Right"
-                                    Click="OnToggleSidebarClick"
-                                    ToolTip="{Binding SidebarCollapseToolTip}"
-                                    Padding="6,2"
-                                    MinWidth="26"
-                                    FontSize="12"
-                                    FontWeight="Bold"
-                                    HorizontalAlignment="Center">
-                                <TextBlock>
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="Text" Value="«"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding IsSidebarCollapsed}" Value="True">
-                                                    <Setter Property="Text" Value="»"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
-                            </Button>
-                            <TextBlock Text="WORKSPACE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"
-                                       VerticalAlignment="Center" Margin="8,0,0,0"
-                                       Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
-                        </DockPanel>
+                        <Button Click="OnToggleSidebarClick"
+                                ToolTip="{Binding SidebarCollapseToolTip}"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Margin="8,0,8,8"
+                                Padding="10,6"
+                                HorizontalContentAlignment="Left">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M 2,3 H 15 V 14 H 2 Z M 6,3 V 14"
+                                      Stroke="{DynamicResource TextMutedBrush}"
+                                      StrokeThickness="1.5" StrokeLineJoin="Round" Width="17" Height="17"/>
+                                <TextBlock Text="WORKSPACE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}"
+                                           VerticalAlignment="Center" Margin="10,0,0,0"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+                            </StackPanel>
+                        </Button>
 
                         <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Dashboard (Ctrl+1)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Dashboard}">
@@ -449,7 +440,7 @@
                         <Border Grid.Column="0" Style="{StaticResource CardBorder}">
                             <DockPanel>
                                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                                    <TextBlock Text="Tables Breakdown" FontSize="14" FontWeight="Bold"/>
+                                    <TextBlock Text="Tables Breakdown" FontSize="14" FontWeight="Bold" Margin="0,0,12,0"/>
                                     <TextBlock DockPanel.Dock="Right" Text="Click Edit to jump straight into a table" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
                                 </DockPanel>
                                 <ListBox ItemsSource="{Binding Tables}" BorderThickness="0" Background="Transparent" Padding="0">
@@ -644,7 +635,7 @@
                                                 <ProgressBar Grid.Column="0" Value="{Binding ProgressPercent, Mode=OneWay}"
                                                              Foreground="{Binding ProgressPercent, Mode=OneWay, Converter={StaticResource ProgressToBrush}}"
                                                              Maximum="100" Height="4" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                                <TextBlock Grid.Column="1" Text="{Binding ProgressPercent, StringFormat={}{0:0}%}" FontSize="10" Foreground="{DynamicResource TextMutedBrush}"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding ShortProgressLabel}" FontSize="10" Foreground="{DynamicResource TextMutedBrush}"/>
                                             </Grid>
                                         </StackPanel>
                                     </DataTemplate>
