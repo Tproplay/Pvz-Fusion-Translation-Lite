@@ -36,6 +36,16 @@ public partial class App : Application
         var mainWindow = new MainWindow(debugMode);
         DispatcherUnhandledException += (_, args) =>
         {
+            try
+            {
+                var logDir = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PvzFusionLocalizer");
+                System.IO.Directory.CreateDirectory(logDir);
+                System.IO.File.AppendAllText(
+                    System.IO.Path.Combine(logDir, "crash.log"),
+                    $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {args.Exception}\n\n");
+            }
+            catch { }
+
             if (mainWindow.DataContext is ViewModels.MainViewModel vm)
             {
                 vm.LogDebug("UnhandledException", args.Exception.ToString());

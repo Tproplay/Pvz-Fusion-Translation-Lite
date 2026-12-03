@@ -463,6 +463,15 @@ public static partial class RichTextHelper
 
     private static Brush? ParseUnityColor(string raw, bool lightSurface)
     {
+        var color = TryParseUnityColor(raw, lightSurface);
+        if (!color.HasValue) return null;
+        var brush = new SolidColorBrush(color.Value);
+        brush.Freeze();
+        return brush;
+    }
+
+    public static Color? TryParseUnityColor(string raw, bool lightSurface = false)
+    {
         if (string.IsNullOrWhiteSpace(raw)) return null;
         raw = raw.Trim().Trim('"', '\'');
 
@@ -497,10 +506,7 @@ public static partial class RichTextHelper
                 {
                     named = "#" + named[7..9] + named[1..7];
                 }
-                var color = (Color)ColorConverter.ConvertFromString(named);
-                var brush = new SolidColorBrush(color);
-                brush.Freeze();
-                return brush;
+                return (Color)ColorConverter.ConvertFromString(named);
             }
         }
         catch

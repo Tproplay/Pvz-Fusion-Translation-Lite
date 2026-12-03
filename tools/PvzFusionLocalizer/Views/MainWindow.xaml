@@ -70,13 +70,23 @@
 
                 <!-- Window Modes & Save Actions -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="Zen" Style="{StaticResource AccentButton}" Click="OnToggleZenModeClick" Margin="0,0,6,0" ToolTip="Toggle distraction-free Zen Mode (F10 or Ctrl+Shift+Z)"/>
-                    <Button Click="OnToggleFullscreenClick" Margin="0,0,10,0" ToolTip="Toggle Fullscreen / Windowed mode (F11)">
-                        <TextBlock x:Name="FullscreenBtnText" Text="Fullscreen"/>
+                    <Button Content="Zen" Style="{StaticResource AccentButton}" Height="32" Padding="13,0" Click="OnToggleZenModeClick" Margin="0,0,6,0" ToolTip="Toggle distraction-free Zen Mode (F10 or Ctrl+Shift+Z)"/>
+                    <Button x:Name="FullscreenBtn" Style="{StaticResource GhostButton}" Width="34" Height="32" Padding="0" Click="OnToggleFullscreenClick" Margin="0,0,10,0" ToolTip="Toggle Fullscreen / Windowed mode (F11)">
+                        <Path x:Name="FullscreenIconPath"
+                              Data="M 3,6 V 3 H 6 M 10,3 H 13 V 6 M 13,10 V 13 H 10 M 6,13 H 3 V 10"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                              Width="16" Height="16"/>
                     </Button>
 
-                    <Button Content="Save Table" Click="OnSaveClick" Margin="0,0,6,0" ToolTip="Save active table (Ctrl+S)"/>
-                    <Button Style="{StaticResource PrimaryButton}" Click="OnSaveAllClick" ToolTip="Save all modified tables (Ctrl+Shift+S)">
+                    <Border Width="1" Height="20" Background="{DynamicResource BorderStrongBrush}" Margin="0,0,10,0"/>
+
+                    <Button Width="34" Height="32" Padding="0" Click="OnSaveClick" Margin="0,0,6,0" ToolTip="Save active table (Ctrl+S)">
+                        <Path Data="M 3,2 H 12 L 14,4 V 14 H 2 V 2 Z M 5,2 V 6 H 11 V 2 M 5,14 V 9 H 11 V 14"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.5" StrokeLineJoin="Round" Width="16" Height="16"/>
+                    </Button>
+                    <Button Style="{StaticResource PrimaryButton}" Height="32" Padding="13,0" Click="OnSaveAllClick" ToolTip="Save all modified tables (Ctrl+Shift+S)">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="Save All" VerticalAlignment="Center"/>
                             <Border Background="#FFFFFF" CornerRadius="9" Padding="6,1" Margin="7,0,0,0"
@@ -109,8 +119,10 @@
                 </StackPanel>
                 <TextBlock Grid.Column="1" Text="{Binding SummaryStats}" FontSize="12" FontWeight="SemiBold"
                            Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center" Margin="16,0"/>
-                <TextBlock Grid.Column="2" Text="Ctrl+1..7 Tabs · Ctrl+S Save · F10 Zen · F11 Fullscreen · Alt+↓ Next Untranslated"
-                           FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                <Button Grid.Column="2" Content="?" Style="{StaticResource GhostButton}"
+                        Width="26" Height="22" Padding="0" FontSize="12" FontWeight="Bold"
+                        Click="OnToggleShortcutsOverlayClick"
+                        ToolTip="Keyboard Shortcuts (?)"/>
             </Grid>
         </Border>
 
@@ -622,12 +634,18 @@
                                                             Visibility="{Binding HasWarnings, Converter={StaticResource BoolToVis}}">
                                                         <TextBlock Text="{Binding WarningCount, StringFormat={}{0}!}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource WarningTextBrush}"/>
                                                     </Border>
-                                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"
+                                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource PrimaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0"
                                                              Visibility="{Binding HasUnsaved, Converter={StaticResource BoolToVis}}" ToolTip="Unsaved edits"/>
+                                                    <Path Data="M 2,6 L 5,9 L 11,2.5"
+                                                          Stroke="{DynamicResource PrimaryBrush}"
+                                                          StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                          Width="12" Height="11" VerticalAlignment="Center"
+                                                          Visibility="{Binding IsComplete, Converter={StaticResource BoolToVis}}"
+                                                          ToolTip="100% Translated"/>
                                                 </StackPanel>
                                             </DockPanel>
-                                            <TextBlock Text="{Binding ShortName}" FontWeight="SemiBold" FontSize="12.5" TextTrimming="CharacterEllipsis" Margin="0,2,0,4"/>
-                                            <Grid>
+                                            <TextBlock Text="{Binding ShortName}" FontWeight="SemiBold" FontSize="12.5" TextTrimming="CharacterEllipsis" Margin="0,2,0,2"/>
+                                            <Grid Margin="0,2,0,0" Visibility="{Binding IsIncomplete, Converter={StaticResource BoolToVis}}">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*"/>
                                                     <ColumnDefinition Width="Auto"/>
@@ -680,12 +698,10 @@
                             </RowDefinition>
                         </Grid.RowDefinitions>
 
-                        <!-- Sleek Compact Toolbar with Clean Sub-Selectors -->
+                        <!-- Clean Grouped Toolbar: Search on Left, Primary & Overflow Actions on Right -->
                         <Border Grid.Row="0" Style="{StaticResource CardBorder}" Padding="10,8" Margin="0,0,0,8">
                             <DockPanel>
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding FilteredCountLabel}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="6,0,8,0"/>
-
                                     <!-- Filters Sub-Selector -->
                                     <ToggleButton x:Name="FiltersToggleBtn"
                                                   Content="{Binding FiltersButtonLabel}"
@@ -711,35 +727,6 @@
                                                 <CheckBox Content="Modified (unsaved)" IsChecked="{Binding OnlyModified}" Margin="0,0,0,6"/>
                                                 <CheckBox Content="Protected enums" IsChecked="{Binding OnlyProtected}" Margin="0,0,0,8"/>
                                                 <Button Content="Clear Active Filters" Click="OnClearFiltersClick" IsEnabled="{Binding HasAnyActiveFilter}" Padding="8,4" FontSize="11.5"/>
-                                            </StackPanel>
-                                        </Border>
-                                    </Popup>
-
-                                    <!-- Columns Sub-Selector -->
-                                    <ToggleButton x:Name="ColumnsToggleBtn"
-                                                  Content="Columns ▾"
-                                                  IsChecked="{Binding IsColumnMenuOpen}"
-                                                  Style="{StaticResource FilterChipToggle}"
-                                                  Margin="0,0,5,0"
-                                                  ToolTip="Show/hide table columns"/>
-                                    <Popup PlacementTarget="{Binding ElementName=ColumnsToggleBtn}"
-                                           Placement="Bottom"
-                                           IsOpen="{Binding IsColumnMenuOpen, Mode=TwoWay}"
-                                           StaysOpen="False"
-                                           AllowsTransparency="True">
-                                        <Border Background="{DynamicResource ElevatedBgBrush}"
-                                                BorderBrush="{DynamicResource BorderStrongBrush}"
-                                                BorderThickness="1"
-                                                CornerRadius="8"
-                                                Padding="12,10"
-                                                MinWidth="180">
-                                            <StackPanel>
-                                                <TextBlock Text="Visible Columns" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
-                                                <CheckBox Content="Key" IsChecked="{Binding ShowKeyColumn}" Margin="0,0,0,6"/>
-                                                <CheckBox Content="Source (Chinese)" IsChecked="{Binding ShowChineseColumn}" Margin="0,0,0,6"/>
-                                                <CheckBox Content="English Reference" IsChecked="{Binding ShowEnglishColumn}" Margin="0,0,0,6"/>
-                                                <CheckBox Content="Target Translation" IsChecked="{Binding ShowTargetColumn}" Margin="0,0,0,6"/>
-                                                <CheckBox Content="Warning" IsChecked="{Binding ShowWarningColumn}"/>
                                             </StackPanel>
                                         </Border>
                                     </Popup>
@@ -780,16 +767,19 @@
                                         </Border>
                                     </Popup>
 
-                                    <!-- Panels / View Sub-Selector -->
-                                    <ToggleButton x:Name="InspectorMenuBtn"
-                                                  Content="View ▾"
-                                                  IsChecked="{Binding IsInspectorMenuOpen}"
+                                    <ToggleButton Content="Glossary" IsChecked="{Binding IsGlossaryOpen}" Style="{StaticResource AccentChipToggle}" Margin="0,0,5,0" ToolTip="Toggle Plant &amp; Zombie Glossary Panel (Ctrl+G)"/>
+
+                                    <!-- Secondary Options (Columns + View) grouped behind "⋯" -->
+                                    <ToggleButton x:Name="MoreOptionsBtn"
+                                                  Content="⋯"
+                                                  IsChecked="{Binding IsMoreMenuOpen}"
                                                   Style="{StaticResource FilterChipToggle}"
-                                                  Margin="0,0,5,0"
-                                                  ToolTip="Toggle Entry Inspector, Rich-Text Preview &amp; table wrapping"/>
-                                    <Popup PlacementTarget="{Binding ElementName=InspectorMenuBtn}"
+                                                  FontWeight="Bold"
+                                                  Padding="9,4"
+                                                  ToolTip="Columns &amp; View display options"/>
+                                    <Popup PlacementTarget="{Binding ElementName=MoreOptionsBtn}"
                                            Placement="Bottom"
-                                           IsOpen="{Binding IsInspectorMenuOpen, Mode=TwoWay}"
+                                           IsOpen="{Binding IsMoreMenuOpen, Mode=TwoWay}"
                                            StaysOpen="False"
                                            AllowsTransparency="True">
                                         <Border Background="{DynamicResource ElevatedBgBrush}"
@@ -799,24 +789,30 @@
                                                 Padding="12,10"
                                                 MinWidth="225">
                                             <StackPanel>
-                                                <TextBlock Text="Inspector Panes" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
-                                                <CheckBox Content="Show Entry Inspector" IsChecked="{Binding ShowEntryInspector}" Margin="0,0,0,6"/>
-                                                <CheckBox Content="Show Rich-Text / Card Preview" IsChecked="{Binding ShowInspectorPreview}" Margin="0,0,0,10"/>
+                                                <TextBlock Text="Visible Columns" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                                                <CheckBox Content="Key" IsChecked="{Binding ShowKeyColumn}" Margin="0,0,0,6"/>
+                                                <CheckBox Content="Source (Chinese)" IsChecked="{Binding ShowChineseColumn}" Margin="0,0,0,6"/>
+                                                <CheckBox Content="English Reference" IsChecked="{Binding ShowEnglishColumn}" Margin="0,0,0,6"/>
+                                                <CheckBox Content="Target Translation" IsChecked="{Binding ShowTargetColumn}" Margin="0,0,0,6"/>
+                                                <CheckBox Content="Warning" IsChecked="{Binding ShowWarningColumn}" Margin="0,0,0,10"/>
+
                                                 <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,0,0,8"/>
-                                                <TextBlock Text="Table Display" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                                                <TextBlock Text="Inspector &amp; Table View" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                                                <CheckBox Content="Show Entry Inspector" IsChecked="{Binding ShowEntryInspector}" Margin="0,0,0,6"/>
+                                                <CheckBox Content="Show Rich-Text / Card Preview" IsChecked="{Binding ShowInspectorPreview}" Margin="0,0,0,6"/>
                                                 <CheckBox Content="Rich-text formatting in cells" IsChecked="{Binding ShowRichTextInGrid}" Margin="0,0,0,6"/>
                                                 <CheckBox Content="Color regex &amp; tag syntax" IsChecked="{Binding ColorTagRegexPatterns}" Margin="0,0,0,6"/>
                                                 <CheckBox Content="Wrap long lines in cells" IsChecked="{Binding WrapGridText}"/>
                                             </StackPanel>
                                         </Border>
                                     </Popup>
-
-                                    <ToggleButton Content="Glossary" IsChecked="{Binding IsGlossaryOpen}" Style="{StaticResource AccentChipToggle}" ToolTip="Toggle Plant &amp; Zombie Glossary Panel (Ctrl+G)"/>
                                 </StackPanel>
 
-                                <Grid Margin="0,0,8,0">
+                                <!-- Left: Search Input + Regex/Case Toggles + Filtered Count -->
+                                <Grid Margin="0,0,10,0">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*" MaxWidth="360"/>
+                                        <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
@@ -826,7 +822,8 @@
                                              helpers:TextBoxPlaceholder.Text="Search keys, Chinese, English, or target... (Ctrl+F)"
                                              Margin="0,0,5,0"/>
                                     <ToggleButton Grid.Column="1" Content=".*" IsChecked="{Binding UseRegexSearch}" Style="{StaticResource FilterChipToggle}" ToolTip="Use Regular Expression search" Margin="0,0,4,0"/>
-                                    <ToggleButton Grid.Column="2" Content="Aa" IsChecked="{Binding CaseSensitiveSearch}" Style="{StaticResource FilterChipToggle}" ToolTip="Match Case"/>
+                                    <ToggleButton Grid.Column="2" Content="Aa" IsChecked="{Binding CaseSensitiveSearch}" Style="{StaticResource FilterChipToggle}" ToolTip="Match Case" Margin="0,0,8,0"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding FilteredCountLabel}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
                                 </Grid>
                             </DockPanel>
                         </Border>
@@ -946,7 +943,7 @@
                                                 </DataGridTemplateColumn.CellTemplate>
                                             </DataGridTemplateColumn>
 
-                                            <DataGridTemplateColumn Header="Target Translation" SortMemberPath="TargetText" Width="1.4*"
+                                            <DataGridTemplateColumn Header="Target Translation" IsReadOnly="True" SortMemberPath="TargetText" Width="1.4*"
                                                                     Visibility="{Binding Data.ShowTargetColumn, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate>
@@ -963,14 +960,6 @@
                                                                    Padding="2,3"/>
                                                     </DataTemplate>
                                                 </DataGridTemplateColumn.CellTemplate>
-                                                <DataGridTemplateColumn.CellEditingTemplate>
-                                                    <DataTemplate>
-                                                        <TextBox Text="{Binding TargetText, UpdateSourceTrigger=PropertyChanged}"
-                                                                 AcceptsReturn="True"
-                                                                 TextWrapping="Wrap"
-                                                                 FontWeight="Medium"/>
-                                                    </DataTemplate>
-                                                </DataGridTemplateColumn.CellEditingTemplate>
                                             </DataGridTemplateColumn>
 
                                             <DataGridTextColumn Header="Warning" Binding="{Binding Warning}" IsReadOnly="True" Width="195"
@@ -1043,10 +1032,29 @@
 
                                 <!-- Inspector Header (Dock=Right actions placed FIRST!) -->
                                 <DockPanel Grid.Row="0" Margin="0,0,0,8">
-                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                        <Button Content="Revert" Click="OnRevertEntryClick" Padding="9,3" FontSize="11" Margin="0,0,8,0" ToolTip="Revert entry to last saved value (Ctrl+R)"/>
-                                        <Button Content="{Binding InspectorPreviewButtonLabel}" Click="OnToggleInspectorPreviewClick" Style="{StaticResource GhostButton}" Padding="9,3" FontSize="11" Margin="0,0,4,0" ToolTip="Show or hide the Rich-Text / Almanac Preview pane"/>
-                                        <Button Content="×" Click="OnCloseInspectorClick" Style="{StaticResource GhostButton}" Padding="7,2" FontSize="12" FontWeight="Bold" ToolTip="Hide Entry Inspector (re-enable from View ▾)"/>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button x:Name="StdColorPickerBtn" Click="OnColorPickerClick" Height="26" Padding="9,0" FontSize="11" Margin="0,0,6,0" ToolTip="Edit &lt;color=...&gt; at cursor or insert a new &lt;color&gt; tag (also Ctrl+Click any &lt;color&gt; tag)">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse Width="9" Height="9" VerticalAlignment="Center" Margin="0,0,6,0">
+                                                    <Ellipse.Fill>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                            <GradientStop Color="#F43F5E" Offset="0"/>
+                                                            <GradientStop Color="#FACC15" Offset="0.5"/>
+                                                            <GradientStop Color="#38BDF8" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Ellipse.Fill>
+                                                </Ellipse>
+                                                <TextBlock Text="Color Picker" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Content="Revert" Style="{StaticResource SoftDangerButton}" Click="OnRevertEntryClick" Height="26" Padding="10,0" FontSize="11" Margin="0,0,6,0" ToolTip="Revert entry to last saved value (Ctrl+R)"/>
+                                        <Button Content="{Binding InspectorPreviewButtonLabel}" Style="{StaticResource GhostButton}" Click="OnToggleInspectorPreviewClick" Height="26" Padding="9,0" FontSize="11" Margin="0,0,4,0" ToolTip="Show or hide the Rich-Text / Almanac Preview pane"/>
+                                        <Button Style="{StaticResource GhostButton}" Click="OnCloseInspectorClick" Width="26" Height="26" Padding="0" ToolTip="Hide Entry Inspector (re-enable from ⋯ menu)">
+                                            <Path Data="M 3,3 L 11,11 M 11,3 L 3,11"
+                                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                                  StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Width="14" Height="14"/>
+                                        </Button>
                                     </StackPanel>
 
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -1115,6 +1123,8 @@
                                                      FontSize="13"
                                                      PreviewTextInput="OnEditorPreviewTextInput"
                                                      PreviewKeyDown="OnEditorPreviewKeyDown"
+                                                     helpers:TextBoxLintSquiggles.Spans="{Binding TargetLintSpans}"
+                                                     helpers:TextBoxLintSquiggles.TagPairs="{Binding TargetTagPairs}"
                                                      helpers:TextBoxPlaceholder.Text="Select an entry to edit (type &lt; for rich-text tag suggestions)..."/>
 
                                             <ScrollViewer Visibility="{Binding IsAlmanacTableSelected, Converter={StaticResource BoolToVis}}" VerticalScrollBarVisibility="Auto">
@@ -1122,6 +1132,8 @@
                                                     <TextBlock Text="NAME (SYNCED WITH TYPE)" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,3"/>
                                                     <TextBox Text="{Binding SelectedEntry.AlmanacName, UpdateSourceTrigger=PropertyChanged}"
                                                              FontFamily="Cascadia Code, Consolas, monospace" FontSize="12.5" Margin="0,0,0,7"
+                                                             helpers:TextBoxLintSquiggles.Spans="{Binding AlmanacNameLintSpans}"
+                                                             helpers:TextBoxLintSquiggles.TagPairs="{Binding AlmanacNameTagPairs}"
                                                              helpers:TextBoxPlaceholder.Text="Plant / Zombie name..."/>
 
                                                     <TextBlock Text="INFO (STATS &amp; SUMMARY)" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,3"/>
@@ -1129,6 +1141,8 @@
                                                              AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" MinHeight="52"
                                                              FontFamily="Cascadia Code, Consolas, monospace" FontSize="12.5" Margin="0,0,0,7"
                                                              PreviewTextInput="OnEditorPreviewTextInput" PreviewKeyDown="OnEditorPreviewKeyDown"
+                                                             helpers:TextBoxLintSquiggles.Spans="{Binding AlmanacInfoLintSpans}"
+                                                             helpers:TextBoxLintSquiggles.TagPairs="{Binding AlmanacInfoTagPairs}"
                                                              helpers:TextBoxPlaceholder.Text="Almanac info..."/>
 
                                                     <TextBlock Text="INTRODUCE (FLAVOR TEXT)" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,3"/>
@@ -1136,6 +1150,8 @@
                                                              AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" MinHeight="52"
                                                              FontFamily="Cascadia Code, Consolas, monospace" FontSize="12.5"
                                                              PreviewTextInput="OnEditorPreviewTextInput" PreviewKeyDown="OnEditorPreviewKeyDown"
+                                                             helpers:TextBoxLintSquiggles.Spans="{Binding AlmanacIntroduceLintSpans}"
+                                                             helpers:TextBoxLintSquiggles.TagPairs="{Binding AlmanacIntroduceTagPairs}"
                                                              helpers:TextBoxPlaceholder.Text="Almanac flavor text..."/>
                                                 </StackPanel>
                                             </ScrollViewer>
@@ -1334,6 +1350,8 @@
                                     <Button Content="Next Untranslated" Click="OnNextUntranslatedClick" Margin="0,0,5,0" ToolTip="F3 or Alt+Down"/>
                                     <Button Content="Next Warning" Click="OnNextWarningClick" Margin="0,0,10,0" ToolTip="Alt+W"/>
                                     <Button Content="Save (Ctrl+S)" Style="{StaticResource PrimaryButton}" Click="OnSaveClick" Margin="0,0,8,0"/>
+                                    <CheckBox Content="Sync Scroll" IsChecked="{Binding SyncZenScroll}" VerticalAlignment="Center" Margin="0,0,10,0"
+                                              ToolTip="Synchronize scrolling across all 4 Zen Mode panes by percentage"/>
                                     <Button Content="{Binding ThemeToggleLabel}" Style="{StaticResource GhostButton}" Click="OnToggleThemeClick" Margin="0,0,6,0"/>
                                     <Button Content="Fullscreen (F11)" Style="{StaticResource GhostButton}" Click="OnToggleFullscreenClick" Margin="0,0,6,0"/>
                                     <Button Content="Exit Zen (Esc)" Style="{StaticResource AccentButton}" Click="OnToggleZenModeClick"/>
@@ -1366,7 +1384,8 @@
                                         <DockPanel Grid.Row="0" Margin="0,0,0,8">
                                             <TextBlock Text="SOURCE (CHINESE)" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
                                         </DockPanel>
-                                        <TextBox Grid.Row="1"
+                                        <TextBox x:Name="ZenSourceBox"
+                                                 Grid.Row="1"
                                                  Text="{Binding SelectedEntry.SourceChinese, Mode=OneWay}"
                                                  IsReadOnly="True"
                                                  BorderThickness="0"
@@ -1388,7 +1407,8 @@
                                         <DockPanel Grid.Row="0" Margin="0,0,0,8">
                                             <TextBlock Text="ENGLISH REFERENCE" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center"/>
                                         </DockPanel>
-                                        <TextBox Grid.Row="1"
+                                        <TextBox x:Name="ZenEnglishRefBox"
+                                                 Grid.Row="1"
                                                  Text="{Binding SelectedEntry.EnglishReference, Mode=OneWay}"
                                                  IsReadOnly="True"
                                                  BorderThickness="0"
@@ -1418,7 +1438,24 @@
                                             <RowDefinition Height="Auto"/>
                                         </Grid.RowDefinitions>
                                         <DockPanel Grid.Row="0" Margin="0,0,0,8">
-                                            <Button DockPanel.Dock="Right" Content="Revert Entry" Click="OnRevertEntryClick" Padding="9,3" FontSize="11"/>
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button x:Name="ColorPickerBtn" Click="OnColorPickerClick" Height="26" Padding="9,0" FontSize="11" Margin="0,0,6,0"
+                                                        ToolTip="Edit &lt;color=...&gt; at cursor or insert a new &lt;color&gt; tag (also Ctrl+Click any &lt;color&gt; tag)">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Ellipse Width="9" Height="9" VerticalAlignment="Center" Margin="0,0,6,0">
+                                                            <Ellipse.Fill>
+                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                                    <GradientStop Color="#F43F5E" Offset="0"/>
+                                                                    <GradientStop Color="#FACC15" Offset="0.5"/>
+                                                                    <GradientStop Color="#38BDF8" Offset="1"/>
+                                                                </LinearGradientBrush>
+                                                            </Ellipse.Fill>
+                                                        </Ellipse>
+                                                        <TextBlock Text="Color Picker" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button Content="Revert Entry" Style="{StaticResource SoftDangerButton}" Click="OnRevertEntryClick" Height="26" Padding="10,0" FontSize="11"/>
+                                            </StackPanel>
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                 <TextBlock Text="TARGET TRANSLATION" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,10,0"/>
                                                 <TextBlock Text="{Binding SelectedEntry.LengthSummary}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
@@ -1438,6 +1475,8 @@
                                                      FontSize="14.5"
                                                      PreviewTextInput="OnEditorPreviewTextInput"
                                                      PreviewKeyDown="OnEditorPreviewKeyDown"
+                                                     helpers:TextBoxLintSquiggles.Spans="{Binding TargetLintSpans}"
+                                                     helpers:TextBoxLintSquiggles.TagPairs="{Binding TargetTagPairs}"
                                                      helpers:TextBoxPlaceholder.Text="Write your translation here (type &lt; for tag suggestions)..."/>
 
                                             <Grid Visibility="{Binding IsAlmanacTableSelected, Converter={StaticResource BoolToVis}}">
@@ -1452,20 +1491,28 @@
                                                 <TextBlock Grid.Row="0" Text="NAME (SYNCED WITH TYPE)" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,3"/>
                                                 <TextBox Grid.Row="1" Text="{Binding SelectedEntry.AlmanacName, UpdateSourceTrigger=PropertyChanged}"
                                                          FontFamily="Cascadia Code, Consolas, monospace" FontSize="13.5" Margin="0,0,0,8"
+                                                         helpers:TextBoxLintSquiggles.Spans="{Binding AlmanacNameLintSpans}"
+                                                         helpers:TextBoxLintSquiggles.TagPairs="{Binding AlmanacNameTagPairs}"
                                                          helpers:TextBoxPlaceholder.Text="Plant / Zombie name..."/>
 
                                                 <TextBlock Grid.Row="2" Text="INFO (STATS &amp; SUMMARY)" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,3"/>
-                                                <TextBox Grid.Row="3" Text="{Binding SelectedEntry.AlmanacInfo, UpdateSourceTrigger=PropertyChanged}"
+                                                <TextBox x:Name="ZenAlmanacInfoBox"
+                                                         Grid.Row="3" Text="{Binding SelectedEntry.AlmanacInfo, UpdateSourceTrigger=PropertyChanged}"
                                                          AcceptsReturn="True" TextWrapping="Wrap" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
                                                          FontFamily="Cascadia Code, Consolas, monospace" FontSize="13.5" Margin="0,0,0,8"
                                                          PreviewTextInput="OnEditorPreviewTextInput" PreviewKeyDown="OnEditorPreviewKeyDown"
+                                                         helpers:TextBoxLintSquiggles.Spans="{Binding AlmanacInfoLintSpans}"
+                                                         helpers:TextBoxLintSquiggles.TagPairs="{Binding AlmanacInfoTagPairs}"
                                                          helpers:TextBoxPlaceholder.Text="Almanac info..."/>
 
                                                 <TextBlock Grid.Row="4" Text="INTRODUCE (FLAVOR TEXT)" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,3"/>
-                                                <TextBox Grid.Row="5" Text="{Binding SelectedEntry.AlmanacIntroduce, UpdateSourceTrigger=PropertyChanged}"
+                                                <TextBox x:Name="ZenAlmanacIntroduceBox"
+                                                         Grid.Row="5" Text="{Binding SelectedEntry.AlmanacIntroduce, UpdateSourceTrigger=PropertyChanged}"
                                                          AcceptsReturn="True" TextWrapping="Wrap" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
                                                          FontFamily="Cascadia Code, Consolas, monospace" FontSize="13.5"
                                                          PreviewTextInput="OnEditorPreviewTextInput" PreviewKeyDown="OnEditorPreviewKeyDown"
+                                                         helpers:TextBoxLintSquiggles.Spans="{Binding AlmanacIntroduceLintSpans}"
+                                                         helpers:TextBoxLintSquiggles.TagPairs="{Binding AlmanacIntroduceTagPairs}"
                                                          helpers:TextBoxPlaceholder.Text="Almanac flavor text..."/>
                                             </Grid>
                                         </Grid>
@@ -1487,7 +1534,7 @@
                                     <Grid>
                                         <DockPanel Visibility="{Binding IsStandardPreviewVisible, Converter={StaticResource BoolToVis}}">
                                             <TextBlock DockPanel.Dock="Top" Text="UNITY RICH-TEXT PREVIEW" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
-                                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                            <ScrollViewer x:Name="ZenPreviewScrollViewer" VerticalScrollBarVisibility="Auto">
                                                 <StackPanel helpers:RichTextHelper.RichBlocksText="{Binding SelectedEntry.TargetText}"
                                                             helpers:RichTextHelper.BlockFontSize="14"/>
                                             </ScrollViewer>
@@ -1515,7 +1562,7 @@
                                                         </TextBlock.Effect>
                                                     </TextBlock>
                                                     <Border Background="{Binding AlmanacInnerBg}" BorderBrush="{Binding AlmanacInnerBorder}" BorderThickness="2" CornerRadius="6" Padding="12">
-                                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                        <ScrollViewer x:Name="ZenAlmanacPreviewScrollViewer" VerticalScrollBarVisibility="Auto">
                                                             <StackPanel>
                                                                 <StackPanel helpers:RichTextHelper.RichBlocksText="{Binding AlmanacPreviewInfo}"
                                                                             helpers:RichTextHelper.LightSurface="True"
@@ -1538,7 +1585,7 @@
                                                      helpers:TextBoxPlaceholder.Text="Paste sample Chinese string to test..."
                                                      Margin="0,0,0,8" FontSize="12.5"/>
                                             <Border Background="{DynamicResource InputBgBrush}" CornerRadius="6" Padding="10">
-                                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                <ScrollViewer x:Name="ZenRegexPreviewScrollViewer" VerticalScrollBarVisibility="Auto">
                                                     <TextBlock Text="{Binding RegexTestResult}" TextWrapping="Wrap" FontFamily="Cascadia Code, Consolas, monospace" FontSize="12.5" Foreground="{DynamicResource PrimaryTextBrush}"/>
                                                 </ScrollViewer>
                                             </Border>
@@ -2021,7 +2068,8 @@
                                         <StackPanel Grid.Column="2">
                                             <CheckBox Content="Tag autocomplete on '&lt;' &amp; auto-close" IsChecked="{Binding EnableTagAutocomplete}" Margin="0,0,0,9"/>
                                             <CheckBox Content="Show Entry Inspector" IsChecked="{Binding ShowEntryInspector}" Margin="0,0,0,9"/>
-                                            <CheckBox Content="Show Rich-Text / Card Preview pane" IsChecked="{Binding ShowInspectorPreview}"/>
+                                            <CheckBox Content="Show Rich-Text / Card Preview pane" IsChecked="{Binding ShowInspectorPreview}" Margin="0,0,0,9"/>
+                                            <CheckBox Content="Sync scroll across all 4 Zen Mode panes" IsChecked="{Binding SyncZenScroll}"/>
                                         </StackPanel>
                                     </Grid>
                                 </StackPanel>
@@ -2180,6 +2228,64 @@
             </Grid>
         </Grid>
     </DockPanel>
+
+        <!-- Keyboard Shortcuts Overlay ("?" button in status bar) -->
+        <Grid Visibility="{Binding IsShortcutsOverlayOpen, Converter={StaticResource BoolToVis}}"
+              Background="#99000000"
+              MouseLeftButtonDown="OnShortcutsBackdropClick">
+            <Border Background="{DynamicResource CardBgBrush}"
+                    BorderBrush="{DynamicResource BorderStrongBrush}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="22,18"
+                    MaxWidth="620"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    MouseLeftButtonDown="OnShortcutsCardMouseDown">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,14">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}"
+                                Width="28" Height="28" Padding="0"
+                                Click="OnToggleShortcutsOverlayClick"
+                                ToolTip="Close (Esc)">
+                            <Path Data="M 4,4 L 12,12 M 12,4 L 4,12"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Width="16" Height="16"/>
+                        </Button>
+                        <StackPanel>
+                            <TextBlock Text="Keyboard Shortcuts" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Press ? anytime outside text boxes (or Esc to close)" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="WORKSPACE &amp; FILES" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="Ctrl+1 .. Ctrl+7 — Switch workspace tabs" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="Ctrl+S — Save active table" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="Ctrl+Shift+S — Save all modified tables" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="Ctrl+R — Revert selected entry" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="Ctrl+G — Toggle Glossary panel" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="EDITING &amp; NAVIGATION" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="F10 / Ctrl+Shift+Z — Toggle Zen Mode" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="F11 — Toggle Fullscreen" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="Ctrl+F / Ctrl+H — Search / Find &amp; Replace" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="F3 / Alt+↓ — Next untranslated entry" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="Alt+W — Next linter warning" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="Ctrl+Click &lt;color=...&gt; — Open Color Picker" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
 
         <!-- Rich-Text Tag Autocomplete Popup (placed outside DockPanel so main Grid gets LastChildFill!) -->
         <Popup x:Name="TagSuggestPopup"

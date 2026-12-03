@@ -53,10 +53,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private int _currentPage = 1;
     private int _totalPages = 1;
     private bool _isZenMode;
-    private bool _isColumnMenuOpen;
+    private bool _isMoreMenuOpen;
     private bool _isFilterMenuOpen;
     private bool _isToolsMenuOpen;
-    private bool _isInspectorMenuOpen;
+    private bool _isShortcutsOverlayOpen;
 
     // Column & Inspector visibility (persisted)
     private bool _showKeyColumn = true;
@@ -66,6 +66,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _showWarningColumn = true;
     private bool _showEntryInspector = true;
     private bool _showInspectorPreview = true;
+    private bool _syncZenScroll;
 
     // O(1) cached locale-wide KPIs
     private int _overallTotalCount;
@@ -227,10 +228,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _showWarningColumn = _settings.ShowWarningColumn;
         _showEntryInspector = _settings.ShowEntryInspector;
         _showInspectorPreview = _settings.ShowInspectorPreview;
+        _syncZenScroll = _settings.SyncZenScroll;
         _selectedPageSizeOption = PageSizeOptions.FirstOrDefault(o => o.Size == _settings.PageSize) ?? PageSizeOptions[1];
 
         TablesView = CollectionViewSource.GetDefaultView(Tables);
         TablesView.Filter = FilterTable;
+        TablesView.SortDescriptions.Add(new SortDescription(nameof(TableDescriptor.IsComplete), ListSortDirection.Ascending));
+        TablesView.SortDescriptions.Add(new SortDescription(nameof(TableDescriptor.HasWarnings), ListSortDirection.Descending));
 
         EntriesView = CollectionViewSource.GetDefaultView(Entries);
 
@@ -611,6 +615,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             RefreshInsertableTokens();
             EvaluateRegexTest();
             NotifyAlmanacPreview();
+            RefreshLintSpans();
             if (_glossaryAutoMatch)
             {
                 GlossaryView.Refresh();
@@ -638,10 +643,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public bool IsChromeVisible => !IsZenMode;
 
-    public bool IsColumnMenuOpen
+    public bool IsMoreMenuOpen
     {
-        get => _isColumnMenuOpen;
-        set { _isColumnMenuOpen = value; OnPropertyChanged(); }
+        get => _isMoreMenuOpen;
+        set { _isMoreMenuOpen = value; OnPropertyChanged(); }
     }
 
     public bool IsFilterMenuOpen
@@ -656,10 +661,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
         set { _isToolsMenuOpen = value; OnPropertyChanged(); }
     }
 
-    public bool IsInspectorMenuOpen
+    public bool IsShortcutsOverlayOpen
     {
-        get => _isInspectorMenuOpen;
-        set { _isInspectorMenuOpen = value; OnPropertyChanged(); }
+        get => _isShortcutsOverlayOpen;
+        set { _isShortcutsOverlayOpen = value; OnPropertyChanged(); }
     }
 
     public bool ShowEntryInspector
@@ -688,6 +693,18 @@ public sealed class MainViewModel : INotifyPropertyChanged
     }
 
     public string InspectorPreviewButtonLabel => ShowInspectorPreview ? "Hide Preview" : "Show Preview";
+
+    public bool SyncZenScroll
+    {
+        get => _syncZenScroll;
+        set
+        {
+            if (_syncZenScroll == value) return;
+            _syncZenScroll = value;
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
 
     public int ActiveFilterCount =>
         (OnlyUntranslated ? 1 : 0) +
@@ -1521,6 +1538,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _repo.SaveTable(SelectedLocale.Code, SelectedTable, allEntries);
         RecalculateTableStats(SelectedTable, allEntries);
         RecalculateOverallStats();
+        TablesView.Refresh();
         StatusMessage = $"Saved {SelectedTable.RelativePath} ({SelectedLocale.Code})";
     }
 
@@ -1538,6 +1556,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             }
         }
         RecalculateOverallStats();
+        TablesView.Refresh();
         StatusMessage = savedCount > 0
             ? $"Saved {savedCount} modified table(s) for '{SelectedLocale.Code}'."
             : "All tables are already saved.";
@@ -2261,6 +2280,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             {
                 EvaluateRegexTest();
                 NotifyAlmanacPreview();
+                RefreshLintSpans();
             }
         };
     }
@@ -2437,6 +2457,75 @@ public sealed class MainViewModel : INotifyPropertyChanged
             }
         }
         SelectedEntry = candidate;
+    }
+
+    public IReadOnlyList<LintSpan> TargetLintSpans { get; private set; } = Array.Empty<LintSpan>();
+    public IReadOnlyList<LintSpan> AlmanacNameLintSpans { get; private set; } = Array.Empty<LintSpan>();
+    public IReadOnlyList<LintSpan> AlmanacInfoLintSpans { get; private set; } = Array.Empty<LintSpan>();
+    public IReadOnlyList<LintSpan> AlmanacIntroduceLintSpans { get; private set; } = Array.Empty<LintSpan>();
+
+    public IReadOnlyList<TagPairSpan> TargetTagPairs { get; private set; } = Array.Empty<TagPairSpan>();
+    public IReadOnlyList<TagPairSpan> AlmanacNameTagPairs { get; private set; } = Array.Empty<TagPairSpan>();
+    public IReadOnlyList<TagPairSpan> AlmanacInfoTagPairs { get; private set; } = Array.Empty<TagPairSpan>();
+    public IReadOnlyList<TagPairSpan> AlmanacIntroduceTagPairs { get; private set; } = Array.Empty<TagPairSpan>();
+
+    private void RefreshLintSpans()
+    {
+        if (SelectedEntry == null || SelectedTable == null || SelectedLocale == null)
+        {
+            TargetLintSpans = Array.Empty<LintSpan>();
+            AlmanacNameLintSpans = Array.Empty<LintSpan>();
+            AlmanacInfoLintSpans = Array.Empty<LintSpan>();
+            AlmanacIntroduceLintSpans = Array.Empty<LintSpan>();
+            TargetTagPairs = Array.Empty<TagPairSpan>();
+            AlmanacNameTagPairs = Array.Empty<TagPairSpan>();
+            AlmanacInfoTagPairs = Array.Empty<TagPairSpan>();
+            AlmanacIntroduceTagPairs = Array.Empty<TagPairSpan>();
+        }
+        else if (SelectedEntry.IsCombinedAlmanac)
+        {
+            TargetLintSpans = Array.Empty<LintSpan>();
+            AlmanacNameLintSpans = TranslationLinter.GetSpans(
+                SelectedEntry.AlmanacName, SelectedEntry.AlmanacSourceName,
+                $"{SelectedEntry.Key}.name", TableKind.AlmanacPlants, SelectedLocale.Code);
+            AlmanacInfoLintSpans = TranslationLinter.GetSpans(
+                SelectedEntry.AlmanacInfo, SelectedEntry.AlmanacSourceInfo,
+                $"{SelectedEntry.Key}.info", TableKind.AlmanacPlants, SelectedLocale.Code);
+            AlmanacIntroduceLintSpans = TranslationLinter.GetSpans(
+                SelectedEntry.AlmanacIntroduce, SelectedEntry.AlmanacSourceIntroduce,
+                $"{SelectedEntry.Key}.introduce", TableKind.AlmanacPlants, SelectedLocale.Code);
+
+            TargetTagPairs = Array.Empty<TagPairSpan>();
+            AlmanacNameTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.AlmanacName);
+            AlmanacInfoTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.AlmanacInfo);
+            AlmanacIntroduceTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.AlmanacIntroduce);
+        }
+        else
+        {
+            var lintKind = SelectedEntry.Key.EndsWith(".type", StringComparison.Ordinal)
+                ? TableKind.FlatDict
+                : SelectedTable.Kind;
+            TargetLintSpans = TranslationLinter.GetSpans(
+                SelectedEntry.TargetText, SelectedEntry.SourceChinese,
+                SelectedEntry.Key, lintKind, SelectedLocale.Code, SelectedEntry.IsProtected);
+            AlmanacNameLintSpans = Array.Empty<LintSpan>();
+            AlmanacInfoLintSpans = Array.Empty<LintSpan>();
+            AlmanacIntroduceLintSpans = Array.Empty<LintSpan>();
+
+            TargetTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.TargetText);
+            AlmanacNameTagPairs = Array.Empty<TagPairSpan>();
+            AlmanacInfoTagPairs = Array.Empty<TagPairSpan>();
+            AlmanacIntroduceTagPairs = Array.Empty<TagPairSpan>();
+        }
+
+        OnPropertyChanged(nameof(TargetLintSpans));
+        OnPropertyChanged(nameof(AlmanacNameLintSpans));
+        OnPropertyChanged(nameof(AlmanacInfoLintSpans));
+        OnPropertyChanged(nameof(AlmanacIntroduceLintSpans));
+        OnPropertyChanged(nameof(TargetTagPairs));
+        OnPropertyChanged(nameof(AlmanacNameTagPairs));
+        OnPropertyChanged(nameof(AlmanacInfoTagPairs));
+        OnPropertyChanged(nameof(AlmanacIntroduceTagPairs));
     }
 
     private void NotifyAlmanacPreview()
@@ -2832,6 +2921,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.ShowWarningColumn = ShowWarningColumn;
         _settings.ShowEntryInspector = ShowEntryInspector;
         _settings.ShowInspectorPreview = ShowInspectorPreview;
+        _settings.SyncZenScroll = SyncZenScroll;
         SettingsService.Save(_settings);
     }
 

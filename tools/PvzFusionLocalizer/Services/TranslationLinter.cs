@@ -3,6 +3,19 @@ using PvzFusionLocalizer.Models;
 
 namespace PvzFusionLocalizer.Services;
 
+public sealed record LintSpan(int Start, int Length, string Message);
+
+public sealed record TagPairSpan(
+    string TagName,
+    int OpenStart,
+    int OpenLength,
+    int CloseStart,
+    int CloseLength,
+    string ColorArg,
+    int ArgStart,
+    int ArgLength,
+    int PairIndex);
+
 public static partial class TranslationLinter
 {
     [GeneratedRegex(@"\{(\d+)\}")]
@@ -187,5 +200,213 @@ public static partial class TranslationLinter
         {
             warnings.Add($"Invalid regex pattern: {ex.Message}");
         }
+    }
+
+    [GeneratedRegex(@"[\u4e00-\u9fff\u3400-\u4dbf]+")]
+    private static partial Regex CjkRunRegex();
+
+    public static IReadOnlyList<LintSpan> GetSpans(string? text, string? sourceChinese, string key, TableKind kind, string localeCode, bool isProtected = false)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return Array.Empty<LintSpan>();
+        }
+
+        var src = sourceChinese ?? string.Empty;
+        if (isProtected)
+        {
+            return text != src
+                ? new[] { new LintSpan(0, text.Length, "Protected enum identifier: must remain identical to source.") }
+                : Array.Empty<LintSpan>();
+        }
+
+        var spans = new List<LintSpan>();
+
+        if (kind == TableKind.RegexDict)
+        {
+            try
+            {
+                var rx = new Regex(key);
+                int groupCount = rx.GetGroupNumbers().Length - 1;
+                foreach (Match m in FormatBraceRegex().Matches(text))
+                {
+                    int idx = int.Parse(m.Groups[1].Value);
+                    if (idx == 0)
+                        spans.Add(new LintSpan(m.Index, m.Length, "Regex replacement must use 1-based {1}, not {0}."));
+                    else if (idx > groupCount)
+                        spans.Add(new LintSpan(m.Index, m.Length, $"Group {{{idx}}} exceeds regex capture count ({groupCount})."));
+                }
+                foreach (Match m in DollarGroupRegex().Matches(text))
+                {
+                    int idx = int.Parse(m.Groups[1].Value);
+                    if (idx == 0)
+                        spans.Add(new LintSpan(m.Index, m.Length, "Regex replacement must use 1-based $1, not $0."));
+                    else if (idx > groupCount)
+                        spans.Add(new LintSpan(m.Index, m.Length, $"Group ${idx} exceeds regex capture count ({groupCount})."));
+                }
+            }
+            catch (ArgumentException) { }
+        }
+        else
+        {
+            var srcArgs = FormatBraceRegex().Matches(src).Select(m => m.Groups[1].Value).ToHashSet();
+            foreach (Match m in FormatBraceRegex().Matches(text))
+            {
+                if (!srcArgs.Contains(m.Groups[1].Value))
+                {
+                    spans.Add(new LintSpan(m.Index, m.Length, $"Unexpected placeholder {m.Value} not in source."));
+                }
+            }
+        }
+
+        var srcOpen = OpenTagRegex().Matches(src)
+            .Select(m => m.Groups[1].Value.ToLowerInvariant())
+            .Where(t => t is not ("align" or "alpha"))
+            .ToList();
+        var srcClose = CloseTagRegex().Matches(src)
+            .Select(m => m.Groups[1].Value.ToLowerInvariant())
+            .Where(t => t is not ("align" or "alpha"))
+            .ToList();
+
+        var events = new List<(int Index, int Length, string Tag, bool IsOpen)>();
+        foreach (Match m in OpenTagRegex().Matches(text))
+        {
+            var tag = m.Groups[1].Value.ToLowerInvariant();
+            if (tag is not ("align" or "alpha"))
+                events.Add((m.Index, m.Length, tag, true));
+        }
+        foreach (Match m in CloseTagRegex().Matches(text))
+        {
+            var tag = m.Groups[1].Value.ToLowerInvariant();
+            if (tag is not ("align" or "alpha"))
+                events.Add((m.Index, m.Length, tag, false));
+        }
+        events.Sort((a, b) => a.Index.CompareTo(b.Index));
+
+        var tagsToCheck = kind == TableKind.RegexDict
+            ? new[] { "size" }
+            : new[] { "size", "color", "b", "i", "u" };
+
+        foreach (var tag in tagsToCheck)
+        {
+            int o = events.Count(e => e.Tag == tag && e.IsOpen);
+            int c = events.Count(e => e.Tag == tag && !e.IsOpen);
+            int srcDelta = srcOpen.Count(t => t == tag) - srcClose.Count(t => t == tag);
+            if (tag == "size")
+            {
+                if (!(c > o && (o - c) != srcDelta)) continue;
+            }
+            else if (o == c || (o - c) == srcDelta)
+            {
+                continue;
+            }
+
+            var stack = new Stack<(int Index, int Length)>();
+            foreach (var ev in events)
+            {
+                if (ev.Tag != tag) continue;
+                if (ev.IsOpen)
+                {
+                    stack.Push((ev.Index, ev.Length));
+                }
+                else if (stack.Count > 0)
+                {
+                    stack.Pop();
+                }
+                else
+                {
+                    spans.Add(new LintSpan(ev.Index, ev.Length, $"Unmatched </{tag}> tag."));
+                }
+            }
+
+            if (tag != "size")
+            {
+                while (stack.Count > 0)
+                {
+                    var unclosed = stack.Pop();
+                    spans.Add(new LintSpan(unclosed.Index, unclosed.Length, $"Unclosed <{tag}> tag."));
+                }
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(localeCode)
+            && !IsCjkLocale(localeCode)
+            && text != src)
+        {
+            foreach (Match m in CjkRunRegex().Matches(text))
+            {
+                spans.Add(new LintSpan(m.Index, m.Length, "Contains remaining CJK characters."));
+            }
+        }
+
+        return spans;
+    }
+
+    public static IReadOnlyList<TagPairSpan> GetMatchedTagPairs(string? text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return Array.Empty<TagPairSpan>();
+        }
+
+        var events = new List<(int Index, int Length, string Tag, string Arg, int ArgStart, int ArgLength, bool IsOpen)>();
+        foreach (Match m in OpenTagRegex().Matches(text))
+        {
+            var tag = m.Groups[1].Value.ToLowerInvariant();
+            string arg = string.Empty;
+            int argStart = 0, argLen = 0;
+            int eqIdx = m.Value.IndexOf('=');
+            if (eqIdx >= 0 && m.Length > eqIdx + 2)
+            {
+                arg = m.Value[(eqIdx + 1)..^1].Trim();
+                argStart = m.Index + eqIdx + 1;
+                argLen = m.Length - eqIdx - 2;
+            }
+            events.Add((m.Index, m.Length, tag, arg, argStart, argLen, true));
+        }
+        foreach (Match m in CloseTagRegex().Matches(text))
+        {
+            var tag = m.Groups[1].Value.ToLowerInvariant();
+            events.Add((m.Index, m.Length, tag, string.Empty, 0, 0, false));
+        }
+        if (events.Count == 0)
+        {
+            return Array.Empty<TagPairSpan>();
+        }
+        events.Sort((a, b) => a.Index.CompareTo(b.Index));
+
+        var stacks = new Dictionary<string, Stack<(int Index, int Length, string Arg, int ArgStart, int ArgLength)>>(StringComparer.Ordinal);
+        var pairs = new List<TagPairSpan>();
+        int pairIdx = 0;
+
+        foreach (var ev in events)
+        {
+            if (ev.IsOpen)
+            {
+                if (!stacks.TryGetValue(ev.Tag, out var st))
+                {
+                    st = new Stack<(int, int, string, int, int)>();
+                    stacks[ev.Tag] = st;
+                }
+                st.Push((ev.Index, ev.Length, ev.Arg, ev.ArgStart, ev.ArgLength));
+            }
+            else if (stacks.TryGetValue(ev.Tag, out var st) && st.Count > 0)
+            {
+                var open = st.Pop();
+                pairs.Add(new TagPairSpan(ev.Tag, open.Index, open.Length, ev.Index, ev.Length, open.Arg, open.ArgStart, open.ArgLength, pairIdx++));
+            }
+        }
+
+        // Also include unclosed <color=...> tags so color text/picker still work
+        if (stacks.TryGetValue("color", out var colorStack))
+        {
+            while (colorStack.Count > 0)
+            {
+                var open = colorStack.Pop();
+                pairs.Add(new TagPairSpan("color", open.Index, open.Length, -1, 0, open.Arg, open.ArgStart, open.ArgLength, pairIdx++));
+            }
+        }
+
+        return pairs;
     }
 }

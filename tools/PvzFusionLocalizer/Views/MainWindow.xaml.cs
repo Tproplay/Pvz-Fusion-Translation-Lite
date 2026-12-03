@@ -27,6 +27,9 @@ public partial class MainWindow : Window
     private double _panOriginX;
     private double _panOriginY;
     private TextBox? _activeTagEditor;
+    private bool _isSyncingZenScroll;
+    private double _zenScrollRatio;
+    private readonly Dictionary<ScrollViewer, (double Offset, long Tick)> _zenExpectedOffsets = new();
 
     public MainWindow(bool debugMode = false)
     {
@@ -47,17 +50,129 @@ public partial class MainWindow : Window
 
         Loaded += OnMainWindowLoaded;
 
+        ZenSourceBox.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnZenPaneScrollChanged));
+        ZenEnglishRefBox.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnZenPaneScrollChanged));
+        ZenTargetEditorBox.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnZenPaneScrollChanged));
+        ZenAlmanacInfoBox.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnZenPaneScrollChanged));
+        ZenAlmanacIntroduceBox.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnZenPaneScrollChanged));
+        ZenPreviewScrollViewer.ScrollChanged += OnZenPaneScrollChanged;
+        ZenAlmanacPreviewScrollViewer.ScrollChanged += OnZenPaneScrollChanged;
+        ZenRegexPreviewScrollViewer.ScrollChanged += OnZenPaneScrollChanged;
+
         vm.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(MainViewModel.SelectedEntry) && vm.SelectedEntry != null)
+            if (e.PropertyName == nameof(MainViewModel.SelectedEntry))
             {
-                EntriesGrid.ScrollIntoView(vm.SelectedEntry);
+                if (vm.SelectedEntry != null)
+                {
+                    EntriesGrid.ScrollIntoView(vm.SelectedEntry);
+                }
+                if (vm.SyncZenScroll)
+                {
+                    ResetZenScrollPositions();
+                }
+            }
+            else if (e.PropertyName == nameof(MainViewModel.SyncZenScroll) && vm.SyncZenScroll)
+            {
+                ApplyZenScrollRatio(_zenScrollRatio, except: null);
             }
             else if (e.PropertyName == nameof(MainViewModel.SelectedTextureItem))
             {
                 ResetTextureZoom();
             }
         };
+    }
+
+    private IEnumerable<ScrollViewer> EnumerateVisibleZenScrollViewers()
+    {
+        if (FindDescendantScrollViewer(ZenSourceBox) is { } s1) yield return s1;
+        if (FindDescendantScrollViewer(ZenEnglishRefBox) is { } s2) yield return s2;
+
+        if (ZenTargetEditorBox.IsVisible && FindDescendantScrollViewer(ZenTargetEditorBox) is { } s3)
+        {
+            yield return s3;
+        }
+        else if (Vm.IsAlmanacTableSelected)
+        {
+            if (ZenAlmanacInfoBox.IsVisible && FindDescendantScrollViewer(ZenAlmanacInfoBox) is { } s3Info) yield return s3Info;
+            if (ZenAlmanacIntroduceBox.IsVisible && FindDescendantScrollViewer(ZenAlmanacIntroduceBox) is { } s3Intro) yield return s3Intro;
+        }
+
+        if (ZenPreviewScrollViewer.IsVisible) yield return ZenPreviewScrollViewer;
+        if (ZenAlmanacPreviewScrollViewer.IsVisible) yield return ZenAlmanacPreviewScrollViewer;
+        if (ZenRegexPreviewScrollViewer.IsVisible) yield return ZenRegexPreviewScrollViewer;
+    }
+
+    private static ScrollViewer? FindDescendantScrollViewer(DependencyObject? root)
+    {
+        if (root == null) return null;
+        if (root is ScrollViewer sv) return sv;
+        int count = VisualTreeHelper.GetChildrenCount(root);
+        for (int i = 0; i < count; i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            var found = FindDescendantScrollViewer(child);
+            if (found != null) return found;
+        }
+        return null;
+    }
+
+    private void OnZenPaneScrollChanged(object sender, ScrollChangedEventArgs e)
+    {
+        if (!Vm.IsZenMode || !Vm.SyncZenScroll || _isSyncingZenScroll) return;
+        var srcSv = (e.OriginalSource as ScrollViewer) ?? (sender as ScrollViewer);
+        if (srcSv == null) return;
+
+        if (_zenExpectedOffsets.TryGetValue(srcSv, out var expected)
+            && Environment.TickCount64 - expected.Tick <= 150
+            && Math.Abs(srcSv.VerticalOffset - expected.Offset) < 0.75)
+        {
+            return;
+        }
+
+        if (e.ExtentHeightChange != 0 || e.ViewportHeightChange != 0 || Math.Abs(e.VerticalChange) < 0.01)
+        {
+            return;
+        }
+
+        double ratio = srcSv.ScrollableHeight > 0
+            ? Math.Clamp(srcSv.VerticalOffset / srcSv.ScrollableHeight, 0.0, 1.0)
+            : 0.0;
+        _zenScrollRatio = ratio;
+        ApplyZenScrollRatio(ratio, except: srcSv);
+    }
+
+    private void ApplyZenScrollRatio(double ratio, ScrollViewer? except)
+    {
+        if (_isSyncingZenScroll) return;
+        _isSyncingZenScroll = true;
+        try
+        {
+            long now = Environment.TickCount64;
+            foreach (var sv in EnumerateVisibleZenScrollViewers())
+            {
+                if (ReferenceEquals(sv, except)) continue;
+                double target = sv.ScrollableHeight > 0 ? ratio * sv.ScrollableHeight : 0.0;
+                _zenExpectedOffsets[sv] = (target, now);
+                if (Math.Abs(sv.VerticalOffset - target) >= 0.25)
+                {
+                    sv.ScrollToVerticalOffset(target);
+                }
+            }
+        }
+        finally
+        {
+            _isSyncingZenScroll = false;
+        }
+    }
+
+    private void ResetZenScrollPositions()
+    {
+        _zenScrollRatio = 0.0;
+        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () =>
+        {
+            ApplyZenScrollRatio(0.0, except: null);
+        });
     }
 
     private void ClampWindowToWorkArea()
@@ -103,6 +218,11 @@ public partial class MainWindow : Window
             ToggleFullscreen();
             e.Handled = true;
         }
+        else if (key == Key.F1 || (mods == ModifierKeys.Shift && key == Key.OemQuestion && Keyboard.FocusedElement is not System.Windows.Controls.Primitives.TextBoxBase))
+        {
+            Vm.IsShortcutsOverlayOpen = !Vm.IsShortcutsOverlayOpen;
+            e.Handled = true;
+        }
         else if (key == Key.F10 || (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.Z))
         {
             Vm.IsZenMode = !Vm.IsZenMode;
@@ -114,9 +234,14 @@ public partial class MainWindow : Window
         }
         else if (key == Key.Escape)
         {
-            if (Vm.IsColumnMenuOpen)
+            if (Vm.IsShortcutsOverlayOpen)
             {
-                Vm.IsColumnMenuOpen = false;
+                Vm.IsShortcutsOverlayOpen = false;
+                e.Handled = true;
+            }
+            else if (Vm.IsMoreMenuOpen)
+            {
+                Vm.IsMoreMenuOpen = false;
                 e.Handled = true;
             }
             else if (Vm.IsZenMode)
@@ -292,8 +417,22 @@ public partial class MainWindow : Window
             _isFullscreen = false;
             Vm.StatusMessage = "Windowed mode restored";
         }
-        FullscreenBtnText.Text = _isFullscreen ? "Windowed" : "Fullscreen";
+        FullscreenIconPath.Data = Geometry.Parse(_isFullscreen
+            ? "M 6,3 V 6 H 3 M 10,3 V 6 H 13 M 13,10 H 10 V 13 M 3,10 H 6 V 13"
+            : "M 3,6 V 3 H 6 M 10,3 H 13 V 6 M 13,10 V 13 H 10 M 6,13 H 3 V 10");
+        FullscreenBtn.ToolTip = _isFullscreen
+            ? "Restore Windowed mode (F11)"
+            : "Toggle Fullscreen / Windowed mode (F11)";
     }
+
+    private void OnToggleShortcutsOverlayClick(object sender, RoutedEventArgs e) =>
+        Vm.IsShortcutsOverlayOpen = !Vm.IsShortcutsOverlayOpen;
+
+    private void OnShortcutsBackdropClick(object sender, MouseButtonEventArgs e) =>
+        Vm.IsShortcutsOverlayOpen = false;
+
+    private void OnShortcutsCardMouseDown(object sender, MouseButtonEventArgs e) =>
+        e.Handled = true;
 
     // --- Header & Navigation ---
 
@@ -742,6 +881,22 @@ public partial class MainWindow : Window
     private void OnCopyEnglishClick(object sender, RoutedEventArgs e) => Vm.CopyEnglishToSelected();
     private void OnCopySourceClick(object sender, RoutedEventArgs e) => Vm.CopySourceToSelected();
     private void OnRevertEntryClick(object sender, RoutedEventArgs e) => Vm.RevertSelectedEntry();
+
+    private void OnColorPickerClick(object sender, RoutedEventArgs e)
+    {
+        if (Vm.SelectedEntry == null || Vm.SelectedEntry.IsProtected) return;
+        TextBox? box = null;
+        if (_activeTagEditor != null && _activeTagEditor.IsVisible)
+            box = _activeTagEditor;
+        else if (ZenTargetEditorBox.IsVisible)
+            box = ZenTargetEditorBox;
+        else if (TargetEditorBox.IsVisible)
+            box = TargetEditorBox;
+        if (box == null) return;
+
+        var existingTag = TextBoxLintSquiggles.FindColorTagAtIndex(box, box.CaretIndex);
+        UnityColorPickerPopup.OpenForTextBox(box, existingTag, sender as UIElement ?? box);
+    }
 
     private void OnEntriesGridPreviewRightClick(object sender, MouseButtonEventArgs e)
     {

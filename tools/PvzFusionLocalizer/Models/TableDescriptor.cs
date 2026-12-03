@@ -38,6 +38,8 @@ public sealed class TableDescriptor : INotifyPropertyChanged
             _totalCount = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(UntranslatedCount));
+            OnPropertyChanged(nameof(IsComplete));
+            OnPropertyChanged(nameof(IsIncomplete));
             OnPropertyChanged(nameof(ProgressPercent));
             OnPropertyChanged(nameof(ProgressLabel));
             OnPropertyChanged(nameof(ShortProgressLabel));
@@ -53,6 +55,8 @@ public sealed class TableDescriptor : INotifyPropertyChanged
             _translatedCount = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(UntranslatedCount));
+            OnPropertyChanged(nameof(IsComplete));
+            OnPropertyChanged(nameof(IsIncomplete));
             OnPropertyChanged(nameof(ProgressPercent));
             OnPropertyChanged(nameof(ProgressLabel));
             OnPropertyChanged(nameof(ShortProgressLabel));
@@ -84,6 +88,8 @@ public sealed class TableDescriptor : INotifyPropertyChanged
     }
 
     public int UntranslatedCount => Math.Max(0, TotalCount - TranslatedCount);
+    public bool IsComplete => UntranslatedCount == 0;
+    public bool IsIncomplete => UntranslatedCount > 0;
     public double ProgressPercent
     {
         get
