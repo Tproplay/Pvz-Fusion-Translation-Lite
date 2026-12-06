@@ -25,6 +25,7 @@ from lib.common import (  # noqa: E402
     normalize_almanac_text,
     read_json_with_english_fallback,
     render_regex_template,
+    resolve_data_file,
     resolve_english_base_dir,
     resolve_locale_font,
     translate_regex_group,
@@ -324,6 +325,14 @@ class TestMetadataRoundTripAndRules(unittest.TestCase):
                 {"section": {"0": {"name": "باف الف", "desc": ""}}},
             )
             self.assertEqual(nested["section"]["0"], {"name": "باف الف", "desc": "English desc"})
+
+            # Categorized subdir (Strings/core) must take precedence over stale flat Strings/ file
+            stale_flat = root / "fa" / "Strings" / "translation_strings.json"
+            stale_flat.write_text('{"开始": "OLD"}', encoding="utf-8")
+            self.assertEqual(
+                resolve_data_file(root / "fa" / "Strings", "translation_strings.json"),
+                fa_strings / "translation_strings.json",
+            )
 
     def test_resolve_locale_font_prefers_custom_ttf(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

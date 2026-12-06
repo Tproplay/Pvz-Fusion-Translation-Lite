@@ -232,7 +232,7 @@ public sealed class LocaleRepository
     {
         var protectedKeys = preloadedProtectedKeys ?? LoadProtectedKeys(localeCode);
         var enPath = Path.Combine(LocalizationRoot, "en", table.RelativePath.Replace('/', Path.DirectorySeparatorChar));
-        var targetPath = Path.Combine(LocalizationRoot, localeCode, table.RelativePath.Replace('/', Path.DirectorySeparatorChar));
+        var targetPath = ResolveLocaleTablePath(localeCode, table);
         var dumpPath = table.DumpRelativePath != null
             ? Path.Combine(DumpsDir, table.DumpRelativePath.Replace('/', Path.DirectorySeparatorChar))
             : null;
@@ -276,7 +276,7 @@ public sealed class LocaleRepository
     public void SaveTable(string localeCode, TableDescriptor table, IReadOnlyList<TranslationEntry> entries)
     {
         var enPath = Path.Combine(LocalizationRoot, "en", table.RelativePath.Replace('/', Path.DirectorySeparatorChar));
-        var targetPath = Path.Combine(LocalizationRoot, localeCode, table.RelativePath.Replace('/', Path.DirectorySeparatorChar));
+        var targetPath = ResolveLocaleTablePath(localeCode, table);
         var enTypePath = table.Kind switch
         {
             TableKind.AlmanacPlants => Path.Combine(LocalizationRoot, "en", "Almanac", "PlantType.json"),
@@ -849,6 +849,26 @@ public sealed class LocaleRepository
         {
             CopyDirectoryRecursive(sub, Path.Combine(dstDir, Path.GetFileName(sub)));
         }
+    }
+
+    private string ResolveLocaleTablePath(string localeCode, TableDescriptor table)
+    {
+        var canonical = Path.Combine(LocalizationRoot, localeCode, table.RelativePath.Replace('/', Path.DirectorySeparatorChar));
+        if (File.Exists(canonical))
+        {
+            return canonical;
+        }
+
+        if (table.RelativePath.StartsWith("Strings/", StringComparison.OrdinalIgnoreCase))
+        {
+            var flatStrings = Path.Combine(LocalizationRoot, localeCode, "Strings", Path.GetFileName(table.RelativePath));
+            if (File.Exists(flatStrings))
+            {
+                return flatStrings;
+            }
+        }
+
+        return canonical;
     }
 
     private static void WriteTextAtomic(string path, string content)

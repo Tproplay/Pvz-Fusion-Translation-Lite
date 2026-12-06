@@ -203,11 +203,7 @@ def read_json_with_english_fallback(
 
 
 def resolve_data_file(base_dir: Path, filename: str) -> Path:
-    """Resolve a translation data file across flat or categorized subdirs (core, modes, android, config, Editor)."""
-    direct = base_dir / filename
-    if direct.is_file():
-        return direct
-
+    """Resolve a translation data file across categorized subdirs first, then flat layout."""
     for sub in ("core", "modes", "android", "config", "Editor", "Almanac",
                 "Strings/core", "Strings/modes", "Strings/android", "Strings/config"):
         candidate = base_dir / sub / filename
@@ -219,6 +215,10 @@ def resolve_data_file(base_dir: Path, filename: str) -> Path:
             candidate = base_dir.parent / sub / filename
             if candidate.is_file():
                 return candidate
+
+    direct = base_dir / filename
+    if direct.is_file():
+        return direct
 
     return direct
 
