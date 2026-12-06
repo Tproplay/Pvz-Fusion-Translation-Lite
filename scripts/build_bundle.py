@@ -1203,7 +1203,12 @@ def main() -> int:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--platform", choices=("pc", "android"), default="pc")
-    parser.add_argument("--variant", choices=("lite", "enhanced"), default="lite")
+    parser.add_argument(
+        "--variant",
+        choices=("lite", "enhanced"),
+        default=None,
+        help="Deprecated: use --enhanced-textures and --enhanced-audio instead",
+    )
     parser.add_argument("--base-resources", default=None, type=Path)
     parser.add_argument("--output-resources", default=None, type=Path)
     parser.add_argument("--skip-strings", action="store_true", help="Skip TextAssets, UI strings, and Fonts")

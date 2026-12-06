@@ -45,20 +45,22 @@ def build_pc(
     output_dir: Path,
     skip_bundle: bool = False,
     skip_metadata: bool = False,
-    variant: str = "lite",
+    variant: str | None = None,
     skip_strings: bool = False,
     skip_textures: bool = False,
     enhanced_textures: bool | None = None,
     enhanced_audio: bool | None = None,
+    copy_artifacts: bool = False,
 ) -> int:
     use_enhanced_tex = (variant == "enhanced") if enhanced_textures is None else enhanced_textures
     use_enhanced_audio = (variant == "enhanced") if enhanced_audio is None else enhanced_audio
+    display_variant = variant if variant is not None else ("enhanced" if (use_enhanced_tex or use_enhanced_audio) else "lite")
     run_metadata = (not skip_metadata) and (not skip_strings)
 
     start_time = time.time()
     version_tag = extract_version_tag(pc_dir.name, default=DEFAULT_GAME_VERSION)
     print("=" * 60)
-    print(f"PvZ Fusion {version_tag} ({variant}) — PC Translation Builder")
+    print(f"PvZ Fusion {version_tag} ({display_variant}) — PC Translation Builder")
     print("=" * 60)
 
     py_exe = sys.executable
@@ -94,7 +96,8 @@ def build_pc(
         if res.returncode != 0:
             print(f"ERROR: Metadata build failed with code {res.returncode}", file=sys.stderr)
             return res.returncode
-        shutil.copy2(meta_target, output_dir / "global-metadata.dat")
+        if copy_artifacts:
+            shutil.copy2(meta_target, output_dir / "global-metadata.dat")
         print(f"-> Metadata built successfully: {meta_target}")
     else:
         print("\n[1/2] Skipping metadata build")
@@ -109,7 +112,6 @@ def build_pc(
             "--output", str(bundle_target),
             "--report", str(bundle_report),
             "--platform", "pc",
-            "--variant", variant,
             "--packer", "lz4",
         ]
         if skip_strings:
@@ -126,9 +128,10 @@ def build_pc(
         if res.returncode != 0:
             print(f"ERROR: Bundle build failed with code {res.returncode}", file=sys.stderr)
             return res.returncode
-        shutil.copy2(bundle_target, output_dir / "data.unity3d")
-        if use_enhanced_audio and res_target.exists():
-            shutil.copy2(res_target, output_dir / "resources.resource")
+        if copy_artifacts:
+            shutil.copy2(bundle_target, output_dir / "data.unity3d")
+            if use_enhanced_audio and res_target.exists():
+                shutil.copy2(res_target, output_dir / "resources.resource")
         print(f"-> Bundle built successfully: {bundle_target}")
     else:
         print("\n[2/2] Skipping bundle build (--skip-bundle)")
@@ -137,7 +140,10 @@ def build_pc(
     print("\n" + "=" * 60)
     print(f"PC Build Complete in {elapsed}s!")
     print(f"PC Game Location: {pc_dir / 'PlantsVsZombiesRH.exe'}")
-    print(f"Artifacts Saved to: {output_dir}")
+    if copy_artifacts:
+        print(f"Artifacts Saved to: {output_dir}")
+    else:
+        print(f"Reports Saved to: {output_dir} (use --copy-artifacts to also copy patched game files)")
     print("=" * 60)
     return 0
 
@@ -174,18 +180,24 @@ def main() -> int:
     parser.add_argument("--enhanced-textures", action="store_true", help="Include enhanced Almanac textures")
     parser.add_argument("--enhanced-audio", action="store_true", help="Include enhanced audio tracks")
     parser.add_argument(
+        "--copy-artifacts",
+        action="store_true",
+        help="Also copy patched game files into the artifact output directory (disabled by default)",
+    )
+    parser.add_argument(
         "--variant",
         choices=("lite", "enhanced"),
-        default="lite",
-        help="Build variant: lite (English only) or enhanced (custom Almanac textures/audio)",
+        default=None,
+        help="Deprecated: use --enhanced-textures and --enhanced-audio instead",
     )
 
     args = parser.parse_args()
     data_dir = args.data_dir if args.data_dir is not None else get_locale_dir(args.locale)
+    is_enhanced = (args.variant == "enhanced") or args.enhanced_textures or args.enhanced_audio
     output_dir = args.output_dir
     if output_dir is None:
         ver_tag = extract_version_tag(args.pc_dir.name)
-        suffix = f"-{args.variant}" if args.variant != "lite" else ""
+        suffix = "-enhanced" if is_enhanced else ""
         output_dir = (
             Path(f"build/pc-{version_to_slug(ver_tag)}{suffix}")
             if ver_tag
@@ -202,6 +214,7 @@ def main() -> int:
         skip_textures=args.skip_textures,
         enhanced_textures=True if args.enhanced_textures else None,
         enhanced_audio=True if args.enhanced_audio else None,
+        copy_artifacts=args.copy_artifacts or (args.output_dir is not None),
     )
 
 

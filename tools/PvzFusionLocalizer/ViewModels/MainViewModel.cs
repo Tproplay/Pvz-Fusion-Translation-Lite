@@ -1979,15 +1979,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
         BuildElapsedText = "00:00";
         _buildTimer.Start();
         _buildCts = new CancellationTokenSource();
-        var effectiveVariant = (BuildEnhancedTextures || BuildAudios) ? "enhanced" : "lite";
         AppendLog($"=== Starting {SelectedPlatform} build for locale '{SelectedLocale.Code}' (Strings={BuildStrings}, Textures={BuildTextures}, EnhancedTex={BuildEnhancedTextures}, Audios={BuildAudios}) ===");
 
         try
         {
             var args = new List<string>
             {
-                "--locale", SelectedLocale.Code,
-                "--variant", effectiveVariant
+                "--locale", SelectedLocale.Code
             };
             if (!BuildStrings) args.Add("--skip-strings");
             if (!BuildTextures) args.Add("--skip-textures");

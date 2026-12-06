@@ -45,7 +45,7 @@ def build_android(
     base_apk: Path,
     output_dir: Path,
     tools_dir: Path,
-    variant: str = "lite",
+    variant: str | None = None,
     skip_strings: bool = False,
     skip_textures: bool = False,
     enhanced_textures: bool | None = None,
@@ -53,14 +53,15 @@ def build_android(
 ) -> int:
     use_enhanced_tex = (variant == "enhanced") if enhanced_textures is None else enhanced_textures
     use_enhanced_audio = (variant == "enhanced") if enhanced_audio is None else enhanced_audio
+    effective_variant = variant if variant is not None else ("enhanced" if (use_enhanced_tex or use_enhanced_audio) else "lite")
 
     total_start = time.time()
     version_tag = extract_version_tag(base_apk.name, default="custom") or "custom"
     version_slug = version_to_slug(version_tag)
-    variant_suffix = f"-{variant}" if variant != "lite" else ""
+    variant_suffix = f"-{effective_variant}" if effective_variant != "lite" else ""
 
     print("=" * 70)
-    print(f"PvZ Fusion {version_tag} ({variant}) — Android Translation Release Builder")
+    print(f"PvZ Fusion {version_tag} ({effective_variant}) — Android Translation Release Builder")
     print("=" * 70)
 
     py_exe = sys.executable
@@ -120,7 +121,6 @@ def build_android(
         "--output", str(bundle_target),
         "--report", str(bundle_report),
         "--platform", "android",
-        "--variant", variant,
         "--packer", "lz4",
     ]
     if skip_strings:
@@ -178,7 +178,7 @@ def build_android(
     run_command(cmd_sign, "Signing Android APK (v1, v2, v3)")
 
     # 5. Move and name final signed APK
-    apk_suffix = "-Enhanced" if variant == "enhanced" else ""
+    apk_suffix = "-Enhanced" if effective_variant == "enhanced" else ""
     final_signed_path = android_output / f"PvZ-Fusion-{version_tag}-English{apk_suffix}-Android.apk"
     matched_apks = sorted(signed_dir.glob("*-aligned-*.apk"))
     if matched_apks:
@@ -233,8 +233,8 @@ def main() -> int:
     parser.add_argument(
         "--variant",
         choices=("lite", "enhanced"),
-        default="lite",
-        help="Build variant: lite (English only) or enhanced (custom Almanac textures/audio)",
+        default=None,
+        help="Deprecated: use --enhanced-textures and --enhanced-audio instead",
     )
 
     args = parser.parse_args()
