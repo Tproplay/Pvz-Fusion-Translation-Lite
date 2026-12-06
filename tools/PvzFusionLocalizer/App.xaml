@@ -7,6 +7,9 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Themes/DarkTheme.xaml"/>
                 <ResourceDictionary Source="Themes/Controls.xaml"/>
+                <ResourceDictionary Source="Themes/Buttons.xaml"/>
+                <ResourceDictionary Source="Themes/Inputs.xaml"/>
+                <ResourceDictionary Source="Themes/DataGrid.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <helpers:BoolToVisibilityConverter x:Key="BoolToVis"/>
