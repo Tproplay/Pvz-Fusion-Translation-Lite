@@ -343,11 +343,55 @@ public sealed class LocaleRepository
             }
         }
 
-        return allRel.Select(rel => new TextureItem
+        bool isEn = localeCode.Equals("en", StringComparison.OrdinalIgnoreCase);
+        return allRel.Select(rel =>
         {
-            RelativePath = rel,
-            IsCustomized = locRel.Contains(rel)
+            var relOs = rel.Replace('/', Path.DirectorySeparatorChar);
+            var enFile = Path.Combine(enTexDir, relOs);
+            var locFile = Path.Combine(locTexDir, relOs);
+            bool customized = locRel.Contains(rel);
+            bool sizeMismatch = false;
+            if (!isEn && customized && File.Exists(enFile) && File.Exists(locFile))
+            {
+                var enSize = TryReadImageDimensions(enFile);
+                var locSize = TryReadImageDimensions(locFile);
+                if (enSize.HasValue && locSize.HasValue && enSize.Value != locSize.Value)
+                {
+                    sizeMismatch = true;
+                }
+            }
+
+            return new TextureItem
+            {
+                RelativePath = rel,
+                IsEnglishLocale = isEn,
+                IsCustomized = customized,
+                HasSizeMismatch = sizeMismatch,
+                ThumbnailPath = customized && File.Exists(locFile) ? locFile : (File.Exists(enFile) ? enFile : null)
+            };
         }).ToList();
+    }
+
+    private static (int Width, int Height)? TryReadImageDimensions(string path)
+    {
+        try
+        {
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            var decoder = System.Windows.Media.Imaging.BitmapDecoder.Create(
+                fs,
+                System.Windows.Media.Imaging.BitmapCreateOptions.DelayCreation,
+                System.Windows.Media.Imaging.BitmapCacheOption.None);
+            if (decoder.Frames.Count > 0)
+            {
+                var frame = decoder.Frames[0];
+                return (frame.PixelWidth, frame.PixelHeight);
+            }
+        }
+        catch
+        {
+            // Ignore unreadable headers
+        }
+        return null;
     }
 
     private static IEnumerable<string> EnumerateImages(string dir) =>

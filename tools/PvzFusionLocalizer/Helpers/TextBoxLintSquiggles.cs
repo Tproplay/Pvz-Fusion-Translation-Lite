@@ -319,16 +319,31 @@ public static class TextBoxLintSquiggles
                 }
             }
 
-            foreach (var pair in _tagPairs.Where(p => p.TagName != "color" && p.CloseStart >= 0))
+            foreach (var pair in _tagPairs.Where(p => p.TagName != "color"))
             {
-                var b = PairTextBrushes[Math.Abs(pair.PairIndex) % PairTextBrushes.Length];
+                var b = pair.CloseStart >= 0
+                    ? PairTextBrushes[Math.Abs(pair.PairIndex) % PairTextBrushes.Length]
+                    : GetFrozenBrush(Color.FromRgb(0xF5, 0x9E, 0x0B));
                 for (int i = Math.Max(0, pair.OpenStart); i < Math.Min(text.Length, pair.OpenStart + pair.OpenLength); i++)
                 {
                     brushes[i] = b;
                 }
-                for (int i = Math.Max(0, pair.CloseStart); i < Math.Min(text.Length, pair.CloseStart + pair.CloseLength); i++)
+                if (pair.CloseStart >= 0)
                 {
-                    brushes[i] = b;
+                    for (int i = Math.Max(0, pair.CloseStart); i < Math.Min(text.Length, pair.CloseStart + pair.CloseLength); i++)
+                    {
+                        brushes[i] = b;
+                    }
+                }
+            }
+
+            // Highlight placeholders ({0}, {1}, $1) in Info blue
+            var placeholderBrush = GetFrozenBrush(Color.FromRgb(0x38, 0xBD, 0xF8));
+            foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, @"\{[0-9]+\}|\$[0-9]+"))
+            {
+                for (int i = m.Index; i < Math.Min(text.Length, m.Index + m.Length); i++)
+                {
+                    brushes[i] = placeholderBrush;
                 }
             }
 

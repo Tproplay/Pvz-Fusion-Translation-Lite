@@ -28,6 +28,7 @@ public partial class MainWindow : Window
     private double _panOriginY;
     private TextBox? _activeTagEditor;
     private bool _isSyncingZenScroll;
+    private bool _isApplyingUndoRedo;
     private double _zenScrollRatio;
     private readonly Dictionary<ScrollViewer, (double Offset, long Tick)> _zenExpectedOffsets = new();
 
@@ -58,11 +59,18 @@ public partial class MainWindow : Window
         ZenPreviewScrollViewer.ScrollChanged += OnZenPaneScrollChanged;
         ZenAlmanacPreviewScrollViewer.ScrollChanged += OnZenPaneScrollChanged;
         ZenRegexPreviewScrollViewer.ScrollChanged += OnZenPaneScrollChanged;
+        ZenSourceBox.SizeChanged += (_, _) => UpdateZenSyncScrollVisibility();
+        ZenTargetEditorBox.SizeChanged += (_, _) => UpdateZenSyncScrollVisibility();
+        ZenSourceBox.TextChanged += (_, _) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, UpdateZenSyncScrollVisibility);
+        ZenTargetEditorBox.TextChanged += (_, _) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, UpdateZenSyncScrollVisibility);
+        TargetEditorBox.TextChanged += OnTargetEditorTextChanged;
+        ZenTargetEditorBox.TextChanged += OnTargetEditorTextChanged;
 
         vm.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(MainViewModel.SelectedEntry))
             {
+                vm.SelectedEntry?.EnsureUndoInitialized(0);
                 if (vm.SelectedEntry != null)
                 {
                     EntriesGrid.ScrollIntoView(vm.SelectedEntry);
@@ -80,7 +88,105 @@ public partial class MainWindow : Window
             {
                 ResetTextureZoom();
             }
+            else if (e.PropertyName == nameof(MainViewModel.ShowEntryInspector))
+            {
+                EntryInspectorRow.Height = vm.ShowEntryInspector
+                    ? new GridLength(Math.Max(140, vm.Settings.InspectorRowHeight))
+                    : new GridLength(0);
+            }
         };
+
+        RestoreLayoutMetrics();
+    }
+
+    private void RestoreLayoutMetrics()
+    {
+        var s = Vm.Settings;
+        if (s.KeyColumnWidth >= 50) ColKey.Width = new DataGridLength(s.KeyColumnWidth);
+        if (s.ChineseColumnWidth >= 100) ColChinese.Width = new DataGridLength(s.ChineseColumnWidth, DataGridLengthUnitType.Star);
+        if (s.EnglishColumnWidth >= 100) ColEnglish.Width = new DataGridLength(s.EnglishColumnWidth, DataGridLengthUnitType.Star);
+        if (s.TargetColumnWidth >= 100) ColTarget.Width = new DataGridLength(s.TargetColumnWidth, DataGridLengthUnitType.Star);
+        EntryInspectorRow.Height = Vm.ShowEntryInspector
+            ? new GridLength(Math.Max(140, s.InspectorRowHeight))
+            : new GridLength(0);
+
+        double leftRatio = Math.Clamp(s.ZenLeftColumnRatio, 0.20, 0.60);
+        ZenLeftCol.Width = new GridLength(leftRatio, GridUnitType.Star);
+        ZenRightCol.Width = new GridLength(1.0 - leftRatio, GridUnitType.Star);
+
+        double editorRatio = Math.Clamp(s.ZenEditorRowRatio, 0.30, 0.80);
+        ZenEditorRow.Height = new GridLength(editorRatio, GridUnitType.Star);
+        ZenPreviewRow.Height = new GridLength(1.0 - editorRatio, GridUnitType.Star);
+
+        double sourceRatio = Math.Clamp(s.ZenSourceRowRatio, 0.20, 0.75);
+        ZenSourceRow.Height = new GridLength(sourceRatio, GridUnitType.Star);
+        ZenEnglishRow.Height = new GridLength(1.0 - sourceRatio, GridUnitType.Star);
+    }
+
+    private void OnZenSplitterDragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
+    {
+        double totalW = ZenLeftCol.ActualWidth + ZenRightCol.ActualWidth;
+        double totalH = ZenEditorRow.ActualHeight + ZenPreviewRow.ActualHeight;
+        double totalSrcH = ZenSourceRow.ActualHeight + ZenEnglishRow.ActualHeight;
+        if (totalW > 0 && totalH > 0)
+        {
+            double srcRatio = totalSrcH > 0 ? ZenSourceRow.ActualHeight / totalSrcH : Vm.Settings.ZenSourceRowRatio;
+            Vm.SaveZenLayoutMetrics(ZenLeftCol.ActualWidth / totalW, ZenEditorRow.ActualHeight / totalH, srcRatio);
+        }
+    }
+
+    private void UpdateZenSyncScrollVisibility()
+    {
+        if (ZenSyncScrollCheckBox == null) return;
+        var srcSv = FindDescendantScrollViewer(ZenSourceBox);
+        var tgtSv = FindDescendantScrollViewer(ZenTargetEditorBox);
+        bool bothOverflow = srcSv != null && tgtSv != null
+                            && srcSv.ScrollableHeight > 0.5
+                            && tgtSv.ScrollableHeight > 0.5;
+        ZenSyncScrollCheckBox.Visibility = bothOverflow ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void OnZenTagQuickFixClick(object sender, RoutedEventArgs e)
+    {
+        var fix = Vm.ZenTagQuickFix;
+        if (fix == null || !ZenTargetEditorBox.IsVisible) return;
+
+        int start = Math.Clamp(fix.Start, 0, ZenTargetEditorBox.Text.Length);
+        int len = Math.Clamp(fix.Length, 0, ZenTargetEditorBox.Text.Length - start);
+
+        Vm.SelectedEntry?.EnsureUndoInitialized(ZenTargetEditorBox.CaretIndex);
+        ZenTargetEditorBox.Focus();
+        _isApplyingUndoRedo = true;
+        try
+        {
+            using (ZenTargetEditorBox.DeclareChangeBlock())
+            {
+                ZenTargetEditorBox.Select(start, len);
+                ZenTargetEditorBox.SelectedText = fix.Replacement;
+            }
+            ZenTargetEditorBox.CaretIndex = Math.Min(start + fix.Replacement.Length, ZenTargetEditorBox.Text.Length);
+        }
+        finally
+        {
+            _isApplyingUndoRedo = false;
+        }
+        Vm.SelectedEntry?.RecordUndoEdit(ZenTargetEditorBox.Text, ZenTargetEditorBox.CaretIndex, forceNewStep: true);
+    }
+
+    private void SaveCurrentLayoutMetrics()
+    {
+        Vm.SaveLayoutMetrics(
+            ColKey.ActualWidth,
+            ColChinese.ActualWidth,
+            ColEnglish.ActualWidth,
+            ColTarget.ActualWidth,
+            Vm.Settings.WarningColumnWidth,
+            Vm.ShowEntryInspector && EntryInspectorRow.ActualHeight >= 140 ? EntryInspectorRow.ActualHeight : Vm.Settings.InspectorRowHeight);
+    }
+
+    private void OnInspectorSplitterDragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
+    {
+        SaveCurrentLayoutMetrics();
     }
 
     private IEnumerable<ScrollViewer> EnumerateVisibleZenScrollViewers()
@@ -187,8 +293,12 @@ public partial class MainWindow : Window
         Top = Math.Clamp(Top, work.Top, Math.Max(work.Top, work.Bottom - Height));
     }
 
+    public void SetModalScrim(bool visible) =>
+        ModalScrim.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+
     private void OnWindowClosing(object? sender, CancelEventArgs e)
     {
+        SaveCurrentLayoutMetrics();
         if (!Vm.HasAnyUnsavedChanges) return;
 
         var result = MessageBox.Show(
@@ -843,6 +953,7 @@ public partial class MainWindow : Window
 
     private void OnToggleGlossaryClick(object sender, RoutedEventArgs e) => Vm.IsGlossaryOpen = !Vm.IsGlossaryOpen;
     private void OnToggleInspectorPreviewClick(object sender, RoutedEventArgs e) => Vm.ShowInspectorPreview = !Vm.ShowInspectorPreview;
+    private void OnToggleInspectorReferenceClick(object sender, RoutedEventArgs e) => Vm.ShowInspectorReference = !Vm.ShowInspectorReference;
     private void OnCloseInspectorClick(object sender, RoutedEventArgs e) => Vm.ShowEntryInspector = false;
 
     private void OnToggleFindReplaceClick(object sender, RoutedEventArgs e)
@@ -880,7 +991,16 @@ public partial class MainWindow : Window
 
     private void OnCopyEnglishClick(object sender, RoutedEventArgs e) => Vm.CopyEnglishToSelected();
     private void OnCopySourceClick(object sender, RoutedEventArgs e) => Vm.CopySourceToSelected();
-    private void OnRevertEntryClick(object sender, RoutedEventArgs e) => Vm.RevertSelectedEntry();
+    private void OnRevertEntryClick(object sender, RoutedEventArgs e)
+    {
+        if (Vm.SelectedEntry == null) return;
+        if (Vm.SelectedEntry.IsModified
+            && !ConfirmDialog.ConfirmDestructive(this, "Revert Entry", "Revert this entry? This discards your unsaved edits to this entry.", "Revert"))
+        {
+            return;
+        }
+        Vm.RevertSelectedEntry();
+    }
 
     private void OnColorPickerClick(object sender, RoutedEventArgs e)
     {
@@ -940,10 +1060,11 @@ public partial class MainWindow : Window
     {
         Vm.IsToolsMenuOpen = false;
         if (Vm.SelectedTable == null || !Vm.SelectedTable.HasUnsaved) return;
-        var confirm = MessageBox.Show(this,
-            $"Revert all unsaved edits in '{Vm.SelectedTable.ShortName}'?",
-            "Revert Table", MessageBoxButton.YesNo, MessageBoxImage.Question);
-        if (confirm == MessageBoxResult.Yes)
+        if (ConfirmDialog.ConfirmDestructive(
+                this,
+                "Revert Table",
+                $"Revert '{Vm.SelectedTable.ShortName}'? This discards all unsaved edits in this table.",
+                "Revert Table"))
         {
             Vm.RevertCurrentTable();
         }
@@ -1086,11 +1207,12 @@ public partial class MainWindow : Window
 
     private void OnResetTextureClick(object sender, RoutedEventArgs e)
     {
-        if (Vm.SelectedTextureItem == null || !Vm.SelectedTextureItem.IsCustomized) return;
-        var confirm = MessageBox.Show(this,
-            $"Delete custom override for '{Vm.SelectedTextureItem.RelativePath}' and revert to English fallback?",
-            "Reset Texture Override", MessageBoxButton.YesNo, MessageBoxImage.Question);
-        if (confirm == MessageBoxResult.Yes)
+        if (Vm.SelectedTextureItem == null || !Vm.CanResetSelectedTexture) return;
+        if (ConfirmDialog.ConfirmDestructive(
+                this,
+                "Reset Texture Override",
+                $"Delete custom override for '{Vm.SelectedTextureItem.RelativePath}' and revert to English fallback?",
+                "Reset Override"))
         {
             Vm.ResetSelectedTexture();
         }
@@ -1105,17 +1227,25 @@ public partial class MainWindow : Window
             var files = (string[]?)e.Data.GetData(DataFormats.FileDrop);
             if (files is { Length: > 0 } && IsSupportedImage(files[0]))
             {
+                TargetDropHighlight.Visibility = Visibility.Visible;
                 e.Effects = DragDropEffects.Copy;
                 e.Handled = true;
                 return;
             }
         }
+        TargetDropHighlight.Visibility = Visibility.Collapsed;
         e.Effects = DragDropEffects.None;
         e.Handled = true;
     }
 
+    private void OnTargetTextureDragLeave(object sender, DragEventArgs e)
+    {
+        TargetDropHighlight.Visibility = Visibility.Collapsed;
+    }
+
     private void OnTargetTextureDrop(object sender, DragEventArgs e)
     {
+        TargetDropHighlight.Visibility = Visibility.Collapsed;
         if (e.Data.GetDataPresent(DataFormats.FileDrop))
         {
             var files = (string[]?)e.Data.GetData(DataFormats.FileDrop);
@@ -1150,9 +1280,24 @@ public partial class MainWindow : Window
     {
         e.Handled = true;
 
+        double oldZoom = _texZoom;
         double factor = e.Delta > 0 ? 1.15 : 1.0 / 1.15;
-        double nextZoom = Math.Clamp(_texZoom * factor, 0.25, 10.0);
-        if (Math.Abs(nextZoom - _texZoom) < 0.001) return;
+        double nextZoom = Math.Clamp(oldZoom * factor, 0.25, 10.0);
+        if (Math.Abs(nextZoom - oldZoom) < 0.001) return;
+
+        if (sender is FrameworkElement viewport && viewport.ActualWidth > 0 && viewport.ActualHeight > 0)
+        {
+            var pos = e.GetPosition(viewport);
+            double dx = pos.X - (viewport.ActualWidth / 2.0);
+            double dy = pos.Y - (viewport.ActualHeight / 2.0);
+            double ratio = nextZoom / oldZoom;
+
+            double newTx = dx - (dx - RefTexTranslate.X) * ratio;
+            double newTy = dy - (dy - RefTexTranslate.Y) * ratio;
+
+            RefTexTranslate.X = TargetTexTranslate.X = newTx;
+            RefTexTranslate.Y = TargetTexTranslate.Y = newTy;
+        }
 
         _texZoom = nextZoom;
         RefTexScale.ScaleX = RefTexScale.ScaleY = _texZoom;
@@ -1218,15 +1363,17 @@ public partial class MainWindow : Window
             Dispatcher.BeginInvoke(() =>
             {
                 if (!box.IsKeyboardFocused) return;
-                var rect = box.GetRectFromCharacterIndex(box.CaretIndex);
-                TagSuggestPopup.PlacementTarget = box;
-                TagSuggestPopup.HorizontalOffset = Math.Max(0, rect.Left);
-                TagSuggestPopup.VerticalOffset = rect.Bottom + 4;
-                if (TagSuggestList.Items.Count > 0 && TagSuggestList.SelectedIndex < 0)
+                UpdateTagSuggestFilter(box, openIfMatches: true);
+            });
+        }
+        else if (TagSuggestPopup.IsOpen && ReferenceEquals(_activeTagEditor, box))
+        {
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (TagSuggestPopup.IsOpen && box.IsKeyboardFocused)
                 {
-                    TagSuggestList.SelectedIndex = 0;
+                    UpdateTagSuggestFilter(box, openIfMatches: false);
                 }
-                TagSuggestPopup.IsOpen = true;
             });
         }
         else if (e.Text == ">")
@@ -1261,8 +1408,121 @@ public partial class MainWindow : Window
         }
     }
 
+    private void OnTargetEditorTextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (sender is TextBox changedBox && TagSuggestPopup.IsOpen && ReferenceEquals(_activeTagEditor, changedBox))
+        {
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (TagSuggestPopup.IsOpen && changedBox.IsKeyboardFocused)
+                {
+                    UpdateTagSuggestFilter(changedBox, openIfMatches: false);
+                }
+            });
+        }
+
+        if (_isApplyingUndoRedo || sender is not TextBox tb || Vm.SelectedEntry == null) return;
+        if (!tb.IsKeyboardFocusWithin) return;
+        Vm.SelectedEntry.RecordUndoEdit(tb.Text, tb.CaretIndex);
+    }
+
+    private static (int TagStart, string Prefix)? FindActiveTagPrefix(TextBox box)
+    {
+        string text = box.Text ?? string.Empty;
+        int caret = Math.Clamp(box.CaretIndex, 0, text.Length);
+        int scanStart = Math.Max(0, caret - 16);
+        for (int i = caret - 1; i >= scanStart; i--)
+        {
+            char c = text[i];
+            if (c == '<')
+            {
+                return (i, text.Substring(i + 1, caret - i - 1));
+            }
+            if (c is '>' or ' ' or '\t' or '\r' or '\n' or '=')
+            {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private void UpdateTagSuggestFilter(TextBox box, bool openIfMatches)
+    {
+        var found = FindActiveTagPrefix(box);
+        if (found == null)
+        {
+            TagSuggestPopup.IsOpen = false;
+            return;
+        }
+
+        var prefix = found.Value.Prefix;
+        var filtered = string.IsNullOrEmpty(prefix)
+            ? RichTextHelper.DefaultSuggestions.ToList()
+            : RichTextHelper.DefaultSuggestions
+                .Where(s => s.Display.TrimStart('<').TrimEnd('>').StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+        if (filtered.Count == 0)
+        {
+            TagSuggestPopup.IsOpen = false;
+            return;
+        }
+
+        TagSuggestList.ItemsSource = filtered;
+        TagSuggestList.SelectedIndex = 0;
+
+        if (openIfMatches || !TagSuggestPopup.IsOpen)
+        {
+            var rect = box.GetRectFromCharacterIndex(found.Value.TagStart);
+            TagSuggestPopup.PlacementTarget = box;
+            TagSuggestPopup.HorizontalOffset = Math.Max(0, rect.Left);
+            TagSuggestPopup.VerticalOffset = rect.Bottom + 4;
+            TagSuggestPopup.IsOpen = true;
+        }
+    }
+
+    private void ApplyUndoRedoSnapshot(TextBox tb, string text, int caretIndex)
+    {
+        _isApplyingUndoRedo = true;
+        try
+        {
+            tb.Text = text;
+            tb.CaretIndex = Math.Clamp(caretIndex, 0, tb.Text.Length);
+        }
+        finally
+        {
+            _isApplyingUndoRedo = false;
+        }
+    }
+
     private void OnEditorPreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (sender is TextBox editorBox
+            && Vm.SelectedEntry != null
+            && (ReferenceEquals(editorBox, TargetEditorBox) || ReferenceEquals(editorBox, ZenTargetEditorBox)))
+        {
+            var mods = Keyboard.Modifiers;
+            if (mods == ModifierKeys.Control && e.Key == Key.Z)
+            {
+                if (Vm.SelectedEntry.TryUndo(out var undoText, out var undoCaret))
+                {
+                    ApplyUndoRedoSnapshot(editorBox, undoText, undoCaret);
+                }
+                e.Handled = true;
+                return;
+            }
+            if ((mods == ModifierKeys.Control && e.Key == Key.Y)
+                || (mods == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.Z))
+            {
+                if (Vm.SelectedEntry.TryRedo(out var redoText, out var redoCaret))
+                {
+                    ApplyUndoRedoSnapshot(editorBox, redoText, redoCaret);
+                }
+                e.Handled = true;
+                return;
+            }
+        }
+
         if (!TagSuggestPopup.IsOpen || sender is not TextBox box) return;
 
         if (e.Key == Key.Down)
@@ -1298,6 +1558,16 @@ public partial class MainWindow : Window
             TagSuggestPopup.IsOpen = false;
             e.Handled = true;
         }
+        else if (e.Key == Key.Back)
+        {
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (TagSuggestPopup.IsOpen && box.IsKeyboardFocused)
+                {
+                    UpdateTagSuggestFilter(box, openIfMatches: false);
+                }
+            });
+        }
     }
 
     private void OnTagSuggestItemClick(object sender, MouseButtonEventArgs e)
@@ -1317,7 +1587,12 @@ public partial class MainWindow : Window
         string current = box.Text ?? string.Empty;
         int caret = Math.Clamp(box.CaretIndex, 0, current.Length);
         int replaceStart = caret;
-        if (caret > 0 && current[caret - 1] == '<')
+        var activePrefix = FindActiveTagPrefix(box);
+        if (activePrefix.HasValue)
+        {
+            replaceStart = activePrefix.Value.TagStart;
+        }
+        else if (caret > 0 && current[caret - 1] == '<')
         {
             replaceStart = caret - 1;
         }
@@ -1380,10 +1655,11 @@ public partial class MainWindow : Window
 
     private void OnCopyLogClick(object sender, RoutedEventArgs e)
     {
-        if (!string.IsNullOrEmpty(Vm.BuildLog))
+        var visible = Vm.BuildConsole.GetVisibleText();
+        if (!string.IsNullOrEmpty(visible))
         {
-            Clipboard.SetText(Vm.BuildLog);
-            Vm.StatusMessage = "Copied build log to clipboard.";
+            Clipboard.SetText(visible);
+            Vm.StatusMessage = "Copied visible build log to clipboard.";
         }
     }
 
@@ -1445,11 +1721,43 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnBuildLogTextChanged(object sender, TextChangedEventArgs e)
+    private void OnAutoScrollChecked(object sender, RoutedEventArgs e)
     {
-        if (Vm.AutoScrollLog)
+        ScrollBuildLogToEnd();
+    }
+
+    private void OnBuildLogScrollChanged(object sender, ScrollChangedEventArgs e)
+    {
+        if (e.ExtentHeightChange > 0)
         {
-            BuildLogBox.ScrollToEnd();
+            if (Vm.AutoScrollLog)
+            {
+                ScrollBuildLogToEnd();
+            }
+            return;
+        }
+
+        if (e.VerticalChange < 0 && e.VerticalOffset + e.ViewportHeight < e.ExtentHeight - 2)
+        {
+            if (Vm.AutoScrollLog)
+            {
+                Vm.AutoScrollLog = false;
+            }
+        }
+        else if (e.VerticalChange > 0 && e.VerticalOffset + e.ViewportHeight >= e.ExtentHeight - 2)
+        {
+            if (!Vm.AutoScrollLog)
+            {
+                Vm.AutoScrollLog = true;
+            }
+        }
+    }
+
+    private void ScrollBuildLogToEnd()
+    {
+        if (BuildLogList.Items.Count > 0)
+        {
+            BuildLogList.ScrollIntoView(BuildLogList.Items[^1]);
         }
     }
 }

@@ -103,6 +103,7 @@ public sealed class TableDescriptor : INotifyPropertyChanged
     public bool HasWarnings => WarningCount > 0;
     public bool HasUnsaved => ModifiedCount > 0;
     public bool SupportsAddEntry => Kind is TableKind.FlatDict or TableKind.RegexDict;
+    public bool ShowCategoryTag => !string.Equals(Category, "Strings", StringComparison.OrdinalIgnoreCase);
 
     public event PropertyChangedEventHandler? PropertyChanged;
 

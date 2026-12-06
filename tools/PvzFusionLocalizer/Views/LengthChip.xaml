@@ -1,0 +1,39 @@
+<UserControl x:Class="PvzFusionLocalizer.Views.LengthChip"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="clr-namespace:PvzFusionLocalizer.Helpers">
+    <Border CornerRadius="{DynamicResource RadiusSm}"
+            Padding="7,2"
+            Visibility="{Binding Entry, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource NullToVis}}">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource SuccessSoft}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Entry.LengthState, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="Warn">
+                        <Setter Property="Background" Value="{DynamicResource WarnSoft}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Entry.LengthState, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="Danger">
+                        <Setter Property="Background" Value="{DynamicResource DangerSoft}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <TextBlock Text="{Binding Entry.LengthSummary, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   FontSize="{DynamicResource FontSizeXs}"
+                   FontWeight="SemiBold">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="{DynamicResource Success}"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Entry.LengthState, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="Warn">
+                            <Setter Property="Foreground" Value="{DynamicResource Warn}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Entry.LengthState, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="Danger">
+                            <Setter Property="Foreground" Value="{DynamicResource Danger}"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+    </Border>
+</UserControl>

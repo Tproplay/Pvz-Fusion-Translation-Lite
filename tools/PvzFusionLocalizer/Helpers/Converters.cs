@@ -52,6 +52,8 @@ public sealed class IntGreaterThanZeroToVisibilityConverter : IValueConverter
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         bool show = value is int n && n > 0;
+        if (parameter is string s && s.Equals("Invert", StringComparison.OrdinalIgnoreCase))
+            show = !show;
         return show ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -99,6 +101,9 @@ public sealed class StatusToBrushConverter : IValueConverter
             "Protected" => ProtectedBrush,
             "Localized" => DoneBrush,
             "Fallback" => UntranslatedBrush,
+            "Missing" => UntranslatedBrush,
+            "Overridden" => ProtectedBrush,
+            "Size mismatch" => WarningBrush,
             "Plant" => PlantBrush,
             "Zombie" => ZombieBrush,
             _ => UntranslatedBrush

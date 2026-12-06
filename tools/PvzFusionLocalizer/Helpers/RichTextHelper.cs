@@ -13,6 +13,12 @@ public sealed record RichTagSuggestion(string Display, string OpenTag, string Cl
 
 public static partial class RichTextHelper
 {
+    [GeneratedRegex(@"</?(?:color|size|b|i|u|align|alpha|cspace|line-height|mspace|mark|sub|sup|voffset|noparse|br)(?:=[^>]*)?/?>", RegexOptions.IgnoreCase)]
+    private static partial Regex RichTagStripRegex();
+
+    public static string StripTags(string? text) =>
+        string.IsNullOrEmpty(text) ? string.Empty : RichTagStripRegex().Replace(text, string.Empty);
+
     public static IReadOnlyList<RichTagSuggestion> DefaultSuggestions { get; } = new RichTagSuggestion[]
     {
         new("<color>", "<color=", "></color>", "Text Color"),
@@ -350,7 +356,7 @@ public static partial class RichTextHelper
     {
         Brush fg = lightSurface
             ? CreateFrozenBrush("#1F140A")
-            : (Application.Current?.TryFindResource("TextPrimaryBrush") as Brush ?? CreateFrozenBrush("#E2E8F0"));
+            : (Application.Current?.TryFindResource("PreviewDarkText") as Brush ?? CreateFrozenBrush("#F1F5F9"));
         return new TextBlock
         {
             TextAlignment = align,
@@ -411,6 +417,10 @@ public static partial class RichTextHelper
                 if (isClose)
                 {
                     if (sizeStack.Count > 0) sizeStack.Pop();
+                }
+                else if (!compact && arg.Trim().EndsWith('%') && double.TryParse(arg.Trim().TrimEnd('%'), out double pct) && pct > 0)
+                {
+                    sizeStack.Push(Math.Clamp(13.0 * (pct / 100.0), 8, 32));
                 }
                 else if (!compact && double.TryParse(arg, out double sz) && sz > 4 && sz < 60)
                 {

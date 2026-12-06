@@ -20,11 +20,19 @@ public sealed class BuildRunnerService
         return "python";
     }
 
-    public async Task<int> RunScriptAsync(
+    public Task<int> RunScriptAsync(
         string repoRoot,
         string scriptRelativePath,
         IReadOnlyList<string> args,
         Action<string> onOutput,
+        CancellationToken cancellationToken = default) =>
+        RunScriptAsync(repoRoot, scriptRelativePath, args, (line, _) => onOutput(line), cancellationToken);
+
+    public async Task<int> RunScriptAsync(
+        string repoRoot,
+        string scriptRelativePath,
+        IReadOnlyList<string> args,
+        Action<string, bool> onOutput,
         CancellationToken cancellationToken = default)
     {
         var pythonExe = ResolvePythonExecutable(repoRoot);
@@ -52,10 +60,10 @@ public sealed class BuildRunnerService
         using var proc = new Process { StartInfo = psi, EnableRaisingEvents = true };
         _activeProcess = proc;
 
-        proc.OutputDataReceived += (_, e) => { if (e.Data != null) onOutput(e.Data); };
-        proc.ErrorDataReceived += (_, e) => { if (e.Data != null) onOutput($"[stderr] {e.Data}"); };
+        proc.OutputDataReceived += (_, e) => { if (e.Data != null) onOutput(e.Data, false); };
+        proc.ErrorDataReceived += (_, e) => { if (e.Data != null) onOutput(e.Data, true); };
 
-        onOutput($"> {pythonExe} {scriptRelativePath} {string.Join(" ", args)}");
+        onOutput($"> {pythonExe} {scriptRelativePath} {string.Join(" ", args)}", false);
         proc.Start();
         proc.BeginOutputReadLine();
         proc.BeginErrorReadLine();

@@ -1,7 +1,15 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using PvzFusionLocalizer.Helpers;
 
 namespace PvzFusionLocalizer.Models;
+
+public enum EntryLengthState
+{
+    Success,
+    Warn,
+    Danger
+}
 
 public sealed class TranslationEntry : INotifyPropertyChanged
 {
@@ -66,6 +74,7 @@ public sealed class TranslationEntry : INotifyPropertyChanged
             OnPropertyChanged(nameof(StatusLabel));
             OnPropertyChanged(nameof(TargetLength));
             OnPropertyChanged(nameof(LengthSummary));
+            OnPropertyChanged(nameof(LengthState));
         }
     }
 
@@ -115,6 +124,7 @@ public sealed class TranslationEntry : INotifyPropertyChanged
         OnPropertyChanged(nameof(StatusLabel));
         OnPropertyChanged(nameof(TargetLength));
         OnPropertyChanged(nameof(LengthSummary));
+        OnPropertyChanged(nameof(LengthState));
     }
 
     public static string FormatCombinedAlmanac(string name, string info, string introduce) =>
@@ -188,17 +198,29 @@ public sealed class TranslationEntry : INotifyPropertyChanged
         }
     }
 
-    public int TargetLength => _targetText?.Length ?? 0;
+    public int TargetLength => RichTextHelper.StripTags(_targetText).Length;
 
     public string LengthSummary
     {
         get
         {
-            int tgt = _targetText?.Length ?? 0;
-            int en = EnglishReference?.Length ?? 0;
+            int tgt = RichTextHelper.StripTags(_targetText).Length;
+            int en = RichTextHelper.StripTags(EnglishReference).Length;
             if (en == 0) return $"{tgt} chars";
             double ratio = (double)tgt / en;
             return $"{tgt} chars ({ratio:0.0}x EN)";
+        }
+    }
+
+    public EntryLengthState LengthState
+    {
+        get
+        {
+            int tgt = RichTextHelper.StripTags(_targetText).Length;
+            int en = RichTextHelper.StripTags(EnglishReference).Length;
+            if (en <= 0 || tgt <= en) return EntryLengthState.Success;
+            double ratio = (double)tgt / en;
+            return ratio <= 1.2 ? EntryLengthState.Warn : EntryLengthState.Danger;
         }
     }
 
@@ -247,6 +269,7 @@ public sealed class TranslationEntry : INotifyPropertyChanged
         OnPropertyChanged(nameof(StatusLabel));
         OnPropertyChanged(nameof(TargetLength));
         OnPropertyChanged(nameof(LengthSummary));
+        OnPropertyChanged(nameof(LengthState));
     }
 
     public void SetCombinedAlmanacSilently(string name, string info, string introduce)
@@ -269,6 +292,7 @@ public sealed class TranslationEntry : INotifyPropertyChanged
         OnPropertyChanged(nameof(StatusLabel));
         OnPropertyChanged(nameof(TargetLength));
         OnPropertyChanged(nameof(LengthSummary));
+        OnPropertyChanged(nameof(LengthState));
     }
 
     public void MarkSaved()
@@ -277,8 +301,92 @@ public sealed class TranslationEntry : INotifyPropertyChanged
         IsModified = false;
     }
 
+    private sealed record UndoSnapshot(string Text, int CaretIndex, DateTime TimestampUtc);
+    private const int MaxUndoSteps = 200;
+    private static readonly TimeSpan UndoMergeWindow = TimeSpan.FromMilliseconds(500);
+    private readonly List<UndoSnapshot> _undoHistory = new();
+    private int _undoIndex = -1;
+
+    public void EnsureUndoInitialized(int caretIndex = 0)
+    {
+        if (_undoHistory.Count == 0)
+        {
+            _undoHistory.Add(new UndoSnapshot(_targetText ?? string.Empty, Math.Clamp(caretIndex, 0, (_targetText ?? string.Empty).Length), DateTime.UtcNow));
+            _undoIndex = 0;
+        }
+    }
+
+    public void RecordUndoEdit(string newText, int caretIndex, bool forceNewStep = false)
+    {
+        EnsureUndoInitialized(0);
+        if (_undoIndex >= 0 && _undoIndex < _undoHistory.Count && _undoHistory[_undoIndex].Text == newText)
+        {
+            return;
+        }
+
+        if (_undoIndex < _undoHistory.Count - 1)
+        {
+            _undoHistory.RemoveRange(_undoIndex + 1, _undoHistory.Count - 1 - _undoIndex);
+        }
+
+        var now = DateTime.UtcNow;
+        if (!forceNewStep
+            && _undoIndex > 0
+            && (now - _undoHistory[_undoIndex].TimestampUtc) <= UndoMergeWindow)
+        {
+            _undoHistory[_undoIndex] = new UndoSnapshot(newText, caretIndex, now);
+            return;
+        }
+
+        _undoHistory.Add(new UndoSnapshot(newText, caretIndex, now));
+        if (_undoHistory.Count > MaxUndoSteps)
+        {
+            _undoHistory.RemoveAt(0);
+        }
+        _undoIndex = _undoHistory.Count - 1;
+    }
+
+    public bool TryUndo(out string text, out int caretIndex)
+    {
+        EnsureUndoInitialized(0);
+        if (_undoIndex > 0)
+        {
+            _undoIndex--;
+            var snap = _undoHistory[_undoIndex];
+            text = snap.Text;
+            caretIndex = Math.Clamp(snap.CaretIndex, 0, text.Length);
+            return true;
+        }
+        text = _targetText;
+        caretIndex = 0;
+        return false;
+    }
+
+    public bool TryRedo(out string text, out int caretIndex)
+    {
+        EnsureUndoInitialized(0);
+        if (_undoIndex >= 0 && _undoIndex < _undoHistory.Count - 1)
+        {
+            _undoIndex++;
+            var snap = _undoHistory[_undoIndex];
+            text = snap.Text;
+            caretIndex = Math.Clamp(snap.CaretIndex, 0, text.Length);
+            return true;
+        }
+        text = _targetText;
+        caretIndex = 0;
+        return false;
+    }
+
+    public void ClearUndoHistory()
+    {
+        _undoHistory.Clear();
+        _undoIndex = -1;
+    }
+
     public void Revert()
     {
+        ClearUndoHistory();
         TargetText = _originalTargetText;
     }
 

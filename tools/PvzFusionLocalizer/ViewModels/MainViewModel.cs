@@ -43,6 +43,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private readonly DispatcherTimer _glossarySearchDebounce;
     private readonly DispatcherTimer _tableSearchDebounce;
     private readonly DispatcherTimer _textureSearchDebounce;
+    private readonly DispatcherTimer _lintDebounce;
+    private (TranslationEntry Entry, TableDescriptor Table)? _pendingLintTarget;
     private DateTime _buildStartUtc;
 
     // Pre-compiled search regex + pagination across filtered rows
@@ -65,6 +67,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _showTargetColumn = true;
     private bool _showWarningColumn = true;
     private bool _showEntryInspector = true;
+    private bool _showInspectorReference = true;
     private bool _showInspectorPreview = true;
     private bool _syncZenScroll;
 
@@ -227,6 +230,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _showTargetColumn = _settings.ShowTargetColumn;
         _showWarningColumn = _settings.ShowWarningColumn;
         _showEntryInspector = _settings.ShowEntryInspector;
+        _showInspectorReference = _settings.ShowInspectorReference;
         _showInspectorPreview = _settings.ShowInspectorPreview;
         _syncZenScroll = _settings.SyncZenScroll;
         _selectedPageSizeOption = PageSizeOptions.FirstOrDefault(o => o.Size == _settings.PageSize) ?? PageSizeOptions[1];
@@ -249,13 +253,22 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             var elapsed = DateTime.UtcNow - _buildStartUtc;
             BuildElapsedText = $"{(int)elapsed.TotalMinutes:00}:{elapsed.Seconds:00}";
+            OnPropertyChanged(nameof(SummaryStats));
+        };
+        BuildConsole.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(BuildLogViewModel.CountsSummary) or nameof(BuildLogViewModel.ErrorCount) or nameof(BuildLogViewModel.WarningCount))
+            {
+                OnPropertyChanged(nameof(SummaryStats));
+            }
         };
 
-        _entrySearchDebounce = CreateDebounceTimer(150, RefreshEntriesView);
+        _entrySearchDebounce = CreateDebounceTimer(200, RefreshEntriesView);
         _globalSearchDebounce = CreateDebounceTimer(220, RunGlobalSearch);
         _glossarySearchDebounce = CreateDebounceTimer(140, () => GlossaryView.Refresh());
         _tableSearchDebounce = CreateDebounceTimer(120, () => TablesView.Refresh());
         _textureSearchDebounce = CreateDebounceTimer(140, () => TexturesView.Refresh());
+        _lintDebounce = CreateDebounceTimer(150, FlushPendingLint);
 
         var detected = (!string.IsNullOrWhiteSpace(_settings.LastRepoRoot) && Directory.Exists(_settings.LastRepoRoot)
                            ? LocaleRepository.FindRepoRoot(_settings.LastRepoRoot)
@@ -289,6 +302,20 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     // --- Navigation & Theme ---
 
+    private static readonly Dictionary<string, string> SectionTitleMap = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Dashboard"] = "Dashboard",
+        ["Editor"] = "String Tables",
+        ["Assets"] = "Textures",
+        ["Build"] = "Build & Audit",
+        ["Locales"] = "Locales",
+        ["Help"] = "Help",
+        ["Settings"] = "Settings"
+    };
+
+    public string ActiveSectionTitle =>
+        SectionTitleMap.TryGetValue(_activeSection, out var title) ? title : _activeSection;
+
     public string ActiveSection
     {
         get => _activeSection;
@@ -297,6 +324,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
             if (_activeSection == value) return;
             _activeSection = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(ActiveSectionTitle));
+            OnPropertyChanged(nameof(SummaryStats));
         }
     }
 
@@ -531,7 +560,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public bool ShowUpdateBanner => HasTranslationUpdate && !_updateBannerDismissed;
     public bool CanCheckUpdates => HasRepo && !IsCheckingUpdates && !IsDownloadingUpdates;
-    public bool CanDownloadUpdates => HasRepo && !IsCheckingUpdates && !IsDownloadingUpdates;
+    public bool CanDownloadUpdates => HasRepo && HasTranslationUpdate && !IsCheckingUpdates && !IsDownloadingUpdates;
 
     public string TranslationUpdateSummary
     {
@@ -551,11 +580,32 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             _repoRoot = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(RepoRootDisplay));
             OnPropertyChanged(nameof(HasRepo));
             OnPropertyChanged(nameof(IsMissingRepo));
             OnPropertyChanged(nameof(CanCheckUpdates));
             OnPropertyChanged(nameof(CanDownloadUpdates));
             OnPropertyChanged(nameof(McpConfigJson));
+        }
+    }
+
+    public string RepoRootDisplay
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(_repoRoot) || _repoRoot.Length <= 42)
+            {
+                return _repoRoot;
+            }
+            var trimmed = _repoRoot.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            var folderName = Path.GetFileName(trimmed);
+            var root = Path.GetPathRoot(trimmed) ?? string.Empty;
+            if (string.IsNullOrEmpty(folderName))
+            {
+                return _repoRoot;
+            }
+            var prefix = root.Length > 0 ? root : trimmed[..Math.Min(10, trimmed.Length)];
+            return $"{prefix}...{Path.DirectorySeparatorChar}{folderName}";
         }
     }
 
@@ -678,6 +728,21 @@ public sealed class MainViewModel : INotifyPropertyChanged
             PersistSettings();
         }
     }
+
+    public bool ShowInspectorReference
+    {
+        get => _showInspectorReference;
+        set
+        {
+            if (_showInspectorReference == value) return;
+            _showInspectorReference = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(InspectorReferenceButtonLabel));
+            PersistSettings();
+        }
+    }
+
+    public string InspectorReferenceButtonLabel => ShowInspectorReference ? "Hide Ref" : "Show Ref";
 
     public bool ShowInspectorPreview
     {
@@ -1055,6 +1120,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
         set { _textureFilterMode = value; OnPropertyChanged(); TexturesView.Refresh(); }
     }
 
+    public bool CanResetSelectedTexture =>
+        SelectedTextureItem != null
+        && SelectedTextureItem.IsCustomized
+        && SelectedLocale != null
+        && !SelectedLocale.Code.Equals("en", StringComparison.OrdinalIgnoreCase);
+
     public TextureItem? SelectedTextureItem
     {
         get => _selectedTextureItem;
@@ -1063,6 +1134,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             if (_selectedTextureItem == value) return;
             _selectedTextureItem = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(CanResetSelectedTexture));
             LoadTexturePreviews();
         }
     }
@@ -1253,7 +1325,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public bool IsBuilding
     {
         get => _isBuilding;
-        private set { _isBuilding = value; OnPropertyChanged(); OnPropertyChanged(nameof(CanStartBuild)); }
+        private set { _isBuilding = value; OnPropertyChanged(); OnPropertyChanged(nameof(CanStartBuild)); OnPropertyChanged(nameof(SummaryStats)); }
     }
 
     public bool CanStartBuild =>
@@ -1266,7 +1338,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         private set { _buildElapsedText = value; OnPropertyChanged(); }
     }
 
-    public string BuildLog => _logBuilder.ToString();
+    public BuildLogViewModel BuildConsole { get; } = new();
+    public string BuildLog => BuildConsole.GetVisibleText();
 
     public bool IsEmptyFiltered =>
         SelectedTable != null && SelectedTable.TotalCount > 0 && _filteredEntries.Count == 0;
@@ -1317,11 +1390,18 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         get
         {
-            if (SelectedTable == null)
+            return ActiveSection switch
             {
-                return "0 rows";
-            }
-            return $"{SelectedTable.TotalCount:N0} rows · {SelectedTable.UntranslatedCount:N0} untranslated · {SelectedTable.WarningCount:N0} warnings · {SelectedTable.ModifiedCount:N0} unsaved";
+                "Editor" => SelectedTable == null
+                    ? "0 rows"
+                    : $"{TextFormatHelper.Plural(SelectedTable.TotalCount, "row")} · {SelectedTable.UntranslatedCount:N0} untranslated · {TextFormatHelper.Plural(SelectedTable.WarningCount, "warning")} · {SelectedTable.ModifiedCount:N0} unsaved",
+                "Assets" => TextureCoverageLabel,
+                "Build" => IsBuilding
+                    ? $"Running ({BuildElapsedText}) · {BuildConsole.CountsSummary}"
+                    : $"Ready · {BuildConsole.CountsSummary}",
+                "Locales" => $"Active: {SelectedLocale?.DisplayLabel ?? "None"} · {TextFormatHelper.Plural(Locales.Count, "pack")}",
+                _ => $"Overall: {OverallProgressLabel} ({OverallTranslatedCount:N0} / {OverallTotalCount:N0})"
+            };
         }
     }
 
@@ -1533,6 +1613,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public void SaveCurrentTable()
     {
+        FlushPendingLint();
         if (_repo == null || SelectedLocale == null || SelectedTable == null) return;
         if (!_tableCache.TryGetValue(SelectedTable.Id, out var allEntries)) return;
         _repo.SaveTable(SelectedLocale.Code, SelectedTable, allEntries);
@@ -1544,6 +1625,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public void SaveAllModifiedTables()
     {
+        FlushPendingLint();
         if (_repo == null || SelectedLocale == null) return;
         int savedCount = 0;
         foreach (var table in Tables)
@@ -1558,7 +1640,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         RecalculateOverallStats();
         TablesView.Refresh();
         StatusMessage = savedCount > 0
-            ? $"Saved {savedCount} modified table(s) for '{SelectedLocale.Code}'."
+            ? $"Saved {TextFormatHelper.Plural(savedCount, "modified table")} for '{SelectedLocale.Code}'."
             : "All tables are already saved.";
     }
 
@@ -1870,6 +1952,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
             SelectedTextureItem.IsCustomized = true;
             _localizedTextureCount++;
         }
+        SelectedTextureItem.ThumbnailPath = destPath;
+        OnPropertyChanged(nameof(CanResetSelectedTexture));
         LoadTexturePreviews();
         NotifyTextureStats();
         StatusMessage = $"Replaced texture {SelectedTextureItem.RelativePath} ({SelectedLocale.Code})";
@@ -1906,6 +1990,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 SelectedTextureItem.IsCustomized = false;
                 _localizedTextureCount = Math.Max(0, _localizedTextureCount - 1);
             }
+            var enFallback = Path.Combine(_repo.LocalizationRoot, "en", "Textures", rel);
+            SelectedTextureItem.ThumbnailPath = File.Exists(enFallback) ? enFallback : null;
+            SelectedTextureItem.HasSizeMismatch = false;
+            OnPropertyChanged(nameof(CanResetSelectedTexture));
             LoadTexturePreviews();
             NotifyTextureStats();
             StatusMessage = $"Removed custom override for {SelectedTextureItem.RelativePath} (reverted to EN fallback).";
@@ -2011,7 +2099,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 }
             }
 
-            int code = await _builder.RunScriptAsync(_repo.RepoRoot, script, args, AppendLog, _buildCts.Token);
+            int code = await _builder.RunScriptAsync(_repo.RepoRoot, script, args, (line, isStdErr) => BuildConsole.AppendRaw(line, isStdErr), _buildCts.Token);
             StatusMessage = code == 0 ? $"Build succeeded ({SelectedPlatform} / {SelectedLocale.Code})" : $"Build failed (exit code {code})";
             AppendLog($"=== Finished with exit code {code} ({BuildElapsedText}) ===");
         }
@@ -2063,7 +2151,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 "--bundle", bundleOrig,
                 "--strings-dir", stringsDir
             };
-            int code = await _builder.RunScriptAsync(_repo.RepoRoot, "scripts/audit_remaining_cjk.py", args, AppendLog, _buildCts.Token);
+            int code = await _builder.RunScriptAsync(_repo.RepoRoot, "scripts/audit_remaining_cjk.py", args, (line, isStdErr) => BuildConsole.AppendRaw(line, isStdErr), _buildCts.Token);
             StatusMessage = code == 0 ? "CJK audit complete." : $"Audit exited with code {code}";
             AppendLog($"=== Audit finished with exit code {code} ({BuildElapsedText}) ===");
         }
@@ -2094,24 +2182,21 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public void ClearLog()
     {
         _logBuilder.Clear();
+        BuildConsole.Clear();
         OnPropertyChanged(nameof(BuildLog));
     }
 
     public void ExportLog(string filePath)
     {
-        File.WriteAllText(filePath, _logBuilder.ToString(), Encoding.UTF8);
-        StatusMessage = $"Exported build log to {Path.GetFileName(filePath)}";
+        File.WriteAllText(filePath, BuildConsole.GetVisibleText(), Encoding.UTF8);
+        StatusMessage = $"Exported visible build log to {Path.GetFileName(filePath)}";
     }
 
     // --- Internal Data Loading & O(1) KPI Management ---
 
     private void AppendLog(string line)
     {
-        Application.Current?.Dispatcher.Invoke(() =>
-        {
-            _logBuilder.AppendLine(line);
-            OnPropertyChanged(nameof(BuildLog));
-        });
+        BuildConsole.AppendRaw(line, isStdErr: false);
     }
 
     private void LoadLocaleData()
@@ -2240,31 +2325,49 @@ public sealed class MainViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(GlossarySummaryLabel));
     }
 
+    private void FlushPendingLint()
+    {
+        _lintDebounce.Stop();
+        if (_pendingLintTarget is not { } target) return;
+        _pendingLintTarget = null;
+        ApplyLintValidation(target.Entry, target.Table);
+    }
+
+    private void ApplyLintValidation(TranslationEntry entry, TableDescriptor table)
+    {
+        if (SelectedLocale != null)
+        {
+            var lintKind = entry.Key.EndsWith(".type", StringComparison.Ordinal) ? TableKind.FlatDict : table.Kind;
+            entry.Warning = TranslationLinter.Validate(entry, lintKind, SelectedLocale.Code);
+        }
+
+        // O(1) incremental KPI update — no 13,000-row scan on keystroke
+        var next = new EntryStatSnapshot(entry.IsUntranslated, entry.HasWarning, entry.IsModified);
+        if (_entrySnapshots.TryGetValue(entry, out var prev))
+        {
+            int dTranslated = (prev.IsUntranslated ? 1 : 0) - (next.IsUntranslated ? 1 : 0);
+            int dWarning = (next.HasWarning ? 1 : 0) - (prev.HasWarning ? 1 : 0);
+            int dModified = (next.IsModified ? 1 : 0) - (prev.IsModified ? 1 : 0);
+
+            if (dTranslated != 0) { table.TranslatedCount += dTranslated; _overallTranslatedCount += dTranslated; }
+            if (dWarning != 0) { table.WarningCount += dWarning; _overallWarningCount += dWarning; }
+            if (dModified != 0) { table.ModifiedCount += dModified; _totalUnsavedCount += dModified; }
+        }
+        _entrySnapshots[entry] = next;
+
+        NotifyAggregateStats();
+
+        if (ReferenceEquals(entry, SelectedEntry))
+        {
+            RefreshLintSpans();
+        }
+    }
+
     private void AttachEntryListener(TranslationEntry entry, TableDescriptor table)
     {
         entry.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName != nameof(TranslationEntry.TargetText)) return;
-
-            if (SelectedLocale != null)
-            {
-                var lintKind = entry.Key.EndsWith(".type", StringComparison.Ordinal) ? TableKind.FlatDict : table.Kind;
-                entry.Warning = TranslationLinter.Validate(entry, lintKind, SelectedLocale.Code);
-            }
-
-            // O(1) incremental KPI update — no 13,000-row scan on keystroke
-            var next = new EntryStatSnapshot(entry.IsUntranslated, entry.HasWarning, entry.IsModified);
-            if (_entrySnapshots.TryGetValue(entry, out var prev))
-            {
-                int dTranslated = (prev.IsUntranslated ? 1 : 0) - (next.IsUntranslated ? 1 : 0);
-                int dWarning = (next.HasWarning ? 1 : 0) - (prev.HasWarning ? 1 : 0);
-                int dModified = (next.IsModified ? 1 : 0) - (prev.IsModified ? 1 : 0);
-
-                if (dTranslated != 0) { table.TranslatedCount += dTranslated; _overallTranslatedCount += dTranslated; }
-                if (dWarning != 0) { table.WarningCount += dWarning; _overallWarningCount += dWarning; }
-                if (dModified != 0) { table.ModifiedCount += dModified; _totalUnsavedCount += dModified; }
-            }
-            _entrySnapshots[entry] = next;
 
             // Live-sync PlantType / ZombieType edits into the Glossary Panel
             if (_glossarySyncMap.TryGetValue(entry, out var glossaryItem))
@@ -2272,14 +2375,21 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 glossaryItem.TargetName = entry.IsCombinedAlmanac ? entry.AlmanacName : entry.TargetText;
             }
 
-            NotifyAggregateStats();
-
+            // Immediate tag/placeholder highlighting & preview updates
             if (ReferenceEquals(entry, SelectedEntry))
             {
                 EvaluateRegexTest();
                 NotifyAlmanacPreview();
                 RefreshLintSpans();
             }
+
+            // Debounced lint validation (~150 ms)
+            if (_pendingLintTarget is { } prev && !ReferenceEquals(prev.Entry, entry))
+            {
+                ApplyLintValidation(prev.Entry, prev.Table);
+            }
+            _pendingLintTarget = (entry, table);
+            RestartTimer(_lintDebounce);
         };
     }
 
@@ -2463,9 +2573,15 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public IReadOnlyList<LintSpan> AlmanacIntroduceLintSpans { get; private set; } = Array.Empty<LintSpan>();
 
     public IReadOnlyList<TagPairSpan> TargetTagPairs { get; private set; } = Array.Empty<TagPairSpan>();
+    public IReadOnlyList<TagPairSpan> SourceTagPairs { get; private set; } = Array.Empty<TagPairSpan>();
+    public IReadOnlyList<TagPairSpan> EnglishTagPairs { get; private set; } = Array.Empty<TagPairSpan>();
     public IReadOnlyList<TagPairSpan> AlmanacNameTagPairs { get; private set; } = Array.Empty<TagPairSpan>();
     public IReadOnlyList<TagPairSpan> AlmanacInfoTagPairs { get; private set; } = Array.Empty<TagPairSpan>();
     public IReadOnlyList<TagPairSpan> AlmanacIntroduceTagPairs { get; private set; } = Array.Empty<TagPairSpan>();
+
+    public TagQuickFix? ZenTagQuickFix { get; private set; }
+    public bool HasZenTagQuickFix => ZenTagQuickFix != null;
+    public string ZenTagQuickFixLabel => ZenTagQuickFix?.Label ?? string.Empty;
 
     private void RefreshLintSpans()
     {
@@ -2476,9 +2592,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
             AlmanacInfoLintSpans = Array.Empty<LintSpan>();
             AlmanacIntroduceLintSpans = Array.Empty<LintSpan>();
             TargetTagPairs = Array.Empty<TagPairSpan>();
+            SourceTagPairs = Array.Empty<TagPairSpan>();
+            EnglishTagPairs = Array.Empty<TagPairSpan>();
             AlmanacNameTagPairs = Array.Empty<TagPairSpan>();
             AlmanacInfoTagPairs = Array.Empty<TagPairSpan>();
             AlmanacIntroduceTagPairs = Array.Empty<TagPairSpan>();
+            ZenTagQuickFix = null;
         }
         else if (SelectedEntry.IsCombinedAlmanac)
         {
@@ -2494,9 +2613,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 $"{SelectedEntry.Key}.introduce", TableKind.AlmanacPlants, SelectedLocale.Code);
 
             TargetTagPairs = Array.Empty<TagPairSpan>();
+            SourceTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.SourceChinese);
+            EnglishTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.EnglishReference);
             AlmanacNameTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.AlmanacName);
             AlmanacInfoTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.AlmanacInfo);
             AlmanacIntroduceTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.AlmanacIntroduce);
+            ZenTagQuickFix = null;
         }
         else
         {
@@ -2511,9 +2633,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
             AlmanacIntroduceLintSpans = Array.Empty<LintSpan>();
 
             TargetTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.TargetText);
+            SourceTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.SourceChinese);
+            EnglishTagPairs = TranslationLinter.GetMatchedTagPairs(SelectedEntry.EnglishReference);
             AlmanacNameTagPairs = Array.Empty<TagPairSpan>();
             AlmanacInfoTagPairs = Array.Empty<TagPairSpan>();
             AlmanacIntroduceTagPairs = Array.Empty<TagPairSpan>();
+            ZenTagQuickFix = SelectedTable.Kind == TableKind.RegexDict
+                ? null
+                : TranslationLinter.FindTagQuickFix(SelectedEntry.TargetText);
         }
 
         OnPropertyChanged(nameof(TargetLintSpans));
@@ -2521,9 +2648,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(AlmanacInfoLintSpans));
         OnPropertyChanged(nameof(AlmanacIntroduceLintSpans));
         OnPropertyChanged(nameof(TargetTagPairs));
+        OnPropertyChanged(nameof(SourceTagPairs));
+        OnPropertyChanged(nameof(EnglishTagPairs));
         OnPropertyChanged(nameof(AlmanacNameTagPairs));
         OnPropertyChanged(nameof(AlmanacInfoTagPairs));
         OnPropertyChanged(nameof(AlmanacIntroduceTagPairs));
+        OnPropertyChanged(nameof(ZenTagQuickFix));
+        OnPropertyChanged(nameof(HasZenTagQuickFix));
+        OnPropertyChanged(nameof(ZenTagQuickFixLabel));
     }
 
     private void NotifyAlmanacPreview()
@@ -2862,6 +2994,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
             HasTextureDimensionMismatch =
                 ReferenceTextureImage.PixelWidth != TargetTextureImage.PixelWidth
                 || ReferenceTextureImage.PixelHeight != TargetTextureImage.PixelHeight;
+            SelectedTextureItem.HasSizeMismatch = HasTextureDimensionMismatch;
+        }
+        else
+        {
+            SelectedTextureItem.HasSizeMismatch = false;
         }
     }
 
@@ -2918,8 +3055,36 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.ShowTargetColumn = ShowTargetColumn;
         _settings.ShowWarningColumn = ShowWarningColumn;
         _settings.ShowEntryInspector = ShowEntryInspector;
+        _settings.ShowInspectorReference = ShowInspectorReference;
         _settings.ShowInspectorPreview = ShowInspectorPreview;
         _settings.SyncZenScroll = SyncZenScroll;
+        SettingsService.Save(_settings);
+    }
+
+    public AppSettings Settings => _settings;
+
+    public void SaveLayoutMetrics(
+        double keyWidth,
+        double chineseWidth,
+        double englishWidth,
+        double targetWidth,
+        double warningWidth,
+        double inspectorHeight)
+    {
+        if (keyWidth >= 50) _settings.KeyColumnWidth = keyWidth;
+        if (chineseWidth >= 100) _settings.ChineseColumnWidth = chineseWidth;
+        if (englishWidth >= 100) _settings.EnglishColumnWidth = englishWidth;
+        if (targetWidth >= 100) _settings.TargetColumnWidth = targetWidth;
+        if (warningWidth >= 32) _settings.WarningColumnWidth = warningWidth;
+        if (inspectorHeight >= 140) _settings.InspectorRowHeight = inspectorHeight;
+        SettingsService.Save(_settings);
+    }
+
+    public void SaveZenLayoutMetrics(double leftRatio, double editorRowRatio, double sourceRowRatio)
+    {
+        if (leftRatio is >= 0.15 and <= 0.65) _settings.ZenLeftColumnRatio = leftRatio;
+        if (editorRowRatio is >= 0.25 and <= 0.85) _settings.ZenEditorRowRatio = editorRowRatio;
+        if (sourceRowRatio is >= 0.20 and <= 0.75) _settings.ZenSourceRowRatio = sourceRowRatio;
         SettingsService.Save(_settings);
     }
 

@@ -5,6 +5,8 @@ namespace PvzFusionLocalizer.Services;
 
 public sealed record LintSpan(int Start, int Length, string Message);
 
+public sealed record TagQuickFix(string Label, int Start, int Length, string Replacement);
+
 public sealed record TagPairSpan(
     string TagName,
     int OpenStart,
@@ -29,6 +31,57 @@ public static partial class TranslationLinter
 
     [GeneratedRegex(@"</([a-zA-Z]+)>")]
     private static partial Regex CloseTagRegex();
+
+    public static TagQuickFix? FindTagQuickFix(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return null;
+
+        var tokens = new List<(bool IsClose, string Tag, int Index, int Length)>();
+        foreach (Match m in OpenTagRegex().Matches(text))
+        {
+            var tag = m.Groups[1].Value.ToLowerInvariant();
+            if (tag is "size" or "color" or "b" or "i" or "u")
+                tokens.Add((false, tag, m.Index, m.Length));
+        }
+        foreach (Match m in CloseTagRegex().Matches(text))
+        {
+            var tag = m.Groups[1].Value.ToLowerInvariant();
+            if (tag is "size" or "color" or "b" or "i" or "u")
+                tokens.Add((true, tag, m.Index, m.Length));
+        }
+        tokens.Sort((a, b) => a.Index.CompareTo(b.Index));
+
+        var stack = new Stack<(string Tag, int Index, int Length)>();
+        foreach (var tok in tokens)
+        {
+            if (!tok.IsClose)
+            {
+                stack.Push((tok.Tag, tok.Index, tok.Length));
+                continue;
+            }
+
+            if (stack.Any(s => s.Tag == tok.Tag))
+            {
+                while (stack.Count > 0)
+                {
+                    var popped = stack.Pop();
+                    if (popped.Tag == tok.Tag) break;
+                }
+            }
+            else
+            {
+                return new TagQuickFix($"Remove stray </{tok.Tag}>", tok.Index, tok.Length, string.Empty);
+            }
+        }
+
+        if (stack.Count > 0)
+        {
+            var unclosed = stack.Pop();
+            return new TagQuickFix($"Add missing </{unclosed.Tag}>", text.Length, 0, $"</{unclosed.Tag}>");
+        }
+
+        return null;
+    }
 
     public static string Validate(TranslationEntry entry, TableKind kind, string localeCode = "")
     {

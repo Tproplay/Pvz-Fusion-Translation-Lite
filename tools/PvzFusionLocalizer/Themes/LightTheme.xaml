@@ -1,6 +1,34 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- Canonical Semantic Tokens (Section 1) -->
+    <SolidColorBrush x:Key="BgBase" Color="#F1F5F9"/>
+    <SolidColorBrush x:Key="BgPanel" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="BgRowAlt" Color="#EEF2F7"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#0F172A"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#334155"/>
+    <SolidColorBrush x:Key="Accent" Color="#7C3AED"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#6D28D9"/>
+    <SolidColorBrush x:Key="AccentSoft" Color="#EDE9FE"/>
+    <SolidColorBrush x:Key="Success" Color="#059669"/>
+    <SolidColorBrush x:Key="SuccessHover" Color="#047857"/>
+    <SolidColorBrush x:Key="SuccessSoft" Color="#D1FAE5"/>
+    <SolidColorBrush x:Key="Warn" Color="#D97706"/>
+    <SolidColorBrush x:Key="WarnSoft" Color="#FEF3C7"/>
+    <SolidColorBrush x:Key="Danger" Color="#E11D48"/>
+    <SolidColorBrush x:Key="DangerHover" Color="#BE123C"/>
+    <SolidColorBrush x:Key="DangerSoft" Color="#FFE4E6"/>
+    <SolidColorBrush x:Key="Info" Color="#0284C7"/>
+    <SolidColorBrush x:Key="InfoSoft" Color="#E0F2FE"/>
+
+    <!-- Brand & Fixed Surface Tokens -->
+    <SolidColorBrush x:Key="BrandBrush" Color="#10B981"/>
+    <SolidColorBrush x:Key="ConsoleBg" Color="#0F172A"/>
+    <SolidColorBrush x:Key="ConsoleText" Color="#E2E8F0"/>
+    <SolidColorBrush x:Key="ConsoleTextSecondary" Color="#94A3B8"/>
+    <SolidColorBrush x:Key="PreviewDarkBg" Color="#0F131C"/>
+    <SolidColorBrush x:Key="PreviewDarkText" Color="#F1F5F9"/>
+
     <!-- Surfaces & Elevation -->
     <SolidColorBrush x:Key="AppBgBrush" Color="#F1F5F9"/>
     <SolidColorBrush x:Key="RailBgBrush" Color="#FFFFFF"/>
@@ -11,19 +39,19 @@
     <SolidColorBrush x:Key="InputBgBrush" Color="#F8FAFC"/>
     <SolidColorBrush x:Key="HoverBgBrush" Color="#E2E8F0"/>
     <SolidColorBrush x:Key="PressedBgBrush" Color="#CBD5E1"/>
-    <SolidColorBrush x:Key="SelectedBgBrush" Color="#D1FAE5"/>
+    <SolidColorBrush x:Key="SelectedBgBrush" Color="#EDE9FE"/>
     <SolidColorBrush x:Key="TerminalBgBrush" Color="#0F172A"/>
 
     <!-- Borders -->
     <SolidColorBrush x:Key="BorderBrush" Color="#E2E8F0"/>
     <SolidColorBrush x:Key="BorderStrongBrush" Color="#CBD5E1"/>
-    <SolidColorBrush x:Key="FocusBorderBrush" Color="#059669"/>
+    <SolidColorBrush x:Key="FocusBorderBrush" Color="#7C3AED"/>
 
     <!-- Typography -->
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0F172A"/>
-    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#475569"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#334155"/>
     <SolidColorBrush x:Key="TextMutedBrush" Color="#64748B"/>
-    <SolidColorBrush x:Key="TerminalTextBrush" Color="#A7F3D0"/>
+    <SolidColorBrush x:Key="TerminalTextBrush" Color="#E2E8F0"/>
 
     <!-- Accents -->
     <SolidColorBrush x:Key="PrimaryBrush" Color="#059669"/>
