@@ -34,7 +34,7 @@ def patch_fonts(
         if obj.type.name == "Font":
             data = obj.read()
             name = data.m_Name
-            if name in ("fzcq", "fzjz", "汉仪夏日体W", "黑体"):
+            if name in ("fzcq", "fzjz", "汉仪夏日体W", "黑体", "LiberationSans"):
                 data.m_FontData = ttf_data
                 obj.save_typetree(data)
                 stats["fonts_replaced"].append(
