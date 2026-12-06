@@ -22,7 +22,9 @@ from lib.common import (  # noqa: E402
     configure_utf8_stdio,
     find_dumps_dir,
     read_json_optional,
+    read_json_with_english_fallback,
     resolve_data_file,
+    resolve_english_base_dir,
     sha256_bytes as sha256,
     write_json_atomic,
 )

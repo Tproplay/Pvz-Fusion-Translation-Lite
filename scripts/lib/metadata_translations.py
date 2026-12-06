@@ -12,6 +12,7 @@ from lib.common import (
     NON_CJK_UI_SYMBOL_RE,
     compile_regex_rules,
     csharp_format,
+    find_dumps_dir,
     load_almanac_name_map,
     read_json,
     read_json_optional,
@@ -28,6 +29,11 @@ from lib.il2cpp_metadata import (
 )
 from lib.metadata_modifiers import (
     EXCLUDE_MODIFIER_PREFIXES,
+    MODIFIER_CATEGORY_PREFIXES,
+    PLACEHOLDER_LEAK_RE,
+    SP_EVOLUTION_SOURCE_TITLE,
+    _travel_buff_source_matches,
+    clean_modifier_source_title,
     METADATA_IN_LEVEL_OVERRIDES,
     ROUGE_SHOOTING_GROUP_NAMES,
     aligned_string_pairs,

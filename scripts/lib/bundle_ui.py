@@ -22,6 +22,7 @@ from lib.common import (
     SIZE_TAG_RE,
     clean_size_tags,
     compile_regex_rules,
+    find_dumps_dir,
     load_almanac_name_map,
     read_json_optional,
     read_json_with_english_fallback,

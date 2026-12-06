@@ -12,6 +12,7 @@ import UnityPy
 
 from lib.common import (
     CJK_RE,
+    clean_size_tags,
     compile_regex_rules,
     find_dumps_dir,
     load_almanac_name_map,

@@ -8,8 +8,11 @@ from typing import Any, Iterable
 
 from lib.common import (
     CJK_RE,
+    find_dumps_dir,
     normalize_almanac_text,
+    read_json,
     read_json_optional,
+    read_json_with_english_fallback,
     resolve_data_file,
 )
 
