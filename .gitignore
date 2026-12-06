@@ -21,6 +21,7 @@
 !/tools/PvzFusionLocalizer/**
 tools/PvzFusionLocalizer/bin/
 tools/PvzFusionLocalizer/obj/
+tools/PvzFusionLocalizer/.vs/
 !/tests/
 !/tests/**
 !/assets/

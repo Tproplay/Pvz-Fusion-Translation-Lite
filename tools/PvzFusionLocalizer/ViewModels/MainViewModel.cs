@@ -1339,6 +1339,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     }
 
     public BuildLogViewModel BuildConsole { get; } = new();
+    public EntryUndoService UndoService { get; } = new();
     public string BuildLog => BuildConsole.GetVisibleText();
 
     public bool IsEmptyFiltered =>
@@ -1747,6 +1748,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public void RevertSelectedEntry()
     {
         if (SelectedEntry == null) return;
+        UndoService.Clear(SelectedEntry);
         SelectedEntry.Revert();
         StatusMessage = $"Reverted '{SelectedEntry.Key}' to last saved value.";
     }
@@ -1759,6 +1761,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             if (entry.IsModified)
             {
+                UndoService.Clear(entry);
                 entry.Revert();
                 count++;
             }

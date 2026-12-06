@@ -70,7 +70,7 @@ public partial class MainWindow : Window
         {
             if (e.PropertyName == nameof(MainViewModel.SelectedEntry))
             {
-                vm.SelectedEntry?.EnsureUndoInitialized(0);
+                vm.UndoService.EnsureInitialized(vm.SelectedEntry, 0);
                 if (vm.SelectedEntry != null)
                 {
                     EntriesGrid.ScrollIntoView(vm.SelectedEntry);
@@ -154,7 +154,7 @@ public partial class MainWindow : Window
         int start = Math.Clamp(fix.Start, 0, ZenTargetEditorBox.Text.Length);
         int len = Math.Clamp(fix.Length, 0, ZenTargetEditorBox.Text.Length - start);
 
-        Vm.SelectedEntry?.EnsureUndoInitialized(ZenTargetEditorBox.CaretIndex);
+        Vm.UndoService.EnsureInitialized(Vm.SelectedEntry, ZenTargetEditorBox.CaretIndex);
         ZenTargetEditorBox.Focus();
         _isApplyingUndoRedo = true;
         try
@@ -170,7 +170,7 @@ public partial class MainWindow : Window
         {
             _isApplyingUndoRedo = false;
         }
-        Vm.SelectedEntry?.RecordUndoEdit(ZenTargetEditorBox.Text, ZenTargetEditorBox.CaretIndex, forceNewStep: true);
+        Vm.UndoService.RecordEdit(Vm.SelectedEntry, ZenTargetEditorBox.Text, ZenTargetEditorBox.CaretIndex, forceNewStep: true);
     }
 
     private void SaveCurrentLayoutMetrics()
@@ -1423,7 +1423,7 @@ public partial class MainWindow : Window
 
         if (_isApplyingUndoRedo || sender is not TextBox tb || Vm.SelectedEntry == null) return;
         if (!tb.IsKeyboardFocusWithin) return;
-        Vm.SelectedEntry.RecordUndoEdit(tb.Text, tb.CaretIndex);
+        Vm.UndoService.RecordEdit(Vm.SelectedEntry, tb.Text, tb.CaretIndex);
     }
 
     private static (int TagStart, string Prefix)? FindActiveTagPrefix(TextBox box)
@@ -1504,7 +1504,7 @@ public partial class MainWindow : Window
             var mods = Keyboard.Modifiers;
             if (mods == ModifierKeys.Control && e.Key == Key.Z)
             {
-                if (Vm.SelectedEntry.TryUndo(out var undoText, out var undoCaret))
+                if (Vm.UndoService.TryUndo(Vm.SelectedEntry, out var undoText, out var undoCaret))
                 {
                     ApplyUndoRedoSnapshot(editorBox, undoText, undoCaret);
                 }
@@ -1514,7 +1514,7 @@ public partial class MainWindow : Window
             if ((mods == ModifierKeys.Control && e.Key == Key.Y)
                 || (mods == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.Z))
             {
-                if (Vm.SelectedEntry.TryRedo(out var redoText, out var redoCaret))
+                if (Vm.UndoService.TryRedo(Vm.SelectedEntry, out var redoText, out var redoCaret))
                 {
                     ApplyUndoRedoSnapshot(editorBox, redoText, redoCaret);
                 }
