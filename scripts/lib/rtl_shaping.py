@@ -182,7 +182,9 @@ def reshape_arabic_text(text: str) -> str:
         elif joins_next and ini is not None:
             out.append(ini)
         else:
-            out.append(iso)
+            # Keep base Unicode codepoint for isolated letters: many Persian/Arabic
+            # fonts omit isolated Presentation Forms-B (e.g. U+FE81, U+FEA9, U+FEED).
+            out.append(ch)
 
         i += 1
 
@@ -197,12 +199,17 @@ def _reorder_rtl_line(line: str) -> str:
     # Split into protected tags/placeholders vs text segments
     segments = _TAG_OR_PLACEHOLDER_RE.split(line)
     tokens: list[tuple[str, str]] = []  # ("tag"|"ltr"|"rtl_char", value)
+    leading_align_tags: list[str] = []
 
     for seg in segments:
         if not seg:
             continue
         if _TAG_OR_PLACEHOLDER_RE.fullmatch(seg):
-            tokens.append(("tag", seg))
+            open_m = _OPEN_TAG_RE.match(seg)
+            if open_m and open_m.group(1).lower() == "align":
+                leading_align_tags.append(seg)
+            else:
+                tokens.append(("tag", seg))
             continue
 
         # Shape Arabic/Persian letters inside text segment
@@ -218,8 +225,47 @@ def _reorder_rtl_line(line: str) -> str:
             for ch in shaped[pos:]:
                 tokens.append(("rtl_char", _MIRROR_PAIRS.get(ch, ch)))
 
-    # Reverse token stream to convert logical RTL -> visual LTR
-    reversed_tokens = list(reversed(tokens))
+    # Match <open> and </close> tags on this line so unmatched multi-line tags
+    # (e.g. <size=36> on line 1, </size> on line 2) stay at the start/end of their line.
+    open_stacks: dict[str, list[int]] = {}
+    matched_open: set[int] = set()
+    matched_close: set[int] = set()
+    unmatched_open: list[str] = []
+    unmatched_close: list[str] = []
+
+    for idx, (kind, val) in enumerate(tokens):
+        if kind != "tag":
+            continue
+        open_m = _OPEN_TAG_RE.match(val)
+        if open_m:
+            open_stacks.setdefault(open_m.group(1).lower(), []).append(idx)
+            continue
+        close_m = _CLOSE_TAG_RE.match(val)
+        if close_m:
+            st = open_stacks.get(close_m.group(1).lower())
+            if st:
+                o_idx = st.pop()
+                matched_open.add(o_idx)
+                matched_close.add(idx)
+            else:
+                unmatched_close.append(val)
+
+    unmatched_open_indices = {idx for st in open_stacks.values() for idx in st}
+    unmatched_close_indices = {
+        idx
+        for idx, (kind, val) in enumerate(tokens)
+        if kind == "tag" and _CLOSE_TAG_RE.match(val) and idx not in matched_close
+    }
+    unmatched_open = [tokens[idx][1] for idx in sorted(unmatched_open_indices)]
+
+    inner_tokens = [
+        tok
+        for idx, tok in enumerate(tokens)
+        if idx not in unmatched_open_indices and idx not in unmatched_close_indices
+    ]
+
+    # Reverse inner token stream to convert logical RTL -> visual LTR
+    reversed_tokens = list(reversed(inner_tokens))
 
     # Pair-swap matching <tag> and </tag> so rich-text tags stay <open>...</close>
     tag_stack: dict[str, list[int]] = {}
@@ -242,7 +288,10 @@ def _reorder_rtl_line(line: str) -> str:
                     reversed_tokens[close_idx],
                 )
 
-    return "".join(val for _kind, val in reversed_tokens)
+    prefix = "".join(unmatched_open) + "".join(leading_align_tags)
+    body = "".join(val for _kind, val in reversed_tokens)
+    suffix = "".join(unmatched_close)
+    return prefix + body + suffix
 
 
 def shape_rtl_for_unity(text: str) -> str:

@@ -339,18 +339,26 @@ class TestMetadataRoundTripAndRules(unittest.TestCase):
         # Pure ASCII/Latin passes through unchanged
         self.assertEqual(shape_rtl_for_unity("Peashooter 20/1.5s"), "Peashooter 20/1.5s")
 
-        # Persian text shapes into Presentation Forms and reorders visually LTR
+        # Persian text shapes joined letters into Presentation Forms, keeps isolated base
+        # codepoints intact, and reorders visually LTR
         shaped = shape_rtl_for_unity("نخود")
         self.assertNotEqual(shaped, "نخود")
-        self.assertTrue(all("\uFB50" <= ch <= "\uFEFF" for ch in shaped))
+        self.assertEqual(shaped[0], "\u062F")  # isolated 'د' uses base codepoint
+        self.assertTrue(all(("\uFB50" <= ch <= "\uFEFF") or ("\u0600" <= ch <= "\u06FF") for ch in shaped))
 
-        # Lam-Alef ligature
-        self.assertEqual(reshape_arabic_text("سلام"), "\uFEB3\uFEFC\uFEE1")
+        # Lam-Alef ligature (trailing isolated 'م' preserves base codepoint)
+        self.assertEqual(reshape_arabic_text("سلام"), "\uFEB3\uFEFC\u0645")
 
         # Rich-text tags stay balanced (<open> before </close>) and {0} stays intact
         tagged = shape_rtl_for_unity("<color=#F87171>آسیب:</color> {0}")
         self.assertIn("{0}", tagged)
         self.assertLess(tagged.index("<color=#F87171>"), tagged.index("</color>"))
+
+        # <align=right> and multi-line <size=36>...</size> stay at line boundaries
+        multi = shape_rtl_for_unity("<size=36><align=right><color=black>آسیب:</color>\n<color=black>محدوده:</color></size>")
+        l1, l2 = multi.split("\n")
+        self.assertTrue(l1.startswith("<size=36><align=right>"))
+        self.assertTrue(l2.endswith("</size>"))
 
 
 class TestAllScriptsCompile(unittest.TestCase):

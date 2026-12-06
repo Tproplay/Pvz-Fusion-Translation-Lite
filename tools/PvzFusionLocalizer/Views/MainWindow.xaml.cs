@@ -1244,10 +1244,14 @@ public partial class MainWindow : Window
                 if (!rest.StartsWith(closeTag, StringComparison.OrdinalIgnoreCase))
                 {
                     e.Handled = true;
-                    var inserted = ">" + closeTag;
-                    var updated = current.Remove(box.SelectionStart, box.SelectionLength).Insert(box.SelectionStart, inserted);
-                    Vm.SelectedEntry.TargetText = updated;
-                    box.CaretIndex = caret + 1;
+                    int selStart = box.SelectionStart;
+                    int selLen = box.SelectionLength;
+                    using (box.DeclareChangeBlock())
+                    {
+                        box.Select(selStart, selLen);
+                        box.SelectedText = ">" + closeTag;
+                    }
+                    box.Select(selStart + 1, 0);
                 }
             }
         }
@@ -1319,10 +1323,13 @@ public partial class MainWindow : Window
         }
 
         string payload = suggestion.OpenTag + suggestion.CloseTag;
-        string updated = current[..replaceStart] + payload + current[caret..];
-        Vm.SelectedEntry.TargetText = updated;
+        using (box.DeclareChangeBlock())
+        {
+            box.Select(replaceStart, caret - replaceStart);
+            box.SelectedText = payload;
+        }
         box.Focus();
-        box.CaretIndex = replaceStart + suggestion.OpenTag.Length;
+        box.Select(replaceStart + suggestion.OpenTag.Length, 0);
     }
 
     // --- Build & Audit ---
