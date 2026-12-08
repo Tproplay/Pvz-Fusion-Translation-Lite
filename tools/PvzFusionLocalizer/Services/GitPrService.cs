@@ -46,11 +46,11 @@ public sealed partial class GitPrService
 
         string statusArgs = scopeMode switch
         {
-            "all" => "status --porcelain",
-            "localization" => "status --porcelain -- \"localization/\"",
+            "all" => "-c core.quotepath=false status --porcelain",
+            "localization" => "-c core.quotepath=false status --porcelain -- \"localization/\"",
             _ => string.IsNullOrWhiteSpace(localeCode)
-                ? "status --porcelain -- \"localization/\""
-                : $"status --porcelain -- \"localization/{localeCode}/\""
+                ? "-c core.quotepath=false status --porcelain -- \"localization/\""
+                : $"-c core.quotepath=false status --porcelain -- \"localization/{localeCode}/\""
         };
         var statusRes = await RunProcessAsync("git", statusArgs, repoRoot);
 

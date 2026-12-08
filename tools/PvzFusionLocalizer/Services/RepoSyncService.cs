@@ -143,7 +143,7 @@ public sealed class RepoSyncService
                 var headRes = await RunProcessAsync("git", "rev-parse HEAD", repoRoot);
                 if (headRes.ExitCode == 0) localSha = headRes.Stdout.Trim();
 
-                var statusRes = await RunProcessAsync("git", "status --porcelain -- \"localization/\"", repoRoot);
+                var statusRes = await RunProcessAsync("git", "-c core.quotepath=false status --porcelain -- \"localization/\"", repoRoot);
                 dirty = statusRes.ExitCode == 0 && !string.IsNullOrWhiteSpace(statusRes.Stdout);
             }
             catch
@@ -383,7 +383,7 @@ public sealed class RepoSyncService
         bool stashIfDirty,
         Action<string>? onProgress)
     {
-        var statusRes = await RunProcessAsync("git", "status --porcelain", repoRoot);
+        var statusRes = await RunProcessAsync("git", "-c core.quotepath=false status --porcelain", repoRoot);
         bool isDirty = statusRes.ExitCode == 0 && !string.IsNullOrWhiteSpace(statusRes.Stdout);
         bool stashed = false;
 

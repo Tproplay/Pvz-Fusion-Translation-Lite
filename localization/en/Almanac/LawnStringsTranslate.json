@@ -316,7 +316,7 @@
       "seedType": 24,
       "name": "Pumpkin",
       "introduce": "<align=left><size=36><color=black>Pumpkin had just wrapped up his part-time gig. \"Honestly, it was a pretty fun experience,\" he chuckled. \"But can someone explain why they kept stuffing candy and candles inside me?\"</color></size>",
-      "info": "<size=36>Pumpkins protect plants that are within their shells.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Pumpkin and subsequent fusions prevent splash damage from explosive cherries at difficulty 4 or lower. Use a Pumpkin seed packet on Pumpkin and his fusions with less than 2/3 Toughness to restore HP to full.</color>\n<color=black>Fusion Priority: </color><color=#8B0000>Lowest, hold Left Shift key while fusing to forcibly fuse with Pumpkin. (requires BetterFusionSuite mod, included by default)</color></size>",
+      "info": "<size=36>Pumpkins protect plants that are within their shells.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Pumpkin and subsequent fusions prevent splash damage from explosive cherries at difficulty 4 or lower. Use a Pumpkin seed packet on Pumpkin and his fusions with less than 2/3 Toughness to restore HP to full.</color>\n<color=black>Fusion Priority: </color><color=#8B0000>Lowest</color></size>",
       "cost": "<size=36>Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>30s</color></size>",
       "source": {
         "name": "南瓜",
@@ -355,7 +355,7 @@
       "seedType": 27,
       "name": "Flower Pot",
       "introduce": "<align=left><size=36><color=black>Plants always think Flower Pot is just a \"pot,\" but in reality, Flower Pot is a \"flower\" that just looks like a \"pot.\" Look, that little sprout is the bud of a flower.</color>",
-      "info": "<size=36>Flower Pot allows planting plants above it.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Enables plants to be planted on bare ground/roof.\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Refunds 25 Sun when fused.\n<color=black>•</color> Immune to crushing and damage for 0.5s upon appearing.</color>\n<color=black>Fusion Priority: </color><color=#8B0000>Lowest, hold Left Alt key while fusing to forcibly fuse with Flower Pot. (requires BetterFusionSuite mod, included by default)</color>",
+      "info": "<size=36>Flower Pot allows planting plants above it.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Enables plants to be planted on bare ground/roof.\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Refunds 25 Sun when fused.\n<color=black>•</color> Immune to crushing and damage for 0.5s upon appearing.</color>\n<color=black>Fusion Priority: </color><color=#8B0000>Lowest</color>",
       "cost": "<size=36>Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>7.5s</color>",
       "source": {
         "name": "花盆",
