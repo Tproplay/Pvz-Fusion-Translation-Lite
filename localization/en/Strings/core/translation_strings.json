@@ -3435,7 +3435,7 @@
   "祝福-见者有份：究极火菜炮每有一个目标，发射的子弹伤害增加1%": "Blessing - Share the Wealth: Ultimate Fire Cabbage Cannon projectile damage increases by 1% per target",
   "诅咒-千锤百炼：磁力坚果不再发射子弹，累计吸引5000发子弹后反转诅咒\n反转效果：每次攻击时，额外发射一颗已吸引子弹中数量最多的类型的子弹": "Curse - Tempered a Thousand Times: Magnet-nut no longer fires. Absorb 5000 projectiles to reverse the Curse\nReversed: Each attack also fires 1 projectile of the most frequently absorbed type",
   "祝福-千锤百炼：磁力坚果每次攻击时，额外发射一颗已吸引子弹中数量最多的类型的子弹": "Blessing - Tempered a Thousand Times: Each Magnet-nut attack also fires 1 projectile of the most frequently absorbed type",
-  "护盾保护": "护盾保护",
+  "护盾保护": "Shield Protection",
   "持有护盾的植物每秒回复0.1%护盾量的生命值": "Plants with Shield recover HP equal to 0.1% of their Shield every second",
   "僵尸机制-碾压": "Zombie Mechanics - Crushing",
   "环境机制-雪原白天": "Environmental Mechanics - Snow Day",
