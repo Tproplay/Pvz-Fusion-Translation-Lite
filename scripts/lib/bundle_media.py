@@ -13,6 +13,7 @@ from UnityPy.enums import TextureFormat
 from lib.common import (
     find_shared_dir,
     read_json,
+    read_json_optional,
     resolve_data_file,
     resolve_english_base_dir,
     resolve_locale_font,
