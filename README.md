@@ -23,6 +23,8 @@ This project provides automated tools to build, test, and package complete Engli
 
 > 📁 **Google Drive Folder**: Access all v4.2 downloads in the [Version 4.2 Folder](https://drive.google.com/drive/folders/1wY730XxCc7oFpocK8AUOBmIa4r5t9MpB?usp=sharing).
 >
+> 🔀 **Lite vs. Enhanced**: Not sure which version to pick? See [docs/EDITIONS.md](docs/EDITIONS.md).
+>
 > 📜 **Release Notes & Checksums**: View complete release notes, changelog, and SHA-256 verification hashes in [docs/release-notes/RELEASE-4.2-EN.md](docs/release-notes/RELEASE-4.2-EN.md).
 
 ---
