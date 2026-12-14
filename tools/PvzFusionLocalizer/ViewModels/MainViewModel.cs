@@ -119,12 +119,25 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _onlyModified;
     private bool _onlyProtected;
 
-    // Find & Replace
-    private bool _isFindReplaceOpen;
-    private string _findText = string.Empty;
+    // Search & Replace (Unified Cross-Table)
     private string _replaceText = string.Empty;
     private bool _findReplaceUseRegex;
     private bool _findReplaceCaseSensitive;
+    private SearchScopeField _selectedSearchScope = SearchScopeField.All;
+    private GlobalSearchResult? _selectedGlobalSearchResult;
+    private SearchTableOption? _selectedGlobalSearchTableOption;
+    private TableDescriptor? _activeTableChip;
+    private string _globalSearchError = string.Empty;
+    private string _globalSearchSummary = "Type at least 2 characters to search";
+    private bool _isSearchingGlobal;
+    private int _totalSearchMatchCount;
+    private bool _isSearchTruncated;
+    private bool _isRestoringSearchSettings;
+    private CancellationTokenSource? _globalSearchCts;
+    private List<GlobalSearchMatch> _fullSearchMatches = new();
+    private readonly HashSet<TranslationEntry> _excludedEntries = new();
+    private List<(TranslationEntry Entry, string PreviousTarget)>? _lastBatchReplaceUndo;
+    private string _lastReplaceSummary = string.Empty;
 
     // Plant & Zombie Glossary Panel
     private bool _isGlossaryOpen = true;
@@ -178,11 +191,48 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public BulkObservableCollection<GlossaryEntry> GlossaryEntries { get; } = new();
     public ObservableCollection<string> InsertableTokens { get; } = new();
     public BulkObservableCollection<GlobalSearchResult> GlobalSearchResults { get; } = new();
+    public ObservableCollection<SearchTableOption> GlobalSearchTableOptions { get; } = new();
+    public ObservableCollection<TableChipItem> GlobalSearchTableChips { get; } = new();
+
+    public sealed record SearchTableOption(string Label, TableDescriptor? Table);
+    public sealed record SearchScopeOption(string Label, SearchScopeField Scope);
+    public sealed record ReplaceSample(string TableName, string Key, string OldTarget, string NewTarget);
+    public sealed record ReplacePreviewInfo(int MatchCount, int TableCount, int SkippedProtected, List<ReplaceSample> Samples);
+
+    public sealed class TableChipItem : INotifyPropertyChanged
+    {
+        private bool _isActive;
+        public required TableDescriptor Table { get; init; }
+        public required int Count { get; init; }
+        public string Label => $"{Table.ShortName} ({Count:N0})";
+
+        public bool IsActive
+        {
+            get => _isActive;
+            set
+            {
+                if (_isActive == value) return;
+                _isActive = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsActive)));
+            }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+    }
+
+    public IReadOnlyList<SearchScopeOption> SearchScopeOptions { get; } = new[]
+    {
+        new SearchScopeOption("All Fields", SearchScopeField.All),
+        new SearchScopeOption("Target", SearchScopeField.Target),
+        new SearchScopeOption("Source (ZH)", SearchScopeField.Source),
+        new SearchScopeOption("English", SearchScopeField.English)
+    };
 
     public ICollectionView TablesView { get; }
     public ICollectionView EntriesView { get; }
     public ICollectionView TexturesView { get; }
     public ICollectionView GlossaryView { get; }
+    public ICollectionView GlobalSearchResultsView { get; }
 
     public IReadOnlyList<string> Platforms { get; } = new[] { "PC", "Android" };
     public IReadOnlyList<string> Variants { get; } = new[] { "lite", "enhanced" };
@@ -235,6 +285,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _syncZenScroll = _settings.SyncZenScroll;
         _selectedPageSizeOption = PageSizeOptions.FirstOrDefault(o => o.Size == _settings.PageSize) ?? PageSizeOptions[1];
 
+        _isRestoringSearchSettings = true;
+        _findReplaceUseRegex = _settings.SearchUseRegex;
+        _findReplaceCaseSensitive = _settings.SearchCaseSensitive;
+        _selectedSearchScope = Enum.TryParse<SearchScopeField>(_settings.SearchScope, true, out var parsedScope)
+            ? parsedScope
+            : SearchScopeField.All;
+        _isRestoringSearchSettings = false;
+
         TablesView = CollectionViewSource.GetDefaultView(Tables);
         TablesView.Filter = FilterTable;
         TablesView.SortDescriptions.Add(new SortDescription(nameof(TableDescriptor.IsComplete), ListSortDirection.Ascending));
@@ -247,6 +305,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
         GlossaryView = CollectionViewSource.GetDefaultView(GlossaryEntries);
         GlossaryView.Filter = FilterGlossaryEntry;
+
+        GlobalSearchResultsView = CollectionViewSource.GetDefaultView(GlobalSearchResults);
+        GlobalSearchResultsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(GlobalSearchResult.TableName)));
 
         _buildTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _buildTimer.Tick += (_, _) =>
@@ -264,7 +325,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         };
 
         _entrySearchDebounce = CreateDebounceTimer(200, RefreshEntriesView);
-        _globalSearchDebounce = CreateDebounceTimer(220, RunGlobalSearch);
+        _globalSearchDebounce = CreateDebounceTimer(200, RunGlobalSearch);
         _glossarySearchDebounce = CreateDebounceTimer(140, () => GlossaryView.Refresh());
         _tableSearchDebounce = CreateDebounceTimer(120, () => TablesView.Refresh());
         _textureSearchDebounce = CreateDebounceTimer(140, () => TexturesView.Refresh());
@@ -306,6 +367,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         ["Dashboard"] = "Dashboard",
         ["Editor"] = "String Tables",
+        ["Search"] = "Search & Replace",
         ["Assets"] = "Textures",
         ["Build"] = "Build & Audit",
         ["Locales"] = "Locales",
@@ -968,36 +1030,159 @@ public sealed class MainViewModel : INotifyPropertyChanged
         set { _onlyProtected = value; OnPropertyChanged(); NotifyFilterBadge(); RefreshEntriesView(); }
     }
 
-    // --- Find & Replace ---
-
-    public bool IsFindReplaceOpen
-    {
-        get => _isFindReplaceOpen;
-        set { _isFindReplaceOpen = value; OnPropertyChanged(); }
-    }
-
-    public string FindText
-    {
-        get => _findText;
-        set { _findText = value; OnPropertyChanged(); }
-    }
+    // --- Search & Replace ---
 
     public string ReplaceText
     {
         get => _replaceText;
-        set { _replaceText = value; OnPropertyChanged(); }
+        set
+        {
+            if (_replaceText == value) return;
+            _replaceText = value;
+            OnPropertyChanged();
+            RestartTimer(_globalSearchDebounce);
+        }
     }
 
     public bool FindReplaceUseRegex
     {
         get => _findReplaceUseRegex;
-        set { _findReplaceUseRegex = value; OnPropertyChanged(); }
+        set
+        {
+            if (_findReplaceUseRegex == value) return;
+            _findReplaceUseRegex = value;
+            OnPropertyChanged();
+            if (!_isRestoringSearchSettings) PersistSettings();
+            RunGlobalSearch();
+        }
     }
 
     public bool FindReplaceCaseSensitive
     {
         get => _findReplaceCaseSensitive;
-        set { _findReplaceCaseSensitive = value; OnPropertyChanged(); }
+        set
+        {
+            if (_findReplaceCaseSensitive == value) return;
+            _findReplaceCaseSensitive = value;
+            OnPropertyChanged();
+            if (!_isRestoringSearchSettings) PersistSettings();
+            RunGlobalSearch();
+        }
+    }
+
+    public SearchScopeField SelectedSearchScope
+    {
+        get => _selectedSearchScope;
+        set
+        {
+            if (_selectedSearchScope == value) return;
+            _selectedSearchScope = value;
+            OnPropertyChanged();
+            if (!_isRestoringSearchSettings) PersistSettings();
+            RunGlobalSearch();
+        }
+    }
+
+    public GlobalSearchResult? SelectedGlobalSearchResult
+    {
+        get => _selectedGlobalSearchResult;
+        set { _selectedGlobalSearchResult = value; OnPropertyChanged(); }
+    }
+
+    public SearchTableOption? SelectedGlobalSearchTableOption
+    {
+        get => _selectedGlobalSearchTableOption;
+        set
+        {
+            if (Equals(_selectedGlobalSearchTableOption, value)) return;
+            _selectedGlobalSearchTableOption = value;
+            _activeTableChip = null;
+            OnPropertyChanged();
+            if (!_isRestoringSearchSettings) PersistSettings();
+            RunGlobalSearch();
+        }
+    }
+
+    public string GlobalSearchError
+    {
+        get => _globalSearchError;
+        private set { _globalSearchError = value; OnPropertyChanged(); OnPropertyChanged(nameof(HasGlobalSearchError)); NotifyReplaceButtonStates(); }
+    }
+
+    public bool HasGlobalSearchError => !string.IsNullOrEmpty(_globalSearchError);
+
+    public string GlobalSearchSummary
+    {
+        get => _globalSearchSummary;
+        private set { _globalSearchSummary = value; OnPropertyChanged(); }
+    }
+
+    public bool IsSearchingGlobal
+    {
+        get => _isSearchingGlobal;
+        private set { _isSearchingGlobal = value; OnPropertyChanged(); NotifyReplaceButtonStates(); }
+    }
+
+    public bool IsSearchTruncated
+    {
+        get => _isSearchTruncated;
+        private set { _isSearchTruncated = value; OnPropertyChanged(); }
+    }
+
+    public bool HasSearchQueryTooShort
+    {
+        get
+        {
+            var minLen = FindReplaceUseRegex ? 1 : 2;
+            return string.IsNullOrEmpty(GlobalSearchQuery) || GlobalSearchQuery.Trim().Length < minLen;
+        }
+    }
+
+    public bool IsGlobalSearchEmpty => !IsSearchingGlobal && !HasGlobalSearchError && GlobalSearchResults.Count == 0;
+
+    public string GlobalSearchEmptyMessage =>
+        HasSearchQueryTooShort
+            ? (FindReplaceUseRegex
+                ? "Type at least 1 character to search across tables"
+                : "Type at least 2 characters to search across tables")
+            : $"No matches for \"{GlobalSearchQuery}\"";
+
+    public int DisplayedSearchCount => GlobalSearchResults.Count;
+    public int SelectedIncludedCount => GlobalSearchResults.Count(r => r.IsIncluded);
+    public string SelectionStatusText => $"Selected: {SelectedIncludedCount:N0} of {DisplayedSearchCount:N0}";
+
+    public int ReplaceSelectedCount =>
+        GlobalSearchResults.Count(r => r.IsIncluded && r.HasTargetMatch && !r.IsProtected);
+
+    public int ReplaceAllCount =>
+        _fullSearchMatches.Count(m => m.HasTargetMatch && !m.Entry.IsProtected && !_excludedEntries.Contains(m.Entry));
+
+    public string ReplaceSelectedButtonText => $"Replace Selected ({ReplaceSelectedCount:N0})";
+    public string ReplaceAllButtonText => $"Replace All ({ReplaceAllCount:N0})";
+    public bool CanReplaceSelected => !HasGlobalSearchError && !IsSearchingGlobal && !string.IsNullOrEmpty(GlobalSearchQuery) && ReplaceSelectedCount > 0;
+    public bool CanReplaceAll => !HasGlobalSearchError && !IsSearchingGlobal && !string.IsNullOrEmpty(GlobalSearchQuery) && ReplaceAllCount > 0;
+
+    public bool CanRevertLastReplace => _lastBatchReplaceUndo is { Count: > 0 };
+    public string LastReplaceSummary
+    {
+        get => _lastReplaceSummary;
+        private set { _lastReplaceSummary = value; OnPropertyChanged(); }
+    }
+
+    private void NotifyReplaceButtonStates()
+    {
+        OnPropertyChanged(nameof(DisplayedSearchCount));
+        OnPropertyChanged(nameof(SelectedIncludedCount));
+        OnPropertyChanged(nameof(SelectionStatusText));
+        OnPropertyChanged(nameof(ReplaceSelectedCount));
+        OnPropertyChanged(nameof(ReplaceAllCount));
+        OnPropertyChanged(nameof(ReplaceSelectedButtonText));
+        OnPropertyChanged(nameof(ReplaceAllButtonText));
+        OnPropertyChanged(nameof(CanReplaceSelected));
+        OnPropertyChanged(nameof(CanReplaceAll));
+        OnPropertyChanged(nameof(IsGlobalSearchEmpty));
+        OnPropertyChanged(nameof(HasSearchQueryTooShort));
+        OnPropertyChanged(nameof(GlobalSearchEmptyMessage));
     }
 
     // --- Plant & Zombie Glossary Panel ---
@@ -1081,7 +1266,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             if (_globalSearchQuery == value) return;
             _globalSearchQuery = value;
+            _excludedEntries.Clear();
+            _activeTableChip = null;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(HasSearchQueryTooShort));
+            OnPropertyChanged(nameof(GlobalSearchEmptyMessage));
             RestartTimer(_globalSearchDebounce);
         }
     }
@@ -1396,6 +1585,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 "Editor" => SelectedTable == null
                     ? "0 rows"
                     : $"{TextFormatHelper.Plural(SelectedTable.TotalCount, "row")} · {SelectedTable.UntranslatedCount:N0} untranslated · {TextFormatHelper.Plural(SelectedTable.WarningCount, "warning")} · {SelectedTable.ModifiedCount:N0} unsaved",
+                "Search" => _totalSearchMatchCount > 0
+                    ? $"Search & Replace · {GlobalSearchSummary}"
+                    : "Search & Replace",
                 "Assets" => TextureCoverageLabel,
                 "Build" => IsBuilding
                     ? $"Running ({BuildElapsedText}) · {BuildConsole.CountsSummary}"
@@ -1845,65 +2037,188 @@ public sealed class MainViewModel : INotifyPropertyChanged
         return true;
     }
 
-    public int ReplaceInSelected()
+    public void SetAllSearchResultsIncluded(bool included)
     {
-        if (SelectedEntry == null || string.IsNullOrEmpty(FindText)) return 0;
-        if (SelectedEntry.IsProtected)
+        foreach (var r in GlobalSearchResults)
         {
-            StatusMessage = "Skipped protected enum identifier.";
+            r.IsIncluded = included;
+            if (r.Entry != null)
+            {
+                if (included) _excludedEntries.Remove(r.Entry);
+                else _excludedEntries.Add(r.Entry);
+            }
+        }
+        NotifyReplaceButtonStates();
+    }
+
+    public void SetSearchResultRangeIncluded(int startIndex, int endIndex, bool included)
+    {
+        if (GlobalSearchResults.Count == 0) return;
+        int lo = Math.Clamp(Math.Min(startIndex, endIndex), 0, GlobalSearchResults.Count - 1);
+        int hi = Math.Clamp(Math.Max(startIndex, endIndex), 0, GlobalSearchResults.Count - 1);
+        for (int i = lo; i <= hi; i++)
+        {
+            var r = GlobalSearchResults[i];
+            r.IsIncluded = included;
+            if (r.Entry != null)
+            {
+                if (included) _excludedEntries.Remove(r.Entry);
+                else _excludedEntries.Add(r.Entry);
+            }
+        }
+        NotifyReplaceButtonStates();
+    }
+
+    public void ToggleTableChipFilter(TableDescriptor? table)
+    {
+        _activeTableChip = Equals(_activeTableChip, table) ? null : table;
+        RunGlobalSearch();
+    }
+
+    public ReplacePreviewInfo BuildReplacePreview(bool selectedOnly, int maxSamples = 5)
+    {
+        var find = GlobalSearchQuery;
+        if (string.IsNullOrEmpty(find))
+            return new ReplacePreviewInfo(0, 0, 0, new());
+
+        var effectiveFind = FindReplaceUseRegex ? find : find.Trim();
+        var compiledRx = FindReplaceUseRegex
+            ? GlobalSearchService.TryBuildRegex(effectiveFind, FindReplaceCaseSensitive, out _)
+            : null;
+
+        IEnumerable<GlobalSearchMatch> candidates = selectedOnly
+            ? GlobalSearchResults
+                .Where(r => r.IsIncluded && r.Entry != null)
+                .Select(r => new GlobalSearchMatch(r.Table, r.Entry!, r.HasTargetMatch))
+            : _fullSearchMatches.Where(m => !_excludedEntries.Contains(m.Entry));
+
+        int matchCount = 0;
+        int skippedProtected = 0;
+        var tablesTouched = new HashSet<string>();
+        var samples = new List<ReplaceSample>(maxSamples);
+
+        foreach (var m in candidates)
+        {
+            if (m.Entry.IsProtected)
+            {
+                if (m.HasTargetMatch) skippedProtected++;
+                continue;
+            }
+            if (!m.HasTargetMatch) continue;
+
+            var newTarget = GlobalSearchService.ApplyReplace(
+                m.Entry.TargetText, effectiveFind, ReplaceText,
+                FindReplaceUseRegex, FindReplaceCaseSensitive, compiledRx, out int hits);
+
+            if (hits <= 0) continue;
+
+            matchCount += hits;
+            tablesTouched.Add(m.Table.Id);
+            if (samples.Count < maxSamples)
+            {
+                samples.Add(new ReplaceSample(
+                    m.Table.ShortName,
+                    m.Entry.Key,
+                    GlobalSearchService.TrimSnippet(m.Entry.TargetText, 90),
+                    GlobalSearchService.TrimSnippet(newTarget, 90)));
+            }
+        }
+
+        return new ReplacePreviewInfo(matchCount, tablesTouched.Count, skippedProtected, samples);
+    }
+
+    public int ExecuteGlobalReplace(bool selectedOnly)
+    {
+        var find = GlobalSearchQuery;
+        if (string.IsNullOrEmpty(find)) return 0;
+
+        var effectiveFind = FindReplaceUseRegex ? find : find.Trim();
+        string? rxErr = null;
+        var compiledRx = FindReplaceUseRegex
+            ? GlobalSearchService.TryBuildRegex(effectiveFind, FindReplaceCaseSensitive, out rxErr)
+            : null;
+        if (rxErr != null)
+        {
+            GlobalSearchError = rxErr;
+            return 0;
+        }
+        if (!GlobalSearchService.ValidateReplacement(ReplaceText, FindReplaceUseRegex, out var repErr))
+        {
+            GlobalSearchError = repErr ?? "Invalid replacement.";
             return 0;
         }
 
-        var replaced = ApplyReplace(SelectedEntry.TargetText, FindText, ReplaceText, FindReplaceUseRegex, FindReplaceCaseSensitive, out int hits);
-        if (hits > 0)
+        IEnumerable<GlobalSearchMatch> candidates = selectedOnly
+            ? GlobalSearchResults
+                .Where(r => r.IsIncluded && r.Entry != null)
+                .Select(r => new GlobalSearchMatch(r.Table, r.Entry!, r.HasTargetMatch))
+            : _fullSearchMatches.Where(m => !_excludedEntries.Contains(m.Entry));
+
+        var undoBatch = new List<(TranslationEntry Entry, string PreviousTarget)>();
+        var tablesTouched = new HashSet<string>();
+        int totalHits = 0;
+        int skippedProtected = 0;
+
+        foreach (var m in candidates)
         {
-            SelectedEntry.TargetText = replaced;
-            StatusMessage = $"Replaced {hits} occurrence(s) in selected entry.";
+            if (m.Entry.IsProtected)
+            {
+                if (m.HasTargetMatch) skippedProtected++;
+                continue;
+            }
+            if (!m.HasTargetMatch) continue;
+
+            string oldTarget = m.Entry.TargetText;
+            string newTarget = GlobalSearchService.ApplyReplace(
+                oldTarget, effectiveFind, ReplaceText,
+                FindReplaceUseRegex, FindReplaceCaseSensitive, compiledRx, out int hits);
+
+            if (hits <= 0 || newTarget == oldTarget) continue;
+
+            undoBatch.Add((m.Entry, oldTarget));
+            UndoService.EnsureInitialized(m.Entry, 0);
+            m.Entry.TargetText = newTarget;
+            UndoService.RecordEdit(m.Entry, newTarget, 0, forceNewStep: true);
+            tablesTouched.Add(m.Table.Id);
+            totalHits += hits;
         }
-        else
+
+        if (undoBatch.Count > 0)
         {
-            StatusMessage = "No matches found in selected entry.";
+            _lastBatchReplaceUndo = undoBatch;
+            LastReplaceSummary = $"Replaced {totalHits:N0} in {TextFormatHelper.Plural(tablesTouched.Count, "table")}";
+            OnPropertyChanged(nameof(CanRevertLastReplace));
+            RefreshEntriesView();
+            RunGlobalSearch();
         }
-        return hits;
+
+        StatusMessage = skippedProtected > 0
+            ? $"Replaced {totalHits:N0} in {TextFormatHelper.Plural(tablesTouched.Count, "table")} · skipped {skippedProtected:N0} protected"
+            : $"Replaced {totalHits:N0} in {TextFormatHelper.Plural(tablesTouched.Count, "table")}";
+        return totalHits;
     }
 
-    public int ReplaceAllInFiltered()
+    public void RevertLastBatchReplace()
     {
-        if (string.IsNullOrEmpty(FindText)) return 0;
-        Regex? compiledReplaceRx = null;
-        if (FindReplaceUseRegex)
+        if (_lastBatchReplaceUndo is not { Count: > 0 } batch) return;
+
+        int restored = 0;
+        foreach (var (entry, prevTarget) in batch)
         {
-            var opts = FindReplaceCaseSensitive ? RegexOptions.Compiled : RegexOptions.IgnoreCase | RegexOptions.Compiled;
-            compiledReplaceRx = new Regex(FindText, opts);
+            if (entry.TargetText != prevTarget)
+            {
+                entry.TargetText = prevTarget;
+                UndoService.RecordEdit(entry, prevTarget, 0, forceNewStep: true);
+                restored++;
+            }
         }
 
-        int rowsChanged = 0;
-        int totalHits = 0;
-        foreach (var entry in _filteredEntries.ToList())
-        {
-            if (entry.IsProtected) continue;
-            string replaced;
-            int hits;
-            if (compiledReplaceRx != null)
-            {
-                hits = compiledReplaceRx.Matches(entry.TargetText).Count;
-                replaced = hits > 0 ? compiledReplaceRx.Replace(entry.TargetText, ReplaceText) : entry.TargetText;
-            }
-            else
-            {
-                replaced = ApplyReplace(entry.TargetText, FindText, ReplaceText, false, FindReplaceCaseSensitive, out hits);
-            }
-
-            if (hits > 0)
-            {
-                entry.TargetText = replaced;
-                rowsChanged++;
-                totalHits += hits;
-            }
-        }
+        _lastBatchReplaceUndo = null;
+        LastReplaceSummary = string.Empty;
+        OnPropertyChanged(nameof(CanRevertLastReplace));
         RefreshEntriesView();
-        StatusMessage = $"Replaced {totalHits} occurrence(s) across {rowsChanged} row(s).";
-        return totalHits;
+        RunGlobalSearch();
+        StatusMessage = $"Reverted last replace ({TextFormatHelper.Plural(restored, "entry", "entries")} restored).";
     }
 
     public void ExportCurrentTableToCsv(string filePath)
@@ -2212,6 +2527,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
         Entries.ReplaceAll(Array.Empty<TranslationEntry>());
         GlossaryEntries.ReplaceAll(Array.Empty<GlossaryEntry>());
         GlobalSearchResults.ReplaceAll(Array.Empty<GlobalSearchResult>());
+        GlobalSearchTableOptions.Clear();
+        GlobalSearchTableOptions.Add(new SearchTableOption("All Tables", null));
+        _selectedGlobalSearchTableOption = GlobalSearchTableOptions[0];
+        OnPropertyChanged(nameof(SelectedGlobalSearchTableOption));
 
         _overallTotalCount = 0;
         _overallTranslatedCount = 0;
@@ -2259,6 +2578,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
             _tableCache[table.Id] = loaded;
             Tables.Add(table);
+            GlobalSearchTableOptions.Add(new SearchTableOption(table.ShortName, table));
         }
 
         BuildGlossaryFromCache();
@@ -2269,6 +2589,21 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
         SelectedTable = Tables.FirstOrDefault();
         SelectedTextureItem = Textures.FirstOrDefault();
+
+        _isRestoringSearchSettings = true;
+        if (!string.IsNullOrEmpty(_settings.SearchLastTableId))
+        {
+            var savedOpt = GlobalSearchTableOptions.FirstOrDefault(o => o.Table?.Id == _settings.SearchLastTableId);
+            if (savedOpt != null)
+            {
+                _selectedGlobalSearchTableOption = savedOpt;
+                OnPropertyChanged(nameof(SelectedGlobalSearchTableOption));
+            }
+        }
+        _isRestoringSearchSettings = false;
+        _lastBatchReplaceUndo = null;
+        OnPropertyChanged(nameof(CanRevertLastReplace));
+
         LoadFontPreview();
         RunGlobalSearch();
         NotifyAggregateStats();
@@ -2465,6 +2800,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
         NotifyAggregateStats();
     }
 
+    public IEnumerable<TableDescriptor> AttentionTables =>
+        Tables.Where(t => t.HasWarnings || t.HasUnsaved || t.UntranslatedCount > 0)
+              .OrderByDescending(t => t.WarningCount)
+              .ThenByDescending(t => t.ModifiedCount)
+              .ThenByDescending(t => t.UntranslatedCount);
+
+    public bool HasAttentionTables => Tables.Any(t => t.HasWarnings || t.HasUnsaved || t.UntranslatedCount > 0);
+
     private void NotifyAggregateStats()
     {
         OnPropertyChanged(nameof(SummaryStats));
@@ -2476,6 +2819,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(HasAnyUnsavedChanges));
         OnPropertyChanged(nameof(OverallProgressPercent));
         OnPropertyChanged(nameof(OverallProgressLabel));
+        OnPropertyChanged(nameof(AttentionTables));
+        OnPropertyChanged(nameof(HasAttentionTables));
     }
 
     private void NotifyTextureStats()
@@ -2812,44 +3157,142 @@ public sealed class MainViewModel : INotifyPropertyChanged
         return true;
     }
 
-    private void RunGlobalSearch()
+    private async void RunGlobalSearch()
     {
-        if (string.IsNullOrWhiteSpace(GlobalSearchQuery) || GlobalSearchQuery.Trim().Length < 2)
+        _globalSearchCts?.Cancel();
+        _globalSearchCts?.Dispose();
+        _globalSearchCts = new CancellationTokenSource();
+        var ct = _globalSearchCts.Token;
+
+        if (!GlobalSearchService.ValidateReplacement(ReplaceText, FindReplaceUseRegex, out var repErr))
         {
+            GlobalSearchError = repErr ?? "Invalid replacement.";
+        }
+        else
+        {
+            GlobalSearchError = string.Empty;
+        }
+
+        var minLen = FindReplaceUseRegex ? 1 : 2;
+        if (string.IsNullOrEmpty(GlobalSearchQuery) || GlobalSearchQuery.Trim().Length < minLen)
+        {
+            _fullSearchMatches = new();
+            _totalSearchMatchCount = 0;
+            IsSearchTruncated = false;
+            GlobalSearchTableChips.Clear();
             GlobalSearchResults.ReplaceAll(Array.Empty<GlobalSearchResult>());
+            GlobalSearchSummary = FindReplaceUseRegex
+                ? "Type at least 1 character to search"
+                : "Type at least 2 characters to search";
+            IsSearchingGlobal = false;
+            NotifyReplaceButtonStates();
+            if (ActiveSection == "Search") OnPropertyChanged(nameof(SummaryStats));
             return;
         }
 
-        var q = GlobalSearchQuery.Trim();
-        var results = new List<GlobalSearchResult>(150);
-        const int cap = 150;
+        // Snapshot table lists on UI thread before offloading
+        var filterTable = _activeTableChip ?? SelectedGlobalSearchTableOption?.Table;
+        var scopedTables = new List<(TableDescriptor Table, List<TranslationEntry> Entries)>();
+        var allScopedTables = new List<(TableDescriptor Table, List<TranslationEntry> Entries)>();
         foreach (var table in Tables)
         {
             if (!_tableCache.TryGetValue(table.Id, out var list)) continue;
-            foreach (var e in list)
+            var copy = list.ToList();
+            if (SelectedGlobalSearchTableOption?.Table == null || Equals(SelectedGlobalSearchTableOption.Table, table))
             {
-                if (e.Key.Contains(q, StringComparison.OrdinalIgnoreCase)
-                    || e.SourceChinese.Contains(q, StringComparison.OrdinalIgnoreCase)
-                    || e.EnglishReference.Contains(q, StringComparison.OrdinalIgnoreCase)
-                    || e.TargetText.Contains(q, StringComparison.OrdinalIgnoreCase))
-                {
-                    results.Add(new GlobalSearchResult
-                    {
-                        Table = table,
-                        Key = e.Key,
-                        SourceSnippet = TrimSnippet(e.SourceChinese),
-                        EnglishSnippet = TrimSnippet(e.EnglishReference),
-                        TargetSnippet = TrimSnippet(e.TargetText)
-                    });
-                    if (results.Count >= cap)
-                    {
-                        GlobalSearchResults.ReplaceAll(results);
-                        return;
-                    }
-                }
+                allScopedTables.Add((table, copy));
+            }
+            if (filterTable == null || Equals(filterTable, table))
+            {
+                scopedTables.Add((table, copy));
             }
         }
-        GlobalSearchResults.ReplaceAll(results);
+
+        var query = GlobalSearchQuery;
+        var scope = SelectedSearchScope;
+        var useRegex = FindReplaceUseRegex;
+        var caseSensitive = FindReplaceCaseSensitive;
+        var excludedSnapshot = new HashSet<TranslationEntry>(_excludedEntries);
+
+        IsSearchingGlobal = true;
+        try
+        {
+            var batch = await Task.Run(() =>
+                GlobalSearchService.Search(scopedTables, query, scope, useRegex, caseSensitive, excludedSnapshot, ct), ct);
+
+            if (ct.IsCancellationRequested) return;
+
+            if (batch.Error != null)
+            {
+                _fullSearchMatches = new();
+                _totalSearchMatchCount = 0;
+                IsSearchTruncated = false;
+                GlobalSearchTableChips.Clear();
+                GlobalSearchResults.ReplaceAll(Array.Empty<GlobalSearchResult>());
+                GlobalSearchError = batch.Error;
+                GlobalSearchSummary = "Invalid pattern";
+                return;
+            }
+
+            // Compute table chips from dropdown scope (so clicking a chip doesn't hide sibling chips)
+            if (_activeTableChip == null)
+            {
+                GlobalSearchTableChips.Clear();
+                foreach (var tc in batch.TableCounts)
+                {
+                    GlobalSearchTableChips.Add(new TableChipItem
+                    {
+                        Table = tc.Table,
+                        Count = tc.Count,
+                        IsActive = false
+                    });
+                }
+            }
+            else
+            {
+                foreach (var chip in GlobalSearchTableChips)
+                {
+                    chip.IsActive = Equals(chip.Table, _activeTableChip);
+                }
+            }
+
+            foreach (var r in batch.DisplayedResults)
+            {
+                r.PropertyChanged += OnSearchResultPropertyChanged;
+            }
+
+            _fullSearchMatches = batch.AllMatches;
+            _totalSearchMatchCount = batch.TotalMatches;
+            IsSearchTruncated = batch.IsTruncated;
+            GlobalSearchResults.ReplaceAll(batch.DisplayedResults);
+            GlobalSearchSummary = batch.IsTruncated
+                ? $"{batch.DisplayedResults.Count:N0} of {batch.TotalMatches:N0} matches"
+                : TextFormatHelper.Plural(batch.TotalMatches, "match", "matches");
+        }
+        catch (OperationCanceledException)
+        {
+            // Superseded by newer keystroke
+        }
+        finally
+        {
+            if (!ct.IsCancellationRequested)
+            {
+                IsSearchingGlobal = false;
+                NotifyReplaceButtonStates();
+                if (ActiveSection == "Search") OnPropertyChanged(nameof(SummaryStats));
+            }
+        }
+    }
+
+    private void OnSearchResultPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(GlobalSearchResult.IsIncluded)) return;
+        if (sender is GlobalSearchResult r && r.Entry != null)
+        {
+            if (r.IsIncluded) _excludedEntries.Remove(r.Entry);
+            else _excludedEntries.Add(r.Entry);
+            NotifyReplaceButtonStates();
+        }
     }
 
     private static string TrimSnippet(string text)
@@ -3061,6 +3504,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.ShowInspectorReference = ShowInspectorReference;
         _settings.ShowInspectorPreview = ShowInspectorPreview;
         _settings.SyncZenScroll = SyncZenScroll;
+        _settings.SearchScope = SelectedSearchScope.ToString();
+        _settings.SearchCaseSensitive = FindReplaceCaseSensitive;
+        _settings.SearchUseRegex = FindReplaceUseRegex;
+        _settings.SearchLastTableId = SelectedGlobalSearchTableOption?.Table?.Id ?? string.Empty;
         SettingsService.Save(_settings);
     }
 

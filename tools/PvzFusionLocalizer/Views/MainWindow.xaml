@@ -170,7 +170,7 @@
                             </StackPanel>
                         </Border>
 
-                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" Margin="0,0,0,3" ToolTip="Help &amp; Feedback (Ctrl+6)"
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" Margin="0,0,0,3" ToolTip="Help &amp; Feedback (Ctrl+7)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Help}">
                             <StackPanel Orientation="Horizontal">
                                 <Path Data="M 9,2 A 7,7 0 1 0 9,16 A 7,7 0 1 0 9,2 Z M 7,6.8 C 7,5.6 8,5 9.1,5 C 10.3,5 11.2,5.8 11.2,6.8 C 11.2,7.8 10.2,8.3 9.4,8.9 C 9,9.2 9,9.6 9,10.2 M 9,12.6 V 13.1"
@@ -181,7 +181,7 @@
                             </StackPanel>
                         </RadioButton>
 
-                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" Margin="0" ToolTip="Settings (Ctrl+7)"
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" Margin="0" ToolTip="Settings (Ctrl+8)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Settings}">
                             <StackPanel Orientation="Horizontal">
                                 <Path Data="M 8,2 L 10,2 L 10.5,4 A 5,5 0 0 1 12,4.8 L 13.5,3.8 L 15,5.3 L 14,6.8 A 5,5 0 0 1 14.5,8.5 L 16.5,9 L 16.5,11 L 14.5,11.5 A 5,5 0 0 1 13.8,13 L 14.8,14.5 L 13.3,16 L 11.8,15 A 5,5 0 0 1 10.2,15.5 L 9.8,17.5 L 7.8,17.5 L 7.4,15.5 A 5,5 0 0 1 5.8,14.8 L 4.3,15.8 L 2.8,14.3 L 3.8,12.8 A 5,5 0 0 1 3.2,11.2 L 1.2,10.8 L 1.2,8.8 L 3.2,8.4 A 5,5 0 0 1 3.8,6.8 L 2.8,5.3 L 4.3,3.8 L 5.8,4.8 A 5,5 0 0 1 7.4,4.2 Z M 9,7 A 2.5,2.5 0 1 0 9.01,7 Z"
@@ -240,7 +240,18 @@
                             </DockPanel>
                         </RadioButton>
 
-                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Textures (Ctrl+3)"
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Search &amp; Replace (Ctrl+H / Ctrl+3)"
+                                     IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Search}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M 7.5,2.5 A 5,5 0 1 0 7.5,12.5 A 5,5 0 1 0 7.5,2.5 Z M 11.2,11.2 L 15,15"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                      StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="17" Height="17"/>
+                                <TextBlock Text="Search &amp; Replace" VerticalAlignment="Center" Margin="10,0,0,0"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Textures (Ctrl+4)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Assets}">
                             <StackPanel Orientation="Horizontal">
                                 <Path Data="M 2,3 H 15 V 14 H 2 Z M 5,11 L 8,8 L 11,11 L 13,9 L 15,12"
@@ -251,7 +262,7 @@
                             </StackPanel>
                         </RadioButton>
 
-                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Build &amp; Audit (Ctrl+4)"
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Build &amp; Audit (Ctrl+5)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Build}">
                             <DockPanel LastChildFill="True">
                                 <Border DockPanel.Dock="Right" Background="{DynamicResource PrimarySoftBrush}" CornerRadius="8" Padding="6,1"
@@ -269,7 +280,7 @@
                             </DockPanel>
                         </RadioButton>
 
-                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Locales (Ctrl+5)"
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Locales (Ctrl+6)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Locales}">
                             <StackPanel Orientation="Horizontal">
                                 <Path Data="M 9,2 A 7,7 0 1 0 9,16 A 7,7 0 1 0 9,2 Z M 2,9 H 16 M 9,2 C 11.5,5 11.5,13 9,16 M 9,2 C 6.5,5 6.5,13 9,16"
@@ -499,7 +510,7 @@
                             </DockPanel>
                         </Border>
 
-                        <!-- Right: Global Search + Locale Metadata -->
+                        <!-- Right: Needs Attention + Locale Metadata -->
                         <Grid Grid.Column="2">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*"/>
@@ -507,42 +518,61 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
-                            <!-- Global Cross-Table Search -->
+                            <!-- Needs Attention -->
                             <Border Grid.Row="0" Style="{StaticResource CardBorder}">
                                 <DockPanel>
-                                    <TextBlock DockPanel.Dock="Top" Text="Global Cross-Table Search" FontSize="14" FontWeight="Bold" Margin="0,0,0,8"/>
-                                    <TextBox DockPanel.Dock="Top"
-                                             Text="{Binding GlobalSearchQuery, UpdateSourceTrigger=PropertyChanged}"
-                                             helpers:TextBoxPlaceholder.Text="Search across ALL tables (min 2 chars, debounced)..."
-                                             Margin="0,0,0,8"/>
+                                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                        <TextBlock Text="Needs Attention" FontSize="14" FontWeight="Bold" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Warnings, unsaved &amp; untranslated" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </DockPanel>
                                     <Grid>
-                                        <ListBox ItemsSource="{Binding GlobalSearchResults}"
+                                        <ListBox ItemsSource="{Binding AttentionTables}"
                                                  BorderThickness="0"
                                                  Background="Transparent"
                                                  Padding="0"
-                                                 MouseDoubleClick="OnGlobalSearchResultActivate">
+                                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                                             <ListBox.ItemTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel Margin="2,2">
-                                                        <DockPanel Margin="0,0,0,2">
-                                                            <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="4" Padding="5,1" Margin="0,0,6,0">
-                                                                <TextBlock Text="{Binding TableName}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource AccentTextBrush}"/>
-                                                            </Border>
-                                                            <TextBlock Text="{Binding Key}" FontFamily="Cascadia Code, Consolas, monospace" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
-                                                        </DockPanel>
-                                                        <TextBlock Text="{Binding TargetSnippet}" FontSize="12" TextTrimming="CharacterEllipsis"/>
-                                                        <TextBlock Text="{Binding EnglishSnippet}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
-                                                    </StackPanel>
+                                                    <Border Padding="8,6"
+                                                            Cursor="Hand"
+                                                            Background="Transparent"
+                                                            MouseLeftButtonUp="OnAttentionTableClick">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                                                <TextBlock Text="{Binding ShortName}" FontWeight="SemiBold" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+                                                                <TextBlock Text="{Binding RelativePath}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                                            </StackPanel>
+                                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                <Border Background="{DynamicResource WarningSoftBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,4,0"
+                                                                        Visibility="{Binding HasWarnings, Converter={StaticResource BoolToVis}}">
+                                                                    <TextBlock Text="{Binding WarningCount, StringFormat={}{0} warn}" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource WarningTextBrush}"/>
+                                                                </Border>
+                                                                <Border Background="{DynamicResource InfoSoftBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,4,0"
+                                                                        Visibility="{Binding HasUnsaved, Converter={StaticResource BoolToVis}}">
+                                                                    <TextBlock Text="{Binding ModifiedCount, StringFormat={}{0} unsaved}" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}"/>
+                                                                </Border>
+                                                                <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="4" Padding="6,2"
+                                                                        Visibility="{Binding UntranslatedCount, Converter={StaticResource IntPosToVis}}">
+                                                                    <TextBlock Text="{Binding UntranslatedCount, StringFormat={}{0:N0} left}" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                                </Border>
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </Border>
                                                 </DataTemplate>
                                             </ListBox.ItemTemplate>
                                         </ListBox>
-                                        <TextBlock Text="Type at least 2 characters to search all tables"
+                                        <TextBlock Text="All tables look good — no warnings, untranslated strings, or unsaved edits."
                                                    FontSize="12"
                                                    Foreground="{DynamicResource TextMutedBrush}"
+                                                   TextWrapping="Wrap"
                                                    HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"
                                                    IsHitTestVisible="False"
-                                                   Visibility="{Binding GlobalSearchResults.Count, Converter={StaticResource IntPosToVis}, ConverterParameter=Invert}"/>
+                                                   Visibility="{Binding HasAttentionTables, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
                                     </Grid>
                                 </DockPanel>
                             </Border>
@@ -775,7 +805,6 @@
                                                 <TextBlock Text="NAVIGATION &amp; EDITING" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="10,4,10,4"/>
                                                 <MenuItem Header="Next Untranslated" InputGestureText="F3" Click="OnNextUntranslatedClick"/>
                                                 <MenuItem Header="Next Warning" InputGestureText="Alt+W" Click="OnNextWarningClick"/>
-                                                <MenuItem Header="Find &amp; Replace..." InputGestureText="Ctrl+H" Click="OnToggleFindReplaceClick"/>
                                                 <MenuItem Header="Add Custom Entry..." Click="OnAddEntryClick" IsEnabled="{Binding CanAddEntry}"/>
 
                                                 <Separator Margin="6,4" Background="{DynamicResource BorderBrush}"/>
@@ -857,25 +886,6 @@
                                     <ToggleButton Grid.Column="2" Content="Aa" IsChecked="{Binding CaseSensitiveSearch}" Style="{StaticResource FilterChipToggle}" ToolTip="Match Case" Margin="0,0,8,0"/>
                                     <TextBlock Grid.Column="3" Text="{Binding FilteredCountLabel}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
                                 </Grid>
-                            </DockPanel>
-                        </Border>
-
-                        <!-- Collapsible Find & Replace Bar -->
-                        <Border Grid.Row="1"
-                                Style="{StaticResource CardBorder}"
-                                Padding="10,7"
-                                Margin="0,0,0,8"
-                                Visibility="{Binding IsFindReplaceOpen, Converter={StaticResource BoolToVis}}">
-                            <DockPanel>
-                                <Button DockPanel.Dock="Right" Content="×" Style="{StaticResource GhostButton}" Click="OnToggleFindReplaceClick" Padding="8,3" FontWeight="Bold"/>
-                                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBox x:Name="FindBox" Width="180" Text="{Binding FindText, UpdateSourceTrigger=PropertyChanged}" helpers:TextBoxPlaceholder.Text="Find in target..." Margin="0,0,6,0"/>
-                                    <TextBox Width="180" Text="{Binding ReplaceText, UpdateSourceTrigger=PropertyChanged}" helpers:TextBoxPlaceholder.Text="Replace with..." Margin="0,0,8,0"/>
-                                    <ToggleButton Content=".*" IsChecked="{Binding FindReplaceUseRegex}" Style="{StaticResource FilterChipToggle}" Margin="0,0,4,0" ToolTip="Regex replace"/>
-                                    <ToggleButton Content="Aa" IsChecked="{Binding FindReplaceCaseSensitive}" Style="{StaticResource FilterChipToggle}" Margin="0,0,10,0" ToolTip="Case sensitive"/>
-                                    <Button Content="Replace Selected" Click="OnReplaceSelectedClick" Padding="9,4" FontSize="11.5" Margin="0,0,6,0"/>
-                                    <Button Content="Replace All (Filtered)" Style="{StaticResource AccentButton}" Click="OnReplaceAllClick" Padding="10,4" FontSize="11.5"/>
-                                </WrapPanel>
                             </DockPanel>
                         </Border>
 
@@ -1707,6 +1717,377 @@
                 </Grid>
 
                 <!-- ========================================================= -->
+                <!-- SECTION: GLOBAL SEARCH & REPLACE                          -->
+                <!-- ========================================================= -->
+                <Grid Visibility="{Binding ActiveSection, Converter={StaticResource EqToVis}, ConverterParameter=Search}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Search & Replace Controls Card -->
+                    <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Searching…"
+                                               FontSize="11.5"
+                                               Foreground="{DynamicResource AccentTextBrush}"
+                                               Margin="0,0,10,0"
+                                               VerticalAlignment="Center"
+                                               Visibility="{Binding IsSearchingGlobal, Converter={StaticResource BoolToVis}}"/>
+                                    <TextBlock Text="{Binding GlobalSearchSummary}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSearchTruncated}" Value="True">
+                                                        <Setter Property="Foreground" Value="{DynamicResource Warn}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <Button Content="Revert Last Replace"
+                                            Click="OnRevertLastBatchReplaceClick"
+                                            Margin="10,0,0,0"
+                                            Padding="9,3"
+                                            FontSize="11.5"
+                                            Visibility="{Binding CanRevertLastReplace, Converter={StaticResource BoolToVis}}"
+                                            ToolTip="{Binding LastReplaceSummary}"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Search" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
+                                    <Border Background="{DynamicResource ElevatedBgBrush}"
+                                            BorderBrush="{DynamicResource BorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="10"
+                                            Width="18" Height="18"
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            ToolTip="Double-click, press Enter, or click Open to jump to an entry in String Tables. Replace modifies Target Translation only and skips protected enum identifiers.">
+                                        <TextBlock Text="i" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <!-- Row 1: Find Query, Table Scope, Search-In Scope, and Flags -->
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="170"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox x:Name="GlobalSearchBox"
+                                         Grid.Column="0"
+                                         Text="{Binding GlobalSearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                                         PreviewKeyDown="OnGlobalSearchBoxPreviewKeyDown"
+                                         helpers:TextBoxPlaceholder.Text="Find across tables (min 2 chars, or 1+ with Regex)... (Ctrl+Shift+F / Ctrl+H)"/>
+
+                                <ComboBox Grid.Column="2"
+                                          ItemsSource="{Binding GlobalSearchTableOptions}"
+                                          SelectedItem="{Binding SelectedGlobalSearchTableOption}"
+                                          DisplayMemberPath="Label"
+                                          ToolTip="Filter search &amp; replace scope by table"/>
+
+                                <ComboBox Grid.Column="4"
+                                          ItemsSource="{Binding SearchScopeOptions}"
+                                          SelectedValue="{Binding SelectedSearchScope}"
+                                          SelectedValuePath="Scope"
+                                          DisplayMemberPath="Label"
+                                          ToolTip="Search in field"/>
+
+                                <StackPanel Grid.Column="6" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ToggleButton Content=".*" IsChecked="{Binding FindReplaceUseRegex}" Style="{StaticResource AccentChipToggle}" Margin="0,0,4,0" ToolTip="Regex"/>
+                                    <ToggleButton Content="Aa" IsChecked="{Binding FindReplaceCaseSensitive}" Style="{StaticResource AccentChipToggle}" ToolTip="Match case"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Row 2: Replace Input & Actions -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox Grid.Column="0"
+                                         Text="{Binding ReplaceText, UpdateSourceTrigger=PropertyChanged}"
+                                         helpers:TextBoxPlaceholder.Text="Replace in target translation with... (supports $1, ${name} in Regex mode)"/>
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="{Binding ReplaceSelectedButtonText}"
+                                            IsEnabled="{Binding CanReplaceSelected}"
+                                            Click="OnReplaceSelectedClick"
+                                            Padding="11,5" FontSize="12" Margin="0,0,6,0"
+                                            ToolTip="Replace in checked displayed results"/>
+                                    <Button Content="{Binding ReplaceAllButtonText}"
+                                            IsEnabled="{Binding CanReplaceAll}"
+                                            Style="{StaticResource AccentButton}"
+                                            Click="OnReplaceAllClick"
+                                            Padding="12,5" FontSize="12"
+                                            ToolTip="Replace across all matching entries (excluding unchecked items and protected IDs)"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Inline Regex / Replacement Error -->
+                            <TextBlock Text="{Binding GlobalSearchError}"
+                                       Visibility="{Binding HasGlobalSearchError, Converter={StaticResource BoolToVis}}"
+                                       Foreground="{DynamicResource DangerBrush}"
+                                       FontSize="11.5"
+                                       Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Search Results Card -->
+                    <Border Grid.Row="1" Style="{StaticResource CardBorder}">
+                        <DockPanel>
+                            <!-- Selection Controls + Per-Table Count Chips -->
+                            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <DockPanel Margin="0,0,0,6"
+                                           Visibility="{Binding GlobalSearchResults.Count, Converter={StaticResource IntPosToVis}}">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="Select All" Click="OnSelectAllSearchResultsClick" Style="{StaticResource GhostButton}" Padding="7,2" FontSize="11" Margin="0,0,4,0"/>
+                                        <Button Content="Select None" Click="OnSelectNoneSearchResultsClick" Style="{StaticResource GhostButton}" Padding="7,2" FontSize="11"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding SelectionStatusText}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                </DockPanel>
+
+                                <ItemsControl ItemsSource="{Binding GlobalSearchTableChips}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <ToggleButton Content="{Binding Label}"
+                                                          IsChecked="{Binding IsActive, Mode=OneWay}"
+                                                          Style="{StaticResource AccentChipToggle}"
+                                                          Padding="8,3"
+                                                          FontSize="11"
+                                                          Margin="0,0,5,4"
+                                                          Click="OnTableChipClick"
+                                                          Tag="{Binding Table}"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
+                            <Grid>
+                                <ListBox x:Name="GlobalSearchResultsList"
+                                         ItemsSource="{Binding GlobalSearchResultsView}"
+                                         SelectedItem="{Binding SelectedGlobalSearchResult}"
+                                         BorderThickness="0"
+                                         Background="Transparent"
+                                         Padding="0"
+                                         VirtualizingPanel.IsVirtualizing="True"
+                                         VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                         VirtualizingPanel.VirtualizationMode="Recycling"
+                                         ScrollViewer.CanContentScroll="True"
+                                         MouseDoubleClick="OnGlobalSearchResultActivate"
+                                         PreviewKeyDown="OnGlobalSearchResultsKeyDown">
+                                    <ListBox.GroupStyle>
+                                        <GroupStyle>
+                                            <GroupStyle.ContainerStyle>
+                                                <Style TargetType="GroupItem">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="GroupItem">
+                                                                <Expander IsExpanded="True" Margin="0,2,0,6">
+                                                                    <Expander.Header>
+                                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                                            <TextBlock Text="{Binding ItemCount, StringFormat= ({0})}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="2,0,0,0"/>
+                                                                        </StackPanel>
+                                                                    </Expander.Header>
+                                                                    <ItemsPresenter/>
+                                                                </Expander>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </GroupStyle.ContainerStyle>
+                                        </GroupStyle>
+                                    </ListBox.GroupStyle>
+
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                            <Setter Property="Padding" Value="0"/>
+                                            <Setter Property="Margin" Value="0"/>
+                                            <Setter Property="Background" Value="Transparent"/>
+                                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ListBoxItem">
+                                                        <Border x:Name="RowBd"
+                                                                Background="{TemplateBinding Background}"
+                                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                                Padding="8,7"
+                                                                CornerRadius="4">
+                                                            <ContentPresenter/>
+                                                        </Border>
+                                                        <ControlTemplate.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter TargetName="RowBd" Property="Background" Value="{DynamicResource HoverBgBrush}"/>
+                                                            </Trigger>
+                                                            <Trigger Property="IsSelected" Value="True">
+                                                                <Setter TargetName="RowBd" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                                                            </Trigger>
+                                                        </ControlTemplate.Triggers>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid x:Name="RowRoot">
+                                                <Grid.ContextMenu>
+                                                    <ContextMenu>
+                                                        <MenuItem Header="Open in String Tables" Click="OnContextOpenSearchResultClick" CommandParameter="{Binding}"/>
+                                                        <MenuItem Header="Copy Target" Click="OnContextCopySearchTargetClick" CommandParameter="{Binding}"/>
+                                                        <MenuItem Header="Copy Source (Chinese)" Click="OnContextCopySearchSourceClick" CommandParameter="{Binding}"/>
+                                                        <Separator/>
+                                                        <MenuItem Header="Toggle Include/Exclude" Click="OnContextToggleSearchIncludeClick" CommandParameter="{Binding}"/>
+                                                    </ContextMenu>
+                                                </Grid.ContextMenu>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <CheckBox Grid.Column="0"
+                                                          IsChecked="{Binding IsIncluded, Mode=TwoWay}"
+                                                          VerticalAlignment="Top"
+                                                          Margin="0,2,8,0"
+                                                          PreviewMouseLeftButtonDown="OnSearchResultCheckBoxPreviewMouseDown"/>
+
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,1,8,0">
+                                                    <Border Background="{DynamicResource AccentSoftBrush}"
+                                                            CornerRadius="4"
+                                                            Padding="6,2"
+                                                            VerticalAlignment="Top"
+                                                            HorizontalAlignment="Left">
+                                                        <TextBlock Text="{Binding TableName}" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentTextBrush}"/>
+                                                    </Border>
+                                                    <Border Background="{DynamicResource WarningSoftBrush}"
+                                                            CornerRadius="4"
+                                                            Padding="6,2"
+                                                            Margin="4,0,0,0"
+                                                            VerticalAlignment="Top"
+                                                            Visibility="{Binding IsProtected, Converter={StaticResource BoolToVis}}">
+                                                        <TextBlock Text="Protected" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource WarningTextBrush}"/>
+                                                    </Border>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                                                    <!-- Target -->
+                                                    <TextBlock helpers:SearchHighlightHelper.Text="{Binding TargetSnippet}"
+                                                               helpers:SearchHighlightHelper.Query="{Binding Data.GlobalSearchQuery, Source={StaticResource VmProxy}}"
+                                                               helpers:SearchHighlightHelper.UseRegex="{Binding Data.FindReplaceUseRegex, Source={StaticResource VmProxy}}"
+                                                               helpers:SearchHighlightHelper.CaseSensitive="{Binding Data.FindReplaceCaseSensitive, Source={StaticResource VmProxy}}"
+                                                               helpers:SearchHighlightHelper.Scope="{Binding Data.SelectedSearchScope, Source={StaticResource VmProxy}}"
+                                                               helpers:SearchHighlightHelper.FieldKind="Target"
+                                                               FontSize="12.5"
+                                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                                               TextWrapping="Wrap"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               MaxHeight="38"
+                                                               ToolTip="{Binding TargetText}"/>
+
+                                                    <!-- EN (only when different from Target) -->
+                                                    <DockPanel Margin="0,2,0,0" Visibility="{Binding ShowEnglishLine, Converter={StaticResource BoolToVis}}">
+                                                        <TextBlock DockPanel.Dock="Left" Text="EN" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,6,0" VerticalAlignment="Top"/>
+                                                        <TextBlock helpers:SearchHighlightHelper.Text="{Binding EnglishSnippet}"
+                                                                   helpers:SearchHighlightHelper.Query="{Binding Data.GlobalSearchQuery, Source={StaticResource VmProxy}}"
+                                                                   helpers:SearchHighlightHelper.UseRegex="{Binding Data.FindReplaceUseRegex, Source={StaticResource VmProxy}}"
+                                                                   helpers:SearchHighlightHelper.CaseSensitive="{Binding Data.FindReplaceCaseSensitive, Source={StaticResource VmProxy}}"
+                                                                   helpers:SearchHighlightHelper.Scope="{Binding Data.SelectedSearchScope, Source={StaticResource VmProxy}}"
+                                                                   helpers:SearchHighlightHelper.FieldKind="English"
+                                                                   FontSize="11.5"
+                                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                                   TextWrapping="Wrap"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   MaxHeight="34"
+                                                                   ToolTip="{Binding EnglishText}"/>
+                                                    </DockPanel>
+
+                                                    <!-- ZH -->
+                                                    <DockPanel Margin="0,2,0,0" Visibility="{Binding SourceSnippet, Converter={StaticResource IntPosToVis}}">
+                                                        <TextBlock DockPanel.Dock="Left" Text="ZH" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,6,0" VerticalAlignment="Top"/>
+                                                        <TextBlock helpers:SearchHighlightHelper.Text="{Binding SourceSnippet}"
+                                                                   helpers:SearchHighlightHelper.Query="{Binding Data.GlobalSearchQuery, Source={StaticResource VmProxy}}"
+                                                                   helpers:SearchHighlightHelper.UseRegex="{Binding Data.FindReplaceUseRegex, Source={StaticResource VmProxy}}"
+                                                                   helpers:SearchHighlightHelper.CaseSensitive="{Binding Data.FindReplaceCaseSensitive, Source={StaticResource VmProxy}}"
+                                                                   helpers:SearchHighlightHelper.Scope="{Binding Data.SelectedSearchScope, Source={StaticResource VmProxy}}"
+                                                                   helpers:SearchHighlightHelper.FieldKind="Source"
+                                                                   FontSize="11"
+                                                                   Foreground="{DynamicResource TextMutedBrush}"
+                                                                   TextWrapping="Wrap"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   MaxHeight="32"
+                                                                   ToolTip="{Binding SourceText}"/>
+                                                    </DockPanel>
+
+                                                    <!-- Key (hidden when equal to Source) -->
+                                                    <TextBlock Text="{Binding Key}"
+                                                               FontFamily="Cascadia Code, Consolas, monospace"
+                                                               FontSize="10.5"
+                                                               Foreground="{DynamicResource TextMutedBrush}"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               Margin="0,2,0,0"
+                                                               Visibility="{Binding ShowKeyLine, Converter={StaticResource BoolToVis}}"/>
+                                                </StackPanel>
+
+                                                <Button x:Name="OpenRowBtn"
+                                                        Grid.Column="3"
+                                                        Content="Open"
+                                                        Click="OnOpenSearchResultClick"
+                                                        Tag="{Binding}"
+                                                        Padding="9,3"
+                                                        FontSize="11"
+                                                        VerticalAlignment="Top"
+                                                        Opacity="0"
+                                                        ToolTip="Open in String Tables (Enter)"/>
+                                            </Grid>
+                                            <DataTemplate.Triggers>
+                                                <Trigger SourceName="RowRoot" Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="OpenRowBtn" Property="Opacity" Value="1"/>
+                                                </Trigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+
+                                <TextBlock Text="{Binding GlobalSearchEmptyMessage}"
+                                           FontSize="12.5"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           IsHitTestVisible="False"
+                                           Visibility="{Binding IsGlobalSearchEmpty, Converter={StaticResource BoolToVis}}"/>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ========================================================= -->
                 <!-- SECTION 3: UI TEXTURES BROWSER & INSPECTOR                -->
                 <!-- ========================================================= -->
                 <Grid Visibility="{Binding ActiveSection, Converter={StaticResource EqToVis}, ConverterParameter=Assets}">
@@ -2487,9 +2868,9 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="• Ctrl+1 .. Ctrl+7 — Switch workspace sections" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="• Ctrl+1 .. Ctrl+8 — Switch workspace sections" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                                         <TextBlock Text="• Ctrl+S / Ctrl+Shift+S — Save current table / Save all modified tables" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
-                                        <TextBlock Text="• Ctrl+F — Toggle Find &amp; Replace in String Tables" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="• Ctrl+F / Ctrl+H — Filter String Table / Open Search &amp; Replace" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="2">
                                         <TextBlock Text="• Ctrl+Enter / Alt+Down — Jump to next entry (or next untranslated)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
@@ -2544,7 +2925,7 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
                             <TextBlock Text="WORKSPACE &amp; FILES" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8"/>
-                            <TextBlock Text="Ctrl+1 .. Ctrl+7 — Switch workspace tabs" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="Ctrl+1 .. Ctrl+8 — Switch workspace tabs" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                             <TextBlock Text="Ctrl+S — Save active table" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                             <TextBlock Text="Ctrl+Shift+S — Save all modified tables" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                             <TextBlock Text="Ctrl+R — Revert selected entry" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
@@ -2554,7 +2935,7 @@
                             <TextBlock Text="EDITING &amp; NAVIGATION" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" Margin="0,0,0,8"/>
                             <TextBlock Text="F10 / Ctrl+Shift+Z — Toggle Zen Mode" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                             <TextBlock Text="F11 — Toggle Fullscreen" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
-                            <TextBlock Text="Ctrl+F / Ctrl+H — Search / Find &amp; Replace" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="Ctrl+F / Ctrl+H / Ctrl+Shift+F — Filter Table / Search &amp; Replace" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                             <TextBlock Text="F3 / Alt+↓ — Next untranslated entry" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                             <TextBlock Text="Alt+W — Next linter warning" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                             <TextBlock Text="Ctrl+Click &lt;color=...&gt; — Open Color Picker" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>

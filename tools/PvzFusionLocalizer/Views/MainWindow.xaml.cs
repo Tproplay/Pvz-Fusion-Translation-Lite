@@ -31,6 +31,7 @@ public partial class MainWindow : Window
     private bool _isApplyingUndoRedo;
     private double _zenScrollRatio;
     private readonly Dictionary<ScrollViewer, (double Offset, long Tick)> _zenExpectedOffsets = new();
+    private int _lastSearchCheckIndex = -1;
 
     public MainWindow(bool debugMode = false)
     {
@@ -364,11 +365,6 @@ public partial class MainWindow : Window
                 ToggleFullscreen();
                 e.Handled = true;
             }
-            else if (Vm.IsFindReplaceOpen)
-            {
-                Vm.IsFindReplaceOpen = false;
-                e.Handled = true;
-            }
         }
         else if (mods == ModifierKeys.Control && (key == Key.D1 || key == Key.NumPad1))
         {
@@ -384,28 +380,35 @@ public partial class MainWindow : Window
         else if (mods == ModifierKeys.Control && (key == Key.D3 || key == Key.NumPad3))
         {
             Vm.IsZenMode = false;
-            Vm.ActiveSection = "Assets";
+            Vm.ActiveSection = "Search";
+            Dispatcher.BeginInvoke(() => { GlobalSearchBox.Focus(); GlobalSearchBox.SelectAll(); });
             e.Handled = true;
         }
         else if (mods == ModifierKeys.Control && (key == Key.D4 || key == Key.NumPad4))
         {
             Vm.IsZenMode = false;
-            Vm.ActiveSection = "Build";
+            Vm.ActiveSection = "Assets";
             e.Handled = true;
         }
         else if (mods == ModifierKeys.Control && (key == Key.D5 || key == Key.NumPad5))
         {
             Vm.IsZenMode = false;
-            Vm.ActiveSection = "Locales";
+            Vm.ActiveSection = "Build";
             e.Handled = true;
         }
         else if (mods == ModifierKeys.Control && (key == Key.D6 || key == Key.NumPad6))
         {
             Vm.IsZenMode = false;
-            Vm.ActiveSection = "Help";
+            Vm.ActiveSection = "Locales";
             e.Handled = true;
         }
         else if (mods == ModifierKeys.Control && (key == Key.D7 || key == Key.NumPad7))
+        {
+            Vm.IsZenMode = false;
+            Vm.ActiveSection = "Help";
+            e.Handled = true;
+        }
+        else if (mods == ModifierKeys.Control && (key == Key.D8 || key == Key.NumPad8))
         {
             Vm.IsZenMode = false;
             Vm.ActiveSection = "Settings";
@@ -414,6 +417,13 @@ public partial class MainWindow : Window
         else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.S)
         {
             Vm.SaveAllModifiedTables();
+            e.Handled = true;
+        }
+        else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.F)
+        {
+            Vm.IsZenMode = false;
+            Vm.ActiveSection = "Search";
+            Dispatcher.BeginInvoke(() => { GlobalSearchBox.Focus(); GlobalSearchBox.SelectAll(); });
             e.Handled = true;
         }
         else if (mods == ModifierKeys.Control && key == Key.F)
@@ -427,12 +437,8 @@ public partial class MainWindow : Window
         else if (mods == ModifierKeys.Control && key == Key.H)
         {
             Vm.IsZenMode = false;
-            Vm.ActiveSection = "Editor";
-            Vm.IsFindReplaceOpen = !Vm.IsFindReplaceOpen;
-            if (Vm.IsFindReplaceOpen)
-            {
-                Dispatcher.BeginInvoke(() => { FindBox.Focus(); FindBox.SelectAll(); });
-            }
+            Vm.ActiveSection = "Search";
+            Dispatcher.BeginInvoke(() => { GlobalSearchBox.Focus(); GlobalSearchBox.SelectAll(); });
             e.Handled = true;
         }
         else if (mods == ModifierKeys.Control && key == Key.G)
@@ -927,12 +933,124 @@ public partial class MainWindow : Window
         }
     }
 
+    private void OnAttentionTableClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: TableDescriptor table })
+        {
+            Vm.OpenTableInEditor(
+                table,
+                filterWarnings: table.HasWarnings,
+                filterUntranslated: !table.HasWarnings && table.UntranslatedCount > 0);
+        }
+    }
+
     private void OnGlobalSearchResultActivate(object sender, MouseButtonEventArgs e)
     {
         if (sender is ListBox { SelectedItem: GlobalSearchResult result })
         {
             Vm.OpenTableInEditor(result.Table, selectKey: result.Key);
         }
+    }
+
+    private void OnGlobalSearchBoxPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape && !string.IsNullOrEmpty(Vm.GlobalSearchQuery))
+        {
+            Vm.GlobalSearchQuery = string.Empty;
+            e.Handled = true;
+        }
+    }
+
+    private void OnGlobalSearchResultsKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter && sender is ListBox { SelectedItem: GlobalSearchResult result })
+        {
+            Vm.OpenTableInEditor(result.Table, selectKey: result.Key);
+            e.Handled = true;
+        }
+    }
+
+    private void OnOpenSearchResultClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: GlobalSearchResult result })
+        {
+            Vm.OpenTableInEditor(result.Table, selectKey: result.Key);
+        }
+    }
+
+    private void OnContextOpenSearchResultClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { CommandParameter: GlobalSearchResult result })
+        {
+            Vm.OpenTableInEditor(result.Table, selectKey: result.Key);
+        }
+    }
+
+    private void OnContextCopySearchTargetClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { CommandParameter: GlobalSearchResult result })
+        {
+            Clipboard.SetText(result.TargetText ?? string.Empty);
+        }
+    }
+
+    private void OnContextCopySearchSourceClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { CommandParameter: GlobalSearchResult result })
+        {
+            Clipboard.SetText(result.SourceText ?? string.Empty);
+        }
+    }
+
+    private void OnContextToggleSearchIncludeClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { CommandParameter: GlobalSearchResult result })
+        {
+            result.IsIncluded = !result.IsIncluded;
+        }
+    }
+
+    private void OnSelectAllSearchResultsClick(object sender, RoutedEventArgs e)
+    {
+        _lastSearchCheckIndex = -1;
+        Vm.SetAllSearchResultsIncluded(true);
+    }
+
+    private void OnSelectNoneSearchResultsClick(object sender, RoutedEventArgs e)
+    {
+        _lastSearchCheckIndex = -1;
+        Vm.SetAllSearchResultsIncluded(false);
+    }
+
+    private void OnSearchResultCheckBoxPreviewMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is not CheckBox { DataContext: GlobalSearchResult result }) return;
+        int currentIndex = Vm.GlobalSearchResults.IndexOf(result);
+        if (currentIndex < 0) return;
+
+        if ((Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift && _lastSearchCheckIndex >= 0)
+        {
+            bool targetState = !result.IsIncluded;
+            Vm.SetSearchResultRangeIncluded(_lastSearchCheckIndex, currentIndex, targetState);
+            _lastSearchCheckIndex = currentIndex;
+            e.Handled = true;
+            return;
+        }
+
+        _lastSearchCheckIndex = currentIndex;
+    }
+
+    private void OnTableChipClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: TableDescriptor table })
+        {
+            Vm.ToggleTableChipFilter(table);
+        }
+    }
+
+    private void OnRevertLastBatchReplaceClick(object sender, RoutedEventArgs e)
+    {
+        Vm.RevertLastBatchReplace();
     }
 
     private void OnSaveManifestClick(object sender, RoutedEventArgs e) => Vm.SaveLocaleManifest();
@@ -956,26 +1074,54 @@ public partial class MainWindow : Window
     private void OnToggleInspectorReferenceClick(object sender, RoutedEventArgs e) => Vm.ShowInspectorReference = !Vm.ShowInspectorReference;
     private void OnCloseInspectorClick(object sender, RoutedEventArgs e) => Vm.ShowEntryInspector = false;
 
-    private void OnToggleFindReplaceClick(object sender, RoutedEventArgs e)
-    {
-        Vm.IsToolsMenuOpen = false;
-        Vm.IsFindReplaceOpen = !Vm.IsFindReplaceOpen;
-        if (Vm.IsFindReplaceOpen)
-        {
-            Dispatcher.BeginInvoke(() => { FindBox.Focus(); FindBox.SelectAll(); });
-        }
-    }
-
     private void OnReplaceSelectedClick(object sender, RoutedEventArgs e)
     {
-        try { Vm.ReplaceInSelected(); }
-        catch (Exception ex) { MessageBox.Show(this, ex.Message, "Replace Error", MessageBoxButton.OK, MessageBoxImage.Warning); }
+        ConfirmAndExecuteGlobalReplace(selectedOnly: true);
     }
 
     private void OnReplaceAllClick(object sender, RoutedEventArgs e)
     {
-        try { Vm.ReplaceAllInFiltered(); }
-        catch (Exception ex) { MessageBox.Show(this, ex.Message, "Replace Error", MessageBoxButton.OK, MessageBoxImage.Warning); }
+        ConfirmAndExecuteGlobalReplace(selectedOnly: false);
+    }
+
+    private void ConfirmAndExecuteGlobalReplace(bool selectedOnly)
+    {
+        try
+        {
+            var preview = Vm.BuildReplacePreview(selectedOnly, maxSamples: 5);
+            if (preview.MatchCount == 0)
+            {
+                MessageBox.Show(this, "No replaceable target matches found in the current selection.", "Search & Replace", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var sb = new System.Text.StringBuilder();
+            sb.Append($"Replace {preview.MatchCount:N0} {Helpers.TextFormatHelper.Plural(preview.MatchCount, "match", "matches").Split(' ', 2)[1]} across {Helpers.TextFormatHelper.Plural(preview.TableCount, "table")}?");
+            if (preview.SkippedProtected > 0)
+            {
+                sb.Append($" ({preview.SkippedProtected:N0} protected identifier(s) will be skipped.)");
+            }
+            if (preview.Samples.Count > 0)
+            {
+                sb.AppendLine();
+                sb.AppendLine();
+                sb.AppendLine("Sample changes (Target):");
+                foreach (var s in preview.Samples)
+                {
+                    sb.AppendLine($"• [{s.TableName}] {s.Key}");
+                    sb.AppendLine($"  {s.OldTarget}  →  {s.NewTarget}");
+                }
+            }
+
+            if (ConfirmDialog.ConfirmDestructive(this, "Confirm Replace", sb.ToString(), $"Replace ({preview.MatchCount:N0})"))
+            {
+                Vm.ExecuteGlobalReplace(selectedOnly);
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, "Replace Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     private void OnAddEntryClick(object sender, RoutedEventArgs e)

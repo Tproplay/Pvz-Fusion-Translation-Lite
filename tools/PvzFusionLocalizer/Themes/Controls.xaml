@@ -61,6 +61,8 @@
     <Style x:Key="ScrollBarThumbStyle" TargetType="Thumb">
         <Setter Property="OverridesDefaultStyle" Value="True"/>
         <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="MinWidth" Value="32"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
@@ -147,28 +149,37 @@
 
     <!-- Smooth Modern Slider -->
     <Style TargetType="Slider">
-        <Setter Property="IsMoveToPointEnabled" Value="True"/>
+        <Setter Property="IsMoveToPointEnabled" Value="False"/>
         <Setter Property="IsSnapToTickEnabled" Value="False"/>
         <Setter Property="SmallChange" Value="0.5"/>
         <Setter Property="LargeChange" Value="2"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="helpers:SmoothSliderBehavior.IsEnabled" Value="True"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Slider">
-                    <Grid VerticalAlignment="Center" Height="22">
+                    <Grid VerticalAlignment="Center" Height="22" Background="Transparent">
                         <Border Height="5" VerticalAlignment="Center" CornerRadius="2.5" Background="{DynamicResource ElevatedBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"/>
                         <Track x:Name="PART_Track">
                             <Track.DecreaseRepeatButton>
                                 <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
                                     <RepeatButton.Template>
                                         <ControlTemplate TargetType="RepeatButton">
-                                            <Border Height="5" VerticalAlignment="Center" CornerRadius="2.5,0,0,2.5" Background="{DynamicResource AccentBrush}"/>
+                                            <Grid Height="22" Background="Transparent">
+                                                <Border Height="5" VerticalAlignment="Center" CornerRadius="2.5,0,0,2.5" Background="{DynamicResource AccentBrush}"/>
+                                            </Grid>
                                         </ControlTemplate>
                                     </RepeatButton.Template>
                                 </RepeatButton>
                             </Track.DecreaseRepeatButton>
                             <Track.IncreaseRepeatButton>
-                                <RepeatButton Command="Slider.IncreaseLarge" Opacity="0" Focusable="False"/>
+                                <RepeatButton Command="Slider.IncreaseLarge" Focusable="False">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Grid Height="22" Background="Transparent"/>
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
                             </Track.IncreaseRepeatButton>
                             <Track.Thumb>
                                 <Thumb Width="15" Height="15" Cursor="Hand" Focusable="False">
