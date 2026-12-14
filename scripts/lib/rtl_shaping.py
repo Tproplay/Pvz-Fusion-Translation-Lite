@@ -16,12 +16,12 @@ RTL_CHAR_RE = re.compile(
     r"[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]"
 )
 _TAG_OR_PLACEHOLDER_RE = re.compile(
-    r"(</?(?:color|b|i|u|size|align|alpha|sprite)(?:=[^>]*)?>|\{\d+(?:,[^}:]+)?(?::[^}]+)?\})",
+    r"(</?(?:color|b|i|u|s|size|align|alpha|sprite|nobr|mark|sup|sub|line-height|voffset|pos|indent|space|cspace|mspace|uppercase|lowercase|smallcaps|allcaps|noparse|br|page|link|style|font|material|gradient|width|margin|rotate|boss|level|name)(?:=[^>]*)?>|\{\d+(?:,[^}:]+)?(?::[^}]+)?\})",
     re.IGNORECASE,
 )
 _LTR_RUN_RE = re.compile(r"[A-Za-z0-9]+(?:[./,:+\-%'_][A-Za-z0-9]+)*")
-_OPEN_TAG_RE = re.compile(r"^<([a-z]+)(?:=[^>]*)?>$", re.IGNORECASE)
-_CLOSE_TAG_RE = re.compile(r"^</([a-z]+)>$", re.IGNORECASE)
+_OPEN_TAG_RE = re.compile(r"^<([a-z][a-z0-9_-]*)(?:=[^>]*)?>$", re.IGNORECASE)
+_CLOSE_TAG_RE = re.compile(r"^</([a-z][a-z0-9_-]*)>$", re.IGNORECASE)
 
 # (isolated, initial, medial, final)
 _ARABIC_FORMS: dict[str, tuple[str, str | None, str | None, str | None]] = {
