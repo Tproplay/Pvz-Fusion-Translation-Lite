@@ -232,7 +232,7 @@ def patch_text_assets(
                 if orig_title in detail_trans:
                     text_val = detail_trans[orig_title]
                     if isinstance(text_val, str):
-                        text_val = shape_rtl_for_unity(clean_size_tags(text_val), wrap_width=52)
+                        text_val = shape_rtl_for_unity(clean_size_tags(text_val), wrap_width=88, align_right=True)
                     detail["text"] = text_val
                 detail["type"] = almanac_type_map.get(detail.get("type"), detail.get("type"))
                 if orig_title in exact_strings:
@@ -266,11 +266,11 @@ def patch_text_assets(
                     if not val:
                         continue
                     if val in exact_strings:
-                        entry[field] = shape_rtl_for_unity(exact_strings[val], wrap_width=52)
+                        entry[field] = shape_rtl_for_unity(exact_strings[val], wrap_width=52, align_right=True)
                     elif CJK_RE.search(val):
                         rendered = _translate_with_regex(val, compiled_regexs, exact_strings)
                         if rendered is not None:
-                            entry[field] = shape_rtl_for_unity(rendered, wrap_width=52)
+                            entry[field] = shape_rtl_for_unity(rendered, wrap_width=52, align_right=True)
                 updated_entries += 1
 
             for plant in tree.get("plants", []):
@@ -279,11 +279,11 @@ def patch_text_assets(
                     if not desc:
                         continue
                     if desc in exact_strings:
-                        buff["descriptionOverride"] = shape_rtl_for_unity(exact_strings[desc], wrap_width=52)
+                        buff["descriptionOverride"] = shape_rtl_for_unity(exact_strings[desc], wrap_width=52, align_right=True)
                     elif CJK_RE.search(desc):
                         rendered = _translate_with_regex(desc, compiled_regexs, exact_strings)
                         if rendered is not None:
-                            buff["descriptionOverride"] = shape_rtl_for_unity(rendered, wrap_width=52)
+                            buff["descriptionOverride"] = shape_rtl_for_unity(rendered, wrap_width=52, align_right=True)
             data.m_Script = json.dumps(tree, ensure_ascii=False, indent=4)
             data.save()
             stats["patched_assets"].append({"name": name, "entries_updated": updated_entries})
@@ -322,7 +322,11 @@ def patch_text_assets(
                     if isinstance(topic, dict):
                         for k in ("title", "body"):
                             if isinstance(topic.get(k), str):
-                                topic[k] = shape_rtl_for_unity(topic[k], wrap_width=64 if k == "body" else None)
+                                topic[k] = shape_rtl_for_unity(
+                                    topic[k],
+                                    wrap_width=64 if k == "body" else None,
+                                    align_right=(k == "body"),
+                                )
                 data = obj.read()
                 data.m_Script = json.dumps(help_json, ensure_ascii=False, indent=2)
                 data.save()

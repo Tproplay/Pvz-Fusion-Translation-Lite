@@ -393,7 +393,11 @@ def _wrap_rtl_line(line: str, max_chars: int) -> list[str]:
     return balanced
 
 
-def shape_rtl_for_unity(text: str, wrap_width: int | None = None) -> str:
+def shape_rtl_for_unity(
+    text: str,
+    wrap_width: int | None = None,
+    align_right: bool = False,
+) -> str:
     """Shape and visually reorder Arabic/Persian text for Unity LTR rendering."""
     if not text or not RTL_CHAR_RE.search(text):
         return text
@@ -409,4 +413,6 @@ def shape_rtl_for_unity(text: str, wrap_width: int | None = None) -> str:
         lines = wrapped
     shaped_lines = [_reorder_rtl_line(line) for line in lines]
     result = "\n".join(shaped_lines)
+    if align_right and not re.search(r"<align\b", result, re.IGNORECASE):
+        result = f'<align="right">{result}</align>'
     return result.replace("\n", "\\n") if has_escaped_nl else result
