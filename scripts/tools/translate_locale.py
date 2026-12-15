@@ -105,6 +105,7 @@ class MachineTranslator:
         mozhi_engine: str,
         cache_path: Path,
         name_re: re.Pattern[str] | None,
+        email: str = "",
     ) -> None:
         self.source_lang = source_lang
         self.target_lang = target_lang
@@ -112,6 +113,7 @@ class MachineTranslator:
         self.mozhi_engine = mozhi_engine
         self.cache_path = cache_path
         self.name_re = name_re
+        self.email = email
         self.cache: dict[str, str] = {}
         if cache_path.exists():
             self.cache = json.loads(cache_path.read_text(encoding="utf-8"))
@@ -133,6 +135,21 @@ class MachineTranslator:
             out = data.get("translated-text", "")
             if not out:
                 raise RuntimeError("Empty translated-text from Mozhi")
+            return out
+
+        if self.engine == "mymemory":
+            url = (
+                f"https://api.mymemory.translated.net/get?q={encoded}"
+                f"&langpair={self.source_lang}|{self.target_lang}"
+            )
+            if self.email:
+                url += f"&de={urllib.parse.quote(self.email)}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            out = data.get("responseData", {}).get("translatedText", "")
+            if not out:
+                raise RuntimeError("Empty translatedText from MyMemory")
             return out
 
         url = (
@@ -211,9 +228,11 @@ class MachineTranslator:
         batch: list[tuple[str, str, dict[str, str]]] = []
         batch_len = 0
         done = 0
+        max_batch_items = 1 if self.engine == "mymemory" else 10
+        max_batch_chars = 450 if self.engine == "mymemory" else 1400
         for orig, prot, mapping in protected:
             enc_len = len(urllib.parse.quote(prot))
-            if batch and (batch_len + enc_len > 1400 or len(batch) >= 10):
+            if batch and (batch_len + enc_len > max_batch_chars or len(batch) >= max_batch_items):
                 self._flush_batch(batch)
                 done += len(batch)
                 if done % 100 < 10:
@@ -336,8 +355,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Machine-translate a localization/<locale> folder from English.")
     parser.add_argument("--locale", required=True, help="Target locale code (e.g. fa, es, fr, pt)")
     parser.add_argument("--source-locale", default="en", help="Source locale folder (default: en)")
-    parser.add_argument("--engine", choices=("mozhi", "google"), default="mozhi", help="MT backend (default: mozhi)")
+    parser.add_argument("--engine", choices=("mozhi", "google", "mymemory"), default="mozhi", help="MT backend (default: mozhi)")
     parser.add_argument("--mozhi-engine", default="yandex", help="Mozhi sub-engine (default: yandex)")
+    parser.add_argument("--email", default="", help="Optional email for MyMemory 50K chars/day free quota")
     parser.add_argument("--keep-english-names", action="store_true", help="Keep plant and zombie names in English")
     parser.add_argument("--only", default="", help="Comma-separated relative path prefixes to process")
     parser.add_argument("--overwrite", action="store_true", help="Overwrite existing target JSON files")
@@ -361,6 +381,7 @@ def main() -> int:
         mozhi_engine=args.mozhi_engine,
         cache_path=cache_path,
         name_re=name_re,
+        email=args.email,
     )
 
     json_files = sorted(src_dir.rglob("*.json"))
