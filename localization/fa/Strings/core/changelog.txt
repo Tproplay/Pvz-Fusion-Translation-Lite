@@ -1,0 +1,75 @@
+<align=center> <size=160%> سلب مسئولیت </size> </align>
+منبع رسمی PvZ Fusion فقط در توسعه دهنده، Bilibili </color> 蓝飘飘fly است.
+تنها منبع معتبر این ترجمه از این مخزن github است: <color=#64DD17> github.com/Tproplay/Pvz-Fusion-Translation-Lite </color> .
+از منابع دیگری مانند <color=#8B0000> pvzfusion.net </color> یا <color=#8B0000> pvzfusion.pro </color> دوری کنید زیرا آنها کار ما را بدون اجازه مجدداً توزیع می کنند.
+
+<align=center> <size=130%> گیاهان در مقابل. Zombies: Fusion - به روز رسانی 4.2 Changelog </size> </align>
+
+1. ماجراجویی جدید: جهان موازی
+- از گوشه سمت راست پایین منوی اصلی وارد شوید (فصل روز در حال حاضر باز است)
+- در مراحل پیشرفت کنید تا دستور العمل ها، آیتم ها و توانایی های ترکیبی را باز کنید
+- کاملاً مستقل از بازی استاندارد، با مکانیک های گیاهی و زامبی های متعادل شده
+
+2. گیاهان جدید
+- سری استاندارد:
+  - Hypno Spikeweed
+  - Potted Squash
+  - Doom Spikeweed
+  - Umbrella Spikeweed
+  - Silver Spikeweed
+  - Gold Spikeweed
+  - Sun Threepeater
+  - Triple Magnet-shroom
+  - Triple Puff-shroom
+  - Silver Threepeater
+  - Gold Threepeater
+  - Triple Hypno-shroom
+  - Star Threepeater
+  - Sky Threepeater
+  - Triple Chomper
+  - Triple Sea-shroom
+  - Lumino-Squash
+- سری ادیسه و رمز و راز:
+  - Dreadnought Cattail
+  - Titan Doom-nut
+  - Titan Doom Spikeweed
+
+3. زامبی های جدید
+- زامبی های استاندارد:
+  - Dolphin Gargantuar
+  - Buckethead Pole Vaulter
+- زامبی های تخم ریزی شده:
+  - Zombie Dolphin
+  - Parade Float
+
+4. به روز رسانی سطح
+- Gods: Evolved: اضافه شدن تغییر شکل های خدای خورشیدی، به علاوه مسیرهای تکاملی جدید برای Magnet-shroom King، Super Mecha-nut و Dreadnought Cattail
+- The Gods: Evolved - Fruit Ninja: خربزه ها را برش دهید تا به زامبی ها آسیب برسانید و اصلاح کننده ها را برای علاقه مندان انتخاب کنید
+- The Gods: Evolved - دو مورد نیاز است: اعمال خود را در یک مسابقه ثبت کنید و در مسابقات بعدی در کنار خود گذشته خود همکاری کنید.
+- Nutris (Wall-nut Tetris): ردیف های آجیل را به سرعت پاک کنید تا امتیاز کافی برای برنده شدن به دست آورید.
+
+5. تنظیمات تعادل
+- Squash Pumpkin: اضافه شدن 3 نوع مینی اسکواش جدید
+- سری Puff-shroom سیب زمینی / یخ / نخود: فاصله حمله تنظیم شده روی 1.5 ثانیه
+- Flame Pot: گاومیش سرعت حمله به اتک گاومیش تغییر کرد
+- نقره / طلا Flower Pot و Kernel-pult: سکه های مناسب بیشتری را رها کنید
+- Ultimate Cherrybomber و انواع آن: [Brute Force] به اصلاح کننده های عمومی منتقل شد. [Cherry Sky-Strike] را برای جایزه Attack اضافه کرد
+- Thornminator: اضافه شدن × 4 آسیب ضد هوایی و شانس برای بازگرداندن نبرد در حملات اولیه. [Extreme Frost] به اصلاح‌کننده‌های عمومی منتقل شد و دوباره کار کرد. [Tidal Surge] را برای سرعت و شانس جذابیت ضد هوا اضافه کرد
+- Ultimate Gloom-shroom: [Fight Fire with Fire] برای سرعت بخشیدن به انفجارهای Doom بازسازی شده است.
+- Ultimate Laser Pumpkin: زره پاره کردن پهپاد به [لیزر متمرکز] منتقل شد و آسیب مضاعف به حمله دوگانه تغییر کرد. [ترینیتی] اکنون فاصله تخم ریزی پهپادهای لیزری را به نصف کاهش می دهد. اکنون جلوه های اصلاح کننده چند ابزاری Pumpkin را با انواع مختلف به اشتراک می گذارد
+- Ultimate Mag-Blast Pumpkin: [لیزر متمرکز] اکنون به پهپادها اجازه می دهد گیلاس های نیمه پخته را بچسبانند
+- Ultimate Hypno Pumpkin: [Perpetual Motion] از افت شارژ به زیر Lv.2 جلوگیری می کند
+- Jackson Universe: چندین مهارت جدید اضافه شده است
+
+6. سایر پیشرفت ها
+- [The Gods: Evolved] اکنون به شما امکان می دهد مسیرهای تخم ریزی و Bosses را انتخاب کنید و گیاهان احیا شده شکست ناپذیری کوتاهی پیدا می کنند
+- تیرانداز سه سنبله در خطوط زمینی غرامت حمله دریافت می کند
+- جاده‌های [دفاع برج کلاسیک: تکامل] اکنون اجازه کاشت گیاهان جامد (آجیل، کدو تنبل) و علف‌های سنبله را می‌دهند.
+
+7. رفع اشکال
+- رفع اشکالی که در آن Cherry Potato Mine و Jalapeno Potato Mine به درستی راه اندازی نشدند
+- رفع اشکالی که در آن زامبی‌های وسایل نقلیه به‌طور غیرعادی در حین تأخیر تکان می‌خورند
+- رفع اشکالی که در آن انفجارهای گیلاس سمت زامبی از طریق اهداف برخورد می کنند
+
+
+
