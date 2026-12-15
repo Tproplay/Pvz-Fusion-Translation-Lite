@@ -570,7 +570,7 @@
     },
     "2000": {
       "name": "روز قیامت",
-      "desc": "<color=red> Doom-shroom </color> واقعی: Doom Shells اکنون یک انفجار <color=red> <color=red> Doom-shroom </color> بدون دهانه را پس از برخورد آزاد می کند.",
+      "desc": "درست است <color=red>Doom-shroom</color>: پوسته های نابودی اکنون یک انفجار بدون دهانه را آزاد می کنند <color=red>Doom-shroom</color> در هنگام برخورد",
       "source": {
         "name": "",
         "desc": "【<nobr>真正的毁灭菇</nobr>】：毁灭菇子弹会在命中时释放毁灭菇爆炸（不留坑洞）"
@@ -658,7 +658,7 @@
     },
     "3000": {
       "name": "سنگر ابدی",
-      "desc": "وقتی Zombizilla و <color=red> Obsidian Tall-nut </color> (یا زیرگونه آنها) هر دو وجود دارند، Zombizilla/<color=red> Garlizilla </color> دیگر دارای حداکثر تافنس کلاهک نیست و <color=red> Obsidian Tall-nut </color> / Obsidian Mine ZZT% کاهش آسیب",
+      "desc": "وقتی زامبیزیلا و <color=red>Obsidian Tall-nut</color> (یا زیر گونه های آنها) هر دو وجود دارند ، زامبیزیلا/<color=red>Garlizilla</color> دیگر حداکثر حد مقاومت را ندارد و <color=red>Obsidian Tall-nut</color>/<color=red>Obsidian Mine</color> 90 درصد خسارت رو کاهش ميده",
       "source": {
         "name": "",
         "desc": "<color=#800080>【我是传奇】</color>：\n<color=red>究极樱桃战神</color>和<color=red>究极黑曜石高坚果</color>同时在场时：前者不再有血量上限，后者额外获得90%减伤\n<color=red>究极毒蒜战神、究极黑曜石土豆坚果</color>共享以上效果"
@@ -2092,7 +2092,7 @@
     },
     "29": {
       "name": "قمار فضل",
-      "desc": "<color=red> Kelptain Goldbeard </color> & <color=red> Sea-greed Zombox </color>: امتیاز پاداش از شکست دادن زامبی های طلایی دو برابر می شود\nاستفاده از <color=red> Plant Giftbox </color> / <color=red> Zombie Giftbox </color> روی کاشی خالی فرصتی برای تخم ریزی یک بسته دانه برای <color=red> Kelptain Goldbeard </color> / <color=red> Sea-greed Zombox ZZT دارد.",
+      "desc": "<color=red>Kelptain Goldbeard</color> & <color=red>Sea-greed Zombox</color>: حد پاداش امتیاز از شکست زامبی های طلایی دو برابر شده است\nبا استفاده از یک <color=red>Plant Giftbox</color>/<color=red>Zombie Giftbox</color> در یک کاشی خالی فرصتی برای تخم ریزی یک بسته دانه برای <color=red>Kelptain Goldbeard</color>/<color=red>Sea-greed Zombox</color>, به ترتیب",
       "source": {
         "name": "",
         "desc": "匣中惊喜：\n◆<nobr><color=red>究极贪欲水草</color></nobr>：子弹在每轮关卡可获得的积分上限翻倍\n◆<nobr><color=red>究极贪欲盒草</color></nobr>：共享以上效果\n◆种植惊喜礼盒或模仿者、僵尸盲盒时，有概率生成这两种植物的卡牌"
