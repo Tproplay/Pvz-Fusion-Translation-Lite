@@ -19,7 +19,8 @@ _TAG_OR_PLACEHOLDER_RE = re.compile(
     r"(</?(?:color|b|i|u|s|size|align|alpha|sprite|nobr|mark|sup|sub|line-height|voffset|pos|indent|space|cspace|mspace|uppercase|lowercase|smallcaps|allcaps|noparse|br|page|link|style|font|material|gradient|width|margin|rotate|boss|level|name)(?:=[^>]*)?>|\{\d+(?:,[^}:]+)?(?::[^}]+)?\})",
     re.IGNORECASE,
 )
-_LTR_RUN_RE = re.compile(r"[A-Za-z0-9]+(?:(?:[./,:+\-%'_]|[:,;/\-]? +(?=[A-Za-z0-9]))[A-Za-z0-9]+)*\.?")
+_LTR_RUN_RE = re.compile(r"[A-Za-z0-9]+(?:(?:[./,:+\-%'_~]|[:,;/\-]? +(?=[A-Za-z0-9]))[A-Za-z0-9]+)*\.?")
+_ALIGN_TAG_RE = re.compile(r"</?align(?:=[^>]*)?>", re.IGNORECASE)
 _OPEN_TAG_RE = re.compile(r"^<([a-z][a-z0-9_-]*)(?:=[^>]*)?>$", re.IGNORECASE)
 _CLOSE_TAG_RE = re.compile(r"^</([a-z][a-z0-9_-]*)>$", re.IGNORECASE)
 
@@ -405,6 +406,8 @@ def shape_rtl_for_unity(
     # Preserve literal escaped \n if present alongside real newlines
     has_escaped_nl = "\\n" in text and "\n" not in text
     working = text.replace("\\n", "\n") if has_escaped_nl else text
+    if align_right:
+        working = _ALIGN_TAG_RE.sub("", working)
     lines = working.split("\n")
     if wrap_width is not None:
         wrapped: list[str] = []
@@ -413,6 +416,6 @@ def shape_rtl_for_unity(
         lines = wrapped
     shaped_lines = [_reorder_rtl_line(line) for line in lines]
     result = "\n".join(shaped_lines)
-    if align_right and not re.search(r"<align\b", result, re.IGNORECASE):
+    if align_right:
         result = f'<align="right">{result}</align>'
     return result.replace("\n", "\\n") if has_escaped_nl else result

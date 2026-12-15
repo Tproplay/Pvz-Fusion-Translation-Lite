@@ -190,7 +190,7 @@ def patch_almanac_text_asset(
                     val = val + "\n"
             item[field_name] = shape_rtl_for_unity(
                 val,
-                wrap_width=52 if field_name in ("introduce", "info") else None,
+                wrap_width=36 if field_name in ("introduce", "info") else None,
                 align_right=(field_name in ("introduce", "info")),
             )
             fields_updated += 1
