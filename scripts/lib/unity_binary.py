@@ -188,7 +188,7 @@ def patch_almanac_text_asset(
                 val = val.lstrip("\r\n")
                 if not val.endswith("\n"):
                     val = val + "\n"
-            item[field_name] = shape_rtl_for_unity(val)
+            item[field_name] = shape_rtl_for_unity(val, wrap_width=52)
             fields_updated += 1
             entry_touched = True
 

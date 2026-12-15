@@ -19,7 +19,7 @@ _TAG_OR_PLACEHOLDER_RE = re.compile(
     r"(</?(?:color|b|i|u|s|size|align|alpha|sprite|nobr|mark|sup|sub|line-height|voffset|pos|indent|space|cspace|mspace|uppercase|lowercase|smallcaps|allcaps|noparse|br|page|link|style|font|material|gradient|width|margin|rotate|boss|level|name)(?:=[^>]*)?>|\{\d+(?:,[^}:]+)?(?::[^}]+)?\})",
     re.IGNORECASE,
 )
-_LTR_RUN_RE = re.compile(r"[A-Za-z0-9]+(?:[./,:+\-%'_][A-Za-z0-9]+)*")
+_LTR_RUN_RE = re.compile(r"[A-Za-z0-9]+(?:(?:[./,:+\-%'_]|[:,;/\-]? +(?=[A-Za-z0-9]))[A-Za-z0-9]+)*\.?")
 _OPEN_TAG_RE = re.compile(r"^<([a-z][a-z0-9_-]*)(?:=[^>]*)?>$", re.IGNORECASE)
 _CLOSE_TAG_RE = re.compile(r"^</([a-z][a-z0-9_-]*)>$", re.IGNORECASE)
 
@@ -294,7 +294,106 @@ def _reorder_rtl_line(line: str) -> str:
     return prefix + body + suffix
 
 
-def shape_rtl_for_unity(text: str) -> str:
+def _visible_len(text: str) -> int:
+    """Return character length excluding Unity/TMP rich-text tags."""
+    return len(_TAG_OR_PLACEHOLDER_RE.sub("", text))
+
+
+def _wrap_rtl_line(line: str, max_chars: int) -> list[str]:
+    """Soft-wrap a logical RTL line into <= max_chars chunks at word boundaries.
+
+    Wrapping in logical order before per-line RTL reversal prevents Unity's
+    TextMeshPro from wrapping reversed paragraphs upside-down (last words on
+    the top line, first words on the bottom line).
+    """
+    if max_chars <= 0 or _visible_len(line) <= max_chars:
+        return [line]
+
+    # Tokenize into tag/non-tag runs so we never split inside a <tag=...> or multi-word LTR phrase
+    segments = _TAG_OR_PLACEHOLDER_RE.split(line)
+    atoms: list[tuple[bool, str]] = []  # (is_space, text)
+    for seg in segments:
+        if not seg:
+            continue
+        if _TAG_OR_PLACEHOLDER_RE.fullmatch(seg):
+            atoms.append((False, seg))
+            continue
+        pos = 0
+        for m in _LTR_RUN_RE.finditer(seg):
+            if m.start() > pos:
+                for part in re.split(r"( +)", seg[pos : m.start()]):
+                    if part:
+                        atoms.append((part.startswith(" "), part))
+            atoms.append((False, m.group(0)))
+            pos = m.end()
+        if pos < len(seg):
+            for part in re.split(r"( +)", seg[pos:]):
+                if part:
+                    atoms.append((part.startswith(" "), part))
+
+    lines: list[str] = []
+    cur_parts: list[str] = []
+    cur_len = 0
+
+    # Group non-space atoms into words so tags stay attached to adjacent words
+    words: list[str] = []
+    buf: list[str] = []
+    for is_space, text in atoms:
+        if is_space:
+            if buf:
+                words.append("".join(buf))
+                buf = []
+            words.append(text)
+        else:
+            buf.append(text)
+    if buf:
+        words.append("".join(buf))
+
+    for word in words:
+        if word.startswith(" "):
+            if cur_parts:
+                cur_parts.append(word)
+                cur_len += len(word)
+            continue
+        wlen = _visible_len(word)
+        if cur_parts and cur_len + wlen > max_chars:
+            lines.append("".join(cur_parts).rstrip(" "))
+            cur_parts = [word]
+            cur_len = wlen
+        else:
+            cur_parts.append(word)
+            cur_len += wlen
+
+    if cur_parts:
+        lines.append("".join(cur_parts).rstrip(" "))
+    if not lines:
+        return [line]
+
+    # Balance any <open>...</close> tags that span across wrapped line breaks
+    balanced: list[str] = []
+    active_tags: list[tuple[str, str]] = []  # (tag_name, full_open_tag)
+    for raw_line in lines:
+        prefix = "".join(full for _name, full in active_tags)
+        for seg in _TAG_OR_PLACEHOLDER_RE.split(raw_line):
+            if not seg:
+                continue
+            om = _OPEN_TAG_RE.match(seg)
+            if om:
+                active_tags.append((om.group(1).lower(), seg))
+                continue
+            cm = _CLOSE_TAG_RE.match(seg)
+            if cm:
+                cname = cm.group(1).lower()
+                for idx in range(len(active_tags) - 1, -1, -1):
+                    if active_tags[idx][0] == cname:
+                        active_tags.pop(idx)
+                        break
+        suffix = "".join(f"</{name}>" for name, _full in reversed(active_tags))
+        balanced.append(prefix + raw_line + suffix)
+    return balanced
+
+
+def shape_rtl_for_unity(text: str, wrap_width: int | None = None) -> str:
     """Shape and visually reorder Arabic/Persian text for Unity LTR rendering."""
     if not text or not RTL_CHAR_RE.search(text):
         return text
@@ -303,6 +402,11 @@ def shape_rtl_for_unity(text: str) -> str:
     has_escaped_nl = "\\n" in text and "\n" not in text
     working = text.replace("\\n", "\n") if has_escaped_nl else text
     lines = working.split("\n")
+    if wrap_width is not None:
+        wrapped: list[str] = []
+        for line in lines:
+            wrapped.extend(_wrap_rtl_line(line, wrap_width))
+        lines = wrapped
     shaped_lines = [_reorder_rtl_line(line) for line in lines]
     result = "\n".join(shaped_lines)
     return result.replace("\n", "\\n") if has_escaped_nl else result
