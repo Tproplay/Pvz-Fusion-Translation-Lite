@@ -1,0 +1,148 @@
+name: Build & Upload Release (PC & Android)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "GitHub Release tag (created or updated)"
+        required: true
+        default: "v4.2-build"
+        type: string
+      locales:
+        description: "Comma-separated locales to build (e.g. en,fa)"
+        required: true
+        default: "en,fa"
+        type: string
+      platforms:
+        description: "Platforms to build"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - both
+          - pc
+          - android
+      prerelease:
+        description: "Mark GitHub Release as pre-release"
+        required: true
+        default: true
+        type: boolean
+      pc_drive_id:
+        description: "Google Drive file ID for PC_PVZ-Fusion-4.2-Base.zip"
+        required: true
+        default: "1xxruF3vwWrLgAbb63wCmYEUXOyFADH1w"
+        type: string
+      apk_drive_id:
+        description: "Google Drive file ID for pvzrh4.2.apk"
+        required: true
+        default: "1PXNRZH6bwvgL_qNe9n0owWFZjEW2wydn"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt gdown
+
+      - name: Set up Java (Android signing)
+        if: inputs.platforms == 'both' || inputs.platforms == 'android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download uber-apk-signer
+        if: inputs.platforms == 'both' || inputs.platforms == 'android'
+        run: |
+          mkdir -p build/tools
+          curl -fsSL -o build/tools/uber-apk-signer.jar \
+            https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar
+
+      - name: Download base PC build from Google Drive
+        if: inputs.platforms == 'both' || inputs.platforms == 'pc'
+        run: |
+          mkdir -p build
+          gdown "${{ inputs.pc_drive_id }}" -O build/PC_PVZ-Fusion-4.2-Base.zip
+
+      - name: Download base Android APK from Google Drive
+        if: inputs.platforms == 'both' || inputs.platforms == 'android'
+        run: |
+          mkdir -p build
+          gdown "${{ inputs.apk_drive_id }}" -O build/pvzrh4.2.apk
+
+      - name: Build requested locales
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+
+          IFS=',' read -ra LOCALES <<< "${{ inputs.locales }}"
+          for raw_loc in "${LOCALES[@]}"; do
+            loc="$(echo "$raw_loc" | xargs)"
+            [ -z "$loc" ] && continue
+
+            case "$loc" in
+              en) label="English" ;;
+              fa) label="Persian" ;;
+              ar) label="Arabic" ;;
+              es) label="Spanish" ;;
+              pt) label="Portuguese" ;;
+              fr) label="French" ;;
+              ru) label="Russian" ;;
+              *)  label="${loc^^}" ;;
+            esac
+
+            if [ "${{ inputs.platforms }}" = "both" ] || [ "${{ inputs.platforms }}" = "pc" ]; then
+              echo "=== Building PC ($loc -> $label) ==="
+              rm -rf build/PC_PVZ-Fusion-4.2
+              mkdir -p build/PC_PVZ-Fusion-4.2
+              unzip -q build/PC_PVZ-Fusion-4.2-Base.zip -d build/PC_PVZ-Fusion-4.2
+              python scripts/build_pc.py --locale "$loc"
+              python scripts/package_pc_zip.py \
+                --pc-dir build/PC_PVZ-Fusion-4.2 \
+                --output "dist/PvZ-Fusion-4.2-${label}-PC.zip"
+            fi
+
+            if [ "${{ inputs.platforms }}" = "both" ] || [ "${{ inputs.platforms }}" = "android" ]; then
+              echo "=== Building Android ($loc -> $label) ==="
+              rm -rf build/android-42
+              python scripts/build_android.py --locale "$loc" --base-apk build/pvzrh4.2.apk
+              mv build/android-42/PvZ-Fusion-4.2-English-Android.apk \
+                "dist/PvZ-Fusion-4.2-${label}-Android.apk"
+            fi
+          done
+
+          ls -lh dist/
+
+      - name: Upload assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${{ inputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            PRE_FLAG=""
+            if [ "${{ inputs.prerelease }}" = "true" ]; then
+              PRE_FLAG="--prerelease"
+            fi
+            gh release create "$TAG" dist/* \
+              --title "PvZ Fusion 4.2 (${{ inputs.locales }})" \
+              --notes "Automated build from branch \`${{ github.ref_name }}\` (${{ github.sha }})." \
+              $PRE_FLAG
+          fi
