@@ -22,6 +22,15 @@ on:
           - both
           - pc
           - android
+      variants:
+        description: "Variants to build (lite, enhanced, or both)"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - both
+          - lite
+          - enhanced
       prerelease:
         description: "Mark GitHub Release as pre-release"
         required: true
@@ -67,6 +76,7 @@ jobs:
 
           raw_locales = """${{ inputs.locales }}"""
           platforms_in = "${{ inputs.platforms }}"
+          variants_in = "${{ inputs.variants }}"
           labels = {
               "en": "English",
               "fa": "Persian",
@@ -77,6 +87,7 @@ jobs:
               "ru": "Russian",
           }
           platforms = ["pc", "android"] if platforms_in == "both" else [platforms_in]
+          variants = ["lite", "enhanced"] if variants_in == "both" else [variants_in]
           items = []
           for raw in raw_locales.split(","):
               loc = raw.strip()
@@ -84,7 +95,8 @@ jobs:
                   continue
               label = labels.get(loc, loc.upper())
               for plat in platforms:
-                  items.append({"locale": loc, "label": label, "platform": plat})
+                  for var in variants:
+                      items.append({"locale": loc, "label": label, "platform": plat, "variant": var})
           print(json.dumps({"include": items}))
           PY
           )
@@ -157,7 +169,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
-    name: Build ${{ matrix.label }} (${{ matrix.platform }})
+    name: Build ${{ matrix.label }} (${{ matrix.platform }}-${{ matrix.variant }})
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -198,25 +210,35 @@ jobs:
           mkdir -p build
           gdown "${{ inputs.apk_drive_id }}" -O build/pvzrh4.2.apk
 
-      - name: Build ${{ matrix.label }} (${{ matrix.platform }})
+      - name: Build ${{ matrix.label }} (${{ matrix.platform }}-${{ matrix.variant }})
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p dist
 
+          ENHANCED_FLAGS=""
+          VAR_SUFFIX=""
+          ANDROID_DIR="build/android-42"
+          if [ "${{ matrix.variant }}" = "enhanced" ]; then
+            ENHANCED_FLAGS="--enhanced-textures --enhanced-audio"
+            VAR_SUFFIX="-Enhanced"
+            ANDROID_DIR="build/android-42-enhanced"
+          fi
+
           if [ "${{ matrix.platform }}" = "pc" ]; then
             mkdir -p build/PC_PVZ-Fusion-4.2
             unzip -q build/PC_PVZ-Fusion-4.2-Base.zip -d build/PC_PVZ-Fusion-4.2
-            python scripts/build_pc.py --locale "${{ matrix.locale }}"
+            python scripts/build_pc.py --locale "${{ matrix.locale }}" $ENHANCED_FLAGS
             python scripts/package_pc_zip.py \
               --pc-dir build/PC_PVZ-Fusion-4.2 \
-              --output "dist/PvZ-Fusion-4.2-${{ matrix.label }}-PC.zip"
+              --output "dist/PvZ-Fusion-4.2-${{ matrix.label }}${VAR_SUFFIX}-PC.zip"
           else
             python scripts/build_android.py \
               --locale "${{ matrix.locale }}" \
-              --base-apk build/pvzrh4.2.apk
-            mv build/android-42/PvZ-Fusion-4.2-English-Android.apk \
-              "dist/PvZ-Fusion-4.2-${{ matrix.label }}-Android.apk"
+              --base-apk build/pvzrh4.2.apk \
+              $ENHANCED_FLAGS
+            mv "${ANDROID_DIR}/PvZ-Fusion-4.2-English${VAR_SUFFIX}-Android.apk" \
+              "dist/PvZ-Fusion-4.2-${{ matrix.label }}${VAR_SUFFIX}-Android.apk"
           fi
 
           ls -lh dist/
