@@ -27,6 +27,16 @@ on:
         required: true
         default: true
         type: boolean
+      upload_to_gdrive:
+        description: "Also upload built files to Google Drive (requires RCLONE_GDRIVE_CONFIG secret)"
+        required: true
+        default: true
+        type: boolean
+      gdrive_version_folder_id:
+        description: "Google Drive folder ID for Version X.Y (e.g. Version 4.2)"
+        required: true
+        default: "1wY730XxCc7oFpocK8AUOBmIa4r5t9MpB"
+        type: string
       pc_drive_id:
         description: "Google Drive file ID for PC_PVZ-Fusion-4.2-Base.zip"
         required: true
@@ -146,3 +156,29 @@ jobs:
               --notes "Automated build from branch \`${{ github.ref_name }}\` (${{ github.sha }})." \
               $PRE_FLAG
           fi
+
+      - name: Upload assets to Google Drive
+        if: inputs.upload_to_gdrive
+        env:
+          RCLONE_GDRIVE_CONFIG: ${{ secrets.RCLONE_GDRIVE_CONFIG }}
+        run: |
+          set -euo pipefail
+          if [ -z "$RCLONE_GDRIVE_CONFIG" ]; then
+            echo "::notice::RCLONE_GDRIVE_CONFIG secret is not set; skipping Google Drive upload."
+            exit 0
+          fi
+
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          mkdir -p ~/.config/rclone
+          printf '%s\n' "$RCLONE_GDRIVE_CONFIG" > ~/.config/rclone/rclone.conf
+
+          for file in dist/*; do
+            fname="$(basename "$file")"
+            # Extract language label from PvZ-Fusion-<ver>-<Language>-<Platform>.(zip|apk)
+            label="$(echo "$fname" | sed -E 's/^PvZ-Fusion-[^-]+-([^-]+)-.*$/\1/')"
+            echo "Uploading $fname -> Version/<$label>/..."
+            rclone copyto "$file" "gdrive:${label}/${fname}" \
+              --drive-root-folder-id "${{ inputs.gdrive_version_folder_id }}" \
+              --transfers 2 \
+              --stats 10s
+          done
