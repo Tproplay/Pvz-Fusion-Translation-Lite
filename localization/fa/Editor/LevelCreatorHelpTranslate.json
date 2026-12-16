@@ -6,10 +6,10 @@
     },
     {
       "title": "نقشه، قوانین و شرایط برنده",
-      "body": "<b> نقشه میدان نبرد را تعیین می کند ؛ قوانین گیم پلی را تعیین می کنند.</b>\n\nتنظیمات اساسی: نام سطح ، شماره ، نقشه ، شروع خورشید و کل امواج.\nصفحه حالت ها: تخم های طبیعی ، خورشید آسمان ، چمن زن ها را غیرفعال کنید یا حالت های خاصی مانند نوار نقاله ، باران دانه ها ، I ، Zombie و غیره را فعال کنید.\nصفحه پیروزی: پیروزی استاندارد را انتخاب کنید یا من ، Zombie پیروزی.\n\n<b> نکات برای مبتدیان: </b>\nبا تنظیم فقط شروع خورشید و تخم ریزی شروع کنید. تست پس از تغییر هر سوئیچ حالت برای دیدن چگونه آن را تحت تاثیر گیم پلی.\n\"غیرفعال کردن تخم های طبیعی\" دشمنان موج معمولی را متوقف می کند ؛ اگر فعال باشد ، باید تخم های دشمن را به صورت دستی اسکریپت کنید."
+      "body": "<b> نقشه میدان نبرد را تعیین می کند ؛ قوانین گیم پلی را تعیین می کنند.</b>\n\nتنظیمات اساسی: نام سطح ، شماره ، نقشه ، شروع خورشید و کل امواج.\nصفحه حالت ها: تخم های طبیعی ، خورشید آسمان ، چمن زن ها را غیرفعال کنید یا حالت های خاصی مانند نوار نقاله ، باران دانه ها ، I ، زامبی و غیره را فعال کنید.\nصفحه پیروزی: پیروزی استاندارد را انتخاب کنید یا من ، زامبی پیروزی.\n\n<b> نکات برای مبتدیان: </b>\nبا تنظیم فقط شروع خورشید و تخم ریزی شروع کنید. تست پس از تغییر هر سوئیچ حالت برای دیدن چگونه آن را تحت تاثیر گیم پلی.\n\"غیرفعال کردن تخم های طبیعی\" دشمنان موج معمولی را متوقف می کند ؛ اگر فعال باشد ، باید تخم های دشمن را به صورت دستی اسکریپت کنید."
     },
     {
-      "title": "دانلود بازی Zombie Spawns",
+      "title": "دانلود بازی زامبی Spawns",
       "body": "<b> تنظیمات کارت </b>\nپیکربندی کارت های از پیش انتخاب شده ، اسلات بذر ، و هزینه های سفارشی/cooldowns. پس از ویرایش قبل از ذخیره کل سطح ، روی Save Changes در صفحه کلیک کنید ؛ ویرایش های فیلد ورودی ذخیره نشده ادامه نخواهد یافت.\n\n<b> دو تنظیمات تخم ریزی</b>\n\"تنظیمات تخم ریزی\" انواع زامبی را برای تخم ریزی تصادفی انتخاب می کند.\n\"موج تولید می کند\" اسکریپت دشمنان خاص و خطوط در هر موج.\nهر دو به اهداف مختلف خدمت می کنند. اگر دشمنان غیر منتظره ظاهر شوند ، نامزدهای تصادفی ، تخم های موج و محرک های رویداد را تأیید کنید."
     },
     {
@@ -120,14 +120,14 @@
       "type": "OnZombieSpawnNode",
       "purpose": "Executes rules when a zombie spawns, providing that zombie.",
       "usage": "Trigger output connects to actions; zombie output connects to split attributes or target processing.",
-      "example": "Event → Display Text; Zombie Split → Type Compare → Branch to filter specific types.",
+      "example": "Event → Display Text; شکافت زامبی → Type Compare → Branch to filter specific types.",
       "warning": "Triggers for both normal spawns and hypnotized spawns; filter targets as needed."
     },
     {
       "type": "OnZombieDieNode",
       "purpose": "Executes rules when a zombie dies, providing that zombie.",
       "usage": "Trigger output connects to actions; zombie output connects to split attributes or target processing.",
-      "example": "Event → Display Text; Zombie Split → Type Compare → Branch to filter specific types.",
+      "example": "Event → Display Text; شکافت زامبی → Type Compare → Branch to filter specific types.",
       "warning": "Target may be destroyed shortly after; actions after a delay should not assume target is alive."
     },
     {
@@ -140,8 +140,8 @@
     {
       "type": "OnZombieHealthBelowNode",
       "purpose": "Triggers when specified zombie's base HP reaches a threshold.",
-      "usage": "Zombie input connects to boss object; HP ratio 0.5 represents half health.",
-      "example": "Create Boss → Bind Zombie; Get Bound Zombie → HP Below Threshold Event → Change Stage.",
+      "usage": "زامبی input connects to boss object; HP ratio 0.5 represents half health.",
+      "example": "Create Boss → Bind زامبی; Get Bound زامبی → HP Below Threshold Event → Change Stage.",
       "warning": "Does not count armor. Monitoring the same target only triggers once; switching targets resets check; dead targets do not trigger."
     },
     {
@@ -190,28 +190,28 @@
       "type": "BindZombieNode",
       "purpose": "Assigns a custom name to a zombie on the lawn for easy lookup elsewhere.",
       "usage": "Input zombie object, enter name, and connect trigger signal.",
-      "example": "Create Zombie Success → Bind Zombie, name 'Boss'; connect object output to Bind Zombie.",
+      "example": "Create زامبی Success → Bind زامبی, name 'Boss'; connect object output to Bind زامبی.",
       "warning": "Binding same name replaces previous target; valid only within current match's event graph."
     },
     {
       "type": "GetBoundZombieNode",
       "purpose": "Finds previously bound zombie by name.",
-      "usage": "Enter exact name used in Bind Zombie; use Object and Exists outputs.",
-      "example": "Get Bound Zombie 'Exists' → Branch Condition; True branch operates on Object output.",
+      "usage": "Enter exact name used in Bind زامبی; use Object and Exists outputs.",
+      "example": "Get Bound زامبی 'Exists' → Branch Condition; True branch operates on Object output.",
       "warning": "Returns null if not found or destroyed; always check 'Exists' first."
     },
     {
       "type": "SetPlantNode",
       "purpose": "Spawns a plant on a specified grid tile.",
       "usage": "Provide plant type, row, and column; connect trigger; Success output connects to follow-up actions.",
-      "example": "Game Start → Set Plant: Row 0, Col 0, Peashooter; Failure output connects to Display Text.",
+      "example": "Game Start → Set Plant: Row 0, Col 0, نخودانداز; Failure output connects to Display Text.",
       "warning": "Non-forced by default; water, roof, carrier, or existing plants may cause failure; rows and cols are 0-indexed."
     },
     {
       "type": "CreateZombieNode",
       "purpose": "Spawns a specified zombie type at a given location.",
       "usage": "Set row, col, zombie type, and hypnotized; use spawned zombie object after triggering.",
-      "example": "Key Press → Create Zombie; Success output passes object to Bind Zombie.",
+      "example": "Key Press → Create زامبی; Success output passes object to Bind زامبی.",
       "warning": "Data outputs do not spawn entities on their own; must execute the trigger; verify spawn position."
     },
     {
@@ -225,21 +225,21 @@
       "type": "MoveZombieNode",
       "purpose": "Moves an existing zombie to a specified grid tile.",
       "usage": "Connect lawn zombie object and target coordinates, then connect trigger.",
-      "example": "Create Zombie → Move Zombie to shift target column to another tile.",
-      "warning": "Zombie Type cannot substitute for Object; out-of-bounds, occupied, or invalid targets may fail; handle failure branch."
+      "example": "Create زامبی → Move زامبی to shift target column to another tile.",
+      "warning": "زامبی Type cannot substitute for Object; out-of-bounds, occupied, or invalid targets may fail; handle failure branch."
     },
     {
       "type": "CreatePlantCardNode",
       "purpose": "Spawns a collectible plant card on the lawn.",
       "usage": "Specify plant type and spawn coordinates, then connect trigger.",
-      "example": "Zombie Dies → Create Plant Card, select dropped plant type.",
+      "example": "زامبی Dies → Create Plant Card, select dropped plant type.",
       "warning": "Spawns card on lawn, does not add directly to seed bank; use 'Add Plant Card' for seed bank."
     },
     {
       "type": "AddPlantCardNode",
       "purpose": "Adds a plant card to player's seed bank.",
       "usage": "Choose plant type; toggle default data off to customize cost and cooldown.",
-      "example": "Reward Clicked → Add Plant Card, select Peashooter.",
+      "example": "Reward Clicked → Add Plant Card, select نخودانداز.",
       "warning": "May fail if seed bank is full; Planted trigger output tracks the plant placed from this card."
     },
     {
@@ -267,7 +267,7 @@
       "type": "DamageZombieNode",
       "purpose": "Inflicts damage on specified zombie.",
       "usage": "Connect zombie object, enter damage amount, and connect trigger.",
-      "example": "Zombie Event Output → Object; Trigger Event → Damage Zombie, enter desired amount.",
+      "example": "زامبی Event Output → Object; Trigger Event → Damage زامبی, enter desired amount.",
       "warning": "Verify target validity; damage respects zombie armor rules."
     },
     {
@@ -288,7 +288,7 @@
       "type": "SetZombieMindControlledNode",
       "purpose": "Hypnotizes specified zombie to fight for the player.",
       "usage": "Connect zombie object and trigger signal.",
-      "example": "Zombie Spawned → Set Zombie Mind Controlled, passing spawned zombie object.",
+      "example": "زامبی Spawned → Set زامبی Mind Controlled, passing spawned zombie object.",
       "warning": "Requires a specific zombie object, not a zombie type; ensure target is valid."
     },
     {
@@ -309,7 +309,7 @@
       "type": "ModifyZombieHealthNode",
       "purpose": "Modifies health multiplier of specified zombie.",
       "usage": "Connect zombie object and trigger; set desired multiplier in float input.",
-      "example": "Create Zombie Success → Modify Zombie Health; pass object and observe values.",
+      "example": "Create زامبی Success → Modify زامبی Health; pass object and observe values.",
       "warning": "Input is a multiplier (default 1.0), not a flat stat override; setting repeatedly does not compound."
     },
     {
@@ -323,7 +323,7 @@
       "type": "ZombieSplitNode",
       "purpose": "Reads row, column, and zombie type from a specific zombie.",
       "usage": "Input zombie object; connect coordinate or type outputs to query/compare nodes.",
-      "example": "Zombie Event → Zombie Split → Zombie Type Compare → Condition Branch.",
+      "example": "زامبی Event → شکافت زامبی → زامبی Type Compare → Condition Branch.",
       "warning": "Does not trigger actions on its own; if object is null, default coordinates should not be treated as actual position."
     },
     {
@@ -331,12 +331,12 @@
       "purpose": "Retrieves all registered plants in a specified grid tile.",
       "usage": "Enter row and col; connect list output to For Each Plant.",
       "example": "Mouse Row/Col → Get Plants in Cell → For Each Plant; Mouse Click triggers loop.",
-      "warning": "Includes all layers (Lily Pad, Flower Pot, Flying, Shell), not just main plant."
+      "warning": "Includes all layers (برگ نیلوفر آبی, گلدان, Flying, Shell), not just main plant."
     },
     {
       "type": "GetPlantsOnLayerNode",
       "purpose": "Queries plants on a specific layer in a grid tile.",
-      "usage": "Enter row and col; choose layer: Main, Flower Pot, Lily Pad, Pumpkin, or Flying.",
+      "usage": "Enter row and col; choose layer: Main, گلدان, برگ نیلوفر آبی, کدو حلوایی, or Flying.",
       "example": "Mouse Row/Col → Get Plants on Layer (Main) → For Each Plant.",
       "warning": "Position layer is not combat class; returns empty list if out of bounds or empty."
     },
@@ -351,7 +351,7 @@
       "type": "GetNearestZombieNode",
       "purpose": "Finds zombie closest to specified coordinates.",
       "usage": "Provide coordinates; connect object output to damage, hypnotize, or split nodes.",
-      "example": "Key Press → Damage Zombie; connect nearest zombie output to target.",
+      "example": "Key Press → Damage زامبی; connect nearest zombie output to target.",
       "warning": "Returns null if no valid targets on lawn; query itself does not inflict damage."
     },
     {
@@ -386,7 +386,7 @@
       "type": "ZombieTypeValueNode",
       "purpose": "Provides a constant zombie type.",
       "usage": "Select zombie type in node; connect output to spawn or type comparison nodes.",
-      "example": "Zombie Type → Create Zombie Type input; Game Start triggers spawn.",
+      "example": "زامبی Type → Create زامبی Type input; Game Start triggers spawn.",
       "warning": "Type is not an active entity on lawn; does not require trigger signal."
     },
     {
@@ -400,7 +400,7 @@
       "type": "CompareZombieTypeNode",
       "purpose": "Checks if two zombie types are identical.",
       "usage": "Connect two zombie types to inputs; connect comparison result to branch condition.",
-      "example": "Zombie Split Type vs Constant Zombie Type; Event triggers branch.",
+      "example": "شکافت زامبی Type vs Constant زامبی Type; Event triggers branch.",
       "warning": "Outputs a boolean value only; does not execute True branch on its own."
     },
     {
@@ -463,7 +463,7 @@
       "type": "PlayZombieAnimNode",
       "purpose": "Switches the animation of a specified zombie.",
       "usage": "Connect zombie object; enter valid animation state name on that entity.",
-      "example": "Create Zombie Success → Play Zombie Animation: 'walk'.",
+      "example": "Create زامبی Success → Play زامبی Animation: 'walk'.",
       "warning": "Animation names must match entity assets; visual only, does not deal attack damage."
     },
     {
@@ -503,16 +503,16 @@
     },
     {
       "type": "GetTravelBuffNode",
-      "purpose": "Grants a specified Odyssey Modifier to the match.",
+      "purpose": "Grants a specified اودیسه Modifier to the match.",
       "usage": "Select modifier category and entry in node; connect trigger to apply.",
-      "example": "Reward Choice → Gain Odyssey Modifier, select desired buff.",
+      "example": "Reward Choice → Gain اودیسه Modifier, select desired buff.",
       "warning": "Legacy node kept for backwards compatibility; prefer 'Gain Travel Entry' in newer rules."
     },
     {
       "type": "GetTravelEntryNode",
-      "purpose": "Grants a specified Odyssey Modifier to the match.",
+      "purpose": "Grants a specified اودیسه Modifier to the match.",
       "usage": "Select modifier category and entry in node; connect trigger to apply.",
-      "example": "Reward Choice → Gain Odyssey Modifier, select desired buff.",
+      "example": "Reward Choice → Gain اودیسه Modifier, select desired buff.",
       "warning": "Legacy node kept for backwards compatibility; prefer 'Gain Travel Entry' in newer rules."
     },
     {
@@ -566,9 +566,9 @@
     },
     {
       "type": "CreateIceShroomEffectNode",
-      "purpose": "Directly triggers Ice-shroom freeze effect across the entire lawn.",
+      "purpose": "Directly triggers قارچ یخی freeze effect across the entire lawn.",
       "usage": "Configure duration/damage parameters; triggers screen-wide freeze.",
-      "example": "Skill Key Event → Ice-shroom Freeze Effect.",
+      "example": "Skill Key Event → قارچ یخی Freeze Effect.",
       "warning": "Direct effect that does not plant an entity; test freeze duration in sandbox first."
     },
     {
@@ -580,23 +580,23 @@
     },
     {
       "type": "CreateDoomShroomEffectNode",
-      "purpose": "Directly triggers Doom-shroom explosion effect around specified tile.",
+      "purpose": "Directly triggers قارچ نابودی explosion effect around specified tile.",
       "usage": "Configure row, column, and damage parameters; triggers 3x3 blast.",
-      "example": "Skill Key Event → Doom-shroom Explosion Effect.",
+      "example": "Skill Key Event → قارچ نابودی Explosion Effect.",
       "warning": "Direct effect that does not plant an entity; check crater creation settings."
     },
     {
       "type": "CreateCherryExplodeNode",
-      "purpose": "Directly triggers Cherry Bomb explosion effect around specified tile.",
+      "purpose": "Directly triggers بمب گیلاس explosion effect around specified tile.",
       "usage": "Configure row, column, and damage parameters; triggers 3x3 blast.",
-      "example": "Skill Key Event → Cherry Bomb Explosion Effect.",
+      "example": "Skill Key Event → بمب گیلاس Explosion Effect.",
       "warning": "Direct effect that does not plant an entity; deals standard explosive damage."
     },
     {
       "type": "CreateZombieExplodeNode",
-      "purpose": "Directly triggers Jack-in-the-Box zombie explosion effect at specified location.",
+      "purpose": "Directly triggers جک در جعبه zombie explosion effect at specified location.",
       "usage": "Configure row, column, and damage parameters; triggers explosion.",
-      "example": "Skill Key Event → Jack-in-the-Box Explosion Effect.",
+      "example": "Skill Key Event → جک در جعبه Explosion Effect.",
       "warning": "Direct effect that does not spawn a zombie entity; damages surrounding plants."
     },
     {
@@ -687,7 +687,7 @@
       "type": "CounterNode",
       "purpose": "Tracks trigger counts for objective progress and condition checks.",
       "usage": "Connect event to trigger; Count output connects to Integer Compare; configure initial value and reset input.",
-      "example": "Zombie Dies → Counter; Count == 10 → Branch → Mission Complete.",
+      "example": "زامبی Dies → Counter; Count == 10 → Branch → Mission Complete.",
       "warning": "First execution loads initial value before incrementing; Reset sets count to 0, not initial value."
     },
     {
@@ -967,14 +967,14 @@
       "type": "IntVariableArithmeticNode",
       "purpose": "Performs add, subtract, multiply, divide, or modulo directly on a shared integer variable in one trigger.",
       "usage": "Connect variable reference and trigger; select operation in node dropdown.",
-      "example": "Zombie Dies -> Int Variable Arithmetic; select 'Add', operand set to 1 to increment counter.",
+      "example": "زامبی Dies -> Int Variable Arithmetic; select 'Add', operand set to 1 to increment counter.",
       "warning": "Division by zero or overflow routes to failure output, leaving original value unchanged. Integer division truncates towards 0. Default operand is 1 if empty."
     },
     {
       "type": "FloatVariableArithmeticNode",
       "purpose": "Performs add, subtract, multiply, divide, or modulo directly on a shared float variable in one trigger.",
       "usage": "Connect variable reference and trigger; select operation in node dropdown.",
-      "example": "Zombie Dies -> Float Variable Arithmetic; select 'Add', operand set to 1.0 to increment counter.",
+      "example": "زامبی Dies -> Float Variable Arithmetic; select 'Add', operand set to 1.0 to increment counter.",
       "warning": "Division by zero or overflow routes to failure output, leaving original value unchanged. Default operand is 1.0 if empty."
     },
     {
@@ -1031,27 +1031,27 @@
       "purpose": "Converts a plant type enum to readable text.",
       "usage": "Connect plant type input; output string provides enum identifier name.",
       "example": "Plant Type -> Plant Type to String -> Set String.",
-      "warning": "Outputs internal enum member name (e.g., 'Peashooter'), not localized display name."
+      "warning": "Outputs internal enum member name (e.g., 'نخودانداز), not localized display name."
     },
     {
       "type": "StringToPlantTypeNode",
       "purpose": "Parses a string or enum name into a plant type, outputting the type and validity.",
       "usage": "Connect string to input; output provides Plant Type and IsValid boolean.",
-      "example": "String 'Peashooter' -> String to Plant Type -> Spawn Plant; check Valid output first.",
+      "example": "String 'نخودانداز -> String to Plant Type -> Spawn Plant; check Valid output first.",
       "warning": "Blank, invalid names, or unrecognized IDs return default with Valid=False."
     },
     {
       "type": "ZombieTypeToStringNode",
       "purpose": "Converts a zombie type enum to readable text.",
       "usage": "Connect zombie type input; output string provides enum identifier name.",
-      "example": "Zombie Type -> Zombie Type to String -> Set String.",
-      "warning": "Outputs internal enum member name (e.g., 'Zombie'), not localized display name."
+      "example": "زامبی Type -> زامبی Type to String -> Set String.",
+      "warning": "Outputs internal enum member name (e.g., 'زامبی), not localized display name."
     },
     {
       "type": "StringToZombieTypeNode",
       "purpose": "Parses a string or enum name into a zombie type, outputting the type and validity.",
-      "usage": "Connect string to input; output provides Zombie Type and IsValid boolean.",
-      "example": "String 'Zombie' -> String to Zombie Type -> Spawn Zombie; check Valid output first.",
+      "usage": "Connect string to input; output provides زامبی Type and IsValid boolean.",
+      "example": "String 'زامبی -> String to زامبی Type -> Spawn زامبی; check Valid output first.",
       "warning": "Blank, invalid names, or unrecognized IDs return default with Valid=False."
     },
     {
@@ -1240,42 +1240,42 @@
       "type": "FindPlantTypeListValueNode",
       "purpose": "Outputs the first index of a matching plant type value, and whether the list contains that value.",
       "usage": "Connect list and plant type to inputs; output provides index and Contains boolean.",
-      "example": "List 'Banned Plants' and value Peashooter -> Find Plant Type List Value -> Contains connects to Branch.",
+      "example": "List 'Banned Plants' and value نخودانداز -> Find Plant Type List Value -> Contains connects to Branch.",
       "warning": "Returns index -1 and Contains=False if not found."
     },
     {
       "type": "AppendZombieTypeListNode",
       "purpose": "Appends a zombie type value to a shared list.",
       "usage": "Create a zombie type list in Level Variables and drag to canvas; connect list port to this node and trigger to append.",
-      "example": "On Game Start -> Append Zombie Type List; list connected to 'Spawn Pool', value connected to zombie type.",
+      "example": "On Game Start -> Append زامبی Type List; list connected to 'Spawn Pool', value connected to zombie type.",
       "warning": "0-indexed. Maximum 512 items."
     },
     {
       "type": "InsertZombieTypeListNode",
       "purpose": "Inserts a zombie type value into a shared list at the specified index.",
       "usage": "Connect list port, index, value, and trigger to insert.",
-      "example": "Event -> Insert Zombie Type List; list connected to 'Spawn Pool', index 0, value zombie type.",
+      "example": "Event -> Insert زامبی Type List; list connected to 'Spawn Pool', index 0, value zombie type.",
       "warning": "0-indexed. Insert allows index equal to length. Maximum 512 items."
     },
     {
       "type": "ReplaceZombieTypeListNode",
       "purpose": "Replaces a zombie type value at the specified index in a shared list.",
       "usage": "Connect list port, index, value, and trigger to replace.",
-      "example": "Event -> Replace Zombie Type List; list connected to 'Spawn Pool', index 0, new value.",
+      "example": "Event -> Replace زامبی Type List; list connected to 'Spawn Pool', index 0, new value.",
       "warning": "0-indexed. Index must already exist. Maximum 512 items."
     },
     {
       "type": "GetZombieTypeListItemNode",
       "purpose": "Reads the zombie type at the specified index in a shared list.",
       "usage": "Connect list and index inputs; output provides zombie type and IsValid boolean.",
-      "example": "List 'Wave Zombies' -> Get Zombie Type List Item (Index 0) -> Spawn Zombie.",
+      "example": "List 'Wave زامبی‌ها -> Get زامبی Type List Item (Index 0) -> Spawn زامبی.",
       "warning": "0-indexed. Valid is False if type mismatches or index is out of bounds."
     },
     {
       "type": "FindZombieTypeListValueNode",
       "purpose": "Outputs the first index of a matching zombie type value, and whether the list contains that value.",
       "usage": "Connect list and zombie type to inputs; output provides index and Contains boolean.",
-      "example": "List 'Special Zombies' and value Gargantuar -> Find Zombie Type List Value -> Contains connects to Branch.",
+      "example": "List 'Special زامبی‌ها and value گارگانتور -> Find زامبی Type List Value -> Contains connects to Branch.",
       "warning": "Returns index -1 and Contains=False if not found."
     },
     {
@@ -1344,21 +1344,21 @@
     {
       "type": "GetAllZombiesNode",
       "purpose": "Captures a snapshot of all currently alive zombies on the lawn board.",
-      "usage": "Connect output to For Each Zombie list to process all alive zombies.",
-      "example": "All Zombies -> For Each Zombie -> Set Zombie Status (Chill).",
-      "warning": "Only enumerates zombies at the moment of reading; does not continuously track. Includes both enemy and charmed zombies; filter with Zombie Split if needed."
+      "usage": "Connect output to For Each زامبی list to process all alive zombies.",
+      "example": "All زامبی‌ها -> For Each زامبی -> Set زامبی Status (Chill).",
+      "warning": "Only enumerates zombies at the moment of reading; does not continuously track. Includes both enemy and charmed zombies; filter with شکافت زامبی if needed."
     },
     {
       "type": "ForEachZombieNode",
       "purpose": "Outputs each alive zombie in the list sequentially, then triggers Completed when finished.",
       "usage": "Connect zombie list and trigger; 'Loop' output executes actions for each zombie; 'Completed' output triggers when done.",
-      "example": "All Zombies -> Zombie List; Loop -> Modify Zombie Status; Completed -> Display Text.",
+      "example": "All زامبی‌ها -> زامبی List; Loop -> Modify زامبی Status; Completed -> Display Text.",
       "warning": "The input list is shallow-copied once; killing or spawning zombies during the loop will not alter the current set."
     },
     {
       "type": "SetZombieStatusNode",
       "purpose": "Sets the specified status, duration in seconds, or stacks on a zombie.",
-      "usage": "Select status from dropdown. For Chill, Poison, Freeze, and Teleport, enter seconds. For Enraged/Ember, enter 0 to clear or positive to enable. For Garlic/Kelp/Freeze stacks, enter target stacks.",
+      "usage": "Select status from dropdown. For Chill, Poison, Freeze, and Teleport, enter seconds. For Enraged/Ember, enter 0 to clear or positive to enable. For سیر/Kelp/Freeze stacks, enter target stacks.",
       "example": "Select Chill, Value 5 -> Chills target zombie for 5 seconds upon trigger.",
       "warning": "Uses native game status logic, honoring immunities, reactions, and freeze rules. Value 0 removes status."
     },
@@ -1373,7 +1373,7 @@
       "type": "CursePlantNode",
       "purpose": "Applies a specified amount of curse to a plant, or clears it with value 0.",
       "usage": "Connect target plant and trigger; enter curse value.",
-      "example": "Curse Value 50 -> Adds 50 curse to the target plant.",
+      "example": "نفرین Value 50 -> Adds 50 curse to the target plant.",
       "warning": "Uses native game curse mechanics; curse grows over time and can be lethal. Positive values add curse; 0 clears curse."
     },
     {
@@ -1413,7 +1413,7 @@
     },
     {
       "type": "TryPlantSuperSkillNode",
-      "purpose": "Directly attempts to trigger a plant's Golden Coffee Bean Super Skill.",
+      "purpose": "Directly attempts to trigger a plant's Golden دانه قهوه Super Skill.",
       "usage": "Connect target plant and trigger.",
       "example": "Clicking a designated plant attempts to activate its Super Skill for free.",
       "warning": "Calls SuperSkill directly without consuming coins, upgrading silver plants, or generating coin-spending procs. Routes to failure if plant has no super skill or cannot currently activate it."
@@ -1450,15 +1450,15 @@
       "type": "AddZombieCardNode",
       "purpose": "Adds a zombie card to the current card slot, with optional price and cooldown.",
       "usage": "Enter price, cooldown seconds, and IsReady flag; connect trigger input.",
-      "example": "Regular Zombie, Cost 50, Cooldown 5s, IsReady=True.",
+      "example": "Regular زامبی, Cost 50, Cooldown 5s, IsReady=True.",
       "warning": "Cost/Cooldown -1 reads level zombie defaults. Routes to failure if card slots are full or unavailable."
     },
     {
       "type": "DeleteZombieCardsNode",
       "purpose": "Deletes all zombie cards of the specified type from the current card slot.",
       "usage": "Select zombie type and trigger to delete.",
-      "example": "Delete all Conehead Zombie cards.",
-      "warning": "Supports regular card bar and I, Zombie card bar. Gallery cards not selected into card bar are not deleted. Completes normally even if 0 cards are deleted."
+      "example": "Delete all زامبی مخروطی cards.",
+      "warning": "Supports regular card bar and I, زامبی card bar. Gallery cards not selected into card bar are not deleted. Completes normally even if 0 cards are deleted."
     },
     {
       "type": "DeleteInfoCardsNode",
@@ -1479,7 +1479,7 @@
       "purpose": "Selects a tool type for queries, cooldowns, and comparison nodes.",
       "usage": "Select tool type from dropdown; connect output to tool-related nodes.",
       "example": "Select Glove, connect to Set Tool Cooldown.",
-      "warning": "Plant preview, zombie preview, coffee bean, etc., can be recognized as held types, but do not have tool cooldowns."
+      "warning": "Plant preview, zombie preview, دانه قهوه, etc., can be recognized as held types, but do not have tool cooldowns."
     },
     {
       "type": "GetHeldToolNode",
@@ -1527,21 +1527,21 @@
       "type": "OnZombieClickNode",
       "purpose": "Triggers when an alive zombie is left-clicked on the lawn board.",
       "usage": "Trigger output starts actions; zombie output provides the clicked target zombie.",
-      "example": "Trigger -> Damage Zombie; target zombie connects to Zombie input to create click-to-damage gameplay.",
+      "example": "Trigger -> Damage زامبی; target zombie connects to زامبی input to create click-to-damage gameplay.",
       "warning": "Only queries colliders on valid battlefield clicks; selects nearest zombie if overlapping. Does not intercept normal card or tool placement."
     },
     {
       "type": "OnWorldPlantEffectNode",
-      "purpose": "Listens for full-screen Ice-shroom or single-row Jalapeno effects.",
+      "purpose": "Listens for full-screen قارچ یخی or single-row هالوپینو effects.",
       "usage": "Select effect from dropdown; Row output indicates row of effect (-1 for full-screen).",
-      "example": "Select Jalapeno; Row output connects to spawn or cleanup nodes.",
-      "warning": "Ice-shroom is full-screen, returning Row=-1. Listens to both plant actions and node calls; avoid triggering the same effect recursively."
+      "example": "Select هالوپینو; Row output connects to spawn or cleanup nodes.",
+      "warning": "قارچ یخی is full-screen, returning Row=-1. Listens to both plant actions and node calls; avoid triggering the same effect recursively."
     },
     {
       "type": "SetZombieHouseRuleNode",
       "purpose": "Controls whether zombies entering the house trigger the default defeat game-over.",
       "usage": "Connect trigger and set Defeat On House flag.",
-      "example": "Level Start -> Set Zombie House Rule (Defeat = False); customize win/loss via visual scripting.",
+      "example": "Level Start -> Set زامبی House Rule (Defeat = False); customize win/loss via visual scripting.",
       "warning": "Only modifies the house breach trigger; other defeat sources (e.g., protected plant dies, manual quit) remain unchanged. Disabled zombies keep walking and despawn past the left border."
     },
     {
@@ -1556,7 +1556,7 @@
       "purpose": "Deletes graves, craters, ladders, or ice blocks from the specified grid tile.",
       "usage": "Select obstacle type; enter row and column coordinates.",
       "example": "Select Crater, Row 2, Column 3 -> Removes crater at that tile.",
-      "warning": "Calls Die logic and clears grid occupation. 'Ice Block' refers to tile ice blocks, not Zomboni ice trails. 0-indexed rows and columns."
+      "warning": "Calls Die logic and clears grid occupation. 'Ice Block' refers to tile ice blocks, not زامبونی ice trails. 0-indexed rows and columns."
     },
     {
       "type": "ChangeEventMusicNode",
@@ -1569,7 +1569,7 @@
       "type": "RemoveTravelEntryNode",
       "purpose": "Removes a specified Travel modifier in this match, stopping ongoing effects and refreshing synergies.",
       "usage": "Select modifier category; enter internal name, ID, or localized display title.",
-      "example": "Select Zombie Modifier, enter 'Unstoppable' to remove the modifier.",
+      "example": "Select زامبی Modifier, enter 'Unstoppable' to remove the modifier.",
       "warning": "Unregisters listener and stops continuous cycles. Synergies and buffs update dynamically. Handed-out resources or cards are not revoked."
     },
     {
@@ -1597,7 +1597,7 @@
       "type": "CreateEventObjectNode",
       "purpose": "Creates a lightweight empty object managed by the event graph, with optional plant icon decoration.",
       "usage": "Select decorative plant icon and enter world position; output provides object reference.",
-      "example": "Select Peashooter icon, create decorative marker at mouse position.",
+      "example": "Select نخودانداز icon, create decorative marker at mouse position.",
       "warning": "Scene marker only; does not perform attacks or occupy grid tiles. Maximum 256 alive objects per graph; cleaned up when graph exits."
     },
     {
@@ -1644,9 +1644,9 @@
     },
     {
       "type": "ObjectToZombieNode",
-      "purpose": "Retrieves the Zombie component from a scene object.",
+      "purpose": "Retrieves the زامبی component from a scene object.",
       "usage": "Connect object input; output provides zombie instance.",
-      "example": "Retrieve item from Object List -> Object to Zombie -> Combat Action.",
+      "example": "Retrieve item from Object List -> Object to زامبی -> Combat Action.",
       "warning": "Returns null if object has no zombie component or is invalid."
     },
     {
@@ -1702,7 +1702,7 @@
       "type": "ForEachAllZombiesNode",
       "purpose": "Sequentially processes every alive zombie currently on the lawn board.",
       "usage": "Connect trigger; 'Loop' output triggers for each zombie, providing current zombie object.",
-      "example": "Loop -> Apply Zombie Status; Target Zombie connects to Zombie input.",
+      "example": "Loop -> Apply زامبی Status; Target زامبی connects to زامبی input.",
       "warning": "Takes snapshot upon trigger; zombies spawned during loop are processed in next trigger. Dead zombies are skipped. Includes charmed zombies."
     },
     {
@@ -1714,7 +1714,7 @@
     },
     {
       "type": "FeedGoldenBeanNode",
-      "purpose": "Invokes the native Golden Coffee Bean feeding sequence on a plant.",
+      "purpose": "Invokes the native Golden دانه قهوه feeding sequence on a plant.",
       "usage": "Connect plant and trigger; 'Success' output indicates whether feeding succeeded.",
       "example": "Trigger -> Feed Golden Bean; checks Success output to confirm.",
       "warning": "Does not require player to pick up bean. Honors coin cost, upgradeable types, and super skill conditions."

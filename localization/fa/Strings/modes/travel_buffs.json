@@ -2,7 +2,7 @@
   "advancedBuffs": {
     "0": {
       "name": "تماس به اسلحه",
-      "desc": "زیرگونه <color=red> Enchantress-shroom </color> قفل شد <color=red> Empress-shroom </color> و <color=red> Enchantress-shroom </color>: احضار فاصله 30 ثانیه → 10 ثانیه",
+      "desc": "زیرگونه <color=red> قارچ افسونگر </color> قفل شد <color=red> قارچ امپراتریس </color> و <color=red> قارچ افسونگر </color>: احضار فاصله 30 ثانیه → 10 ثانیه",
       "source": {
         "name": "",
         "desc": "撒豆成兵：\n<nobr>·解锁<color=red>魅后菇</color></nobr>\n◆<color=red>魅帝菇</color>：召唤间隔从30秒降至10秒\n◆<color=red>魅后菇</color>：共享以上效果"
@@ -10,7 +10,7 @@
     },
     "1": {
       "name": "سپاه نخبگان",
-      "desc": "<color=red> Empress-shroom </color> و <color=red> Enchantress-shroom </color>: اکنون می توانید زامبی های اودیسه را احضار کنید",
+      "desc": "<color=red> قارچ امپراتریس </color> و <color=red> قارچ افسونگر </color>: اکنون می توانید زامبی های اودیسه را احضار کنید",
       "source": {
         "name": "",
         "desc": "精兵强将：\n◆<color=red>魅帝菇</color>：能召唤发怒的樱桃机枪读报僵尸、机枪黑橄榄僵尸、黑橄榄高坚果僵尸、特种武装巨人\n◆<color=red>魅后菇</color>：能召唤发怒的樱桃机枪读报僵尸"
@@ -18,7 +18,7 @@
     },
     "2": {
       "name": "اورکلاک",
-      "desc": "زیرگونه <color=red> Gatling Frenzy-shroom </color> قفل شد <color=red> Gatling Doom </color>: پس از شلیک Ultimate Doom Shell دیگر استراحتی ندارید\nجلوه ها برای انواع SP نیز اعمال می شود",
+      "desc": "زیرگونه <color=red> قارچ جنون گتلینگ </color> قفل شد <color=red> گتلینگ نابودی </color>: پس از شلیک پوسته نابودی نهایی دیگر استراحتی ندارید\nجلوه ها برای انواع SP نیز اعمال می شود",
       "source": {
         "name": "",
         "desc": "枕戈待旦：\n<nobr>·解锁<color=red>毁灭机枪胆小菇</color></nobr>\n◆<color=red>毁灭菇机枪射手</color>：发射大型子弹后不会休息\n◆<color=red>毁灭机枪胆小菇</color>：共享以上效果\n◆进阶形态共享以上效果"
@@ -26,7 +26,7 @@
     },
     "3": {
       "name": "بیش از حد",
-      "desc": "<color=red> Gatling Doom </color>: اکنون هر 4 شلیک یک پوسته نهایی Doom شلیک می کند <color=red> Gatling Frenzy-shroom </color> : افکت فوق را به اشتراک می گذارد\nجلوه ها برای انواع SP نیز اعمال می شود",
+      "desc": "<color=red> گتلینگ نابودی </color>: اکنون هر 4 شلیک یک پوسته نهایی Doom شلیک می کند <color=red> قارچ جنون گتلینگ </color> : افکت فوق را به اشتراک می گذارد\nجلوه ها برای انواع SP نیز اعمال می شود",
       "source": {
         "name": "",
         "desc": "核能威慑：\n◆<color=red>毁灭菇机枪射手</color>：每第4发就能发射大型子弹\n◆<color=red>毁灭机枪胆小菇</color>：共享以上效果\n◆进阶形态共享以上效果"
@@ -34,7 +34,7 @@
     },
     "4": {
       "name": "فتوسنتز",
-      "desc": "<color=red> Twin Solar-nut </color> : کلیک کنید هزینه 500 → 200 Sun <color=red> Twin Inferno-nut </color> : مقدار شفا × 2\nجلوه ها برای انواع SP نیز اعمال می شود",
+      "desc": "<color=red> گردوی خورشیدی دوقلو </color> : کلیک کنید هزینه 500 → 200 Sun <color=red> گردوی جهنمی دوقلو </color> : مقدار شفا × 2\nجلوه ها برای انواع SP نیز اعمال می شود",
       "source": {
         "name": "",
         "desc": "妙手回春：\n◆<color=red>阳光帝果</color>：点击消耗的阳光降低至200\n◆<color=red>火焰帝果</color>：回血量翻倍\n◆进阶形态共享以上效果"
@@ -42,7 +42,7 @@
     },
     "5": {
       "name": "خون سازی",
-      "desc": "زیرگونه <color=red> Twin Inferno-nut </color> قفل شد <color=red> Twin Solar-nut </color>: چقرمگی برای هر ضربه به جای 50 تا 10 کاهش می یابد <color=red> Twin Inferno-nut </color>: هزینه کلیک 500 → 200 اسب بخار\nجلوه ها برای انواع SP نیز اعمال می شود",
+      "desc": "زیرگونه <color=red> گردوی جهنمی دوقلو </color> قفل شد <color=red> گردوی خورشیدی دوقلو </color>: چقرمگی برای هر ضربه به جای 50 تا 10 کاهش می یابد <color=red> گردوی جهنمی دوقلو </color>: هزینه کلیک 500 → 200 اسب بخار\nجلوه ها برای انواع SP نیز اعمال می شود",
       "source": {
         "name": "",
         "desc": "无关痛痒：\n<nobr>·解锁<color=red>火焰帝果</color></nobr>\n◆<color=red>阳光帝果</color>：固定受伤降低至10点\n◆<color=red>火焰帝果</color>：点击消耗的血量降低至200\n◆进阶形态共享以上效果"
@@ -50,7 +50,7 @@
     },
     "6": {
       "name": "مسیر درد",
-      "desc": "زیرگونه <color=red> Obsidian Spike-nut </color> قفل شد <color=red> Obsidian Spikerock </color> & <color=red> Spike-nut </color>: خسارت ضرب در 5",
+      "desc": "زیرگونه <color=red> گردوی خاردار ابسیدینی </color> قفل شد <color=red> سنگ خاردار ابسیدین </color> & <color=red> گردوی خاردار </color>: خسارت ضرب در 5",
       "source": {
         "name": "",
         "desc": "尸愁之路：\n<nobr>·解锁<color=red>玄钢地刺坚果</color></nobr>\n◆<color=red>玄钢地刺王</color>：攻击伤害×5\n◆<color=red>玄钢地刺坚果</color>：啃咬反伤×5"
@@ -58,7 +58,7 @@
     },
     "7": {
       "name": "پوست فولادی",
-      "desc": "<color=red> Obsidian Spikerock </color> & <color=red> Spike-nut </color>: 95٪ کاهش DMG را به دست می آورد",
+      "desc": "<color=red> سنگ خاردار ابسیدین </color> & <color=red> گردوی خاردار </color>: 95٪ کاهش DMG را به دست می آورد",
       "source": {
         "name": "",
         "desc": "百炼成钢：\n◆<color=red>玄钢地刺王</color>：受伤降低95%\n◆<color=red>玄钢地刺坚果</color>：共享以上效果"
@@ -66,7 +66,7 @@
     },
     "8": {
       "name": "شعله سوراخ کننده",
-      "desc": "زیرگونه <color=red> Phoenix Drone </color> قفل شد <color=red> Phoenix Threepeater </color> & <color=red> Phoenix Drone </color>: اکنون تیرها می توانند بی نهایت سوراخ شوند و در هنگام برخورد باعث انفجارهای ملتهب شوند.\nجلوه ها برای انواع SP نیز اعمال می شود",
+      "desc": "زیرگونه <color=red> پهپاد ققنوس </color> قفل شد <color=red> سه‌تایی ققنوس </color> & <color=red> پهپاد ققنوس </color>: اکنون تیرها می توانند بی نهایت سوراخ شوند و در هنگام برخورد باعث انفجارهای ملتهب شوند.\nجلوه ها برای انواع SP نیز اعمال می شود",
       "source": {
         "name": "",
         "desc": "百步穿杨：\n<nobr>·解锁<color=red>飞火三线射手</color></nobr>\n◆<color=red>浴火三线射手</color>：子弹能无限穿透，并造成等量红温爆炸伤害\n◆<color=red>飞火三线射手</color>：共享以上效果\n◆进阶形态共享以上效果"
@@ -74,7 +74,7 @@
     },
     "9": {
       "name": "نقطه ذوب",
-      "desc": "<color=red> Phoenix Threepeater </color> & <color=red> Phoenix Drone Phoenix Drone </color>: پاداش آسیب جهانی ملتهب 50٪ → 150٪، و پرتابه های معمولی مشتعل شده اکنون می توانند باعث تخریب شوند.\nجلوه ها برای انواع SP نیز اعمال می شود",
+      "desc": "<color=red> سه‌تایی ققنوس </color> & <color=red> پهپاد ققنوس پهپاد ققنوس </color>: پاداش آسیب جهانی ملتهب 50٪ → 150٪، و پرتابه های معمولی مشتعل شده اکنون می توانند باعث تخریب شوند.\nجلوه ها برای انواع SP نیز اعمال می شود",
       "source": {
         "name": "",
         "desc": "怒火攻心：\n火焰豌豆类子弹会施加红温状态。红温增伤幅度+100%"
@@ -82,7 +82,7 @@
     },
     "10": {
       "name": "شترشات",
-      "desc": "<color=red> Gatling Icicle-shroom </color> & Sunburst-shroom: یخ ها اکنون بی نهایت سوراخ می شوند و با برخورد پنج بار اول به دو یخ مورب تقسیم می شوند.\nجلوه ها برای انواع SP نیز اعمال می شود",
+      "desc": "<color=red> قارچ قندیل یخی گتلینگ </color> & Sunburst-shroom: یخ ها اکنون بی نهایت سوراخ می شوند و با برخورد پنج بار اول به دو یخ مورب تقسیم می شوند.\nجلوه ها برای انواع SP نیز اعمال می شود",
       "source": {
         "name": "",
         "desc": "势如破竹：\n◆<color=red>寒冰机枪小喷菇</color>：子弹能无限穿透，横向子弹前5次命中时会上下斜向分裂\n◆<color=red>阳光机枪小喷菇</color>：共享以上效果\n◆进阶形态共享以上效果"
@@ -90,7 +90,7 @@
     },
     "11": {
       "name": "یخ شکن",
-      "desc": "زیرگونه <color=red> Gatling Sunburst-shroom </color> قفل شد <color=red> Gatling Icicle-shroom </color>: آسیب به زامبی های یخ زده/ایمنی در برابر سرما 4× → 12×\nجلوه ها برای انواع SP نیز اعمال می شود",
+      "desc": "زیرگونه <color=red> قارچ پرتو خورشیدی گتلینگ </color> قفل شد <color=red> قارچ قندیل یخی گتلینگ </color>: آسیب به زامبی های یخ زده/ایمنی در برابر سرما 4× → 12×\nجلوه ها برای انواع SP نیز اعمال می شود",
       "source": {
         "name": "",
         "desc": "冻彻心扉：\n<nobr>·解锁<color=red>阳光机枪小喷菇</color></nobr>\n◆<color=red>寒冰机枪小喷菇</color>：子弹对处于冻结或免疫寒冷的单位造成的伤害再×3\n◆进阶形态共享以上效果"
@@ -98,7 +98,7 @@
     },
     "12": {
       "name": "پنی پینچر",
-      "desc": "<color=red> Radiant Pot </color>: هزینه های ارتقاء از گلدان نقره ای به گلدان طلایی از 8 هزار تجاوز نخواهد کرد.",
+      "desc": "<color=red> گلدان درخشان </color>: هزینه های ارتقاء از گلدان نقره ای به گلدان طلایی از 8 هزار تجاوز نخواهد کرد.",
       "source": {
         "name": "",
         "desc": "多多益善：\n金花盆的升级消耗最多为8000金钱"
@@ -106,7 +106,7 @@
     },
     "13": {
       "name": "اقتصاد خورشیدی",
-      "desc": "<color=red> Radiant Pot </color>: سکه های بیش از حداکثر مقدار با نرخ 2:1 به Sun تبدیل می شوند.",
+      "desc": "<color=red> گلدان درخشان </color>: سکه های بیش از حداکثر مقدار با نرخ 2:1 به Sun تبدیل می شوند.",
       "source": {
         "name": "",
         "desc": "等价交换：\n超过持有上限的金钱会按照2:1的比例转化为阳光"
@@ -114,7 +114,7 @@
     },
     "14": {
       "name": "سپر هوشمند",
-      "desc": "زیرگونه <color=red> Aegis Umbrella </color> قفل شد <color=red> Midas Umbrella </color> & <color=red> Aegis Umbrella </color>: اگر زامبی ها نزدیک باشند Ultimate را به طور خودکار فعال می کند",
+      "desc": "زیرگونه <color=red> چتر ایجیس </color> قفل شد <color=red> چتر میداس </color> & <color=red> چتر ایجیس </color>: اگر زامبی ها نزدیک باشند Ultimate را به طور خودکار فعال می کند",
       "source": {
         "name": "",
         "desc": "人工智能：\n<nobr>·解锁<color=red>红宝石伞</color></nobr>\n◆<color=red>绿宝石伞</color>：僵尸靠近时会免费释放大招\n◆<color=red>红宝石伞</color>：共享以上效果"
@@ -122,7 +122,7 @@
     },
     "15": {
       "name": "هوم ران",
-      "desc": "<color=red> Midas Umbrella </color>: افزایش آسیب 100٪ → 300٪",
+      "desc": "<color=red> چتر میداس </color>: افزایش آسیب 100٪ → 300٪",
       "source": {
         "name": "",
         "desc": "弹射起步：\n<color=red>绿宝石伞</color>：对投手子弹的伤害增幅从100%增加到300%"
@@ -130,7 +130,7 @@
     },
     "16": {
       "name": "استاد پهپاد",
-      "desc": "<color=red> Aristocattail </color> : آسیب حمله هواپیماهای بدون سرنشین × 3 <color=red> Thunder Bunnyon </color>: پهپاد احضار شده دیگر عصبی نمی شود و به طور معمول 60 شلیک می کند",
+      "desc": "<color=red> دم‌گربه‌ای اشرافی </color> : آسیب حمله هواپیماهای بدون سرنشین × 3 <color=red> پیاز خرگوشی رعدی </color>: پهپاد احضار شده دیگر عصبی نمی شود و به طور معمول 60 شلیک می کند",
       "source": {
         "name": "",
         "desc": "我是梦珞：\n◆<color=red>魔法猫尾草</color>：魔法浮游炮伤害×3\n◆<color=red>魔法兔耳葱</color>：协助召唤的浮游炮会发射60发子弹"
@@ -138,7 +138,7 @@
     },
     "17": {
       "name": "سوزن دوزی",
-      "desc": "زیرگونه <color=red> Thunder Bunnyon </color> قفل شد <color=red> Aristocattail </color> : آسیب حمله منظم × 5 <color=red> Thunder Bunnyon </color> : آسیب حمله × 3",
+      "desc": "زیرگونه <color=red> پیاز خرگوشی رعدی </color> قفل شد <color=red> دم‌گربه‌ای اشرافی </color> : آسیب حمله منظم × 5 <color=red> پیاز خرگوشی رعدی </color> : آسیب حمله × 3",
       "source": {
         "name": "",
         "desc": "我也是梦珞：\n<nobr>·解锁<color=red>魔法兔耳葱</color></nobr>\n◆<color=red>魔法猫尾草</color>：追踪子弹伤害×5\n◆<color=red>魔法兔耳葱</color>：魔法闪电伤害×3"
@@ -146,7 +146,7 @@
     },
     "18": {
       "name": "فیوژن کنترل شده",
-      "desc": "زیرگونه <color=red> Avarice-shroom </color> قفل شد <color=red> Calamity-shroom </color>: همه انفجارهای <color=red> Doom-shroom </color> اکنون بدون دهانه هستند",
+      "desc": "زیرگونه <color=red> قارچ آزمند </color> قفل شد <color=red> قارچ فاجعه </color>: همه انفجارهای <color=red> قارچ نابودی </color> اکنون بدون دهانه هستند",
       "source": {
         "name": "",
         "desc": "可控核聚变：\n<nobr>·解锁<color=red>贪欲菇</color></nobr>\n◆所有毁灭菇爆炸不留坑洞"
@@ -154,7 +154,7 @@
     },
     "19": {
       "name": "ماشین جنگی",
-      "desc": "<color=red> Calamity-shroom </color>: اکنون 3 زره پوش اضافی هیپنوتیزم شده و زامبونی در هنگام انفجار تولید می کند.",
+      "desc": "<color=red> قارچ فاجعه </color>: اکنون 3 زره پوش اضافی هیپنوتیزم شده و زامبونی در هنگام انفجار تولید می کند.",
       "source": {
         "name": "",
         "desc": "人多势众：\n<color=red>幻灭菇</color>：爆炸时召唤3个魅惑武装巨人和额外的魅惑雪橇车僵尸"
@@ -162,7 +162,7 @@
     },
     "20": {
       "name": "موتور سکه شناسی",
-      "desc": "<color=red> Tycoonwood </color> & <color=red> Magnate Plantern </color>: 1٪ افزایش خسارت به پرتابه ها/لیزرهای سکه به ازای هر 1000 سکه شما",
+      "desc": "<color=red> چوب تایکون </color> & <color=red> فانوس گیاهی مغناطیسی </color>: 1٪ افزایش خسارت به پرتابه ها/لیزرهای سکه به ازای هر 1000 سکه شما",
       "source": {
         "name": "",
         "desc": "大富翁：\n◆<color=red>摇钱三线火炬</color>：每持有1000金钱，使增幅的攻击载体的伤害增加1%\n◆<color=red>摇钱三线路灯花</color>：共享以上效果"
@@ -170,7 +170,7 @@
     },
     "21": {
       "name": "باران طلایی",
-      "desc": "زیرگونه <color=red> Magnate Plantern </color> قفل شد <color=red> Tycoonwood </color>: پرتابه های سکه اکنون آسیب پاشیده می شوند",
+      "desc": "زیرگونه <color=red> فانوس گیاهی مغناطیسی </color> قفل شد <color=red> چوب تایکون </color>: پرتابه های سکه اکنون آسیب پاشیده می شوند",
       "source": {
         "name": "",
         "desc": "好运连连：\n<nobr>·解锁<color=red>摇钱三线路灯花</color></nobr>\n◆<color=red>摇钱三线火炬</color>：钱币子弹能造成火焰豌豆一样的溅射伤害"
@@ -178,7 +178,7 @@
     },
     "22": {
       "name": "کریستال دینامو",
-      "desc": "زیرگونه <color=red> Boreas Umbrella </color> قفل شد <color=red> Pharos Umbrella </color>: محدودیت انرژی × 10، سرعت بازیابی × 20، سرعت بهبودی × 2 <color=red> Boreas Umbrella </color>: آسیب در حالت پراکندگی به صورت خطی تا 4 × افزایش می یابد، آسیب در حالت فوکوس × 4",
+      "desc": "زیرگونه <color=red> چتر بوراس </color> قفل شد <color=red> چتر فاروس </color>: محدودیت انرژی × 10، سرعت بازیابی × 20، سرعت بهبودی × 2 <color=red> چتر بوراس </color>: آسیب در حالت پراکندگی به صورت خطی تا 4 × افزایش می یابد، آسیب در حالت فوکوس × 4",
       "source": {
         "name": "",
         "desc": "量子护盾：\n<nobr>·解锁<color=red>寒晶仙萤伞</color></nobr>\n◆<color=red>流光仙萤伞</color>：能量上限和回能速度大幅增加，治疗频率翻倍\n◆<color=red>寒晶仙萤伞</color>：各阶段伤害会提升至最高4倍"
@@ -186,7 +186,7 @@
     },
     "23": {
       "name": "تمرکز انرژی",
-      "desc": "<color=red> Pharos Umbrella </color>: آسیب حمله عادی × 3، آسیب انفجار × 10، فاصله حمله → 2 ثانیه <color=red> Boreas Umbrella </color>: پرتو کرایو در حالت فوکوس اکنون Freeze را برای 1 ثانیه اعمال می کند",
+      "desc": "<color=red> چتر فاروس </color>: آسیب حمله عادی × 3، آسیب انفجار × 10، فاصله حمله → 2 ثانیه <color=red> چتر بوراس </color>: پرتو کرایو در حالت فوکوس اکنون Freeze را برای 1 ثانیه اعمال می کند",
       "source": {
         "name": "",
         "desc": "高能射线：\n◆<color=red>流光仙萤伞</color>：激光伤害、爆炸伤害及频率大幅提升\n◆<color=red>寒晶仙萤伞</color>：聚焦阶段的光束会施加1秒冻结"
@@ -194,7 +194,7 @@
     },
     "24": {
       "name": "مرده",
-      "desc": "<color=red> Buck-shroom Squad </color>: فرکانس مورد انتظار هدشات تک تیرانداز به یک بار در هر 5 ثانیه افزایش می یابد <color=red> Buck-strike Squadron </color>: آسیب حمله × 3",
+      "desc": "<color=red> تیم قارچ ساچمه‌ای </color>: فرکانس مورد انتظار هدشات تک تیرانداز به یک بار در هر 5 ثانیه افزایش می یابد <color=red> جوخه حمله ساچمه‌ای </color>: آسیب حمله × 3",
       "source": {
         "name": "",
         "desc": "枪枪爆头：\n◆<color=red>铁豆小队</color>：狙击爆头频率的期望提升至5秒1次\n◆<color=red>铁豆突击队</color>：伤害x3"
@@ -202,7 +202,7 @@
     },
     "25": {
       "name": "شل شوک",
-      "desc": "زیرگونه <color=red> Buck-strike Squadron </color> قفل شد <color=red> Buck-shroom Squad </color>: ضربه توپ فلک × 2، آسیب حمله × 3 <color=red> Buck-strike Squadron </color>: آسیب حمله × 3",
+      "desc": "زیرگونه <color=red> جوخه حمله ساچمه‌ای </color> قفل شد <color=red> تیم قارچ ساچمه‌ای </color>: ضربه توپ فلک × 2، آسیب حمله × 3 <color=red> جوخه حمله ساچمه‌ای </color>: آسیب حمله × 3",
       "source": {
         "name": "",
         "desc": "开炮：\n<nobr>·解锁<color=red>铁豆突击队</color></nobr>\n◆<color=red>铁豆小队</color>：防空炮的击退幅度翻倍，伤害x3\n◆<color=red>铁豆突击队</color>：伤害x3"
@@ -210,7 +210,7 @@
     },
     "26": {
       "name": "فلاکس درایو",
-      "desc": "زیرگونه <color=red> Dyson Magnet </color> قفل شد <color=red> Tesla Magnet </color>: محدوده حمله × 2 <color=red> Dyson Magnet </color> : سی دی تولید فلز نصف شد",
+      "desc": "زیرگونه <color=red> آهنربای دایسون </color> قفل شد <color=red> آهنربای تسلا </color>: محدوده حمله × 2 <color=red> آهنربای دایسون </color> : سی دی تولید فلز نصف شد",
       "source": {
         "name": "",
         "desc": "电磁涡轮：\n<nobr>·解锁<color=red>磁力菇后</color></nobr>\n◆<color=red>磁力菇王</color>：铁器吸取半径翻倍\n◆<color=red>磁力菇后</color>：铁器生产时间减半"
@@ -218,7 +218,7 @@
     },
     "27": {
       "name": "مگنتومانیا",
-      "desc": "<color=red> Tesla Magnet </color>: 3 شی فلزی را به طور همزمان جذب می کند، آسیب به زامبی های Giga Trident-nut یا زامبی های گیگا <color=red> Football-nut </color> ×3 <color=red> Dyson Magnet </color> : مقدار بهبود × 3، محدودیت تولید شیء فلزی اضافی (3 + (n/m)/4) → (3 + (n/m)/3)",
+      "desc": "<color=red> آهنربای تسلا </color>: 3 شی فلزی را به طور همزمان جذب می کند، آسیب به زامبی های گردوی سه‌شاخه غول‌پیکر یا زامبی های گیگا <color=red> گردوی فوتبالی </color> ×3 <color=red> آهنربای دایسون </color> : مقدار بهبود × 3، محدودیت تولید شیء فلزی اضافی (3 + (n/m)/4) → (3 + (n/m)/3)",
       "source": {
         "name": "",
         "desc": "万磁王：\n◆<color=red>磁力菇王</color>：一次能吸3个铁器，对黑橄榄、三叉戟橄榄的辐射伤害×3\n◆<color=red>磁力菇后</color>：对磁力植物的治疗量×3，额外生产的铁器数量上限提升"
@@ -226,7 +226,7 @@
     },
     "28": {
       "name": "عذاب حتمی",
-      "desc": "زیرگونه <color=red> Wicked Undertater </color> قفل شد <color=red> Grim Arbiter </color> & <color=red> Wicked Undertater </color>: ریزش بسته بذر اکنون تضمین شده است",
+      "desc": "زیرگونه <color=red> گورکن سیب‌زمینی شیطانی </color> قفل شد <color=red> داور شوم </color> & <color=red> گورکن سیب‌زمینی شیطانی </color>: ریزش بسته بذر اکنون تضمین شده است",
       "source": {
         "name": "",
         "desc": "罪恶之力：\n<nobr>·解锁<color=red>死神土豆雷</color></nobr>\n◆<color=red>死神大嘴花</color>：杀死植物后一定掉落卡牌\n◆<color=red>死神土豆雷</color>：共享以上效果"
@@ -234,7 +234,7 @@
     },
     "29": {
       "name": "پیوند الدریچ",
-      "desc": "<color=red> Grim Arbiter </color> & <color=red> Wicked Undertater </color>: انتقال آسیب Zombie Soul ×2",
+      "desc": "<color=red> داور شوم </color> & <color=red> گورکن سیب‌زمینی شیطانی </color>: انتقال آسیب روح زامبی ×2",
       "source": {
         "name": "",
         "desc": "深度定制：\n◆<color=red>死神大嘴花</color>：召唤的巫毒虚影的伤害转移比例×2\n◆<color=red>死神土豆雷</color>：共享以上效果"
@@ -242,7 +242,7 @@
     },
     "30": {
       "name": "Fallout طولانی",
-      "desc": "<color=red> Big Bang Cherry </color> & <color=red> Big Crunch Squash </color>: مدت زمان اولیه سوپ ذرات از 7 ثانیه به 10 ثانیه افزایش یافت",
+      "desc": "<color=red> گیلاس بیگ‌بنگ </color> & <color=red> اسکواش فروپاشی بزرگ </color>: مدت زمان اولیه سوپ ذرات از 7 ثانیه به 10 ثانیه افزایش یافت",
       "source": {
         "name": "",
         "desc": "核能射线：\n◆<color=red>核爆樱桃</color>：核能辐射区域的持续时间增加3秒\n◆<color=red>核爆窝瓜</color>：共享以上效果"
@@ -250,7 +250,7 @@
     },
     "31": {
       "name": "واکنش زنجیره ای",
-      "desc": "زیرگونه <color=red> Big Crunch Squash </color> قفل شد <color=red> Big Bang Cherry </color> & <color=red> Big Crunch Squash </color>: پرتابه های انفجاری و نابودی شانس کمی برای تبدیل شدن به زباله های کیهانی با آسیب 12 برابر در هنگام برخورد با زامبی ها دارند.",
+      "desc": "زیرگونه <color=red> اسکواش فروپاشی بزرگ </color> قفل شد <color=red> گیلاس بیگ‌بنگ </color> & <color=red> اسکواش فروپاشی بزرگ </color>: پرتابه های انفجاری و نابودی شانس کمی برای تبدیل شدن به زباله های کیهانی با آسیب 12 برابر در هنگام برخورد با زامبی ها دارند.",
       "source": {
         "name": "",
         "desc": "链式反应：\n<nobr>·解锁<color=red>核爆窝瓜</color></nobr>\n◆爆炸樱桃、毁灭菇子弹及其变种子弹击中僵尸时有小概率变成12倍伤害的核能爆破子弹"
@@ -258,7 +258,7 @@
     },
     "32": {
       "name": "کره چسبنده تر",
-      "desc": "زیرگونه <color=red> Cornposter Pot </color> قفل شد <color=red> Cornveyor Weed </color> & <color=red> Cornposter Pot </color> : مدت زمان حیرت زدن کره نقاله و کورنپوستر × 3",
+      "desc": "زیرگونه <color=red> گلدان ذرت تقلیدی </color> قفل شد <color=red> علف نقاله ذرت </color> & <color=red> گلدان ذرت تقلیدی </color> : مدت زمان حیرت زدن کره نقاله و کورنپوستر × 3",
       "source": {
         "name": "",
         "desc": "尸稠之路：\n<nobr>·解锁<color=red>窝油帝盆</color></nobr>\n◆<color=red>窝油帝刺</color>：攻击的定身时间x3\n◆<color=red>窝油帝盆</color>：共享以上效果"
@@ -266,7 +266,7 @@
     },
     "33": {
       "name": "نمایش اسلاید",
-      "desc": "<color=red> Cornveyor Weed </color>: اکنون زامبی ها را روی آن ایجاد می کند تا به طور مداوم به سمت راست لغزند <color=red> Cornposter Pot </color>: شانس کره برای گیاه بالای 50% → 100%",
+      "desc": "<color=red> علف نقاله ذرت </color>: اکنون زامبی ها را روی آن ایجاد می کند تا به طور مداوم به سمت راست لغزند <color=red> گلدان ذرت تقلیدی </color>: شانس کره برای گیاه بالای 50% → 100%",
       "source": {
         "name": "",
         "desc": "滑滑梯：\n◆<color=red>窝油帝刺</color>：使接触的僵尸持续向右滑动\n◆<color=red>窝油帝盆</color>：本格的玉米投手类植物必定投出特殊子弹"
@@ -274,7 +274,7 @@
     },
     "34": {
       "name": "تشدید مغناطیسی",
-      "desc": "<color=red> Omni Pumpkin </color>: در هنگام ورود، به تمام گیاهان مغناطیسی متصل سپر برابر با 30 × تعداد گیاهان مغناطیسی اعطا می کند. <color=red> Quasar </color> : در هنگام ورود، بازنشانی می کند و به آنها یک حمله 0.5٪ × تعداد گیاهان مغناطیسی را بازنشانی می کند و به آنها اعطا می کند.",
+      "desc": "<color=red> کدو حلوایی همه‌جانبه </color>: در هنگام ورود، به تمام گیاهان مغناطیسی متصل سپر برابر با 30 × تعداد گیاهان مغناطیسی اعطا می کند. <color=red> کوازار </color> : در هنگام ورود، بازنشانی می کند و به آنها یک حمله 0.5٪ × تعداد گیاهان مغناطیسی را بازنشانی می کند و به آنها اعطا می کند.",
       "source": {
         "name": "",
         "desc": "磁力护盾：\n◆<color=red>多功能南瓜</color>：出场时，使磁力系统中的植物获得磁力计数30倍的护盾\n◆<color=red>多功能杨桃</color>：出场时，使磁力系统中的植物拥有磁力计数0.5%的攻击力加成"
@@ -282,7 +282,7 @@
     },
     "35": {
       "name": "قطبیت دوگانه",
-      "desc": "<color=red> Omni Pumpkin </color> & <color=red> Quasar </color>: اکنون دو برابر تعداد گیاهان مغناطیسی محاسبه می شود",
+      "desc": "<color=red> کدو حلوایی همه‌جانبه </color> & <color=red> کوازار </color>: اکنون دو برابر تعداد گیاهان مغناطیسی محاسبه می شود",
       "source": {
         "name": "",
         "desc": "磁能科技：\n◆<color=red>多功能南瓜</color>：被计入磁力植物数量时，额外计入一次\n◆<color=red>多功能杨桃</color>：共享以上效果"
@@ -290,7 +290,7 @@
     },
     "36": {
       "name": "نفس انفجاری",
-      "desc": "زیرگونه <color=red> Pyroboros Pot </color> قفل شد <color=red> Dragonbreath Torcher </color>: فرکانس انفجار × 2 <color=red> Pyroboros Pot </color>: مدت زمان افزایش سرعت × 2",
+      "desc": "زیرگونه <color=red> گلدان پیروبوروس </color> قفل شد <color=red> مشعل نفس اژدها </color>: فرکانس انفجار × 2 <color=red> گلدان پیروبوروس </color>: مدت زمان افزایش سرعت × 2",
       "source": {
         "name": "",
         "desc": "爆裂连珠：\n<nobr>·解锁<color=red>烈焰盘龙盆</color></nobr>\n◆<color=red>烈焰竹龙</color>：吐息的爆炸频率翻倍\n◆<color=red>烈焰盘龙盆</color>：提供的速度加成时间翻倍"
@@ -298,7 +298,7 @@
     },
     "37": {
       "name": "حرکت حرارتی",
-      "desc": "<color=red> Dragonbreath Torcher </color>: هر ضربه زامبی توسط <color=red> Dragonbreath Torcher نفس آتش </color> آسیب ضربه بعدی همان حمله را 1٪ افزایش می دهد، تا 400٪ روی هم قرار می گیرد. <color=red> Pyroboros Pot </color>: افکت های <color=red> Cherry Bomb </color> و <color=red> Jalapeno </color> را هر 4 ثانیه فعال می کند",
+      "desc": "<color=red> مشعل نفس اژدها </color>: هر ضربه زامبی توسط <color=red> مشعل نفس اژدها نفس آتش </color> آسیب ضربه بعدی همان حمله را 1٪ افزایش می دهد، تا 400٪ روی هم قرار می گیرد. <color=red> گلدان پیروبوروس </color>: افکت های <color=red> بمب گیلاس </color> و <color=red> هالوپینو </color> را هر 4 ثانیه فعال می کند",
       "source": {
         "name": "",
         "desc": "烈火锋芒：\n◆<color=red>烈焰竹龙</color>：一轮吐息中，每命中一个僵尸，下一段伤害增加1%，最高增加400%\n◆<color=red>烈焰盘龙盆</color>：每4秒会释放樱桃炸弹和火爆辣椒效果"
@@ -306,7 +306,7 @@
     },
     "38": {
       "name": "جبهه سرد",
-      "desc": "زیرگونه <color=red> Oblivion-shroom </color> قفل شد <color=red> Avalanche-shroom </color> : +100 انرژی اولیه <color=red> Oblivion-shroom </color> : آسیب × 2",
+      "desc": "زیرگونه <color=red> قارچ فراموشی </color> قفل شد <color=red> قارچ بهمنی </color> : +100 انرژی اولیه <color=red> قارچ فراموشی </color> : آسیب × 2",
       "source": {
         "name": "",
         "desc": "悬冰百丈：\n<nobr>·解锁<color=red>寂灭寒冰菇</color></nobr>\n◆<color=red>冷寂寒冰菇</color>：额外计入100层极寒之力\n◆<color=red>寂灭寒冰菇</color>：攻击力+100%"
@@ -314,7 +314,7 @@
     },
     "39": {
       "name": "افق یخ زده",
-      "desc": "<color=red> Avalanche-shroom </color>: شعاع حمله × 2 <color=red> Oblivion-shroom </color>: فاصله حمله به نصف کاهش یافت",
+      "desc": "<color=red> قارچ بهمنی </color>: شعاع حمله × 2 <color=red> قارچ فراموشی </color>: فاصله حمله به نصف کاهش یافت",
       "source": {
         "name": "",
         "desc": "冰封千里：\n◆<color=red>冷寂寒冰菇</color>：索敌半径翻倍\n◆<color=red>寂灭寒冰菇</color>：协同攻击间隔减半"
@@ -322,7 +322,7 @@
     },
     "40": {
       "name": "قدرت محرمانه",
-      "desc": "Mesmer <color=red> Cattail </color>: سی دی توانایی نصف شده، شعاع توانایی +0.5 کاشی",
+      "desc": "Mesmer <color=red> دم‌گربه‌ای </color>: سی دی توانایی نصف شده، شعاع توانایی +0.5 کاشی",
       "source": {
         "name": "",
         "desc": "泳池派对：\n<color=red>魔法猫娘·炫彩</color>：炫彩魔法冷却时间减半，作用半径增加0.5格"
@@ -330,7 +330,7 @@
     },
     "41": {
       "name": "نیش عشق",
-      "desc": "مسمر <color=red> Cattail </color>: زامبی های هیپنوتیزم شده توسط توانایی او 30 درصد آسیب واقعی اضافی وارد می کنند که کاهش آسیب هنگام گاز گرفتن را نادیده می گیرد.",
+      "desc": "مسمر <color=red> دم‌گربه‌ای </color>: زامبی های هیپنوتیزم شده توسط توانایی او 30 درصد آسیب واقعی اضافی وارد می کنند که کاهش آسیب هنگام گاز گرفتن را نادیده می گیرد.",
       "source": {
         "name": "",
         "desc": "爱与记忆：\n<color=red>魔法猫娘·炫彩</color>：炫彩魔法魅惑的僵尸，会在啃咬时追加30%无视减伤的伤害"
@@ -338,7 +338,7 @@
     },
     "42": {
       "name": "بادگیر",
-      "desc": "<color=red> Quetzalcoatl Blover </color>: پاداش آسیب اثر سرگیجه 20% → 40% و حملات ارزش DR را تا 10 کاهش می دهد.",
+      "desc": "<color=red> بلوور کوئتزالکوآتل </color>: پاداش آسیب اثر سرگیجه 20% → 40% و حملات ارزش DR را تا 10 کاهش می دهد.",
       "source": {
         "name": "",
         "desc": "风蚀空旅：\n<color=red>风神三叶草</color>：施加的易伤效果翻倍，且会削减10点护甲"
@@ -346,7 +346,7 @@
     },
     "43": {
       "name": "بادهای تند",
-      "desc": "<color=red> Quetzalcoatl Blover </color> : <color=red> Blover </color> سی دی تخم ریزی 10s → 3s",
+      "desc": "<color=red> بلوور کوئتزالکوآتل </color> : <color=red> بلوور </color> سی دی تخم ریزی 10s → 3s",
       "source": {
         "name": "",
         "desc": "飓风相生：\n<color=red>风神三叶草</color>：生成三叶草的速度提高到三秒一次"
@@ -354,7 +354,7 @@
     },
     "44": {
       "name": "هت تریک",
-      "desc": "<color=red> SP Cryomancer Pea </color>: هر بار که پرتابه های <color=red> Cryomancer Pea </color> کمانه می کنند، آسیب آن 10 درصد افزایش می یابد. در سطح 2، مقدار کمانه × 3",
+      "desc": "<color=red> SP نخود کرایومانسر </color>: هر بار که پرتابه های <color=red> نخود کرایومانسر </color> کمانه می کنند، آسیب آن 10 درصد افزایش می یابد. در سطح 2، مقدار کمانه × 3",
       "source": {
         "name": "",
         "desc": "举世无双：\n<color=red>魔法寒冰射手</color>：子弹每次弹射后，伤害额外增加10%\n魔力2级时，弹射次数×3"
@@ -362,7 +362,7 @@
     },
     "45": {
       "name": "طلسم شده",
-      "desc": "<color=red> SP Cryomancer Pea </color> : <color=red> Cryomancer Pea پرتابه های </color> اکنون در هنگام کمانه کردن، باس های هدف گیری با بالاترین HP را در اولویت قرار می دهند. در سطح 2، زامبی هایی که توسط پرتابه های کمانه دار مورد اصابت قرار می گیرند، 10 درصد آسیب اضافی می گیرند",
+      "desc": "<color=red> SP نخود کرایومانسر </color> : <color=red> نخود کرایومانسر پرتابه های </color> اکنون در هنگام کمانه کردن، باس های هدف گیری با بالاترین HP را در اولویت قرار می دهند. در سطح 2، زامبی هایی که توسط پرتابه های کمانه دار مورد اصابت قرار می گیرند، 10 درصد آسیب اضافی می گیرند",
       "source": {
         "name": "",
         "desc": "聪明绝顶：\n<color=red>魔法寒冰射手</color>：子弹优先弹射韧性最高的BOSS类僵尸\n魔力2级时，被子弹弹射过的僵尸，受到的伤害增加10%"
@@ -370,7 +370,7 @@
     },
     "46": {
       "name": "لاشخور نجات",
-      "desc": "<color=red> Ender Pumpkin Chest </color>: می تواند اجسام فلزی ریخته شده را ذخیره کند و از آنها برای التیام آجیل گیگا مکا استفاده کند. اول اولویت دادن به یکی با کمترین HP",
+      "desc": "<color=red> صندوق کدوی حلوایی اندر </color>: می تواند اجسام فلزی ریخته شده را ذخیره کند و از آنها برای التیام آجیل گیگا مکا استفاده کند. اول اولویت دادن به یکی با کمترین HP",
       "source": {
         "name": "",
         "desc": "自动化升级：\n<color=red>末影南瓜箱子</color>：能存储铁器掉落物，并优先对血量最低的超级机械坚果使用"
@@ -378,7 +378,7 @@
     },
     "47": {
       "name": "سینه اندر بزرگ",
-      "desc": "<color=red> Ender Pumpkin Chest </color>: محدودیت پشته برای هر شکاف جداگانه اکنون برای همه صندوق های <color=red> Pumpkin </color> دو برابر شده است.",
+      "desc": "<color=red> صندوق کدوی حلوایی اندر </color>: محدودیت پشته برای هر شکاف جداگانه اکنون برای همه صندوق های <color=red> کدو حلوایی </color> دو برابر شده است.",
       "source": {
         "name": "",
         "desc": "堆叠升级：\n所有南瓜箱子的单个槽位的堆叠上限翻倍"
@@ -418,7 +418,7 @@
     },
     "1004": {
       "name": "کپی سریع",
-      "desc": "<color=red> Imitater </color> شارژ مجدد: 5 دقیقه → 50 ثانیه",
+      "desc": "<color=red> کپی‌زن </color> شارژ مجدد: 5 دقیقه → 50 ثانیه",
       "source": {
         "name": "",
         "desc": "复制中心：模仿者冷却时间降低至50秒"
@@ -490,7 +490,7 @@
     },
     "1013": {
       "name": "گیلاس در بالا",
-      "desc": "<color=red> واقعی Cherry Bomb </color>: گیلاس های انفجاری اکنون حداقل 1800 آسیب وارد می کنند، دامنه انفجار را افزایش می دهند و باعث آسیب Cremator می شوند.",
+      "desc": "<color=red> واقعی بمب گیلاس </color>: گیلاس های انفجاری اکنون حداقل 1800 آسیب وارد می کنند، دامنه انفجار را افزایش می دهند و باعث آسیب Cremator می شوند.",
       "source": {
         "name": "",
         "desc": "真正的樱桃炸弹：植物方的樱桃爆炸伤害不会低于1800，范围扩大且造成灰烬伤害"
@@ -514,7 +514,7 @@
     },
     "1016": {
       "name": "جذابیت احیا کننده",
-      "desc": "زامبی‌های هیپنوتیزم شده 500% آسیب و 80% کاهش آسیب دریافت می‌کنند (هشدار: همچنین باعث می‌شود زامبی‌های روزنامه Cherry از Empress/<color=red> Enchantress-shroom </color> روزنامه خود را در صورت احضار از دست ندهند!!)",
+      "desc": "زامبی‌های هیپنوتیزم شده 500% آسیب و 80% کاهش آسیب دریافت می‌کنند (هشدار: همچنین باعث می‌شود زامبی‌های روزنامه Cherry از Empress/<color=red> قارچ افسونگر </color> روزنامه خود را در صورت احضار از دست ندهند!!)",
       "source": {
         "name": "",
         "desc": "肉身成圣：魅惑僵尸获得500%啃咬伤害加成和80%减伤"
@@ -522,7 +522,7 @@
     },
     "1017": {
       "name": "آبشار کیهانی",
-      "desc": "تمام خنک‌سازی‌های حمله Meteors به نصف کاهش یافته است\nDMG پایه Meteor به ازای هر <color=red> Magnetar </color> در میدان 300 افزایش یافت",
+      "desc": "تمام خنک‌سازی‌های حمله Meteors به نصف کاهش یافته است\nDMG پایه Meteor به ازای هر <color=red> مگنتار </color> در میدان 300 افزایش یافت",
       "source": {
         "name": "",
         "desc": "斗转星移：所有的流星冷却缩短为原来的1/2，且场上每多一个究极杨桃大帝则提升300基础伤害"
@@ -554,7 +554,7 @@
     },
     "1021": {
       "name": "Coldsnap Insight I",
-      "desc": "ارتقا <color=red> Cryomancer Pea </color> به <color=red> SP Cryomancer Pea </color> (سطح 1)",
+      "desc": "ارتقا <color=red> نخود کرایومانسر </color> به <color=red> SP نخود کرایومانسر </color> (سطح 1)",
       "source": {
         "name": "",
         "desc": "魔力升级：魔法寒冰射手魔力提升为1级"
@@ -562,7 +562,7 @@
     },
     "1022": {
       "name": "Coldsnap Insight II",
-      "desc": "<color=red> SP Cryomancer Pea </color> را به سطح 2 ارتقا دهید",
+      "desc": "<color=red> SP نخود کرایومانسر </color> را به سطح 2 ارتقا دهید",
       "source": {
         "name": "",
         "desc": "<color=#800080>魔力升级</color>：魔法寒冰射手魔力提升为2级"
@@ -570,7 +570,7 @@
     },
     "2000": {
       "name": "روز قیامت",
-      "desc": "درست است <color=red>Doom-shroom</color>: پوسته های نابودی اکنون یک انفجار بدون دهانه را آزاد می کنند <color=red>Doom-shroom</color> در هنگام برخورد",
+      "desc": "درست است <color=red>قارچ نابودی</color>: پوسته های نابودی اکنون یک انفجار بدون دهانه را آزاد می کنند <color=red>قارچ نابودی</color> در هنگام برخورد",
       "source": {
         "name": "",
         "desc": "【<nobr>真正的毁灭菇</nobr>】：毁灭菇子弹会在命中时释放毁灭菇爆炸（不留坑洞）"
@@ -658,7 +658,7 @@
     },
     "3000": {
       "name": "سنگر ابدی",
-      "desc": "وقتی زامبیزیلا و <color=red>Obsidian Tall-nut</color> (یا زیر گونه های آنها) هر دو وجود دارند ، زامبیزیلا/<color=red>Garlizilla</color> دیگر حداکثر حد مقاومت را ندارد و <color=red>Obsidian Tall-nut</color>/<color=red>Obsidian Mine</color> 90 درصد خسارت رو کاهش ميده",
+      "desc": "وقتی زامبیزیلا و <color=red>گردوی بلند ابسیدین</color> (یا زیر گونه های آنها) هر دو وجود دارند ، زامبیزیلا/<color=red>سیرزیلا</color> دیگر حداکثر حد مقاومت را ندارد و <color=red>گردوی بلند ابسیدین</color>/<color=red>مین ابسیدین</color> 90 درصد خسارت رو کاهش ميده",
       "source": {
         "name": "",
         "desc": "<color=#800080>【我是传奇】</color>：\n<color=red>究极樱桃战神</color>和<color=red>究极黑曜石高坚果</color>同时在场时：前者不再有血量上限，后者额外获得90%减伤\n<color=red>究极毒蒜战神、究极黑曜石土豆坚果</color>共享以上效果"
@@ -666,7 +666,7 @@
     },
     "3001": {
       "name": "همگرایی اختری",
-      "desc": "If there are at least 6 <color=red>Magnetars</color> and 6 <color=red>Helios Cabbages</color> on the field, the Mini Sun summoned by the <color=red>Helios Cabbage</color> will never disappear, and will keep summoning Helios Meteors, while <color=red>Magnetars</color> can consume sun for more damage but can only attacks its lane",
+      "desc": "If there are at least 6 <color=red>مگنتار‌ها</color> and 6 <color=red>کلم هلیوس‌ها</color> on the field, the Mini Sun summoned by the <color=red>کلم هلیوس</color> will never disappear, and will keep summoning Helios Meteors, while <color=red>مگنتار‌ها</color> can consume sun for more damage but can only attacks its lane",
       "source": {
         "name": "",
         "desc": "<color=#800080>【星神合一】</color>：\n场上<color=red>究极杨桃大帝</color>和<color=red>究极太阳神卷心菜</color>数量均不小于6时：前者的子弹将如后者般金光闪闪；后者召唤的太阳恒存；且二者会合力召唤太阳神流星"
@@ -674,7 +674,7 @@
     },
     "3002": {
       "name": "کل قدرت آتش",
-      "desc": "<color=red> Gatling Cherrybomber </color> اکنون عکس های خود را به طور مساوی در سه لاین با مسیرهای سینوسی و کسینوس پخش می کند، انفجار <color=red> Jalapeno </color> Squashwoods جهنمی خواص <color=red> Cherry Bomb Cherry Bomb </color> را به دست می آورد و نسبت های انفجاری بیشتری را به همراه دارد. بمب افکن های گیلاس پس از عبور از اسکواش وودهای دوزخی",
+      "desc": "<color=red> بمب‌افکن گیلاسی گتلینگ </color> اکنون عکس های خود را به طور مساوی در سه لاین با مسیرهای سینوسی و کسینوس پخش می کند، انفجار <color=red> هالوپینو </color> چوب اسکواش‌ها جهنمی خواص <color=red> بمب گیلاس بمب گیلاس </color> را به دست می آورد و نسبت های انفجاری بیشتری را به همراه دارد. بمب افکن های گیلاس پس از عبور از اسکواش وودهای دوزخی",
       "source": {
         "name": "",
         "desc": "<color=#800080>【火力全开】</color>：\n<color=red>究极樱桃射手</color>攻击时上下两行会有爆炸樱桃子弹协同射击；<color=red>究极火爆窝炬</color>的辣椒火焰将附带樱桃爆炸的属性；爆炸樱桃子弹会促进且按前者数量增伤后者的火焰"
@@ -682,7 +682,7 @@
     },
     "3003": {
       "name": "فانوس آسمانی",
-      "desc": "هنگامی که حداقل 6 <color=red> Magnetars </color> و 6 <color=red> سلن کلم </color> در میدان وجود داشته باشد، مینی ماه احضار شده سلن ناپدید نمی شود و هر سلن سطوح عظیمی از Lumos را ارائه می دهد، در حالی که <color=red> Magnetars </color> بیشترین آسیب را به زامبی ها وارد می کند.",
+      "desc": "هنگامی که حداقل 6 <color=red> مگنتار‌ها </color> و 6 <color=red> سلن کلم </color> در میدان وجود داشته باشد، مینی ماه احضار شده سلن ناپدید نمی شود و هر سلن سطوح عظیمی از Lumos را ارائه می دهد، در حالی که <color=red> مگنتار‌ها </color> بیشترین آسیب را به زامبی ها وارد می کند.",
       "source": {
         "name": "",
         "desc": "<color=#800080>【星月护符】</color>：\n场上<color=red>究极杨桃大帝</color>和<color=red>究极月亮神卷心菜</color>数量均不小于6时：前者的子弹会额外伤害场上韧性最高的僵尸；后者会大量提升全场光照，且召唤的月亮恒存"
@@ -690,7 +690,7 @@
     },
     "3004": {
       "name": "افق رویداد",
-      "desc": "خربزه‌های تگرگ از شکاف‌های سحابی Maelonstrom اکنون آسیب 6× می‌آورند و تکینگی‌هایی ایجاد می‌کنند، و <color=red> Cosmo-pult </color> همیشه سیاهچاله‌های نهایی را لو می‌دهد. هنگامی که یک سیاهچاله نهایی فرو می ریزد، تمام تکینگی ها را نیز منفجر می کند تا آسیب خود را بیشتر کند.",
+      "desc": "خربزه‌های تگرگ از شکاف‌های سحابی Maelonstrom اکنون آسیب 6× می‌آورند و تکینگی‌هایی ایجاد می‌کنند، و <color=red> منجنیق کیهانی </color> همیشه سیاهچاله‌های نهایی را لو می‌دهد. هنگامی که یک سیاهچاله نهایی فرو می ریزد، تمام تکینگی ها را نیز منفجر می کند تا آسیب خود را بیشتر کند.",
       "source": {
         "name": "",
         "desc": "<color=#800080>【永寂新星】</color>：\n<color=red>究极冰神西瓜</color>的星云的子弹伤害x6，且会生成黑洞扭曲；<color=red>究极超时空玉米</color>一定投出究极黑洞；究极黑洞坍缩时会引爆所有黑洞扭曲以增加自身坍缩伤害"
@@ -698,7 +698,7 @@
     },
     "3005": {
       "name": "خشم بهشت",
-      "desc": "روی یک <color=red> Vulcannon </color> بارگذاری شده کلیک کنید در حالی که یک Epic <color=red> Twin Inferno-nut </color> را با دستکش در دست دارید تا همه <color=red> Vulcannon </color> دوباره بارگذاری شده در زمین یک حمله هم افزایی به سمت آسمان انجام دهند. هر هشتمین شلیک اینفرنو شل، یک شهاب جهنمی را فراخوانی می‌کند که ۸۰× آسیب وارد می‌کند و تمام زامبی‌های روی صفحه را از بین می‌برد.",
+      "desc": "روی یک <color=red> توپ ولکان </color> بارگذاری شده کلیک کنید در حالی که یک Epic <color=red> گردوی جهنمی دوقلو </color> را با دستکش در دست دارید تا همه <color=red> توپ ولکان </color> دوباره بارگذاری شده در زمین یک حمله هم افزایی به سمت آسمان انجام دهند. هر هشتمین شلیک اینفرنو شل، یک شهاب جهنمی را فراخوانی می‌کند که ۸۰× آسیب وارد می‌کند و تمام زامبی‌های روی صفحه را از بین می‌برد.",
       "source": {
         "name": "",
         "desc": "<color=#800080>【力量会给予希望】</color>：\n手套抓取<color=red>究极火焰帝果</color>给予<color=red>究极爆破加农炮</color>时，全场的后者会进行连携攻击，每8发炮弹形成一颗爆破陨石降落，对全场僵尸造成毁灭性打击"
@@ -706,7 +706,7 @@
     },
     "3006": {
       "name": "گلوله جهنم",
-      "desc": "وقتی <color=red> Cherrybomber Drone </color> بالای Epic <color=red> Gatling Frenzy-shroom </color> قرار می گیرد، هر چه بیشتر حمله کنند، گلوله های بیشتری در رگبار بعدی شلیک می کنند. این پاداش پس از توقف حمله آنها کاهش می یابد. (هشدار: به مقادیر سرطانی پرتابه منجر می شود!!)",
+      "desc": "وقتی <color=red> پهپاد بمب‌افکن گیلاسی </color> بالای Epic <color=red> قارچ جنون گتلینگ </color> قرار می گیرد، هر چه بیشتر حمله کنند، گلوله های بیشتری در رگبار بعدی شلیک می کنند. این پاداش پس از توقف حمله آنها کاهش می یابد. (هشدار: به مقادیر سرطانی پرتابه منجر می شود!!)",
       "source": {
         "name": "",
         "desc": "<color=#800080>【无限火力】</color>：\n<color=red>究极浮空樱桃射手</color>与<color=red>究极毁灭胆小菇</color>协同攻击时，发射的子弹数会疯狂增长。停止攻击后该增幅会逐渐衰减"
@@ -714,7 +714,7 @@
     },
     "3007": {
       "name": "اولترانووا",
-      "desc": "<color=red> Photon Splitter </color> می تواند روی هر <color=red> Atomheart Plantern </color> جلویی قفل شود (برای انتخاب کلیک کنید) تا آن را شارژ کنید. هنگامی که انرژی از 10k فراتر می رود، روشنایی آن افزایش می یابد و آسیب زیادی وارد می کند و زامبی ها را در شعاع خود کند می کند. در 100k، در یک سیاهچاله فرو می ریزد و منفجر می شود و تمام زامبی های روی صفحه را ویران می کند. (هشدار: دارای چراغ های چشمک زن)",
+      "desc": "<color=red> شکاف‌دهنده فوتونی </color> می تواند روی هر <color=red> فانوس گیاهی قلب اتمی </color> جلویی قفل شود (برای انتخاب کلیک کنید) تا آن را شارژ کنید. هنگامی که انرژی از 10k فراتر می رود، روشنایی آن افزایش می یابد و آسیب زیادی وارد می کند و زامبی ها را در شعاع خود کند می کند. در 100k، در یک سیاهچاله فرو می ریزد و منفجر می شود و تمام زامبی های روی صفحه را ویران می کند. (هشدار: دارای چراغ های چشمک زن)",
       "source": {
         "name": "",
         "desc": "<color=#800080>【超新星爆发】</color>：\n<color=red>究极流光射手</color>可为任意行的<color=red>究极路灯花</color>输送光能。后者光能较高时进入超频攻击状态，最终在耀眼的光芒中爆发，对全场僵尸造成毁灭性打击"
@@ -722,7 +722,7 @@
     },
     "3008": {
       "name": "معجزه کوچک",
-      "desc": "وقتی <color=red> Litter-pult </color> و <color=red> SP Gatling Icicle-shroom </color> روی یک کاشی کاشته می شوند، پرتابه های دومی یک بار دیگر تقسیم می شوند. پرتابه های معمولی و خاص هر دو گیاه برخی از خواص را از شلیک های یکدیگر به ارث می برند. (هشدار: باعث تاخیر می شود)",
+      "desc": "وقتی <color=red> منجنیق آشغال </color> و <color=red> SP قارچ قندیل یخی گتلینگ </color> روی یک کاشی کاشته می شوند، پرتابه های دومی یک بار دیگر تقسیم می شوند. پرتابه های معمولی و خاص هر دو گیاه برخی از خواص را از شلیک های یکدیگر به ارث می برند. (هشدار: باعث تاخیر می شود)",
       "source": {
         "name": "",
         "desc": "<color=#800080>【小小作战】</color>：\n<color=red>究极小投手</color>与<color=red>究极寒冰小喷菇</color>被密植在同一格时。前者的子弹会额外分裂一次；二者的普通子弹和特殊子弹将会获得对方子弹的部分特点"
@@ -730,7 +730,7 @@
     },
     "3009": {
       "name": "خشم عنصری",
-      "desc": "<color=red> Doominator </color> اکنون تخم ریزی می کند <color=red> Obsidian Tall-nut </color> زامبی های یخی، پرتابه اصلی <color=red> Napalm-shroom </color> به یک خربزه ابسیدین اضافی تقسیم می شود. ایجاد آسیب AoE برابر با قدرت حمله اولیه خربزه که به ازای هر گیاه یخ، برف و آتش موجود در چمن 100٪ افزایش می یابد و هم افزایی بین Enflamed و Chill debuff باز می شود.",
+      "desc": "<color=red> دومیناتور </color> اکنون تخم ریزی می کند <color=red> گردوی بلند ابسیدین </color> زامبی های یخی، پرتابه اصلی <color=red> قارچ ناپالم </color> به یک خربزه ابسیدین اضافی تقسیم می شود. ایجاد آسیب AoE برابر با قدرت حمله اولیه خربزه که به ازای هر گیاه یخ، برف و آتش موجود در چمن 100٪ افزایش می یابد و هم افزایی بین Enflamed و Chill debuff باز می شود.",
       "source": {
         "name": "",
         "desc": "<color=#800080>【元素反应】</color>：\n<color=red>究极大喷菇</color>能生成黑曜石雪爪僵尸；<color=red>究极火神弹弹菇</color>主子弹额外分裂一个伤害受冰火植物数量增幅的黑曜石瓜；寒冷和红温状态相遇时会产生黑曜爆炸"
@@ -738,7 +738,7 @@
     },
     "3010": {
       "name": "دوزخ همه‌جانبه",
-      "desc": "<color=red> Infernal Sparkwood </color> اکنون به جای یک مسیر واحد در تخم ریزی گیاه تند، چمن را مشتعل می کند.  پرتابه های <color=red> SP Phoenix Threepeater </color> و هواپیماهای بدون سرنشین هنگام عبور از <color=red> Infernal Sparkwood </color> به همه خطوط تقسیم می شوند.",
+      "desc": "<color=red> چوب جرقه جهنمی </color> اکنون به جای یک مسیر واحد در تخم ریزی گیاه تند، چمن را مشتعل می کند.  پرتابه های <color=red> SP سه‌تایی ققنوس </color> و هواپیماهای بدون سرنشین هنگام عبور از <color=red> چوب جرقه جهنمی </color> به همه خطوط تقسیم می شوند.",
       "source": {
         "name": "",
         "desc": "<color=#800080>【星火燎原】</color>：\n<color=red>究极火爆星炬</color>释放一行辣椒火焰升级为每行释放；<color=red>究极浴火射手、究极飞火射手</color>的子弹被前者影响后会分裂为每行各一发"
@@ -770,15 +770,15 @@
     },
     "4003": {
       "name": "عزیزم جیل",
-      "desc": "یک بچه جیل را احضار می کند تا برای شما بجنگد (جایگزین حیوان خانگی فعلی). هر 15 ثانیه، او یک حمله تصادفی انجام می‌دهد: زامبی‌های هیپنوتیزم شده Clown-in-the-Box در هر خط را احضار می‌کند یا مواد منفجره (در سراسر خط یا سراسری) پرتاب می‌کند. مقیاس آسیب انفجار با سطح xp",
+      "desc": "یک بچه جیل را احضار می کند تا برای شما بجنگد (جایگزین حیوان خانگی فعلی). هر 15 ثانیه، او یک حمله تصادفی انجام می‌دهد: زامبی‌های هیپنوتیزم شده دلقک در جعبه در هر خط را احضار می‌کند یا مواد منفجره (در سراسر خط یا سراسری) پرتاب می‌کند. مقیاس آسیب انفجار با سطح xp",
       "source": {
         "name": "",
         "desc": "【缩小射线】：迷你玩偶匣皇后将会随同作战。每15秒随机触发一种：召唤小丑王僵尸、向前方扔出大量玩偶匣炸弹、在每个僵尸脚下引发玩偶匣爆炸。本系列词条只会生效一个"
       }
     },
     "4004": {
-      "name": "مینی Pozeidon",
-      "desc": "یک Mini Pozeidon را احضار می کند تا برای شما بجنگد (جایگزین حیوان خانگی فعلی). هر 5 ثانیه یکبار سه گانه خود را به جلو پرتاب می کند که با انفجار زامبی ها را سوراخ کرده و به آنها آسیب می رساند. اگر mini-boss Pozeidon حضور داشته باشد، در عوض هر 10 ثانیه، 4 تریدنت در هر خط پرتاب می کند.",
+      "name": "مینی پوزیدون",
+      "desc": "یک پوزیدون مینی را احضار می کند تا برای شما بجنگد (جایگزین حیوان خانگی فعلی). هر 5 ثانیه یکبار سه گانه خود را به جلو پرتاب می کند که با انفجار زامبی ها را سوراخ کرده و به آنها آسیب می رساند. اگر mini-boss پوزیدون حضور داشته باشد، در عوض هر 10 ثانیه، 4 تریدنت در هر خط پرتاب می کند.",
       "source": {
         "name": "",
         "desc": "【缩小射线】：迷你渊海三叉戟将会随同作战。每5秒向前方投出三叉戟，在穿刺及爆炸时伤害僵尸。与原型领袖共场时，每10秒在每行投出4个三叉戟。本系列词条只会生效一个"
@@ -786,23 +786,23 @@
     },
     "4005": {
       "name": "دوک جوان",
-      "desc": "دوک جوان را احضار می کند تا برای شما بجنگد (جایگزین حیوان خانگی فعلی می شود). به سرعت گلوله‌های نخود آهنی را به سمت جلو شلیک می‌کند و هر 20 ثانیه یک ستون از اسب‌های جنگی کوچک را احضار می‌کند تا به زامبی‌ها حمله کنند و روح‌های زامبی را از آن‌هایی که ضربه می‌زنند بسازند. اگر مینی رئیس Archduke Deathrider حضور داشته باشد، فاصله احضار او نصف می شود. (هشدار: باعث تاخیر عظیم می شود!!)",
+      "desc": "دوک جوان را احضار می کند تا برای شما بجنگد (جایگزین حیوان خانگی فعلی می شود). به سرعت گلوله‌های نخود آهنی را به سمت جلو شلیک می‌کند و هر 20 ثانیه یک ستون از اسب‌های جنگی کوچک را احضار می‌کند تا به زامبی‌ها حمله کنند و روح‌های زامبی را از آن‌هایی که ضربه می‌زنند بسازند. اگر مینی رئیس آرشیدوک مرگ‌سوار حضور داشته باشد، فاصله احضار او نصف می شود. (هشدار: باعث تاخیر عظیم می شود!!)",
       "source": {
         "name": "",
         "desc": "【缩小射线】：迷你黑橄榄大帅将会随同作战。快速发射小铁豆。每20秒召唤一列迷你战马冲杀僵尸并生成巫毒虚影。与原型领袖共场时，召唤战马所需时间减半。本系列词条只会生效一个"
       }
     },
     "4006": {
-      "name": "Imperor جوجه کشی",
-      "desc": "یک Imperor جوجه کشی را احضار می کند تا برای شما بجنگد (جایگزین حیوان خانگی فعلی). هر 10 ثانیه، او تعداد معینی از زامبی ها (بر اساس سطح XP) را به زامبی های Chicken Jockey یا Hydrofowl تبدیل می کند. اگر mini-boss Imperor's Ark of the Duck وجود داشته باشد، حداکثر تعداد تبدیل ها دو برابر می شود.",
+      "name": "امپراتور جوجه کشی",
+      "desc": "یک امپراتور جوجه کشی را احضار می کند تا برای شما بجنگد (جایگزین حیوان خانگی فعلی). هر 10 ثانیه، او تعداد معینی از زامبی ها (بر اساس سطح XP) را به زامبی های جاکی مرغ یا پرنده آبی تبدیل می کند. اگر mini-boss کشتی اردک امپراتور وجود داشته باشد، حداکثر تعداد تبدیل ها دو برابر می شود.",
       "source": {
         "name": "",
         "desc": "【缩小射线】：迷你小鬼国王将会随同作战。每10秒将一定数量的僵尸转化为鸡骑士或鸡快艇。与原型领袖共场时，转化数量上限翻倍。本系列词条只会生效一个"
       }
     },
     "4007": {
-      "name": "Skyglider Mecha",
-      "desc": "یک Skyglider Mecha را احضار می کند تا برای شما بجنگد (جایگزین حیوان خانگی فعلی). آسیب ناشی از انفجارهای <color=red> Jack-in-the-Box </color> در سمت گیاه را افزایش می دهد و هر 1.5 ثانیه یک ماده منفجره را به سمت زامبی ها شلیک می کند (هر سومین حمله در هر ردیف شلیک می شود). اگر mini-boss Skystrider Mecha وجود داشته باشد، فاصله حمله حیوان خانگی نصف می شود.",
+      "name": "مکای آسمان‌ران",
+      "desc": "یک مکای آسمان‌ران را احضار می کند تا برای شما بجنگد (جایگزین حیوان خانگی فعلی). آسیب ناشی از انفجارهای <color=red> جک در جعبه </color> در سمت گیاه را افزایش می دهد و هر 1.5 ثانیه یک ماده منفجره را به سمت زامبی ها شلیک می کند (هر سومین حمله در هر ردیف شلیک می شود). اگر mini-boss مکای آسمان‌ران وجود داشته باشد، فاصله حمله حیوان خانگی نصف می شود.",
       "source": {
         "name": "",
         "desc": "【缩小射线】：迷你鱼型裂空机甲将会随同作战。使植物方飞艇炸弹伤害增加。每1.5秒发射炮弹，每3次在每行发射。与原型领袖共场时，自身攻速翻倍。本系列词条只会生效一个"
@@ -818,7 +818,7 @@
     },
     "5001": {
       "name": "سازگاری نامطلوب",
-      "desc": "گیاهان به ازای هر Zombie Modifier که دارید، 5٪ پاداش خسارت دریافت می کنند",
+      "desc": "گیاهان به ازای هر زامبی Modifier که دارید، 5٪ پاداش خسارت دریافت می کنند",
       "source": {
         "name": "",
         "desc": "【诅咒之力】：每拥有一个僵尸词条，植物攻击力+5%"
@@ -826,7 +826,7 @@
     },
     "5002": {
       "name": "تیغ الهی",
-      "desc": "باز کردن قفل <color=red> Swordsage Starfruit </color>",
+      "desc": "باز کردن قفل <color=red> میوه ستاره‌ای حکیم شمشیر </color>",
       "source": {
         "name": "",
         "desc": "【诸神黄昏】：获得究极剑仙杨桃的使用权限"
@@ -834,7 +834,7 @@
     },
     "5003": {
       "name": "نفرین غرور",
-      "desc": "Odyssey Plants' Attack و max HP 90% کاهش یافته است، اما همه گیاهان دیگر اکنون 40× Attack & Max HP و 2× Attack Speed دارند.",
+      "desc": "اودیسه Plants' Attack و max HP 90% کاهش یافته است، اما همه گیاهان دیگر اکنون 40× Attack & حداکثر HP و 2× Attack Speed دارند.",
       "source": {
         "name": "",
         "desc": "【倒反天罡】：究极系列植物的攻击与韧性减少90%，其他植物的攻击与韧性增加39倍，速度增加2倍"
@@ -857,7 +857,7 @@
       }
     },
     "6001": {
-      "name": "Zombizilla Mastery I",
+      "name": "زامبیزیلا Mastery I",
       "desc": "زامبیزیلا: قدرت شفابخش +100%",
       "source": {
         "name": "",
@@ -865,56 +865,56 @@
       }
     },
     "6002": {
-      "name": "Zombizilla Mastery II",
-      "desc": "Zombizilla: Attack Damage +50%",
+      "name": "زامبیزیلا Mastery II",
+      "desc": "زامبیزیلا: Attack Damage +50%",
       "source": {
         "name": "",
         "desc": "究极樱桃战神专精II：究极樱桃战神造成的伤害+50%"
       }
     },
     "6003": {
-      "name": "تسلط Gatling Cherrybomber I",
-      "desc": "<color=red> Gatling Cherrybomber </color>: گیلاس و انواع دیگر از شعاع انفجار پرتابه +50٪ و آسیب +100٪",
+      "name": "تسلط بمب‌افکن گیلاسی گتلینگ I",
+      "desc": "<color=red> بمب‌افکن گیلاسی گتلینگ </color>: گیلاس و انواع دیگر از شعاع انفجار پرتابه +50٪ و آسیب +100٪",
       "source": {
         "name": "",
         "desc": "究极樱桃射手专精I：究极樱桃射手的子弹及其变种子弹的樱桃爆炸范围+50%，伤害+100%"
       }
     },
     "6004": {
-      "name": "Gatling Cherrybomber Mastery II",
-      "desc": "<color=red> Gatling Cherrybomber </color>: گیلاس و دیگر انواع شعاع انفجار پرتابه -50٪ اما آسیب +300٪",
+      "name": "بمب‌افکن گیلاسی گتلینگ Mastery II",
+      "desc": "<color=red> بمب‌افکن گیلاسی گتلینگ </color>: گیلاس و دیگر انواع شعاع انفجار پرتابه -50٪ اما آسیب +300٪",
       "source": {
         "name": "",
         "desc": "究极樱桃射手专精II：究极樱桃射手的子弹及其变种子弹的樱桃爆炸范围-50%，但伤害+300%"
       }
     },
     "6005": {
-      "name": "تسلط Doominator I",
-      "desc": "<color=red> Doominator </color>: زامبی های یخ زده 50٪ بیشتر آسیب می بینند",
+      "name": "تسلط دومیناتور I",
+      "desc": "<color=red> دومیناتور </color>: زامبی های یخ زده 50٪ بیشتر آسیب می بینند",
       "source": {
         "name": "",
         "desc": "究极大喷菇专精I：被冻结的僵尸受到的伤害+50%"
       }
     },
     "6006": {
-      "name": "Doominator Mastery II",
-      "desc": "<color=red> Doominator </color>: زامبی های هیپنوتیزم شده 3× آسیب وارد می کنند",
+      "name": "دومیناتور Mastery II",
+      "desc": "<color=red> دومیناتور </color>: زامبی های هیپنوتیزم شده 3× آسیب وارد می کنند",
       "source": {
         "name": "",
         "desc": "究极大喷菇专精II：魅惑僵尸的啃咬伤害×3"
       }
     },
     "6007": {
-      "name": "تسلط Infernal Squashwood I",
-      "desc": "<color=red> Infernal Squashwood </color>: اثر <color=red> Jalapeno </color> از لحظه ای به DoT تغییر می کند و 1/3 آسیب اصلی را 10 بار در عرض 1 ثانیه وارد می کند.",
+      "name": "تسلط چوب اسکواش جهنمی I",
+      "desc": "<color=red> چوب اسکواش جهنمی </color>: اثر <color=red> هالوپینو </color> از لحظه ای به DoT تغییر می کند و 1/3 آسیب اصلی را 10 بار در عرض 1 ثانیه وارد می کند.",
       "source": {
         "name": "",
         "desc": "究极窝炬专精I：火爆辣椒效果改为1秒内释放10次原本1/3倍伤害的辣椒火焰"
       }
     },
     "6008": {
-      "name": "Infernal Squashwood Mastery II",
-      "desc": "<color=red> Infernal Squashwood </color>: به پرتابه ها قبل از اشتعال 50% آسیب می دهد.",
+      "name": "چوب اسکواش جهنمی Mastery II",
+      "desc": "<color=red> چوب اسکواش جهنمی </color>: به پرتابه ها قبل از اشتعال 50% آسیب می دهد.",
       "source": {
         "name": "",
         "desc": "究极窝炬专精II：究极火爆窝炬先为子弹提供50%攻击力，再影响子弹"
@@ -929,32 +929,32 @@
       }
     },
     "7000": {
-      "name": "SP Evolution",
-      "desc": "باز کردن قفل <color=red> SP Gatling Doom </color> و <color=red> SP Gatling Frenzy-shroom </color> \nبرای ارتقا از <color=red> Doom-shroom </color> استفاده کنید",
+      "name": "تکامل SP",
+      "desc": "باز کردن قفل <color=red> SP گتلینگ نابودی </color> و <color=red> SP قارچ جنون گتلینگ </color> \nبرای ارتقا از <color=red> قارچ نابودی </color> استفاده کنید",
       "source": {
         "name": "",
         "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极毁灭菇射手</color>\n毁灭菇机枪射手+毁灭菇</nobr>\n<nobr>解锁<color=red>究极毁灭胆小菇</color>\n毁灭机枪胆小菇+毁灭菇</nobr>\n继承原转换配方"
       }
     },
     "7001": {
-      "name": "SP Evolution",
-      "desc": "باز کردن قفل <color=red> SP Twin Solar-nut </color> و <color=red> SP Twin Inferno-nut </color> \nبرای ارتقا از <color=red> Wall-nut </color> استفاده کنید",
+      "name": "تکامل SP",
+      "desc": "باز کردن قفل <color=red> SP گردوی خورشیدی دوقلو </color> و <color=red> SP گردوی جهنمی دوقلو </color> \nبرای ارتقا از <color=red> گردوی دیواری </color> استفاده کنید",
       "source": {
         "name": "",
         "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极阳光帝果</color>\n阳光帝果+坚果</nobr>\n<nobr>解锁<color=red>究极火焰帝果</color>\n火焰帝果+坚果</nobr>\n继承原转换配方"
       }
     },
     "7002": {
-      "name": "SP Evolution",
-      "desc": "باز کردن قفل <color=red> SP Phoenix Threepeater </color> و <color=red> SP Phoenix Drone </color> \nبرای ارتقا از <color=red> Jalapeno </color> استفاده کنید",
+      "name": "تکامل SP",
+      "desc": "باز کردن قفل <color=red> SP سه‌تایی ققنوس </color> و <color=red> SP پهپاد ققنوس </color> \nبرای ارتقا از <color=red> هالوپینو </color> استفاده کنید",
       "source": {
         "name": "",
         "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极浴火射手</color>\n浴火三线射手+火爆辣椒</nobr>\n<nobr>解锁<color=red>究极飞火射手</color></nobr>\n继承原转换配方"
       }
     },
     "7003": {
-      "name": "SP Evolution",
-      "desc": "باز کردن قفل <color=red> SP Gatling Icicle-shroom </color> و <color=red> SP Gatling Sunburst-shroom </color> \nبرای ارتقا از <color=red> Peashooter </color> استفاده کنید",
+      "name": "تکامل SP",
+      "desc": "باز کردن قفل <color=red> SP قارچ قندیل یخی گتلینگ </color> و <color=red> SP قارچ پرتو خورشیدی گتلینگ </color> \nبرای ارتقا از <color=red> نخودانداز </color> استفاده کنید",
       "source": {
         "name": "",
         "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极寒冰小喷菇</color>\n寒冰机枪小喷菇+豌豆射手</nobr>\n<nobr>解锁<color=red>究极阳光小喷菇</color>\n阳光机枪小喷菇+豌豆射手</nobr>\n继承原转换配方"
@@ -970,7 +970,7 @@
     },
     "10001": {
       "name": "گیگا گاردین",
-      "desc": "فوراً 3 بسته دانه <color=red> Giga Mecha-nut </color> به دست آورید که با 640 هزار اسب بخار شروع می شود",
+      "desc": "فوراً 3 بسته دانه <color=red> گردوی مکای غول‌پیکر </color> به دست آورید که با 640 هزار اسب بخار شروع می شود",
       "source": {
         "name": "",
         "desc": "鱼丸护体：立即获得3个超级机械保龄球卡牌，该植物拥有64万初始血量"
@@ -1002,7 +1002,7 @@
     },
     "10005": {
       "name": "افت عرضه",
-      "desc": "یک <color=red> Pumpkin Chest </color> دریافت کنید که بسته های دانه زیادی برای Odyssey Fusions دارد (بدون زیرگونه)",
+      "desc": "یک <color=red> صندوق کدو حلوایی </color> دریافت کنید که بسته های دانه زیادی برای همجوشی‌های اودیسه دارد (بدون زیرگونه)",
       "source": {
         "name": "",
         "desc": "应有尽有：获得一个南瓜箱子，里面装有非常多的究极植物"
@@ -1018,7 +1018,7 @@
     },
     "10007": {
       "name": "برگزیده زمستان",
-      "desc": "یک Super <color=red> Blizzard Commando </color> با +1500٪ آسیب و HP، + 1000٪ سرعت به دست آورید و <color=red> Coldsnap Bean </color> اضافی بدست آورید.",
+      "desc": "یک Super <color=red> کماندوی کولاک </color> با +1500٪ آسیب و HP، + 1000٪ سرعت به دست آورید و <color=red> لوبیای سرمای ناگهانی </color> اضافی بدست آورید.",
       "source": {
         "name": "",
         "desc": "英雄登场：获得一个超级寒冰机枪射手，他额外具有1500%伤害、血量加成，1000%速度加成，并获得一个极寒冰豆"
@@ -1034,7 +1034,7 @@
     },
     "10009": {
       "name": "پیمان فساد",
-      "desc": "یک بسته دانه <color=red> Shroomageddon </color> به دست آورید. کاشت آن چالش را می پذیرد:\n3-6 زامبی تصادفی Odyssey را در هر خط احضار کنید (بله، همه موارد ممکن)\nهمه آنها را شکست دهید تا Modifier \"Corrupting Touch\" را باز کنید",
+      "desc": "یک بسته دانه <color=red> قارچ‌آرماگدون </color> به دست آورید. کاشت آن چالش را می پذیرد:\n3-6 زامبی تصادفی اودیسه را در هر خط احضار کنید (بله، همه موارد ممکن)\nهمه آنها را شکست دهید تا Modifier \"Corrupting Touch\" را باز کنید",
       "source": {
         "name": "",
         "desc": "腐化契约：现在获得一张究极忧郁菇卡牌，如果种下他则视为接受挑战：\n在每行召唤3~6个随机的究极僵尸（包含一切可能）\n全部击败后，获得词条【腐化】"
@@ -1066,7 +1066,7 @@
     },
     "10013": {
       "name": "پیمان ترفیع",
-      "desc": "یک بسته دانه <color=red> Omni Pumpkin </color> به دست آورید. کاشت آن چالش را می پذیرد:\nتعداد زامبی ها در 20 موج بعدی دو برابر می شود\nعبور کنید و همه گیاهان روی کاشی <color=red> Omni Pumpkin </color> به سطح 3 ارتقا خواهند یافت",
+      "desc": "یک بسته دانه <color=red> کدو حلوایی همه‌جانبه </color> به دست آورید. کاشت آن چالش را می پذیرد:\nتعداد زامبی ها در 20 موج بعدی دو برابر می شود\nعبور کنید و همه گیاهان روی کاشی <color=red> کدو حلوایی همه‌جانبه </color> به سطح 3 ارتقا خواهند یافت",
       "source": {
         "name": "",
         "desc": "英雄契约：现在获得一张多功能南瓜卡牌，如果种下他则视为接受挑战：\n在接下来的20波内，全体僵尸的数量翻倍\n随后将该植物所在格的全部植物升至3星"
@@ -1090,7 +1090,7 @@
     },
     "10016": {
       "name": "ارتش کلون",
-      "desc": "فوراً 5 بسته دانه <color=red> Imitater </color> بدست آورید",
+      "desc": "فوراً 5 بسته دانه <color=red> کپی‌زن </color> بدست آورید",
       "source": {
         "name": "",
         "desc": "小复制：立即获得5张模仿者卡牌"
@@ -1130,7 +1130,7 @@
     },
     "11001": {
       "name": "رشد آنی",
-      "desc": "ترفند سطح: <color=red> Deucalion-shroom </color> با 1000 مرحله رشد شروع می شود",
+      "desc": "ترفند سطح: <color=red> قارچ دوکالیون </color> با 1000 مرحله رشد شروع می شود",
       "source": {
         "name": "",
         "desc": "关卡特性：究极海蘑菇出场自带旅行10轮层数"
@@ -1138,7 +1138,7 @@
     },
     "12000": {
       "name": "صعود: دوزخ",
-      "desc": "خربزه های <color=red> Napalm-shroom </color> در هنگام برخورد با زمین دریایی از آتش ایجاد می کنند و می توانند تا 2 بار دیگر در هنگام برخورد با زامبی ها تقسیم شوند.",
+      "desc": "خربزه های <color=red> قارچ ناپالم </color> در هنگام برخورد با زمین دریایی از آتش ایجاد می کنند و می توانند تا 2 بار دیگر در هنگام برخورد با زامبی ها تقسیم شوند.",
       "source": {
         "name": "",
         "desc": "质变-火海：火神的子弹命中地面时也会生成火海，命中僵尸最多额外分裂2次"
@@ -1146,7 +1146,7 @@
     },
     "12001": {
       "name": "صعود: ترکیدن",
-      "desc": "هنگامی که <color=red> Apeacalypse Minigun </color> توانایی نهایی خود را اعمال می کند، 4 موج اضافی از Frostflame را منتشر می کند که هر کدام 50 مورد آسیب وارد می کند. هر نمونه به یک زامبی تصادفی در محدوده آسیبی معادل 10000 درصد از قدرت حمله برجک وارد می کند.",
+      "desc": "هنگامی که <color=red> مینی‌گان آخرالزمان میمون‌ها </color> توانایی نهایی خود را اعمال می کند، 4 موج اضافی از Frostflame را منتشر می کند که هر کدام 50 مورد آسیب وارد می کند. هر نمونه به یک زامبی تصادفی در محدوده آسیبی معادل 10000 درصد از قدرت حمله برجک وارد می کند.",
       "source": {
         "name": "",
         "desc": "质变-迸发：炮台在释放大招过程中额外释放4次火爆辣椒效果，每次造成50段伤害，每次伤害对敌方随机单体造成等同于炮台10000%攻击力的伤害"
@@ -1154,7 +1154,7 @@
     },
     "12002": {
       "name": "صعود: هدف واقعی",
-      "desc": "<color=red> Reaper Snipea ضربه حیاتی </color> اکنون تضمین می شود",
+      "desc": "<color=red> نخود تک‌تیرانداز دروگر ضربه حیاتی </color> اکنون تضمین می شود",
       "source": {
         "name": "",
         "desc": "质变-神枪手：死神猎手每一发子弹都会造成爆头伤害"
@@ -1162,7 +1162,7 @@
     },
     "12003": {
       "name": "صعود: انفجار",
-      "desc": "پرتابه های Threepeatato-mine اکنون هنگام برخورد با یک زامبی باعث انفجار <color=red> Potato Mine </color> می شوند.",
+      "desc": "پرتابه های Threepeatato-mine اکنون هنگام برخورد با یک زامبی باعث انفجار <color=red> مین سیب‌زمینی </color> می شوند.",
       "source": {
         "name": "",
         "desc": "质变-爆破：三线土豆雷发射的子弹升级为爆破子弹"
@@ -1170,7 +1170,7 @@
     },
     "12004": {
       "name": "صعود: عذاب",
-      "desc": "هنگامی که <color=red> Doom Chomper </color> حمله می کند، صرف نظر از اینکه یک زامبی را ببلعد یا نه، یک انفجار Doom ایجاد می کند. اگر یک زامبی را ببلعد، دو انفجار Doom ایجاد می کند",
+      "desc": "هنگامی که <color=red> گازگیر نابودی </color> حمله می کند، صرف نظر از اینکه یک زامبی را ببلعد یا نه، یک انفجار Doom ایجاد می کند. اگر یک زامبی را ببلعد، دو انفجار Doom ایجاد می کند",
       "source": {
         "name": "",
         "desc": "质变-毁灭：毁灭大嘴花攻击时没有吞噬僵尸也将释放爆炸，吞下则释放两次"
@@ -1178,7 +1178,7 @@
     },
     "12005": {
       "name": "صعود: فراموشی",
-      "desc": "<color=red> Shroomageddon </color> خسارت 1 میلیونی ایجاد می کند <color=red> Doom-shroom </color> انفجار پس از مرگ",
+      "desc": "<color=red> قارچ‌آرماگدون </color> خسارت 1 میلیونی ایجاد می کند <color=red> قارچ نابودی </color> انفجار پس از مرگ",
       "source": {
         "name": "",
         "desc": "质变-湮灭：究极忧郁菇死亡时释放100万的爆炸伤害"
@@ -1186,7 +1186,7 @@
     },
     "12006": {
       "name": "صعود: سپر نور",
-      "desc": "<color=red> Pharos Umbrella </color> می تواند انرژی مصرف کند تا زامبی ها را در یک منطقه 3×3 به عقب براند و حملات منظم می تواند دارای 3 هدف باشد.",
+      "desc": "<color=red> چتر فاروس </color> می تواند انرژی مصرف کند تا زامبی ها را در یک منطقه 3×3 به عقب براند و حملات منظم می تواند دارای 3 هدف باشد.",
       "source": {
         "name": "",
         "desc": "质变-光盾：流光伞会消耗能量击退3x3范围内的僵尸，普攻目标数x3"
@@ -1202,7 +1202,7 @@
     },
     "12008": {
       "name": "صعود: نفوذ",
-      "desc": "<color=red> Phoenix Threepeater </color> اکنون در تمام خطوط شلیک می کند و پرتابه های آن بی نهایت سوراخ می شوند.",
+      "desc": "<color=red> سه‌تایی ققنوس </color> اکنون در تمام خطوط شلیک می کند و پرتابه های آن بی نهایت سوراخ می شوند.",
       "source": {
         "name": "",
         "desc": "质变-百步穿杨：浴火三线变为全线射手，子弹可无限穿透"
@@ -1210,7 +1210,7 @@
     },
     "12009": {
       "name": "صعود: ماو",
-      "desc": "<color=red> Tyrannoflora Lux محدوده جاذبه </color> پس از هضم به شدت افزایش می یابد",
+      "desc": "<color=red> گیاه ستمگر تابان محدوده جاذبه </color> پس از هضم به شدت افزایش می یابد",
       "source": {
         "name": "",
         "desc": "质变-吞噬：巨嘴花吞咽后的吸引范围大幅增加"
@@ -1226,7 +1226,7 @@
     },
     "12011": {
       "name": "صعود: کمانه",
-      "desc": "<color=red> Buck-shroom Squad </color> دیگر نمی تواند با سر شلیک کند، اما پرتابه ها روی لبه های چمن (مانند <color=red> Split Pea </color>)، تا (تعداد سوراخ + 2) بار کمانه می کنند.",
+      "desc": "<color=red> تیم قارچ ساچمه‌ای </color> دیگر نمی تواند با سر شلیک کند، اما پرتابه ها روی لبه های چمن (مانند <color=red> نخود دوشاخه </color>)، تا (تعداد سوراخ + 2) بار کمانه می کنند.",
       "source": {
         "name": "",
         "desc": "质变-反弹：铁豆小队的狙击不再能爆头，但弹道触碰场地边缘后会反弹，反弹数为穿透数+2"
@@ -1234,7 +1234,7 @@
     },
     "12012": {
       "name": "صعود: جانبازی",
-      "desc": "<color=red> Empress-shroom </color> اکنون زامبی ها را با آمار بسیار افزایش یافته احضار می کند",
+      "desc": "<color=red> قارچ امپراتریس </color> اکنون زامبی ها را با آمار بسیار افزایش یافته احضار می کند",
       "source": {
         "name": "",
         "desc": "质变-精英：魅帝菇召唤的僵尸强度大幅提高"
@@ -1242,7 +1242,7 @@
     },
     "12013": {
       "name": "صعود: تراکم",
-      "desc": "<color=red> Buckshot Commando </color> پرتابه های بزرگتر و قوی تر را در حین حرکت نهایی شلیک می کند.",
+      "desc": "<color=red> کماندوی ساچمه‌ای </color> پرتابه های بزرگتر و قوی تر را در حین حرکت نهایی شلیک می کند.",
       "source": {
         "name": "",
         "desc": "质变-致密：超级黑橄榄机枪射手的大招会发射更强大的巨型子弹"
@@ -1250,7 +1250,7 @@
     },
     "12014": {
       "name": "صعود: خونریزی",
-      "desc": "زامبی‌هایی که توسط هر <color=red> Spikerock </color> مورد هدف قرار می‌گیرند، دائماً HP برابر با 400٪ حمله برای 2 ثانیه از دست می‌دهند.",
+      "desc": "زامبی‌هایی که توسط هر <color=red> سنگ خاردار </color> مورد هدف قرار می‌گیرند، دائماً HP برابر با 400٪ حمله برای 2 ثانیه از دست می‌دهند.",
       "source": {
         "name": "",
         "desc": "质变-流血：被任意地刺王命中的僵尸会在2秒内持续损失相当于本次伤害400%的生命值"
@@ -1258,7 +1258,7 @@
     },
     "12015": {
       "name": "صعود: ثروت",
-      "desc": "<color=red> Soulrender Bamboo </color> اکنون می تواند حرکات ماوس را با ارتقاء سرعت حمله و افزایش سرعت حرکت دنبال کند و به زامبی هایی که در سر راه خود قرار می گیرند آسیب برساند.",
+      "desc": "<color=red> بامبوی روح‌درنده </color> اکنون می تواند حرکات ماوس را با ارتقاء سرعت حمله و افزایش سرعت حرکت دنبال کند و به زامبی هایی که در سر راه خود قرار می گیرند آسیب برساند.",
       "source": {
         "name": "",
         "desc": "质变-大运：究极冬笋路障会跟随鼠标移动，速度可提高移动速度，且遇到僵尸后强制执行撞击"
@@ -1274,7 +1274,7 @@
     },
     "12017": {
       "name": "صعود: بمب خوشه ای",
-      "desc": "پرتابه <color=red> Melon-nut </color> در هوا منفجر می شود و به چند هندوانه کوچک تقسیم می شود که به سمت زامبی ها در سراسر زمین پرتاب می شوند.",
+      "desc": "پرتابه <color=red> گردوی خربزه‌ای </color> در هوا منفجر می شود و به چند هندوانه کوچک تقسیم می شود که به سمت زامبی ها در سراسر زمین پرتاب می شوند.",
       "source": {
         "name": "",
         "desc": "质变-谁劈了我的瓜：西瓜坚果发射的西瓜飞到最高点时会瞬间炸开，并分裂成若干个小西瓜扔向全场僵尸"
@@ -1282,7 +1282,7 @@
     },
     "12018": {
       "name": "صعود: رگبار طلایی",
-      "desc": "<color=red> Golden Melon Ultimate </color> علاوه بر این، خربزه های طلایی را برای همه زامبی ها عرضه می کند، و تعداد تقسیم Ultimate × 2",
+      "desc": "<color=red> خربزه طلایی Ultimate </color> علاوه بر این، خربزه های طلایی را برای همه زامبی ها عرضه می کند، و تعداد تقسیم Ultimate × 2",
       "source": {
         "name": "",
         "desc": "质变-人人有份：金瓜大招额外给全场僵尸发射西瓜，且大招分裂数x2"
@@ -1290,7 +1290,7 @@
     },
     "12019": {
       "name": "صعود: اره سخت شده",
-      "desc": "پرتابه‌های <color=red> Lifereaver Spruce </color> 0.6 درصد از سپر فعلی خود را به عنوان آسیب حمله به دست می‌آورند، که سقف آن 300 درصد از حمله پایه آن است.",
+      "desc": "پرتابه‌های <color=red> صنوبر جان‌گیر </color> 0.6 درصد از سپر فعلی خود را به عنوان آسیب حمله به دست می‌آورند، که سقف آن 300 درصد از حمله پایه آن است.",
       "source": {
         "name": "",
         "desc": "质变-固甲摧锋：究极云杉发射的子弹额外附带当前护盾量0.6%的攻击力，最高不超过基础攻击力的300%"
@@ -1298,7 +1298,7 @@
     },
     "12020": {
       "name": "صعود: فوران کامل",
-      "desc": "برد هدف گیری <color=red> Kaledera Eruptor </color> +1 خط بالا و پایین است و به طور همزمان به سمت همه اهداف شلیک می کند (اگر تعداد اهداف کمتر از حداکثر تعداد پراکندگی باشد، شلیک های باقی مانده به طور مساوی بین اهداف توزیع می شود)\nکاهش 50 درصدی زمان پرواز پرتابه",
+      "desc": "برد هدف گیری <color=red> فوران‌کننده کیل </color> +1 خط بالا و پایین است و به طور همزمان به سمت همه اهداف شلیک می کند (اگر تعداد اهداف کمتر از حداکثر تعداد پراکندگی باشد، شلیک های باقی مانده به طور مساوی بین اهداف توزیع می شود)\nکاهش 50 درصدی زمان پرواز پرتابه",
       "source": {
         "name": "",
         "desc": "质变-饱和弹射：火菜炮索敌范围上下额外拓展1行，同时向所有目标发射子弹。若索敌目标数小于最大散射数，将剩余弹药平均分配给索敌目标。子弹飞行时间降低50%"
@@ -1306,7 +1306,7 @@
     },
     "12021": {
       "name": "صعود: شمشیرزنی",
-      "desc": "به ازای هر 2 شمشیر غول پیکر احضار شده <color=red> Swordsage Starfruit </color>، هر حمله علاوه بر این، 1 شمشیر کوتاه چرخان را شلیک می کند.",
+      "desc": "به ازای هر 2 شمشیر غول پیکر احضار شده <color=red> میوه ستاره‌ای حکیم شمشیر </color>، هر حمله علاوه بر این، 1 شمشیر کوتاه چرخان را شلیک می کند.",
       "source": {
         "name": "",
         "desc": "质变-万剑归宗：究极剑仙杨桃每有2发大剑，每次攻击额外发射1发旋转小剑"
@@ -1314,7 +1314,7 @@
     },
     "12022": {
       "name": "صعود: دایره مرگ",
-      "desc": "پرتابه های اطراف <color=red> Mag-nut </color> اکنون می توانند بی نهایت سوراخ شوند، اما مدت آنها به 10 ثانیه کاهش می یابد.",
+      "desc": "پرتابه های اطراف <color=red> گردوی آهنربایی </color> اکنون می توانند بی نهایت سوراخ شوند، اما مدت آنها به 10 ثانیه کاهش می یابد.",
       "source": {
         "name": "",
         "desc": "质变-杀戮光环：磁力坚果发射的子弹可无限穿透，但存在时间降低为10秒"
@@ -1322,7 +1322,7 @@
     },
     "12023": {
       "name": "صعود: آتش سوزی",
-      "desc": "حملات <color=red> Dragonbreath Torcher </color> علاوه بر این، جلوه های <color=red> Jalapeno </color> را در تمام خطوط آزاد می کند.",
+      "desc": "حملات <color=red> مشعل نفس اژدها </color> علاوه بر این، جلوه های <color=red> هالوپینو </color> را در تمام خطوط آزاد می کند.",
       "source": {
         "name": "",
         "desc": "质变-烈火燎原：烈焰竹龙的吐息时额外在全场释放火爆辣椒效果"
@@ -1330,7 +1330,7 @@
     },
     "12024": {
       "name": "صعود: غول پرستی",
-      "desc": "<color=red> Obsidian Tall-nut </color> و برجستگی های هولوگرافیک آن دارای جعبه های بسیار بزرگ تری هستند و در برابر له شدن توسط باس ها مصون هستند.\nسی دی شفا: 15 ثانیه → 10 ثانیه",
+      "desc": "<color=red> گردوی بلند ابسیدین </color> و برجستگی های هولوگرافیک آن دارای جعبه های بسیار بزرگ تری هستند و در برابر له شدن توسط باس ها مصون هستند.\nسی دی شفا: 15 ثانیه → 10 ثانیه",
       "source": {
         "name": "",
         "desc": "质变-虚无黑曜：究极黑曜石高坚果及其分身的碰撞体积大幅增加，且免疫boss碾压\n回血间隔15→10秒"
@@ -1338,7 +1338,7 @@
     },
     "12025": {
       "name": "صعود: تداعی",
-      "desc": "Abyssal Gargantuar هیپنوتیزم شده هنگام شکستن Abyssal Imp هیپنوتیزم شده تولید می کند",
+      "desc": "گارگانتور ژرفایی هیپنوتیزم شده هنگام شکستن ایمپ ژرفایی هیپنوتیزم شده تولید می کند",
       "source": {
         "name": "",
         "desc": "质变-小鬼当家：魅惑黑曜石巨人砸击时会生成魅惑黑曜石小鬼僵尸"
@@ -1346,7 +1346,7 @@
     },
     "12026": {
       "name": "صعود: شاخص جادویی",
-      "desc": "<color=red> Apeacalypse Railgun </color> اکنون یک پرتو نور پیوسته را شلیک می کند",
+      "desc": "<color=red> ریل‌گان آخرالزمان میمون‌ها </color> اکنون یک پرتو نور پیوسته را شلیک می کند",
       "source": {
         "name": "",
         "desc": "质变-激光炮：究极激光炮台发射不间断的激光射线"
@@ -1354,7 +1354,7 @@
     },
     "12027": {
       "name": "صعود: اندوه",
-      "desc": "<color=red> Melancholy Commando </color> اکنون همیشه Ultimate خود را آزاد می کند، اما با نیمی از پرتابه ها",
+      "desc": "<color=red> کماندوی مالیخولیایی </color> اکنون همیشه Ultimate خود را آزاد می کند، اما با نیمی از پرتابه ها",
       "source": {
         "name": "",
         "desc": "质变-勃然大怒：超级机枪忧郁菇每次攻击一定释放大招，但大招子弹数减半"
@@ -1362,7 +1362,7 @@
     },
     "13000": {
       "name": "حفاظت از انفجار",
-      "desc": "خسارت انفجارهای زامبی <color=red> Jack-in-the-Box </color> به 1000 کاهش می یابد",
+      "desc": "خسارت انفجارهای زامبی <color=red> جک در جعبه </color> به 1000 کاهش می یابد",
       "source": {
         "name": "",
         "desc": "爆炸保护：僵尸方的小丑爆炸伤害降低至1000"
@@ -1377,32 +1377,32 @@
       }
     },
     "13002": {
-      "name": "Voodoo Dummy",
-      "desc": "یک زامبی Dummy را روی چمن احضار می کند که 60 درصد آسیب های گرفته شده را به طور مساوی بین همه زامبی ها تقسیم می کند. را می توان با دستکش زامبی جابجا کرد.\nفورا زامبی های هیپنوتیزم شده را از بین می برد",
+      "name": "Voodoo مانکن",
+      "desc": "یک زامبی مانکن را روی چمن احضار می کند که 60 درصد آسیب های گرفته شده را به طور مساوی بین همه زامبی ها تقسیم می کند. را می توان با دستکش زامبی جابجا کرد.\nفورا زامبی های هیپنوتیزم شده را از بین می برد",
       "source": {
         "name": "",
         "desc": "群攻-木桩：在场上生成一个木桩僵尸，木桩僵尸会把受到伤害的60%均摊给全场僵尸，可以使用僵尸手套移动木桩僵尸\n木桩会秒杀解除到的魅惑僵尸"
       }
     },
     "13003": {
-      "name": "Voodoo Dummy - A",
-      "desc": "زامبی Dummy اکنون 100٪ آسیبی را که می گیرد بین همه زامبی ها تقسیم می کند.",
+      "name": "Voodoo مانکن - A",
+      "desc": "زامبی مانکن اکنون 100٪ آسیبی را که می گیرد بین همه زامبی ها تقسیم می کند.",
       "source": {
         "name": "",
         "desc": "群攻-木桩：木桩僵尸的均摊比例提升至100%"
       }
     },
     "13004": {
-      "name": "Voodoo Dummy - B",
-      "desc": "یک زامبی دیگر Dummy را احضار می کند",
+      "name": "Voodoo مانکن - B",
+      "desc": "یک زامبی دیگر مانکن را احضار می کند",
       "source": {
         "name": "",
         "desc": "群攻-木桩：在场上多生成一个木桩僵尸"
       }
     },
     "13005": {
-      "name": "Voodoo Dummy - X",
-      "desc": "هنگامی که Dummy Zombie آسیب می بیند، همچنین 100٪ این آسیب را به زامبی با بالاترین HP در چمن وارد می کند.",
+      "name": "Voodoo مانکن - X",
+      "desc": "هنگامی که مانکن زامبی آسیب می بیند، همچنین 100٪ این آسیب را به زامبی با بالاترین HP در چمن وارد می کند.",
       "source": {
         "name": "",
         "desc": "木桩-弱点洞悉：木桩僵尸受到伤害时会额外对全场血量最高的僵尸造成100%伤害"
@@ -1474,7 +1474,7 @@
     },
     "13014": {
       "name": "بمب افکن جی ماهی",
-      "desc": "یک Skyglider Mecha برای شما می جنگد",
+      "desc": "یک مکای آسمان‌ران برای شما می جنگد",
       "source": {
         "name": "",
         "desc": "支援-飞艇：获得一个迷你鱼型裂空机甲"
@@ -1482,7 +1482,7 @@
     },
     "13015": {
       "name": "بمب افکن جی فیش - A",
-      "desc": "تعداد حملات مورد نیاز برای Skyglider Mecha برای شلیک یک Barrage -1",
+      "desc": "تعداد حملات مورد نیاز برای مکای آسمان‌ران برای شلیک یک Barrage -1",
       "source": {
         "name": "",
         "desc": "支援-裂空：迷你鱼型裂空机甲齐射所需攻击数-1"
@@ -1490,7 +1490,7 @@
     },
     "13016": {
       "name": "بمب افکن جی ماهی - بی",
-      "desc": "سی دی حمله Skyglider Mecha را کاهش می دهد",
+      "desc": "سی دی حمله مکای آسمان‌ران را کاهش می دهد",
       "source": {
         "name": "",
         "desc": "支援-裂空：迷你鱼型裂空机甲攻击间隔降低"
@@ -1498,7 +1498,7 @@
     },
     "13017": {
       "name": "بمب افکن جی ماهی - X",
-      "desc": "گلوله‌های رگبار Skyglider Mecha می‌توانند همچنان در هوا شکافته شوند",
+      "desc": "گلوله‌های رگبار مکای آسمان‌ران می‌توانند همچنان در هوا شکافته شوند",
       "source": {
         "name": "",
         "desc": "裂空-苍穹之跃：迷你鱼型裂空机甲齐射时的子弹在空中可持续分裂"
@@ -1658,7 +1658,7 @@
     },
     "13037": {
       "name": "احتراق دوزخی - X",
-      "desc": "احتراق دوزخی اکنون می تواند به گیاهان آسیب برساند. کشتن یک گیاه باعث ایجاد اثرات <color=red> Jalapeno </color> در تمام خطوط می شود و CD را تازه می کند. خسارت بر اساس تعداد کل اصلاح کننده های گیاه افزایش می یابد",
+      "desc": "احتراق دوزخی اکنون می تواند به گیاهان آسیب برساند. کشتن یک گیاه باعث ایجاد اثرات <color=red> هالوپینو </color> در تمام خطوط می شود و CD را تازه می کند. خسارت بر اساس تعداد کل اصلاح کننده های گیاه افزایش می یابد",
       "source": {
         "name": "",
         "desc": "业火-燃尽此生：业火可对植物造成伤害，击杀植物后后在全场释放火爆辣椒效果并刷新冷却，伤害基于该植物拿的总词条数而提高"
@@ -1794,7 +1794,7 @@
     },
     "15000": {
       "name": "نفرین MCDXXXVII",
-      "desc": "<color=red> Magnetar سرعت حمله </color> به نصف کاهش یافته است. پس از 1437 حمله، نفرین را معکوس کنید و هر رگبار به عنوان 5 حمله محاسبه شود.\nاثر معکوس: پرتابه های <color=red> Quasar </color> از <color=red> Magnetar </color> 1437 آسیب پایه اضافی دریافت می کنند.",
+      "desc": "<color=red> مگنتار سرعت حمله </color> به نصف کاهش یافته است. پس از 1437 حمله، نفرین را معکوس کنید و هر رگبار به عنوان 5 حمله محاسبه شود.\nاثر معکوس: پرتابه های <color=red> کوازار </color> از <color=red> مگنتار </color> 1437 آسیب پایه اضافی دریافت می کنند.",
       "source": {
         "name": "",
         "desc": "诅咒-壹肆叁柒：究极杨桃大帝的攻击间隔翻倍，在攻击1437次后反转诅咒，每轮攻击计入5次\n反转效果：发射的多功能子弹额外获得1437点基础伤害"
@@ -1802,7 +1802,7 @@
     },
     "15001": {
       "name": "برکت MCDXXXVII",
-      "desc": "پرتابه های <color=red> Quasar </color> از <color=red> Magnetar </color> 1437 آسیب پایه اضافی دریافت می کنند",
+      "desc": "پرتابه های <color=red> کوازار </color> از <color=red> مگنتار </color> 1437 آسیب پایه اضافی دریافت می کنند",
       "source": {
         "name": "",
         "desc": "祝福-壹肆叁柒：究极杨桃大帝发射的多功能子弹额外获得1437点基础伤害"
@@ -1810,7 +1810,7 @@
     },
     "15002": {
       "name": "نفرین پرخاشگری",
-      "desc": "آسیب <color=red> Gatling Cherrybomber </color> 50٪ کاهش می یابد. پس از وارد کردن خسارت 300 میلیونی، نفرین را معکوس کنید\nاثر معکوس: هر بار که <color=red> Gatling Cherrybomber </color> حمله می کند، علاوه بر این، چندین پرتابه از سمت چپ صفحه شلیک می کند، با حمله ای معادل 0.0001٪ از آسیب تجمعی که توسط گیاهان دیگر وارد شده است.",
+      "desc": "آسیب <color=red> بمب‌افکن گیلاسی گتلینگ </color> 50٪ کاهش می یابد. پس از وارد کردن خسارت 300 میلیونی، نفرین را معکوس کنید\nاثر معکوس: هر بار که <color=red> بمب‌افکن گیلاسی گتلینگ </color> حمله می کند، علاوه بر این، چندین پرتابه از سمت چپ صفحه شلیک می کند، با حمله ای معادل 0.0001٪ از آسیب تجمعی که توسط گیاهان دیگر وارد شده است.",
       "source": {
         "name": "",
         "desc": "诅咒-争强好胜：究极樱桃射手发射的子弹伤害降低50%，累计造成3亿伤害后反转诅咒\n反转效果：究极樱桃射手每次攻击，额外从屏幕左方发射若干樱桃子弹，攻击力等同于其他植物已造成伤害的0.0001%"
@@ -1818,7 +1818,7 @@
     },
     "15003": {
       "name": "نعمت پرخاشگری",
-      "desc": "هر بار که <color=red> Gatling Cherrybomber </color> حمله می کند، علاوه بر این، چندین پرتابه از سمت چپ صفحه شلیک می کند، با حمله ای معادل 0.0001٪ از خسارت تجمعی که توسط گیاهان دیگر وارد می شود.",
+      "desc": "هر بار که <color=red> بمب‌افکن گیلاسی گتلینگ </color> حمله می کند، علاوه بر این، چندین پرتابه از سمت چپ صفحه شلیک می کند، با حمله ای معادل 0.0001٪ از خسارت تجمعی که توسط گیاهان دیگر وارد می شود.",
       "source": {
         "name": "",
         "desc": "祝福-争强好胜：究极樱桃射手每次攻击，额外从屏幕左方发射若干樱桃子弹，攻击力等同于其他植物已造成伤害的0.0001%"
@@ -1826,7 +1826,7 @@
     },
     "15004": {
       "name": "نفرین عدالت",
-      "desc": "برای هر هدف <color=red> Kaledera Eruptor </color>، آسیب پرتابه آن 1٪ کاهش می یابد تا حداکثر 70٪ کاهش یابد. پس از کاهش تجمعی 50000٪ از طریق این اثر، نفرین را معکوس کنید\nاثر معکوس: برای هر هدف <color=red> Kaledera Eruptor </color>، آسیب پرتابه آن 1٪ افزایش می یابد.",
+      "desc": "برای هر هدف <color=red> فوران‌کننده کیل </color>، آسیب پرتابه آن 1٪ کاهش می یابد تا حداکثر 70٪ کاهش یابد. پس از کاهش تجمعی 50000٪ از طریق این اثر، نفرین را معکوس کنید\nاثر معکوس: برای هر هدف <color=red> فوران‌کننده کیل </color>، آسیب پرتابه آن 1٪ افزایش می یابد.",
       "source": {
         "name": "",
         "desc": "诅咒-见者有份：究极火菜炮每有一个目标，发射的子弹伤害降低1%，最低降低为原来的30%，累计通过此方式降低50000%后反转诅咒\n反转效果：究极火菜炮每有一个目标，发射的子弹伤害增加1%"
@@ -1834,7 +1834,7 @@
     },
     "15005": {
       "name": "نعمت انصاف",
-      "desc": "به ازای هر هدف <color=red> Kaledera Eruptor </color>، آسیب پرتابه آن 1٪ افزایش می یابد.",
+      "desc": "به ازای هر هدف <color=red> فوران‌کننده کیل </color>، آسیب پرتابه آن 1٪ افزایش می یابد.",
       "source": {
         "name": "",
         "desc": "祝福-见者有份：究极火菜炮每有一个目标，发射的子弹伤害增加1%"
@@ -1842,7 +1842,7 @@
     },
     "15006": {
       "name": "نفرین استقامت",
-      "desc": "<color=red> Mag-nut </color> دیگر پرتابه شلیک نمی کند. پس از جذب 5000 پرتابه، نفرین را معکوس کنید\nاثر معکوس: هر بار که <color=red> Mag-nut </color> حمله می کند، علاوه بر این، یک پرتابه از آن نوع شلیک می کند که بیشترین جذب را داشته است.",
+      "desc": "<color=red> گردوی آهنربایی </color> دیگر پرتابه شلیک نمی کند. پس از جذب 5000 پرتابه، نفرین را معکوس کنید\nاثر معکوس: هر بار که <color=red> گردوی آهنربایی </color> حمله می کند، علاوه بر این، یک پرتابه از آن نوع شلیک می کند که بیشترین جذب را داشته است.",
       "source": {
         "name": "",
         "desc": "诅咒-千锤百炼：磁力坚果不再发射子弹，累计吸引5000发子弹后反转诅咒\n反转效果：每次攻击时，额外发射一颗已吸引子弹中数量最多的类型的子弹"
@@ -1850,7 +1850,7 @@
     },
     "15007": {
       "name": "نعمت استقامت",
-      "desc": "هر بار که <color=red> Mag-nut </color> حمله می کند، علاوه بر این، یک پرتابه از آن نوع شلیک می کند که بیشترین جذب را داشته است.",
+      "desc": "هر بار که <color=red> گردوی آهنربایی </color> حمله می کند، علاوه بر این، یک پرتابه از آن نوع شلیک می کند که بیشترین جذب را داشته است.",
       "source": {
         "name": "",
         "desc": "祝福-千锤百炼：磁力坚果每次攻击时，额外发射一颗已吸引子弹中数量最多的类型的子弹"
@@ -1860,7 +1860,7 @@
   "ultimateBuffs": {
     "0": {
       "name": "خونخواهی",
-      "desc": "Zombizilla & <color=red> Garlizilla </color>: HP Recovery ×3",
+      "desc": "زامبیزیلا & <color=red> سیرزیلا </color>: HP Recovery ×3",
       "source": {
         "name": "",
         "desc": "嗜血如命：\n◆<nobr><color=red>究极樱桃战神</color></nobr>：回血量x3\n◆<nobr><color=red>究极毒蒜战神</color></nobr>：共享以上效果"
@@ -1868,7 +1868,7 @@
     },
     "1": {
       "name": "حرص خوردن",
-      "desc": "Zombizilla & <color=red> Garlizilla </color>: سی دی Devour به 15 ثانیه کاهش یافت",
+      "desc": "زامبیزیلا & <color=red> سیرزیلا </color>: سی دی Devour به 15 ثانیه کاهش یافت",
       "source": {
         "name": "",
         "desc": "极速吞噬：\n◆<nobr><color=red>究极樱桃战神</color></nobr>：吞噬冷却降低为15秒\n◆<nobr><color=red>究极毒蒜战神</color></nobr>：共享以上效果"
@@ -1876,7 +1876,7 @@
     },
     "2": {
       "name": "انفجار مگاتون",
-      "desc": "<color=red> Gatling Cherrybomber </color>: گیلاس های انفجاری از گیاهان × 3 آسیب",
+      "desc": "<color=red> بمب‌افکن گیلاسی گتلینگ </color>: گیلاس های انفجاری از گیاهان × 3 آسیب",
       "source": {
         "name": "",
         "desc": "力大砖飞：\n植物方造成的樱桃爆炸伤害x3"
@@ -1884,7 +1884,7 @@
     },
     "3": {
       "name": "بارگذاری مجدد سریع",
-      "desc": "<color=red> Gatling Cherrybomber </color> & <color=red> Cherrybomber Drone </color>: سرعت حمله + 100٪",
+      "desc": "<color=red> بمب‌افکن گیلاسی گتلینگ </color> & <color=red> پهپاد بمب‌افکن گیلاسی </color>: سرعت حمله + 100٪",
       "source": {
         "name": "",
         "desc": "快速填装：\n◆<nobr><color=red>究极樱桃射手</color></nobr>：攻击速度+100%\n◆<nobr><color=red>究极浮空樱桃射手</color></nobr>：共享以上效果"
@@ -1892,7 +1892,7 @@
     },
     "4": {
       "name": "صفر مطلق",
-      "desc": "<color=red> Doominator </color> : سرعت حمله × 3;  آسیب حمله <color=red> Thornminator </color> ×3; آسیب حمله زامبی Iceclaw × 3",
+      "desc": "<color=red> دومیناتور </color> : سرعت حمله × 3;  آسیب حمله <color=red> تیغ‌نابودگر </color> ×3; آسیب حمله زامبی چنگال‌یخی × 3",
       "source": {
         "name": "",
         "desc": "凛风刺骨：\n◆<nobr><color=red>究极大喷菇</color></nobr>：烟雾炮子的伤害频率x3\n◆<nobr><color=red>究极仙人掌</color></nobr>：子弹命中后造成的伤害x3\n◆雪爪僵尸伤害x3"
@@ -1900,7 +1900,7 @@
     },
     "5": {
       "name": "شوک حرارتی",
-      "desc": "<color=red> Doominator </color>: زامبی ها 30 درصد از سلامت فعلی خود را در صورت یخ زدایی آسیب می بینند.",
+      "desc": "<color=red> دومیناتور </color>: زامبی ها 30 درصد از سلامت فعلی خود را در صورت یخ زدایی آسیب می بینند.",
       "source": {
         "name": "",
         "desc": "三尺之寒：\n僵尸解除冻结时受到30%当前生命值的伤害"
@@ -1908,7 +1908,7 @@
     },
     "6": {
       "name": "کارایی",
-      "desc": "<color=red> Infernal Squashwood </color> & <color=red> Sparkwood </color>: پرتابه های مورد نیاز برای تخم ریزی یک گیاه تند به نصف کاهش می یابد.",
+      "desc": "<color=red> چوب اسکواش جهنمی </color> & <color=red> چوب جرقه </color>: پرتابه های مورد نیاز برای تخم ریزی یک گیاه تند به نصف کاهش می یابد.",
       "source": {
         "name": "",
         "desc": "事半功倍：\n◆<nobr><color=red>究极火爆窝炬</color></nobr>：生产火爆植物所需的子弹数减半\n◆<nobr><color=red>究极火爆星炬</color></nobr>：共享以上效果"
@@ -1916,7 +1916,7 @@
     },
     "7": {
       "name": "بیش از حد گرم شود",
-      "desc": "<color=red> Infernal Squashwood </color> & <color=red> Sparkwood </color>: هنگامی که تخم ریزی یک گیاه تند امکان پذیر نیست، مسیر را فورا مشتعل می کند.",
+      "desc": "<color=red> چوب اسکواش جهنمی </color> & <color=red> چوب جرقه </color>: هنگامی که تخم ریزی یک گیاه تند امکان پذیر نیست، مسیر را فورا مشتعل می کند.",
       "source": {
         "name": "",
         "desc": "窝红温了：\n◆<nobr><color=red>究极火爆窝炬</color></nobr>：生产对应火爆植物失败时将会直接释放火爆辣椒效果\n◆<nobr><color=red>究极火爆星炬</color></nobr>：共享以上效果"
@@ -1924,7 +1924,7 @@
     },
     "8": {
       "name": "طوفان شهابی",
-      "desc": "<color=red> Magnetar </color>: فاصله حمله 1 ثانیه → 0.5 ثانیه <color=red> Pulsar </color>: محدودیت ذخیره سازی × 2، محدوده جاذبه بسیار افزایش یافته است",
+      "desc": "<color=red> مگنتار </color>: فاصله حمله 1 ثانیه → 0.5 ثانیه <color=red> پالسار </color>: محدودیت ذخیره سازی × 2، محدوده جاذبه بسیار افزایش یافته است",
       "source": {
         "name": "",
         "desc": "流星雨：\n◆<nobr><color=red>究极杨桃大帝</color></nobr>：攻击间隔降低至0.5秒\n◆<nobr><color=red>究极五叶草</color></nobr>：对星星子弹的吸引范围和吸附容量大幅增加"
@@ -1932,7 +1932,7 @@
     },
     "9": {
       "name": "Syzygy",
-      "desc": "<color=red> Magnetar </color> : Lv1: آسیب پایه × 2 و درپوش آسیب (300) به 3000 افزایش یافته است. Lv2: آسیب پایه × 3، درپوش آسیب برداشته شده است <color=red> Pulsar </color>: +10% راندمان جذب و پاداش خسارت برای هر نوع مختلف پرتابه کشیده شده",
+      "desc": "<color=red> مگنتار </color> : Lv1: آسیب پایه × 2 و درپوش آسیب (300) به 3000 افزایش یافته است. Lv2: آسیب پایه × 3، درپوش آسیب برداشته شده است <color=red> پالسار </color>: +10% راندمان جذب و پاداش خسارت برای هر نوع مختلف پرتابه کشیده شده",
       "source": {
         "name": "",
         "desc": "众星之力：\n◆<nobr><color=red>究极杨桃大帝</color></nobr>：子弹发射时伤害x2，伤害上限x10\n<color=#FF7400>升级</color>：上述效果变为子弹发射时伤害x3且无伤害上限\n◆<nobr><color=red>究极五叶草</color></nobr>：根据吸附的子弹种类数量，提高吸附效率和伤害增幅"
@@ -1940,7 +1940,7 @@
     },
     "10": {
       "name": "شمارش معکوس نهایی",
-      "desc": "<color=red> Shroomageddon </color>: خسارت انفجار در مرگ 1 میلیون افزایش یافته است <color=red> Atomheart Plantern </color>: تقویت Lumos در مرگ × 3",
+      "desc": "<color=red> قارچ‌آرماگدون </color>: خسارت انفجار در مرگ 1 میلیون افزایش یافته است <color=red> فانوس گیاهی قلب اتمی </color>: تقویت Lumos در مرگ × 3",
       "source": {
         "name": "",
         "desc": "万籁俱寂：\n◆<nobr><color=red>究极忧郁菇</color></nobr>：亡语追加100万灰烬伤害\n◆<nobr><color=red>究极路灯花</color></nobr>：亡语提供的光照等级x3"
@@ -1948,7 +1948,7 @@
     },
     "11": {
       "name": "سد فرار",
-      "desc": "<color=red> Shroomageddon </color>: در برابر آسیب مصون می شود، اما پس از مسدود کردن ضربات زیاد فوراً می میرد. <color=red> Atomheart Plantern </color>: آسیب حمله × 3",
+      "desc": "<color=red> قارچ‌آرماگدون </color>: در برابر آسیب مصون می شود، اما پس از مسدود کردن ضربات زیاد فوراً می میرد. <color=red> فانوس گیاهی قلب اتمی </color>: آسیب حمله × 3",
       "source": {
         "name": "",
         "desc": "以爆制爆：\n◆<nobr><color=red>究极忧郁菇</color></nobr>：能免疫伤害，但频繁免疫会使自身立即死亡\n◆<nobr><color=red>究极路灯花</color></nobr>：伤害x3"
@@ -1956,7 +1956,7 @@
     },
     "12": {
       "name": "زمین کامل",
-      "desc": "<color=red> Wither-pult </color> و پوسیدگی: گسترش آتش اکنون تضمین شده است",
+      "desc": "<color=red> منجنیق پژمرده‌ساز </color> و پوسیدگی: گسترش آتش اکنون تضمین شده است",
       "source": {
         "name": "",
         "desc": "见者有份：\n◆<nobr><color=red>究极投手</color></nobr>：散射概率提升至100%\n◆<nobr><color=red>究极小投手</color></nobr>：共享以上效果"
@@ -1964,7 +1964,7 @@
     },
     "13": {
       "name": "مصرف بیش از حد سمی",
-      "desc": "<color=red> Wither-pult </color> و پوسیدگی: Lv1: انباشتن نقاط سم بلافاصله زامبی و درپوش ارزش سم را مسموم می کند → 120. Lv2: Poison Value Cap حذف شد",
+      "desc": "<color=red> منجنیق پژمرده‌ساز </color> و پوسیدگی: Lv1: انباشتن نقاط سم بلافاصله زامبی و درپوش ارزش سم را مسموم می کند → 120. Lv2: Poison Value Cap حذف شد",
       "source": {
         "name": "",
         "desc": "蒜毒骤发：\n赋予蒜值会施加剧毒效果，且蒜值上限被突破时增加到120\n<color=#FF7400>升级</color>：蒜值上限被突破后不再有上限"
@@ -1972,7 +1972,7 @@
     },
     "14": {
       "name": "زمین صفر",
-      "desc": "<color=red> Cob-literator </color>: آسیب اصلی انفجار × 4 <color=red> Panmelonium </color> : آسیب ×4",
+      "desc": "<color=red> ذرت‌نابودگر </color>: آسیب اصلی انفجار × 4 <color=red> پن‌ملونیوم </color> : آسیب ×4",
       "source": {
         "name": "",
         "desc": "中心爆破：\n◆<nobr><color=red>究极冷寂加农炮</color></nobr>：主炮的中心点爆炸伤害x4\n◆<nobr><color=red>究极冷寂榴弹炮</color></nobr>：共享以上效果"
@@ -1980,7 +1980,7 @@
     },
     "15": {
       "name": "باتری توپخانه",
-      "desc": "<color=red> Cob-literator </color> & <color=red> Panmelonium </color>: زمان بارگیری مجدد 36 ثانیه → 12 ثانیه",
+      "desc": "<color=red> ذرت‌نابودگر </color> & <color=red> پن‌ملونیوم </color>: زمان بارگیری مجدد 36 ثانیه → 12 ثانیه",
       "source": {
         "name": "",
         "desc": "兵贵神速：\n◆<nobr><color=red>究极冷寂加农炮</color></nobr>：装填时间降为1/3倍\n◆<nobr><color=red>究极冷寂榴弹炮</color></nobr>：共享以上效果"
@@ -1988,7 +1988,7 @@
     },
     "16": {
       "name": "ایون شل",
-      "desc": "آجیل بلند ابسیدین و <color=red> Obsidian Mine </color>: حداکثر درپوش HP × 3",
+      "desc": "آجیل بلند ابسیدین و <color=red> مین ابسیدین </color>: حداکثر درپوش HP × 3",
       "source": {
         "name": "",
         "desc": "世纪之盾：\n◆<nobr><color=red>究极黑曜石高坚果</color></nobr>：韧性增加2倍\n◆<nobr><color=red>究极黑曜石土豆坚果</color></nobr>：共享以上效果"
@@ -1996,7 +1996,7 @@
     },
     "17": {
       "name": "سپر نگهبان",
-      "desc": "<color=red> Obsidian Tall-nut </color> & <color=red> Obsidian Mine </color>: اکنون می تواند آسیب وارد شده به گیاهان را مستقیماً به سمت چپ و راست خود جذب کند.",
+      "desc": "<color=red> گردوی بلند ابسیدین </color> & <color=red> مین ابسیدین </color>: اکنون می تواند آسیب وارد شده به گیاهان را مستقیماً به سمت چپ و راست خود جذب کند.",
       "source": {
         "name": "",
         "desc": "两肋插刀：\n◆<nobr><color=red>究极黑曜石高坚果</color></nobr>：会为本格及左右两格植物承伤\n◆<nobr><color=red>究极黑曜石土豆坚果</color></nobr>：共享以上效果"
@@ -2004,7 +2004,7 @@
     },
     "18": {
       "name": "خیرخواهی ناجی",
-      "desc": "<color=red> Charmatron </color>: آستانه هیپنوتیزم HP از 60٪ به 100٪ افزایش یافت <color=red> Pumpkaptivator </color>: آسیب زامبی های هیپنوتیزم شده به نصف کاهش یافت",
+      "desc": "<color=red> چارماترون </color>: آستانه هیپنوتیزم HP از 60٪ به 100٪ افزایش یافت <color=red> کدو حلوایی اسیرکننده </color>: آسیب زامبی های هیپنوتیزم شده به نصف کاهش یافت",
       "source": {
         "name": "",
         "desc": "普度众生：\n◆<nobr><color=red>究极魅惑菇</color></nobr>：子弹的魅惑血量阈值提高到100%\n◆<nobr><color=red>究极魅惑南瓜</color></nobr>：对魅惑僵尸的伤害减半"
@@ -2012,7 +2012,7 @@
     },
     "19": {
       "name": "ریتم بی وقفه",
-      "desc": "<color=red> Charmatron </color>: فاصله حمله ← 1 ثانیه، سطح شارژ به زیر 2 نمی رسد و می توان برای رسیدن به سطح شارژ 3 به مدت 5 دقیقه فلزی را تغذیه کرد. <color=red> Pumpkaptivator </color>: شارژ سطح 3 باز شده است",
+      "desc": "<color=red> چارماترون </color>: فاصله حمله ← 1 ثانیه، سطح شارژ به زیر 2 نمی رسد و می توان برای رسیدن به سطح شارژ 3 به مدت 5 دقیقه فلزی را تغذیه کرد. <color=red> کدو حلوایی اسیرکننده </color>: شارژ سطح 3 باز شده است",
       "source": {
         "name": "",
         "desc": "永动机：\n◆<nobr><color=red>究极魅惑菇</color></nobr>：充能不会低于2级，可以手动消耗铁器充能至第3级，持续5分钟\n◆<nobr><color=red>究极魅惑南瓜</color></nobr>：解锁第3级充能"
@@ -2020,7 +2020,7 @@
     },
     "20": {
       "name": "فرمان سنگین",
-      "desc": "<color=red> Apeacalypse Minigun </color> و Railgun: قدرت حمله × 3",
+      "desc": "<color=red> مینی‌گان آخرالزمان میمون‌ها </color> و Railgun: قدرت حمله × 3",
       "source": {
         "name": "",
         "desc": "阻冲之：\n◆<nobr><color=red>究极机枪炮台</color></nobr>：子弹和冷焰伤害x3\n◆<nobr><color=red>究极激光炮台</color></nobr>：激光伤害x3"
@@ -2028,7 +2028,7 @@
     },
     "21": {
       "name": "Desperation Drive",
-      "desc": "<color=red> Apeacalypse Minigun </color> : Lv1: انجام حرکت نهایی 50 هزار انرژی بازپرداخت می کند. Lv2: Ultimate همچنین 20٪ خسارت اضافی را وارد می کند که DR را نادیده می گیرد <color=red> Apeacalypse Railgun </color> : Lv1: با کاهش HP، دفاع افزایش می یابد. زیر 500 اسب بخار، در برابر آسیب کمتر از 1k مصون می شود. Lv2: زیر 500 اسب بخار، آسیب پایه × 2",
+      "desc": "<color=red> مینی‌گان آخرالزمان میمون‌ها </color> : Lv1: انجام حرکت نهایی 50 هزار انرژی بازپرداخت می کند. Lv2: Ultimate همچنین 20٪ خسارت اضافی را وارد می کند که DR را نادیده می گیرد <color=red> ریل‌گان آخرالزمان میمون‌ها </color> : Lv1: با کاهش HP، دفاع افزایش می یابد. زیر 500 اسب بخار، در برابر آسیب کمتر از 1k مصون می شود. Lv2: زیر 500 اسب بخار، آسیب پایه × 2",
       "source": {
         "name": "",
         "desc": "狂战士：\n◆<nobr><color=red>究极机枪炮台</color></nobr>：开大时返还5万能量\n<color=#FF7400>升级</color>：冷焰将附带原伤害20%的无视减伤的伤害\n◆<nobr><color=red>究极激光炮台</color></nobr>：随着血量逐渐降至500，防御力会提高\n<color=#FF7400>升级</color>：血量危急时，伤害x2"
@@ -2036,7 +2036,7 @@
     },
     "22": {
       "name": "موج حضیض",
-      "desc": "<color=red> Helios Cabbage </color>: هنگامی که خورشید از 15k فراتر می رود، هر یک از حملات <color=red> Helios Cabbage </color> 0.5٪ از مازاد را مصرف می کند تا آسیب پرتابه را 20 به ازای هر 1 خورشید سپری شده افزایش دهد. <color=red> Selene Cabbage </color>: میزان خسارت 3× در هر سطح Lumos افزایش یافته است",
+      "desc": "<color=red> کلم هلیوس </color>: هنگامی که خورشید از 15k فراتر می رود، هر یک از حملات <color=red> کلم هلیوس </color> 0.5٪ از مازاد را مصرف می کند تا آسیب پرتابه را 20 به ازای هر 1 خورشید سپری شده افزایش دهد. <color=red> کلم سلن </color>: میزان خسارت 3× در هر سطح Lumos افزایش یافته است",
       "source": {
         "name": "",
         "desc": "金光闪闪：\n◆<nobr><color=red>究极太阳神卷心菜</color></nobr>：子弹发射时，消耗超过15000部分的阳光的1/200，伤害增加消耗阳光数的20倍\n◆<nobr><color=red>究极月亮神卷心菜</color></nobr>：子弹受到的光照等级增伤×3"
@@ -2044,7 +2044,7 @@
     },
     "23": {
       "name": "درخشندگی زنیت",
-      "desc": "<color=red> Helios Cabbage </color>: Mini Sun 3× آسیب وارد می کند <color=red> Selene Cabbage </color> : مینی ماه شفا می دهد 3×",
+      "desc": "<color=red> کلم هلیوس </color>: Mini Sun 3× آسیب وارد می کند <color=red> کلم سلن </color> : مینی ماه شفا می دهد 3×",
       "source": {
         "name": "",
         "desc": "人造太阳：\n◆<nobr><color=red>究极太阳神卷心菜</color></nobr>：召唤的太阳伤害x3\n◆<nobr><color=red>究极月亮神卷心菜</color></nobr>：召唤的月亮治疗×3"
@@ -2052,7 +2052,7 @@
     },
     "24": {
       "name": "ترینیتی استرایک",
-      "desc": "لیزر و <color=red> Blast Pumpkin </color> : Wingmen Amount 1 → 3",
+      "desc": "لیزر و <color=red> کدو حلوایی انفجاری </color> : Wingmen Amount 1 → 3",
       "source": {
         "name": "",
         "desc": "三位一体：\n◆<nobr><color=red>究极激光南瓜</color></nobr>：僚机增加至3个\n◆<nobr><color=red>究极磁爆南瓜</color></nobr>：共享以上效果"
@@ -2060,7 +2060,7 @@
     },
     "25": {
       "name": "برتری هوایی",
-      "desc": "<color=red> Laser Pumpkin </color> : Wingmen و Drone DMG ×3",
+      "desc": "<color=red> کدو حلوایی لیزری </color> : Wingmen و Drone DMG ×3",
       "source": {
         "name": "",
         "desc": "镭射激光：\n◆<nobr><color=red>究极激光南瓜</color></nobr>：僚机伤害×3\n◆激光无人机伤害×3"
@@ -2068,7 +2068,7 @@
     },
     "26": {
       "name": "اضافه شارژ",
-      "desc": "<color=red> Napalm-shroom </color> & <color=red> Magma-shroom </color>: سرعت شارژ و حداکثر شارژ × 3",
+      "desc": "<color=red> قارچ ناپالم </color> & <color=red> قارچ ماگمایی </color>: سرعت شارژ و حداکثر شارژ × 3",
       "source": {
         "name": "",
         "desc": "气定神闲：\n◆<nobr><color=red>究极火神弹弹菇</color></nobr>：蓄力收益和上限×3\n◆<nobr><color=red>究极火神黏黏菇</color></nobr>：共享以上效果"
@@ -2076,7 +2076,7 @@
     },
     "27": {
       "name": "زمین سوخته",
-      "desc": "<color=red> Napalm-shroom </color>: Inferno اکنون 5 ثانیه طول می کشد (دو برابر بیشتر) <color=red> Magma-shroom </color> : آسیب کره ماگما ×3",
+      "desc": "<color=red> قارچ ناپالم </color>: Inferno اکنون 5 ثانیه طول می کشد (دو برابر بیشتر) <color=red> قارچ ماگمایی </color> : آسیب کره ماگما ×3",
       "source": {
         "name": "",
         "desc": "僵尸试图在火海中游泳：\n◆<nobr><color=red>究极火神弹弹菇</color></nobr>：火海持续时间提升至5秒\n◆<nobr><color=red>究极火神黏黏菇</color></nobr>：子弹及其产生的火焰伤害×3"
@@ -2084,7 +2084,7 @@
     },
     "28": {
       "name": "گنج گنج",
-      "desc": "<color=red> Kelptain Goldbeard </color> & <color=red> Sea-greed Zombox </color>: به ازای هر 1000 امتیاز مالکیت، 1٪ سرعت حمله به دست آورید",
+      "desc": "<color=red> ناخدای جلبک ریش طلایی </color> & <color=red> جعبه زامبی حرص دریا </color>: به ازای هر 1000 امتیاز مالکیت، 1٪ سرعت حمله به دست آورید",
       "source": {
         "name": "",
         "desc": "厚积薄发：\n◆<nobr><color=red>究极贪欲水草</color></nobr>：每拥有1000积分，速度增加1%\n◆<nobr><color=red>究极贪欲盒草</color></nobr>：共享以上效果"
@@ -2092,7 +2092,7 @@
     },
     "29": {
       "name": "قمار فضل",
-      "desc": "<color=red>Kelptain Goldbeard</color> & <color=red>Sea-greed Zombox</color>: حد پاداش امتیاز از شکست زامبی های طلایی دو برابر شده است\nبا استفاده از یک <color=red>Plant Giftbox</color>/<color=red>Zombie Giftbox</color> در یک کاشی خالی فرصتی برای تخم ریزی یک بسته دانه برای <color=red>Kelptain Goldbeard</color>/<color=red>Sea-greed Zombox</color>, به ترتیب",
+      "desc": "<color=red>ناخدای جلبک ریش طلایی</color> & <color=red>جعبه زامبی حرص دریا</color>: حد پاداش امتیاز از شکست زامبی های طلایی دو برابر شده است\nبا استفاده از یک <color=red>جعبه هدیه گیاه</color>/<color=red>جعبه هدیه زامبی</color> در یک کاشی خالی فرصتی برای تخم ریزی یک بسته دانه برای <color=red>ناخدای جلبک ریش طلایی</color>/<color=red>جعبه زامبی حرص دریا</color>, به ترتیب",
       "source": {
         "name": "",
         "desc": "匣中惊喜：\n◆<nobr><color=red>究极贪欲水草</color></nobr>：子弹在每轮关卡可获得的积分上限翻倍\n◆<nobr><color=red>究极贪欲盒草</color></nobr>：共享以上效果\n◆种植惊喜礼盒或模仿者、僵尸盲盒时，有概率生成这两种植物的卡牌"
@@ -2100,7 +2100,7 @@
     },
     "30": {
       "name": "دیسک برافزایشی",
-      "desc": "<color=red> Cosmo-pult </color>: تبدیل آسیب نهایی سیاهچاله از پرتابه ها 60% → 80% <color=red> Astro-nut </color>: هنگامی که سیاه چاله آن فعال است 33٪ کاهش آسیب به دست می آورد",
+      "desc": "<color=red> منجنیق کیهانی </color>: تبدیل آسیب نهایی سیاهچاله از پرتابه ها 60% → 80% <color=red> گردوی فضایی </color>: هنگامی که سیاه چاله آن فعال است 33٪ کاهش آسیب به دست می آورد",
       "source": {
         "name": "",
         "desc": "无尽贪婪：\n◆<nobr><color=red>究极超时空玉米</color></nobr>：黑洞吸收子弹伤害的转化率提升至80%\n◆<nobr><color=red>究极超时空坚果</color></nobr>：开启黑洞时获得33%减伤"
@@ -2108,7 +2108,7 @@
     },
     "31": {
       "name": "اتساع زمانی",
-      "desc": "<color=red> Cosmo-pult </color> & <color=red> Astro-nut </color>: مدت زمان نهایی سیاهچاله و حداکثر مدت زمان ×2 و آسیب آن در هر ثانیه فعال می ماند 2٪ افزایش می یابد.",
+      "desc": "<color=red> منجنیق کیهانی </color> & <color=red> گردوی فضایی </color>: مدت زمان نهایی سیاهچاله و حداکثر مدت زمان ×2 و آسیب آن در هر ثانیه فعال می ماند 2٪ افزایش می یابد.",
       "source": {
         "name": "",
         "desc": "万劫不复：\n◆<nobr><color=red>究极超时空玉米</color></nobr>：黑洞的持续时间和存在时间上限翻倍，且每存在1秒，伤害增加2%\n◆<nobr><color=red>究极超时空坚果</color></nobr>：共享以上效果"
@@ -2116,7 +2116,7 @@
     },
     "32": {
       "name": "لبه پایدار",
-      "desc": "<color=red> Lifereaver Spruce </color>: اره های درو Boreal اکنون 15 ثانیه دوام می آورند <color=red> Soulrender Bamboo </color>: اکنون فقط 1/3 آسیب ورودی دریافت می کند",
+      "desc": "<color=red> صنوبر جان‌گیر </color>: اره های درو Boreal اکنون 15 ثانیه دوام می آورند <color=red> بامبوی روح‌درنده </color>: اکنون فقط 1/3 آسیب ورودی دریافت می کند",
       "source": {
         "name": "",
         "desc": "延时飞刃：\n◆<nobr><color=red>究极云杉</color></nobr>：子弹的存在时间x3\n◆<nobr><color=red>究极冬笋路障</color></nobr>：受到的伤害降低至1/3"
@@ -2124,7 +2124,7 @@
     },
     "33": {
       "name": "سرزندگی چند ساله",
-      "desc": "<color=red> Lifereaver Spruce </color>: شفا دیگر بین گیاهان تقسیم نمی شود <color=red> Soulrender Bamboo </color>: بازیابی HP و Shield × 2",
+      "desc": "<color=red> صنوبر جان‌گیر </color>: شفا دیگر بین گیاهان تقسیم نمی شود <color=red> بامبوی روح‌درنده </color>: بازیابی HP و Shield × 2",
       "source": {
         "name": "",
         "desc": "生机永驻：\n◆<nobr><color=red>究极云杉</color></nobr>：治疗效果不再衰减\n◆<nobr><color=red>究极冬笋路障</color></nobr>：回血量和回盾量翻倍"
@@ -2132,7 +2132,7 @@
     },
     "34": {
       "name": "Ravenous Reach",
-      "desc": "<color=red> Tyrannoflora Lux </color>: محدوده اثر حمله × 2 (در حال حاضر اشکال دارد و هیچ کاری انجام نمی دهد)",
+      "desc": "<color=red> گیاه ستمگر تابان </color>: محدوده اثر حمله × 2 (در حال حاضر اشکال دارد و هیچ کاری انجام نمی دهد)",
       "source": {
         "name": "",
         "desc": "深渊巨口：\n<nobr><color=red>究极灯笼巨嘴花</color></nobr>：攻击范围增加"
@@ -2140,7 +2140,7 @@
     },
     "35": {
       "name": "جشن نورانی",
-      "desc": "<color=red> Tyrannoflora Lux </color>: 2 سطح لوموس را در حین هضم به ناحیه 5×5 ارائه می دهد.",
+      "desc": "<color=red> گیاه ستمگر تابان </color>: 2 سطح لوموس را در حین هضم به ناحیه 5×5 ارائه می دهد.",
       "source": {
         "name": "",
         "desc": "光芒四射：\n<nobr><color=red>究极灯笼巨嘴花</color></nobr>：咀嚼期间为5x5范围提供2级光照"
@@ -2148,7 +2148,7 @@
     },
     "36": {
       "name": "ویران آتشفشانی",
-      "desc": "<color=red> Vulcannon </color> : آسیب بمب های آتشفشانی ×3 <color=red> Kaledera Eruptor </color> : Pyro Cabbages Damage ×3",
+      "desc": "<color=red> توپ ولکان </color> : آسیب بمب های آتشفشانی ×3 <color=red> فوران‌کننده کیل </color> : Pyro Cabbages Damage ×3",
       "source": {
         "name": "",
         "desc": "爆米花：\n◆<nobr><color=red>究极爆破加农炮</color></nobr>：爆破爆米花伤害x3\n◆<nobr><color=red>究极爆破迫击炮</color></nobr>：爆破卷心菜伤害×3"
@@ -2156,7 +2156,7 @@
     },
     "37": {
       "name": "جرم بحرانی",
-      "desc": "<color=red> Vulcannon </color>: اکنون هنگامی که انفجارهای اصلی به بمب های Cherry یا Jalapenos برخورد می کند، انفجارهای گرما هسته ای را ایجاد می کند. <color=red> Kaledera Eruptor </color>: 10% احتمال ایجاد اثرات <color=red> Cherry Bomb </color> و <color=red> Jalapeno </color> در موقعیت بشکه و نادیده گرفتن حد هدف 10",
+      "desc": "<color=red> توپ ولکان </color>: اکنون هنگامی که انفجارهای اصلی به بمب های Cherry یا هالوپینو‌ها برخورد می کند، انفجارهای گرما هسته ای را ایجاد می کند. <color=red> فوران‌کننده کیل </color>: 10% احتمال ایجاد اثرات <color=red> بمب گیلاس </color> و <color=red> هالوپینو </color> در موقعیت بشکه و نادیده گرفتن حد هدف 10",
       "source": {
         "name": "",
         "desc": "超载：\n◆<nobr><color=red>究极爆破加农炮</color></nobr>：炮弹击中樱桃炸弹或火爆辣椒时会释放威力巨大的核爆\n◆<nobr><color=red>究极爆破迫击炮</color></nobr>：攻击时有10%概率爆发炮口焰，并无上限投射子弹"
@@ -2164,7 +2164,7 @@
     },
     "38": {
       "name": "چرخه احتراق",
-      "desc": "<color=red> Princess Solarnova </color>: هنگامی که یک شلیک خورشیدی به یک زامبی اصابت می کند، باعث می شود پرتابه های اطراف نیز منفجر شوند.",
+      "desc": "<color=red> نواختر خورشیدی شاهزاده </color>: هنگامی که یک شلیک خورشیدی به یک زامبی اصابت می کند، باعث می شود پرتابه های اطراف نیز منفجر شوند.",
       "source": {
         "name": "",
         "desc": "连锁反应：\n<nobr><color=red>究极向日葵</color></nobr>：赤阳子弹命中僵尸后会根据自身攻击力引爆周围子弹"
@@ -2172,7 +2172,7 @@
     },
     "39": {
       "name": "پاور بانک",
-      "desc": "<color=red> Princess Solarnova </color>: درپوش انرژی × 3، مقدار تولید خورشید پس از سرریز ذخیره سازی × 3",
+      "desc": "<color=red> نواختر خورشیدی شاهزاده </color>: درپوش انرژی × 3، مقدار تولید خورشید پس از سرریز ذخیره سازی × 3",
       "source": {
         "name": "",
         "desc": "大容量：\n<nobr><color=red>究极向日葵</color></nobr>：存储能量上限x3，存储溢出后的阳光产量x3"
@@ -2180,7 +2180,7 @@
     },
     "40": {
       "name": "قفل هدف",
-      "desc": "Maelonstrom: Nebula Rift اکنون بر روی زامبی با کمترین HP در نیمه اول باراژ تمرکز می کند. <color=red> Fungularity </color>: اکنون فقط یک مجموعه پورتال ایجاد می کند، اما آنها جریان ذرات یخ × 2 را ایجاد می کنند.",
+      "desc": "Maelonstrom: Nebula Rift اکنون بر روی زامبی با کمترین HP در نیمه اول باراژ تمرکز می کند. <color=red> تکینگی قارچی </color>: اکنون فقط یک مجموعه پورتال ایجاد می کند، اما آنها جریان ذرات یخ × 2 را ایجاد می کنند.",
       "source": {
         "name": "",
         "desc": "集中轰炸：\n◆<nobr><color=red>究极冰神西瓜</color></nobr>：召唤的星云命中效率大幅提高\n◆<nobr><color=red>究极冰神毁灭菇</color></nobr>：创建的传送门收束至一列，生成的时空冰流总数翻倍"
@@ -2188,7 +2188,7 @@
     },
     "41": {
       "name": "تمرکز",
-      "desc": "Maelonstrom: آسیب خربزه خربزه × 6، اما با کاهش شعاع پاشش\nMaelonstrom & <color=red> Fungularity </color>: زامبی هایی که در برابر Chronoshift مصون هستند همچنان به میزان (زمان سپری شده) درصد HP خود آسیب می بینند.",
+      "desc": "Maelonstrom: آسیب خربزه خربزه × 6، اما با کاهش شعاع پاشش\nMaelonstrom & <color=red> تکینگی قارچی </color>: زامبی هایی که در برابر Chronoshift مصون هستند همچنان به میزان (زمان سپری شده) درصد HP خود آسیب می بینند.",
       "source": {
         "name": "",
         "desc": "聚精会神：\n◆<nobr><color=red>究极冰神西瓜</color></nobr>：投掷子弹伤害×6，溅射范围减半\n◆boss和领袖僵尸在免疫传送状态时，仍会受到（传送状态时间）%血量的伤害"
@@ -2196,7 +2196,7 @@
     },
     "42": {
       "name": "موج گرما",
-      "desc": "<color=red> Prometheus Liontail </color>: فرکانس آسیب پرتو حرارتی × 2 <color=red> Deucalion-shroom </color>: پاداش خسارت ارائه شده توسط مراحل رشد کل × 3",
+      "desc": "<color=red> دم شیری پرومته </color>: فرکانس آسیب پرتو حرارتی × 2 <color=red> قارچ دوکالیون </color>: پاداش خسارت ارائه شده توسط مراحل رشد کل × 3",
       "source": {
         "name": "",
         "desc": "炙热射线：\n◆<nobr><color=red>究极爆焱猫尾草</color></nobr>：射线的伤害频率×2\n◆<nobr><color=red>究极爆焱海蘑菇</color></nobr>：总充能提供的伤害加成x3"
@@ -2204,7 +2204,7 @@
     },
     "43": {
       "name": "آتش مقدس",
-      "desc": "<color=red> Prometheus Liontail </color> & <color=red> Deucalion-shroom </color>: آسیب شلیک های منظم × 3",
+      "desc": "<color=red> دم شیری پرومته </color> & <color=red> قارچ دوکالیون </color>: آسیب شلیک های منظم × 3",
       "source": {
         "name": "",
         "desc": "三昧真火：\n◆<nobr><color=red>究极爆焱猫尾草</color></nobr>：子弹伤害×3\n◆<nobr><color=red>究极爆焱海蘑菇</color></nobr>：共享以上效果"
@@ -2212,7 +2212,7 @@
     },
     "44": {
       "name": "تغذیه دیوانگی",
-      "desc": "<color=red> Scylla Leviathan </color>: مینیون های Tangler می توانند تا 3 زامبی را غرق کنند (یا 3 × آسیب وارد کنند) و هر زامبی غرق شده 10 پشته انرژی پاداش می دهد.",
+      "desc": "<color=red> لویتان اسکیلا </color>: مینیون های Tangler می توانند تا 3 زامبی را غرق کنند (یا 3 × آسیب وارد کنند) و هر زامبی غرق شده 10 پشته انرژی پاداش می دهد.",
       "source": {
         "name": "",
         "desc": "深海恐惧：\n<nobr><color=red>究极海妖菇</color></nobr>：眷族可以进行3次抓取，且每溺死一只僵尸，为本体提供10点充能"
@@ -2220,7 +2220,7 @@
     },
     "45": {
       "name": "حمله ازدحام",
-      "desc": "<color=red> Scylla Leviathan </color>: شلیک همزمان 3 پرتابه حمله پایه",
+      "desc": "<color=red> لویتان اسکیلا </color>: شلیک همزمان 3 پرتابه حمله پایه",
       "source": {
         "name": "",
         "desc": "群体出动：\n<nobr><color=red>究极海妖菇</color></nobr>：一次可以发射3个海蘑菇子弹"
@@ -2228,7 +2228,7 @@
     },
     "46": {
       "name": "شکارچی تروفی",
-      "desc": "<color=red> Cryolina Reaper </color> & <color=red> Habanero Weeper Habanero Weeper </color>: سقف شارژ روح به 10 افزایش یافته است، اکنون هر زمان که مینی باس بمیرد، 1 بار شارژ می شود",
+      "desc": "<color=red> دروگر کرایولینا </color> & <color=red> فلفل هابانروی گریان فلفل هابانروی گریان </color>: سقف شارژ روح به 10 افزایش یافته است، اکنون هر زمان که مینی باس بمیرد، 1 بار شارژ می شود",
       "source": {
         "name": "",
         "desc": "斩将祭旗：\n◆<nobr><color=red>究极黑曜石辣椒菇</color></nobr>：每击杀1只领袖僵尸就恢复1层充能，充能上限提高到10层\n◆<nobr><color=red>究极黑曜石小辣椒菇</color></nobr>：共享以上效果"
@@ -2236,7 +2236,7 @@
     },
     "47": {
       "name": "پرده روح",
-      "desc": "<color=red> Cryolina Reaper </color> & <color=red> Habanero Weeper </color>: هنگام استفاده از شارژ روحی، همچنین 1 ثانیه شکست ناپذیری را به همه گیاهان می دهد.",
+      "desc": "<color=red> دروگر کرایولینا </color> & <color=red> فلفل هابانروی گریان </color>: هنگام استفاده از شارژ روحی، همچنین 1 ثانیه شکست ناپذیری را به همه گیاهان می دهد.",
       "source": {
         "name": "",
         "desc": "黑曜护体：\n◆<nobr><color=red>究极黑曜石辣椒菇</color></nobr>：为植物回血时附带1秒无敌\n◆<nobr><color=red>究极黑曜石小辣椒菇</color></nobr>：共享以上效果"
@@ -2244,7 +2244,7 @@
     },
     "48": {
       "name": "خازن لوموس",
-      "desc": "<color=red> Photon Splitter </color> : Lv1: افزایش درپوش انرژی Lumos از 1000 به 2000. Lv2: سقف انرژی Lumos به 10 هزار افزایش یافت <color=red> Axion Orbiter </color>: شعاع آسیب پرتابه +50٪",
+      "desc": "<color=red> شکاف‌دهنده فوتونی </color> : Lv1: افزایش درپوش انرژی Lumos از 1000 به 2000. Lv2: سقف انرژی Lumos به 10 هزار افزایش یافت <color=red> مدارگرد اکسیون </color>: شعاع آسیب پرتابه +50٪",
       "source": {
         "name": "",
         "desc": "蓄能帆：\n◆<nobr><color=red>究极流光射手</color></nobr>：所有植物的光能上限增加到2000\n<color=#FF7400>升级</color>：光能上限→10000\n◆<nobr><color=red>究极影蚀射手</color></nobr>：毒蚀子弹伤害半径+50%"
@@ -2252,7 +2252,7 @@
     },
     "49": {
       "name": "تخلیه انرژی",
-      "desc": "<color=red> Photon Splitter </color>: راندمان انتقال را تا 50% افزایش می دهد و اگر انرژی هدف کمتر از 1000 باشد تا 250% <color=red> <color=red> Axion Orbiter </color> </color>: اکنون در هر حمله 2 پرتابه اضافی شلیک می کند",
+      "desc": "<color=red> شکاف‌دهنده فوتونی </color>: راندمان انتقال را تا 50% افزایش می دهد و اگر انرژی هدف کمتر از 1000 باشد تا 250% <color=red> <color=red> مدارگرد اکسیون </color> </color>: اکنون در هر حمله 2 پرتابه اضافی شلیک می کند",
       "source": {
         "name": "",
         "desc": "能源补偿：\n◆<nobr><color=red>究极流光射手</color></nobr>：光能输送效率提高50%，对光能小于1000的目标额外提高250%\n◆<nobr><color=red>究极影蚀射手</color></nobr>：攻击时后脑勺额外发射2发子弹"
@@ -2260,7 +2260,7 @@
     },
     "50": {
       "name": "سرعت نبرد",
-      "desc": "<color=red> Buckshot Commando </color> : همه کماندوها شانس ماشه نهایی × 3، <color=red> Peatato Commando </color> اکنون سیب زمینی های انفجاری شلیک می کند <color=red> Synchronizer Snipea </color> : همه اسنایپ ها اکنون پس از یک هد شات یک شلیک اضافی شلیک می کنند",
+      "desc": "<color=red> کماندوی ساچمه‌ای </color> : همه کماندوها شانس ماشه نهایی × 3، <color=red> کماندوی سیب‌زمینی نخودی </color> اکنون سیب زمینی های انفجاری شلیک می کند <color=red> نخود تک‌تیرانداز همگام‌ساز </color> : همه اسنایپ ها اکنون پس از یک هد شات یک شلیک اضافی شلیک می کنند",
       "source": {
         "name": "",
         "desc": "极速爆发：\n◆<nobr><color=red>究极黑橄榄机枪射手</color></nobr>：释放大招的概率x3。超级机枪射手大都共享此效果，且土豆超级机枪射手子弹变为爆破土豆\n◆<nobr><color=red>究极超时空狙击射手</color></nobr>：爆头后立即追加一次普通射击。锁定型狙击射手共享此效果"
@@ -2268,7 +2268,7 @@
     },
     "51": {
       "name": "آتش متمرکز",
-      "desc": "<color=red> Buckshot Commando </color>: همه کماندوها آسیب نهایی × 2 و دیگر پخش نمی شوند، پرتابه های <color=red> Melancholy Commando </color> اکنون به دنبال زامبی هستند <color=red> Synchronizer Snipea </color>: تمام Snipeas قبل از شروع Headshot نیاز به شلیک داشتند",
+      "desc": "<color=red> کماندوی ساچمه‌ای </color>: همه کماندوها آسیب نهایی × 2 و دیگر پخش نمی شوند، پرتابه های <color=red> کماندوی مالیخولیایی </color> اکنون به دنبال زامبی هستند <color=red> نخود تک‌تیرانداز همگام‌ساز </color>: تمام نخود تک‌تیرانداز‌ها قبل از شروع Headshot نیاز به شلیک داشتند",
       "source": {
         "name": "",
         "desc": "精准射击：\n◆<nobr><color=red>究极流光射手</color></nobr>：大招子弹伤害x2，散布收束。超级机枪射手大都共享此效果，且超级机枪忧郁菇子弹可以追踪\n◆<nobr><color=red>究极影蚀射手</color></nobr>：爆头所需射击次数减半。锁定型狙击射手共享此效果"
@@ -2276,7 +2276,7 @@
     },
     "52": {
       "name": "سازند ابسیدین",
-      "desc": "<color=red> Obsidian Jugger-nut </color>: در حالی که در چمنزار، همه گیاهان ابسیدین بر اساس تعداد گیاهان مختلف ابسیدین موجود، آسیب نهایی را کاهش می دهند.",
+      "desc": "<color=red> گردوی شکست‌ناپذیر ابسیدینی </color>: در حالی که در چمنزار، همه گیاهان ابسیدین بر اساس تعداد گیاهان مختلف ابسیدین موجود، آسیب نهایی را کاهش می دهند.",
       "source": {
         "name": "",
         "desc": "玄锁连营：\n<nobr><color=red>究极堡垒坚果</color></nobr>：在场时根据场上黑曜石植物的种类数，使所有黑曜石植物受到的最终伤害降低"
@@ -2284,7 +2284,7 @@
     },
     "53": {
       "name": "یخ زدگی",
-      "desc": "<color=red> Obsidian Jugger-nut </color> : آسیب معتدل ×2",
+      "desc": "<color=red> گردوی شکست‌ناپذیر ابسیدینی </color> : آسیب معتدل ×2",
       "source": {
         "name": "",
         "desc": "冰淬火炼：\n<nobr><color=red>究极堡垒坚果</color></nobr>：淬炼伤害翻倍"
@@ -2292,7 +2292,7 @@
     },
     "54": {
       "name": "جوهر جوان کننده",
-      "desc": "<color=red> Firnessence Panacea </color>: Essence حداکثر HP گیاهان را 0.2٪ از چقرمگی پایه آنها برای دور فعلی افزایش می دهد.",
+      "desc": "<color=red> اکسیر برفی جامع </color>: Essence حداکثر HP گیاهان را 0.2٪ از چقرمگی پایه آنها برای دور فعلی افزایش می دهد.",
       "source": {
         "name": "",
         "desc": "坚毅灵光：\n<nobr><color=red>究极小松炉</color></nobr>：精华落地时，可使植物的韧性增加基础值的0.2%（每轮刷新）"
@@ -2300,7 +2300,7 @@
     },
     "55": {
       "name": "جریان خون",
-      "desc": "<color=red> Firnessence Panacea </color> : Essence Healing & Shield power ×2\nتعداد حذف یخ و یخبندان × 3\nسرعت بازیابی خودکار اسنس × 2",
+      "desc": "<color=red> اکسیر برفی جامع </color> : Essence Healing & Shield power ×2\nتعداد حذف یخ و یخبندان × 3\nسرعت بازیابی خودکار اسنس × 2",
       "source": {
         "name": "",
         "desc": "生机翻涌：\n<nobr><color=red>究极小松炉</color></nobr>：精华提供的血量与护盾量翻倍，解冻数量提升至3株，且精华自动储备速度翻倍"
@@ -2310,7 +2310,7 @@
   "debuffs": {
     "0": {
       "name": "پیشرفت",
-      "desc": "<color=red> Gatling Cherry </color> Newspaper Zombie: قابلیت قدم زدن در میان گیاهان در صورت شکستن روزنامه\n Professor Cherryz : -1 روزنامه یدکی",
+      "desc": "<color=red> گیلاس گتلینگ </color> زامبی روزنامه‌ای: قابلیت قدم زدن در میان گیاهان در صورت شکستن روزنامه\n پروفسور گیلاسی : -1 روزنامه یدکی",
       "source": {
         "name": "",
         "desc": "势不可挡：樱桃机枪读报僵尸愤怒的时候会无视植物\n未选取时，究极Z教授获得1份备用报纸"
@@ -2318,7 +2318,7 @@
     },
     "1": {
       "name": "مصونیت مطلق",
-      "desc": "<color=red> Gatling Cherry </color> Newspaper Zombie: اکنون از تمام اثرات وضعیت مصون است\n Professor Cherryz : -1 روزنامه یدکی",
+      "desc": "<color=red> گیلاس گتلینگ </color> زامبی روزنامه‌ای: اکنون از تمام اثرات وضعیت مصون است\n پروفسور گیلاسی : -1 روزنامه یدکی",
       "source": {
         "name": "",
         "desc": "怒不可遏：樱桃机枪读报僵尸免疫绝大多数状态异常\n未选取时，究极Z教授获得1份备用报纸"
@@ -2326,7 +2326,7 @@
     },
     "2": {
       "name": "تهوع",
-      "desc": "Giga <color=red> Football-nut </color> Zombie: Bites اکنون درمان گیاهی را برای 1 ثانیه غیرفعال می کند",
+      "desc": "Giga <color=red> گردوی فوتبالی </color> زامبی: Bites اکنون درمان گیاهی را برای 1 ثانیه غیرفعال می کند",
       "source": {
         "name": "",
         "desc": "伤情恶化：被黑橄榄高坚果僵尸攻击的植物在1秒内无法回血"
@@ -2334,7 +2334,7 @@
     },
     "3": {
       "name": "ناتوانی",
-      "desc": "زامبی Giga <color=red> Football-nut </color>: نیش ها گیاهان را ضعیف می کند و باعث می شود برای 1 ثانیه آسیب 3 برابری دریافت کنند.",
+      "desc": "زامبی Giga <color=red> گردوی فوتبالی </color>: نیش ها گیاهان را ضعیف می کند و باعث می شود برای 1 ثانیه آسیب 3 برابری دریافت کنند.",
       "source": {
         "name": "",
         "desc": "深度创伤：被黑橄榄高坚果僵尸攻击的植物在1秒内受到的伤害x3"
@@ -2342,7 +2342,7 @@
     },
     "4": {
       "name": "ریپتاید",
-      "desc": "Sharkmarine: سرعت حرکت × 2",
+      "desc": "زیردریایی کوسه‌ای: سرعت حرکت × 2",
       "source": {
         "name": "",
         "desc": "激流勇进：超级机械海豚的移动速度翻倍"
@@ -2350,7 +2350,7 @@
     },
     "5": {
       "name": "هال تقویت شده",
-      "desc": "Sharkmarine: 50٪ کاهش آسیب را به دست می آورد",
+      "desc": "زیردریایی کوسه‌ای: 50٪ کاهش آسیب را به دست می آورد",
       "source": {
         "name": "",
         "desc": "复合装甲：超级机械海豚获得50%伤害减免"
@@ -2358,7 +2358,7 @@
     },
     "6": {
       "name": "پیشرانه جت",
-      "desc": "Kirov Zomppelin: مصونیت در برابر بلوورها\nسرعت حرکت × 5",
+      "desc": "زامپلین کیروف: مصونیت در برابر بلوورها\nسرعت حرکت × 5",
       "source": {
         "name": "",
         "desc": "防风引擎升级：基洛夫飞艇免疫三叶草效果，且飞行速度加快"
@@ -2366,7 +2366,7 @@
     },
     "7": {
       "name": "ازدحام آهن",
-      "desc": "Kirov Zomppelin: پهپادهای احضار شده اکنون 50× HP دارند",
+      "desc": "زامپلین کیروف: پهپادهای احضار شده اکنون 50× HP دارند",
       "source": {
         "name": "",
         "desc": "钢铁蜂群：基洛夫飞艇召唤的迷你基洛夫血量×50"
@@ -2374,7 +2374,7 @@
     },
     "8": {
       "name": "فیوز کوتاه",
-      "desc": "Clown-on-the-Pogo Zombie: اکنون همیشه در هنگام مرگ منفجر می شود و زمان شارژ بزرگ جهش 90٪ کاهش می یابد\n Clown-on-the-Jetski Zombie: آسیب بمب +500",
+      "desc": "دلقک روی پوگو زامبی: اکنون همیشه در هنگام مرگ منفجر می شود و زمان شارژ بزرگ جهش 90٪ کاهش می یابد\n دلقک روی جت‌اسکی زامبی: آسیب بمب +500",
       "source": {
         "name": "",
         "desc": "在劫难逃：小丑跳跳王死亡时一定爆炸，且蓄力时间降低90%；小丑爆破王炸弹伤害+500"
@@ -2382,15 +2382,15 @@
     },
     "9": {
       "name": "انفجار مسری",
-      "desc": "زامبی Clown-on-the-Pogo: زامبی هایی از نوع Jack-in-the-Box که تحت تأثیر انفجار قرار می گیرند به زامبی های Clown-on-the-Pogo تبدیل می شوند.\n Clown-on-the-Jetski Zombie: آسیب بمب +500",
+      "desc": "زامبی دلقک روی پوگو: زامبی هایی از نوع جک در جعبه که تحت تأثیر انفجار قرار می گیرند به زامبی های دلقک روی پوگو تبدیل می شوند.\n دلقک روی جت‌اسکی زامبی: آسیب بمب +500",
       "source": {
         "name": "",
         "desc": "连环爆炸：被玩偶匣爆炸影响的小丑类僵尸会变成小丑跳跳王；小丑爆破王炸弹伤害+500"
       }
     },
     "10": {
-      "name": "Trident تورنت",
-      "desc": "Giga Trident-nut Zombie & Harpooneer <color=red> Frost Tall-nut </color> Zombie: اکنون در هر حمله 2 سه تایی اضافی/هارپون برفی پرتاب می کند.\n Pozeidon 3 سه تایی غول پیکر پرتاب می کند",
+      "name": "سه‌شاخه تورنت",
+      "desc": "گردوی سه‌شاخه غول‌پیکر زامبی & Harpooneer <color=red> گردوی بلند یخی </color> زامبی: اکنون در هر حمله 2 سه تایی اضافی/هارپون برفی پرتاب می کند.\n پوزیدون 3 سه تایی غول پیکر پرتاب می کند",
       "source": {
         "name": "",
         "desc": "饱和投射：超级三叉戟僵尸、冰封三叉戟僵尸攻击额外散射两发"
@@ -2398,7 +2398,7 @@
     },
     "11": {
       "name": "پراکندگی",
-      "desc": "Giga Trident-nut Zombie: اکنون گیاهان از نوع Umbrella را نادیده می گیرد و گیاهان تصادفی را برای حمله هدف قرار می دهد.",
+      "desc": "گردوی سه‌شاخه غول‌پیکر زامبی: اکنون گیاهان از نوع Umbrella را نادیده می گیرد و گیاهان تصادفی را برای حمله هدف قرار می دهد.",
       "source": {
         "name": "",
         "desc": "轨迹多端：超级三叉戟僵尸现在无视伞类吸引，且随机挑选目标攻击"
@@ -2406,7 +2406,7 @@
     },
     "12": {
       "name": "بازیگران برتر",
-      "desc": "Superstar Zombie: اکنون می تواند Super Dancing Pole Vaulters را احضار کند",
+      "desc": "فوق‌ستاره زامبی: اکنون می تواند نیزه‌دار رقصنده برتر‌ها را احضار کند",
       "source": {
         "name": "",
         "desc": "迅捷恶魔：舞王指挥官能召唤白色撑杆舞王"
@@ -2414,7 +2414,7 @@
     },
     "13": {
       "name": "والتز فانتوم",
-      "desc": "Superstar Zombie: اکنون هنگام سر خوردن از گیاهان عبور می کند",
+      "desc": "فوق‌ستاره زامبی: اکنون هنگام سر خوردن از گیاهان عبور می کند",
       "source": {
         "name": "",
         "desc": "幽灵舞步：舞王指挥官的滑步会无视植物阻挡"
@@ -2422,7 +2422,7 @@
     },
     "14": {
       "name": "پس لرزه",
-      "desc": "Undying Wraith: آسیب انفجار اکنون مصونیت های Joker Pumpkins و سایر گیاهان مربوطه را نادیده می گیرد.",
+      "desc": "شبح نامیرا: آسیب انفجار اکنون مصونیت های کدو حلوایی جوکری‌ها و سایر گیاهان مربوطه را نادیده می گیرد.",
       "source": {
         "name": "",
         "desc": "煞气爆发：千年尸王死亡时的爆炸会造成物理伤害"
@@ -2430,7 +2430,7 @@
     },
     "15": {
       "name": "تعقیب بی رحمانه",
-      "desc": "Undying Wraith: سی دی داش کاهش یافته است\nقدرت حمله به شدت افزایش یافته است",
+      "desc": "شبح نامیرا: سی دی داش کاهش یافته است\nقدرت حمله به شدت افزایش یافته است",
       "source": {
         "name": "",
         "desc": "猛鬼追魂：千年尸王的冲刺间隔降低，且攻击力大幅增加"
@@ -2438,7 +2438,7 @@
     },
     "16": {
       "name": "ترایدنت های بی شمار",
-      "desc": "Trident Hwacha : اکنون در برابر اکثر اثرات وضعیت مصون است و 5× به همان اندازه سه گانه پرتاب می کند",
+      "desc": "هوواچای سه‌شاخه : اکنون در برابر اکثر اثرات وضعیت مصون است و 5× به همان اندازه سه گانه پرتاب می کند",
       "source": {
         "name": "",
         "desc": "锋雨无阻：三叉戟冲车免疫绝大多数控制，且投掷数量x5"
@@ -2446,7 +2446,7 @@
     },
     "17": {
       "name": "اولین ضربه",
-      "desc": "Trident Hwacha: اکنون از قبل حمله می کند",
+      "desc": "هوواچای سه‌شاخه: اکنون از قبل حمله می کند",
       "source": {
         "name": "",
         "desc": "先箭之明：三叉戟冲车会提前攻击"
@@ -2454,7 +2454,7 @@
     },
     "18": {
       "name": "رژه جهانی",
-      "desc": "Michael Zomboni: اکنون در هر دور تخم ریزی می شود\nهنگامی که می میرد، یک زامبی اضافی Superstar ایجاد می کند",
+      "desc": "زامبونی مایکل: اکنون در هر دور تخم ریزی می شود\nهنگامی که می میرد، یک زامبی اضافی فوق‌ستاره ایجاد می کند",
       "source": {
         "name": "",
         "desc": "巡游车队：每轮都会出现舞王冰车，且死亡时额外召唤一个舞王指挥官"
@@ -2462,7 +2462,7 @@
     },
     "19": {
       "name": "دریچه گاز کامل",
-      "desc": "Michael Zomboni: سرعت حرکت مایکل زامبونیس و Jackson Worldwide × 5",
+      "desc": "زامبونی مایکل: سرعت حرکت مایکل زامبونیس و جکسون جهانی × 5",
       "source": {
         "name": "",
         "desc": "风驰电掣：舞王冰车的移动速度大幅增加"
@@ -2470,7 +2470,7 @@
     },
     "20": {
       "name": "قطره آس",
-      "desc": "زامبی‌های بانجی این شانس را دارند که یک Odyssey Zombie را در ستون 4 یا بیشتر سمت راست رها کنند و 90٪ کاهش DMG دریافت کنند.",
+      "desc": "زامبی‌های بانجی این شانس را دارند که یک اودیسه زامبی را در ستون 4 یا بیشتر سمت راست رها کنند و 90٪ کاهش DMG دریافت کنند.",
       "source": {
         "name": "",
         "desc": "进阶空降：蹦极僵尸获得90%减伤，且有概率在第四列或更右侧空投究极僵尸"
@@ -2478,7 +2478,7 @@
     },
     "21": {
       "name": "جاودانگی",
-      "desc": "Alpha Assassin Squad اکنون می تواند از ناتوانی بی نهایت بهبود یابد",
+      "desc": "جوخه آدم‌کش آلفا اکنون می تواند از ناتوانی بی نهایت بهبود یابد",
       "source": {
         "name": "",
         "desc": "不屈：阿尔法僵尸小队能无限次从濒死中复苏"
@@ -2486,7 +2486,7 @@
     },
     "22": {
       "name": "دید دور",
-      "desc": "Frost Legion Frayer Disc: Dissolver Beams اکنون دورترین کارخانه را در محدوده هدف قرار می دهد",
+      "desc": "دیسک سرخ‌کن لژیون یخبندان: Dissolver Beams اکنون دورترین کارخانه را در محدوده هدف قرار می دهد",
       "source": {
         "name": "",
         "desc": "远距离锁定：镭射幽浮的激光将攻击范围内最远处的植物"
@@ -2494,7 +2494,7 @@
     },
     "23": {
       "name": "مکش گسترده",
-      "desc": "Frost Legion Frayer Disc: محدوده آبچکان سیفون: 1 کاشی → مساحت 3×3",
+      "desc": "دیسک سرخ‌کن لژیون یخبندان: محدوده آبچکان سیفون: 1 کاشی → مساحت 3×3",
       "source": {
         "name": "",
         "desc": "范围打击：镭射幽浮的能量光束的吸引范围扩大到3x3"
@@ -2502,7 +2502,7 @@
     },
     "24": {
       "name": "تلاقی عنصری",
-      "desc": "Element-infused Gargantuar: ظاهر دیگر مهم نیست، اکنون توانایی های اضافی هر چهار وابستگی را به طور همزمان دارد.",
+      "desc": "گارگانتور آغشته به عناصر: ظاهر دیگر مهم نیست، اکنون توانایی های اضافی هر چهار وابستگی را به طور همزمان دارد.",
       "source": {
         "name": "",
         "desc": "武艺贯通：特种武装巨人会整合四种外表对应的特殊能力"
@@ -2510,7 +2510,7 @@
     },
     "25": {
       "name": "بیداری قرابت",
-      "desc": "Element-infused Gargantuar: در حال حاضر Smashing باعث می شود Imps های مربوط به Element-infused ظاهر شوند",
+      "desc": "گارگانتور آغشته به عناصر: در حال حاضر Smashing باعث می شود ایمپ‌ها های مربوط به Element-infused ظاهر شوند",
       "source": {
         "name": "",
         "desc": "震地呼唤：特种武装巨人锤击会生成外表对应的武装小鬼僵尸"
@@ -2518,15 +2518,15 @@
     },
     "26": {
       "name": "شارژ سرعت",
-      "desc": "Trident <color=red> Jugger-nut </color> Gargantuar : Trident سرعت بارگذاری مجدد × 3",
+      "desc": "سه‌شاخه <color=red> گردوی شکست‌ناپذیر </color> گارگانتور : سه‌شاخه سرعت بارگذاری مجدد × 3",
       "source": {
         "name": "",
         "desc": "应急装填：堡垒巨人填充三叉戟的速度x3"
       }
     },
     "27": {
-      "name": "برکت Pozeidon",
-      "desc": "Trident <color=red> Jugger-nut </color> Gargantuar: اکنون حداکثر 10٪ HP هنگام پرتاب سه تایی بازیابی می شود",
+      "name": "برکت پوزیدون",
+      "desc": "سه‌شاخه <color=red> گردوی شکست‌ناپذیر </color> گارگانتور: اکنون حداکثر 10٪ HP هنگام پرتاب سه تایی بازیابی می شود",
       "source": {
         "name": "",
         "desc": "海神眷顾：堡垒巨人投掷三叉戟时回复10%韧性的血量"
@@ -2534,7 +2534,7 @@
     },
     "28": {
       "name": "ضربه گیر",
-      "desc": "<color=red> Giga Mecha-nut </color> Zombie: برای 50 ضربه اول، همه زامبی ها فقط 1 آسیب می بینند.",
+      "desc": "<color=red> گردوی مکای غول‌پیکر </color> زامبی: برای 50 ضربه اول، همه زامبی ها فقط 1 آسیب می بینند.",
       "source": {
         "name": "",
         "desc": "缓冲保护：僵尸受到的前50次伤害降低至1"
@@ -2542,7 +2542,7 @@
     },
     "29": {
       "name": "زره واکنشی",
-      "desc": "<color=red> Giga Mecha-nut </color> زامبی: همه زامبی ها پس از هر ضربه به هر آسیبی که از آسیب قبلی تجاوز نمی کند، 0.2 ثانیه مصونیت آسیب به دست می آورند. این تا 100 بار تحریک می شود",
+      "desc": "<color=red> گردوی مکای غول‌پیکر </color> زامبی: همه زامبی ها پس از هر ضربه به هر آسیبی که از آسیب قبلی تجاوز نمی کند، 0.2 ثانیه مصونیت آسیب به دست می آورند. این تا 100 بار تحریک می شود",
       "source": {
         "name": "",
         "desc": "受击保护：僵尸前100次受伤后，在0.2秒内免疫不高于上次受伤值的伤害"
@@ -2550,7 +2550,7 @@
     },
     "30": {
       "name": "ازدحام",
-      "desc": "War Elephant Zombie: اکنون در گروه های 3 تایی تولید می شود",
+      "desc": "فیل جنگی زامبی: اکنون در گروه های 3 تایی تولید می شود",
       "source": {
         "name": "",
         "desc": "结群：黑橄榄巨象一次出场3只"
@@ -2558,7 +2558,7 @@
     },
     "31": {
       "name": "اسکورت آلفا",
-      "desc": "War Elephant Zombie: برای هر کدام در میدان، زامبی های کوچک باس ارزش +100 DR دریافت می کنند.",
+      "desc": "فیل جنگی زامبی: برای هر کدام در میدان، زامبی های کوچک باس ارزش +100 DR دریافت می کنند.",
       "source": {
         "name": "",
         "desc": "拱卫：每只黑橄榄巨象在场时，都会使全体领袖僵尸获得100点护甲"
@@ -2566,7 +2566,7 @@
     },
     "32": {
       "name": "پوشش عایق",
-      "desc": "Buckshot Bobsled Brigade: در برابر کره و انجماد مصون است",
+      "desc": "تیپ سورتمه ساچمه‌ای: در برابر کره و انجماد مصون است",
       "source": {
         "name": "",
         "desc": "防雪镀层：机枪黑橄榄兵车免疫冻结与黄油定身"
@@ -2574,7 +2574,7 @@
     },
     "33": {
       "name": "ورود حمله رعد اسا",
-      "desc": "Buckshot Bobsled Brigade: به سرعت وارد میدان می شود، اما به مرور زمان کند می شود",
+      "desc": "تیپ سورتمه ساچمه‌ای: به سرعت وارد میدان می شود، اما به مرور زمان کند می شود",
       "source": {
         "name": "",
         "desc": "驰援突进：机枪黑橄榄兵车将迅速进场，但速度会逐渐降低"
@@ -2582,7 +2582,7 @@
     },
     "34": {
       "name": "موضع کبرا",
-      "desc": "زامبی Giga Football Acrobat و گیگا <color=red> Football-nut </color> آکروبات زامبی: یک بار بلافاصله به محض ظاهر شدن رول کنید",
+      "desc": "زامبی فوتبالی آکروبات غول‌پیکر و گیگا <color=red> گردوی فوتبالی </color> آکروبات زامبی: یک بار بلافاصله به محض ظاهر شدن رول کنید",
       "source": {
         "name": "",
         "desc": "先声夺魁：黑橄榄武士及武士团长出场时立即翻滚一次"
@@ -2590,7 +2590,7 @@
     },
     "35": {
       "name": "تعقیب داغ",
-      "desc": "زامبی Giga Football Acrobat و گیگا <color=red> Football-nut </color> آکروبات زامبی: آسیب × 2 پس از چرخش",
+      "desc": "زامبی فوتبالی آکروبات غول‌پیکر و گیگا <color=red> گردوی فوتبالی </color> آکروبات زامبی: آسیب × 2 پس از چرخش",
       "source": {
         "name": "",
         "desc": "乘胜追击：黑橄榄武士及武士团长翻滚后，攻击力翻倍"
@@ -2598,7 +2598,7 @@
     },
     "36": {
       "name": "مارس مرده",
-      "desc": "<color=red> Buckshot Commando </color> زامبی: اکنون هنگام حرکت گیاهان را نادیده می گیرد",
+      "desc": "<color=red> کماندوی ساچمه‌ای </color> زامبی: اکنون هنگام حرکت گیاهان را نادیده می گیرد",
       "source": {
         "name": "",
         "desc": "死亡行军：机枪黑橄榄僵尸移动时会无视植物"
@@ -2606,7 +2606,7 @@
     },
     "37": {
       "name": "نفرین Deathrider",
-      "desc": "<color=red> Buckshot Commando </color> زامبی: اکنون به جای نخود آهنی نفرین شده شلیک می کند",
+      "desc": "<color=red> کماندوی ساچمه‌ای </color> زامبی: اکنون به جای نخود آهنی نفرین شده شلیک می کند",
       "source": {
         "name": "",
         "desc": "帅令加身：机枪黑橄榄僵尸将发射诅咒铁豌豆"
@@ -2614,7 +2614,7 @@
     },
     "38": {
       "name": "بد تا استخوان",
-      "desc": "Devil-in-the-Box Zombie: پشته های نفرین که توسط Bomb Box ×2 اعمال می شود و هر 6 ثانیه یک Bomb Box را بازسازی می کند.",
+      "desc": "شیطان در جعبه زامبی: پشته های نفرین که توسط Bomb Box ×2 اعمال می شود و هر 6 ثانیه یک Bomb Box را بازسازی می کند.",
       "source": {
         "name": "",
         "desc": "恶贯满盈：黑袍小丑王施加的诅咒量翻倍，且投掷6秒后重新获得诅咒玩偶匣"
@@ -2622,7 +2622,7 @@
     },
     "39": {
       "name": "بمب تکراری",
-      "desc": "زامبی Devil-in-the-Box: جعبه های بمب اکنون در برابر انحراف چتر مصون هستند و پس از فرود یک زامبی دیگر Devil-in-the-Box ایجاد می کند.",
+      "desc": "زامبی شیطان در جعبه: جعبه های بمب اکنون در برابر انحراف چتر مصون هستند و پس از فرود یک زامبی دیگر شیطان در جعبه ایجاد می کند.",
       "source": {
         "name": "",
         "desc": "大变活尸：黑袍小丑王的投掷物不会被保护伞弹走，且落地时召唤一个黑袍小丑王"
@@ -2630,7 +2630,7 @@
     },
     "40": {
       "name": "شارژ جارو",
-      "desc": "Black Knight Zombie: Charging اکنون پشته های نفرین را روی گیاهان در یک منطقه 3×3 اعمال می کند",
+      "desc": "شوالیه سیاه زامبی: Charging اکنون پشته های نفرین را روی گیاهان در یک منطقه 3×3 اعمال می کند",
       "source": {
         "name": "",
         "desc": "铁蹄荡川：黑橄榄骑兵僵尸冲锋结束时，施加诅咒的范围扩大至3×3"
@@ -2638,7 +2638,7 @@
     },
     "41": {
       "name": "ثابت قدم",
-      "desc": "Black Knight Zombie: همه زامبی های له کننده اکنون تنها نیمی از ضربه را از گیاهان ضد خرد دریافت می کنند.",
+      "desc": "شوالیه سیاه زامبی: همه زامبی های له کننده اکنون تنها نیمی از ضربه را از گیاهان ضد خرد دریافت می کنند.",
       "source": {
         "name": "",
         "desc": "紧追不放：碾压类僵尸的碾压被抵抗时，受到的强制击退量减半"
@@ -2806,7 +2806,7 @@
     },
     "2000": {
       "name": "بحران",
-      "desc": "Celestial Gargantuar ظاهر می شود",
+      "desc": "گارگانتور آسمانی ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-特战金铠：</nobr>\n特种黄金巨人将会出现"
@@ -2814,7 +2814,7 @@
     },
     "2001": {
       "name": "بحران",
-      "desc": "<color=red> Gatling Doom </color> Newspaper Zombie ظاهر می شود",
+      "desc": "<color=red> گتلینگ نابودی </color> زامبی روزنامه‌ای ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-末日裁决：</nobr>\n毁灭机枪读报僵尸将会出现"
@@ -2822,7 +2822,7 @@
     },
     "2002": {
       "name": "بحران",
-      "desc": "D.A.M.P. Disc ظاهر می شود",
+      "desc": "دیسک D.A.M.P. ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-幽浮诅咒：</nobr>\n特种机械飞碟将会出现"
@@ -2830,7 +2830,7 @@
     },
     "2003": {
       "name": "بحران",
-      "desc": "Alpha Assassin Hitman ظاهر می شود",
+      "desc": "هیتمن آدم‌کش آلفا ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-准心锁定：</nobr>\n阿尔法狙击手将会出现"
@@ -2838,7 +2838,7 @@
     },
     "2004": {
       "name": "بحران",
-      "desc": "Buckshot Knight Captain زامبی ظاهر می شود",
+      "desc": "سروان شوالیه ساچمه‌ای زامبی ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-横扫千军：</nobr>\n机枪黑橄榄骑兵团长将会出现"
@@ -2846,7 +2846,7 @@
     },
     "2005": {
       "name": "بحران",
-      "desc": "Giga <color=red> Football-nut </color> Acrobat Zombie ظاهر می شود",
+      "desc": "Giga <color=red> گردوی فوتبالی </color> Acrobat زامبی ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-旗展千军：</nobr>\n黑橄榄高坚果武士团长将会出现"
@@ -2854,7 +2854,7 @@
     },
     "2006": {
       "name": "بحران",
-      "desc": "زامبی Harpooneer <color=red> Frost Tall-nut </color> ظاهر می شود",
+      "desc": "زامبی Harpooneer <color=red> گردوی بلند یخی </color> ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-冰河覆疆：</nobr>\n冰封三叉戟僵尸将会出现"
@@ -2862,15 +2862,15 @@
     },
     "3000": {
       "name": "نمسیس",
-      "desc": "Abyssal Gargantuar به عنوان یک مینی باس ظاهر می شود",
+      "desc": "گارگانتور ژرفایی به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-玄铠护军：</nobr>\n究极黑曜石巨人将会出现"
       }
     },
     "3001": {
-      "name": "پروتکل Zomboss",
-      "desc": "Abyssal Gargantuar: در هنگام مرگ Dr. Zomboss را تولید می کند",
+      "name": "پروتکل زامباس",
+      "desc": "گارگانتور ژرفایی: در هنگام مرگ دکتر زامباس را تولید می کند",
       "source": {
         "name": "",
         "desc": "御驾亲征：黑曜石巨人死亡时会召唤僵王博士"
@@ -2878,7 +2878,7 @@
     },
     "3002": {
       "name": "نمسیس",
-      "desc": "Imperor's Ark of the Duck به عنوان یک مینی باس ظاهر می شود",
+      "desc": "کشتی اردک امپراتور به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-鬼影王座：</nobr>\n究极小鬼国王将会出现"
@@ -2886,7 +2886,7 @@
     },
     "3003": {
       "name": "مقاومت سلطنتی",
-      "desc": "Imperor's Ark of the Duck: اکنون هر بار که از یک حمله طفره می رود، 500 اسب بخار را بازیابی می کند",
+      "desc": "کشتی اردک امپراتور: اکنون هر بار که از یک حمله طفره می رود، 500 اسب بخار را بازیابی می کند",
       "source": {
         "name": "",
         "desc": "国王特权：究极小鬼国王闪避伤害时回复500点生命值"
@@ -2894,7 +2894,7 @@
     },
     "3004": {
       "name": "نمسیس",
-      "desc": "Jackson Worldwide به عنوان یک مینی باس ظاهر می شود",
+      "desc": "جکسون جهانی به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-巡演终站：</nobr>\n究极舞台巡演车将会出现"
@@ -2902,7 +2902,7 @@
     },
     "3005": {
       "name": "رقص سایه",
-      "desc": "Jackson Worldwide: اکنون 50٪ کاهش خسارت دریافتی دریافت می کند",
+      "desc": "جکسون جهانی: اکنون 50٪ کاهش خسارت دریافتی دریافت می کند",
       "source": {
         "name": "",
         "desc": "合金舞台：究极舞台巡演车获得50%减伤"
@@ -2910,7 +2910,7 @@
     },
     "3006": {
       "name": "نمسیس",
-      "desc": "Giga Football Striker به عنوان یک مینی باس ظاهر می شود",
+      "desc": "مهاجم فوتبالی غول‌پیکر به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-将旗招展：</nobr>\n究极黑橄榄将军将会出现"
@@ -2918,7 +2918,7 @@
     },
     "3007": {
       "name": "راش آدرنالین",
-      "desc": "Giga Football Striker: اکنون 2× سریعتر علاقه مند می شود",
+      "desc": "مهاجم فوتبالی غول‌پیکر: اکنون 2× سریعتر علاقه مند می شود",
       "source": {
         "name": "",
         "desc": "战意激增：究极黑橄榄将军的成长速度翻倍"
@@ -2926,7 +2926,7 @@
     },
     "3008": {
       "name": "نمسیس",
-      "desc": "Pozeidon به عنوان یک مینی باس ظاهر می شود",
+      "desc": "پوزیدون به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-怒海狂涛：</nobr>\n究极渊海三叉戟将会出现"
@@ -2934,7 +2934,7 @@
     },
     "3010": {
       "name": "نمسیس",
-      "desc": "<color=red> Ultra Mecha-nut </color> زامبی به عنوان یک مینی باس ظاهر می شود",
+      "desc": "<color=red> گردوی مکای فوق‌پیشرفته </color> زامبی به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-铁幕推进：</nobr>\n究极机械保龄球将会出现"
@@ -2942,7 +2942,7 @@
     },
     "3012": {
       "name": "نمسیس",
-      "desc": "Skystrider Mecha به عنوان یک مینی باس ظاهر می شود",
+      "desc": "مکای آسمان‌ران به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-乌云压境：</nobr>\n究极鱼型裂空机甲将会出现"
@@ -2950,7 +2950,7 @@
     },
     "3014": {
       "name": "نمسیس",
-      "desc": "Professor Cherryz به عنوان یک مینی باس ظاهر می شود",
+      "desc": "پروفسور گیلاسی به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-紧急授课：</nobr>\n究极Z教授将会出现"
@@ -2958,7 +2958,7 @@
     },
     "3016": {
       "name": "نمسیس",
-      "desc": "Queen Jill-in-the-Box به عنوان یک مینی باس ظاهر می شود",
+      "desc": "ملکه جیل در جعبه به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-惊魂派对：</nobr>\n究极玩偶匣皇后将会出现"
@@ -2966,7 +2966,7 @@
     },
     "3018": {
       "name": "نمسیس",
-      "desc": "Omega Assassin Squad به عنوان یک مینی باس ظاهر می شود",
+      "desc": "جوخه آدم‌کش امگا به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-军团集结：</nobr>\n究极阿尔法小队将会出现"
@@ -2974,7 +2974,7 @@
     },
     "3020": {
       "name": "نمسیس",
-      "desc": "Archduke Deathrider به عنوان یک مینی باس ظاهر می شود",
+      "desc": "آرشیدوک مرگ‌سوار به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-铁骑纵横：</nobr>\n究极黑橄榄大帅将会出现"
@@ -2982,7 +2982,7 @@
     },
     "3021": {
       "name": "معراج تاریک",
-      "desc": "Archduke Deathrider: Archduke اسب جنگی خود را به داس تبدیل می کند و توانایی های خود را به طور قابل توجهی پس از پیاده شدن افزایش می دهد.",
+      "desc": "آرشیدوک مرگ‌سوار: آرشیدوک اسب جنگی خود را به داس تبدیل می کند و توانایی های خود را به طور قابل توجهی پس از پیاده شدن افزایش می دهد.",
       "source": {
         "name": "",
         "desc": "血镰绽放：究极黑橄榄大帅落马后，会将战马化为镰刀，大幅增强自身能力"
@@ -2990,7 +2990,7 @@
     },
     "3022": {
       "name": "نمسیس",
-      "desc": "Millennium Dragon & Warden به عنوان یک مینی باس ظاهر می شود",
+      "desc": "اژدها و نگهبان هزاره به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-不朽缚灵：</nobr>\n究极万年不化骨将会出现"
@@ -2998,7 +2998,7 @@
     },
     "3024": {
       "name": "نمسیس",
-      "desc": "Cerasocetus Rider به عنوان یک مینی باس ظاهر می شود",
+      "desc": "سوارکار کراسوتوس به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-巨鲸之怒：</nobr>\n究极古鲸骑士将会出现"
@@ -3006,7 +3006,7 @@
     },
     "3026": {
       "name": "نمسیس",
-      "desc": "پادشاه <color=red> Necroflame </color> به عنوان یک مینی باس ظاهر می شود",
+      "desc": "پادشاه <color=red> شعله نکرو </color> به عنوان یک مینی باس ظاهر می شود",
       "source": {
         "name": "",
         "desc": "<nobr>危机-世纪之花：</nobr>\n究极僵尸火红莲将会出现"
@@ -3014,7 +3014,7 @@
     },
     "4000": {
       "name": "حضور باشکوه",
-      "desc": "Abyssal Gargantuar ارزش +400 DR را به همه زامبی ها در زمان حضور اعطا می کند",
+      "desc": "گارگانتور ژرفایی ارزش +400 DR را به همه زامبی ها در زمان حضور اعطا می کند",
       "source": {
         "name": "",
         "desc": "<nobr>领袖特质-禁卫：</nobr>\n究极黑曜石巨人在场时额外为全场僵尸提供400点护甲"
@@ -3022,7 +3022,7 @@
     },
     "4001": {
       "name": "حضور باشکوه",
-      "desc": "Imperor's Ark of the Duck ارزش +400 DR را به همه زامبی ها در زمان حضور اعطا می کند",
+      "desc": "کشتی اردک امپراتور ارزش +400 DR را به همه زامبی ها در زمان حضور اعطا می کند",
       "source": {
         "name": "",
         "desc": "<nobr>领袖特质-王座：</nobr>\n究极小鬼国王在场时额外为全场僵尸提供400点护甲"
@@ -3030,7 +3030,7 @@
     },
     "4002": {
       "name": "حضور باشکوه",
-      "desc": "Giga Football Striker ارزش +400 DR را به همه زامبی ها در زمان حضور اعطا می کند",
+      "desc": "مهاجم فوتبالی غول‌پیکر ارزش +400 DR را به همه زامبی ها در زمان حضور اعطا می کند",
       "source": {
         "name": "",
         "desc": "<nobr>领袖特质-将旗：</nobr>\n究极黑橄榄将军在场时额外为全场僵尸提供400点护甲"
@@ -3038,7 +3038,7 @@
     },
     "4003": {
       "name": "حضور باشکوه",
-      "desc": "Jackson Worldwide ارزش +400 DR را به همه زامبی ها در زمان حضور اعطا می کند",
+      "desc": "جکسون جهانی ارزش +400 DR را به همه زامبی ها در زمان حضور اعطا می کند",
       "source": {
         "name": "",
         "desc": "<nobr>领袖特质-巨星：</nobr>\n究极舞台巡演车在场时额外为全场僵尸提供400点护甲"
@@ -3046,7 +3046,7 @@
     },
     "4004": {
       "name": "حضور باشکوه",
-      "desc": "Archduke Deathrider ارزش +400 DR را به همه زامبی ها در زمان حضور اعطا می کند",
+      "desc": "آرشیدوک مرگ‌سوار ارزش +400 DR را به همه زامبی ها در زمان حضور اعطا می کند",
       "source": {
         "name": "",
         "desc": "<nobr>领袖特质-大帅：</nobr>\n究极黑橄榄大帅在场时额外为全场僵尸提供400点护甲"
@@ -3422,7 +3422,7 @@
     },
     "10041": {
       "name": "ایون نیان",
-      "desc": "زامبی ها این شانس را دارند که بلافاصله پس از تخم ریزی ناپدید شوند و با HP خود یک زامبی <color=red> Nyan Squash </color> را تولید کنند. این شانس با پیشرفت موج افزایش می یابد",
+      "desc": "زامبی ها این شانس را دارند که بلافاصله پس از تخم ریزی ناپدید شوند و با HP خود یک زامبی <color=red> اسکواش نیان </color> را تولید کنند. این شانس با پیشرفت موج افزایش می یابد",
       "source": {
         "name": "",
         "desc": "猫瓜纪元：僵尸出现时，有概率立即消失，并在原地生成一个继承血量的猫瓜僵尸，概率随波次增加"
@@ -3456,7 +3456,7 @@
   "unlocks": {
     "0": {
       "name": "",
-      "desc": "باز کردن قفل زامبیزیلا: <color=red> Chompzilla </color> + <color=red> Cherry Chomper </color> \nو زیرگونه آن <color=red> Garlizilla </color> \nتبدیل: <color=red> Cherry Bomb </color> <-> <color=red> Garlic </color>",
+      "desc": "باز کردن قفل زامبیزیلا: <color=red> گازگیرزیلا </color> + <color=red> گازگیر گیلاسی </color> \nو زیرگونه آن <color=red> سیرزیلا </color> \nتبدیل: <color=red> بمب گیلاس </color> <-> <color=red> سیر </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极樱桃战神</color>\n超级大嘴花+樱桃大嘴花</nobr>\n<nobr>解锁<color=red>究极毒蒜战神</color></nobr>\n樱桃炸弹←→大蒜"
@@ -3464,7 +3464,7 @@
     },
     "1": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Gatling Cherrybomber </color> : <color=red> Gatling Cherry </color> + <color=red> Explode-o-shooter </color> \nو زیرگونه آن <color=red> Cherrybomber Drone </color> \nتبدیل: بیل <-> <color=red> Blover </color>",
+      "desc": "باز کردن قفل <color=red> بمب‌افکن گیلاسی گتلینگ </color> : <color=red> گیلاس گتلینگ </color> + <color=red> تیرانداز انفجاری </color> \nو زیرگونه آن <color=red> پهپاد بمب‌افکن گیلاسی </color> \nتبدیل: بیل <-> <color=red> بلوور </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极樱桃射手</color></nobr>\n樱桃机枪射手+超级樱桃射手\n<nobr>解锁<color=red>究极浮空樱桃射手</color></nobr>\n铲除←→三叶草"
@@ -3472,7 +3472,7 @@
     },
     "2": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Doominator </color> : <color=red> Glacier-shroom </color> + <color=red> Cryonic-shroom </color> \nو زیرگونه آن <color=red> Thornminator </color> \nتبدیل: <color=red> Fume-shroom </color> <-> <color=red> Cactus </color>",
+      "desc": "باز کردن قفل <color=red> دومیناتور </color> : <color=red> قارچ یخچالی </color> + <color=red> قارچ انجماد </color> \nو زیرگونه آن <color=red> تیغ‌نابودگر </color> \nتبدیل: <color=red> قارچ دودی </color> <-> <color=red> کاکتوس </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极大喷菇</color>\n超级大喷菇+寒冰魅惑菇</nobr>\n<nobr>解锁<color=red>究极仙人掌</color></nobr>\n大喷菇←→仙人掌"
@@ -3480,7 +3480,7 @@
     },
     "3": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Infernal Squashwood </color> : <color=red> Spicy Squash </color> + <color=red> Infernowood </color> \nو زیرگونه آن <color=red> Infernal Sparkwood </color> \nتبدیل: <color=red> Squash </color> <-> <color=red> Starfruit </color>",
+      "desc": "باز کردن قفل <color=red> چوب اسکواش جهنمی </color> : <color=red> اسکواش تند </color> + <color=red> چوب جهنمی </color> \nو زیرگونه آن <color=red> چوب جرقه جهنمی </color> \nتبدیل: <color=red> اسکواش </color> <-> <color=red> میوه ستاره‌ای </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极火爆窝炬</color>\n超级火炬树桩+火爆窝瓜</nobr>\n<nobr>解锁<color=red>究极火爆星炬</color></nobr>\n窝瓜←→杨桃"
@@ -3488,7 +3488,7 @@
     },
     "4": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Magnetar </color> : <color=red> Stardrop </color> + <color=red> Magnet Cactus </color> \nو زیرگونه آن <color=red> Pulsar </color> \nتبدیل: <color=red> Starfruit </color> <-> <color=red> Blover </color>",
+      "desc": "باز کردن قفل <color=red> مگنتار </color> : <color=red> قطره ستاره‌ای </color> + <color=red> کاکتوس آهنربایی </color> \nو زیرگونه آن <color=red> پالسار </color> \nتبدیل: <color=red> میوه ستاره‌ای </color> <-> <color=red> بلوور </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极杨桃大帝</color>\n超级杨桃+磁力仙人掌</nobr>\n<nobr>解锁<color=red>究极五叶草</color></nobr>\n杨桃←→三叶草"
@@ -3496,7 +3496,7 @@
     },
     "5": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Shroomageddon </color> : <color=red> Glacier-shroom </color> + <color=red> Frost Gloom-shroom </color> \nو زیرگونه آن <color=red> Atomheart Plantern </color> \nتبدیل: <color=red> Gloom-shroom </color> <-> <color=red> Plantern </color>",
+      "desc": "باز کردن قفل <color=red> قارچ‌آرماگدون </color> : <color=red> قارچ یخچالی </color> + <color=red> قارچ تاریک یخی </color> \nو زیرگونه آن <color=red> فانوس گیاهی قلب اتمی </color> \nتبدیل: <color=red> قارچ تاریک </color> <-> <color=red> فانوس گیاهی </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极忧郁菇</color>\n超级大喷菇+寒冰忧郁菇</nobr>\n<nobr>解锁<color=red>究极路灯花</color></nobr>\n忧郁菇←→路灯花"
@@ -3504,7 +3504,7 @@
     },
     "6": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Wither-pult </color> : <color=red> Salad-pult </color> + <color=red> Garlic-pult </color> \nو زیرگونه آن <color=red> Litter-pult </color> \nتبدیل: ×3 + <color=red> Melon-pult </color> <-> <color=red> Puff-shroom </color>",
+      "desc": "باز کردن قفل <color=red> منجنیق پژمرده‌ساز </color> : <color=red> منجنیق سالاد </color> + <color=red> منجنیق سیر </color> \nو زیرگونه آن <color=red> منجنیق آشغال </color> \nتبدیل: ×3 + <color=red> منجنیق خربزه </color> <-> <color=red> قارچ پفی </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极投手</color>\n超级投手+蒜西瓜投手</nobr>\n<nobr>解锁<color=red>究极小投手</color></nobr>\n西瓜投手←→小喷菇"
@@ -3512,7 +3512,7 @@
     },
     "7": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Cob-literator </color> : <color=red> Cryo Cannon </color> + <color=red> Demise-shroom </color> \nو زیرگونه آن <color=red> Panmelonium </color> \nتبدیل: <color=red> Kernel-pult </color> <-> <color=red> Melon-pult </color>",
+      "desc": "باز کردن قفل <color=red> ذرت‌نابودگر </color> : <color=red> توپ سرمایی </color> + <color=red> قارچ هلاکت </color> \nو زیرگونه آن <color=red> پن‌ملونیوم </color> \nتبدیل: <color=red> منجنیق دانه ذرت </color> <-> <color=red> منجنیق خربزه </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极冷寂加农炮</color>\n寒冰加农炮+寒冰毁灭菇</nobr>\n<nobr>解锁<color=red>究极冷寂榴弹炮</color></nobr>\n玉米投手←→西瓜投手"
@@ -3520,7 +3520,7 @@
     },
     "8": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Obsidian Tall-nut </color> : <color=red> Frost Tall-nut </color> + <color=red> Flame Tall-nut </color> \nو زیرگونه آن <color=red> Obsidian Mine </color> \nتبدیل: <color=red> Tall-nut </color> <-> <color=red> Potato Mine </color>",
+      "desc": "باز کردن قفل <color=red> گردوی بلند ابسیدین </color> : <color=red> گردوی بلند یخی </color> + <color=red> گردوی بلند شعله‌ای </color> \nو زیرگونه آن <color=red> مین ابسیدین </color> \nتبدیل: <color=red> گردوی بلند </color> <-> <color=red> مین سیب‌زمینی </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极黑曜石高坚果</color>\n寒冰高坚果+火焰高坚果</nobr>\n<nobr>解锁<color=red>究极黑曜石土豆坚果</color></nobr>\n高坚果←→土豆雷"
@@ -3528,7 +3528,7 @@
     },
     "9": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Charmatron </color> : <color=red> Charm-shroom </color> + <color=red> Hypno Magnet </color> \nو زیرگونه آن <color=red> Pumpkaptivator </color> \nتبدیل: بیل <-> <color=red> Charmatron </color> را به <color=red> Pumpkin </color> دستکش کنید",
+      "desc": "باز کردن قفل <color=red> چارماترون </color> : <color=red> قارچ جذاب </color> + <color=red> آهنربای هیپنو </color> \nو زیرگونه آن <color=red> کدو حلوایی اسیرکننده </color> \nتبدیل: بیل <-> <color=red> چارماترون </color> را به <color=red> کدو حلوایی </color> دستکش کنید",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极魅惑菇</color>\n超级魅惑菇+魅惑磁力菇</nobr>\n<nobr>解锁<color=red>究极魅惑南瓜</color></nobr>\n铲除←→南瓜"
@@ -3536,7 +3536,7 @@
     },
     "10": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Apeacalypse Minigun </color> : <color=red> Titan Pea Turret </color> + <color=red> Spicicle </color> \nو زیرگونه آن <color=red> Apeacalypse Railgun </color> \nتبدیل: <color=red> Peashooter </color> <-> <color=red> Snipea </color>",
+      "desc": "باز کردن قفل <color=red> مینی‌گان آخرالزمان میمون‌ها </color> : <color=red> برجک تایتانی نخود </color> + <color=red> قندیل تند یخی </color> \nو زیرگونه آن <color=red> ریل‌گان آخرالزمان میمون‌ها </color> \nتبدیل: <color=red> نخودانداز </color> <-> <color=red> نخود تک‌تیرانداز </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极机枪炮台</color></nobr>\n机枪豌豆炮台+黑曜石辣椒菇\n<nobr>解锁<color=red>究极激光炮台</color></nobr>\n豌豆射手←→狙击射手"
@@ -3544,7 +3544,7 @@
     },
     "11": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Helios Cabbage </color> : <color=red> Solar-pult </color> + <color=red> Golden Cabbage </color> \nو زیرگونه آن <color=red> Selene Cabbage </color> \nتبدیل: <color=red> Sunflower </color> <-> <color=red> Plantern </color>",
+      "desc": "باز کردن قفل <color=red> کلم هلیوس </color> : <color=red> منجنیق خورشیدی </color> + <color=red> کلم طلایی </color> \nو زیرگونه آن <color=red> کلم سلن </color> \nتبدیل: <color=red> گل آفتابگردان </color> <-> <color=red> فانوس گیاهی </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极太阳神卷心菜</color>\n阳光卷心菜+金卷心菜</nobr>\n<nobr>解锁<color=red>究极月亮神卷心菜</color></nobr>\n向日葵←→路灯花"
@@ -3552,7 +3552,7 @@
     },
     "12": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Laser Pumpkin </color> : <color=red> Pumpkarrier </color> + <color=red> Magnet Blover </color> \nو زیرگونه آن <color=red> Blast Pumpkin </color> \nتبدیل: <color=red> Cactus </color> <-> <color=red> Cherry Bomb </color>",
+      "desc": "باز کردن قفل <color=red> کدو حلوایی لیزری </color> : <color=red> کدو حلوایی حامل </color> + <color=red> بلوور آهنربایی </color> \nو زیرگونه آن <color=red> کدو حلوایی انفجاری </color> \nتبدیل: <color=red> کاکتوس </color> <-> <color=red> بمب گیلاس </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极激光南瓜</color>\n超级南瓜+磁力三叶草</nobr>\n<nobr>解锁<color=red>究极磁爆南瓜</color></nobr>\n仙人掌←→樱桃炸弹"
@@ -3560,7 +3560,7 @@
     },
     "13": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Napalm-shroom </color> : <color=red> Summer Melon </color> + <color=red> Football-shroom </color> \nو زیرگونه آن <color=red> Magma-shroom </color> \nتبدیل: <color=red> Kernel-pult </color> <-> <color=red> Melon-pult </color>",
+      "desc": "باز کردن قفل <color=red> قارچ ناپالم </color> : <color=red> خربزه تابستانی </color> + <color=red> قارچ فوتبالی </color> \nو زیرگونه آن <color=red> قارچ ماگمایی </color> \nتبدیل: <color=red> منجنیق دانه ذرت </color> <-> <color=red> منجنیق خربزه </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极火神弹弹菇</color>\n火瓜+橄榄大喷菇</nobr>\n<nobr>解锁<color=red>究极火神黏黏菇</color></nobr>\n<nobr>西瓜投手←→玉米投手</nobr>"
@@ -3568,7 +3568,7 @@
     },
     "14": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Kelptain Goldbeard </color> : <color=red> Twin Marigold </color> > <color=red> Hydra Kelp </color> \nو زیرگونه آن <color=red> Sea-greed Zombox </color> \nتبدیل: <color=red> Plant Giftbox </color> <-> <color=red> Zombie Giftbox </color>",
+      "desc": "باز کردن قفل <color=red> ناخدای جلبک ریش طلایی </color> : <color=red> گل همیشه‌بهار دوقلو </color> > <color=red> جلبک هیدرا </color> \nو زیرگونه آن <color=red> جعبه زامبی حرص دریا </color> \nتبدیل: <color=red> جعبه هدیه گیاه </color> <-> <color=red> جعبه هدیه زامبی </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极贪欲水草</color>\n超级水草+双子金盏花</nobr>\n<nobr>解锁<color=red>究极贪欲盒草</color></nobr>\n惊喜礼盒←→僵尸盲盒"
@@ -3576,7 +3576,7 @@
     },
     "15": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Cosmo-pult </color> : <color=red> Baby Corn </color> ×3 + <color=red> Portal-pult </color> \nو زیرگونه آن <color=red> Astro-nut </color> \nتبدیل: <color=red> Kernel-pult </color> <-> <color=red> Wall-nut </color>",
+      "desc": "باز کردن قفل <color=red> منجنیق کیهانی </color> : <color=red> ذرت ریز </color> ×3 + <color=red> منجنیق پورتال </color> \nو زیرگونه آن <color=red> گردوی فضایی </color> \nتبدیل: <color=red> منجنیق دانه ذرت </color> <-> <color=red> گردوی دیواری </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极超时空玉米</color></nobr>\n玉米小投手×3+超时空玉米投手\n<nobr>解锁<color=red>究极超时空坚果</color></nobr>\n玉米投手←→坚果"
@@ -3584,7 +3584,7 @@
     },
     "16": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Lifereaver Spruce </color> : <color=red> Spruce Supershooter </color> + <color=red> Snowbloom Spruce </color> \nو زیرگونه آن <color=red> Soulrender Bamboo </color> \nتبدیل: <color=red> Spruce Sharpshooter </color> <-> <color=red> Bamblock </color>",
+      "desc": "باز کردن قفل <color=red> صنوبر جان‌گیر </color> : <color=red> ابرتیرانداز صنوبر </color> + <color=red> صنوبر گل‌برفی </color> \nو زیرگونه آن <color=red> بامبوی روح‌درنده </color> \nتبدیل: <color=red> تیرانداز دقیق صنوبر </color> <-> <color=red> بلوک بامبو </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极云杉</color>\n超级云杉+莲花云杉</nobr>\n<nobr>解锁<color=red>究极冬笋路障</color></nobr>\n<nobr>云杉弓手←→冬笋路障</nobr>"
@@ -3592,7 +3592,7 @@
     },
     "17": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Tyrannoflora Lux </color> : <color=red> Lumos Angler </color> > <color=red> Chomper Maw </color>",
+      "desc": "باز کردن قفل <color=red> گیاه ستمگر تابان </color> : <color=red> ماهیگیر لوموس </color> > <color=red> آرواره گازگیر </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极灯笼巨嘴花</color>\n巨嘴花+灯笼大嘴花</nobr>"
@@ -3600,7 +3600,7 @@
     },
     "18": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Vulcannon </color> : <color=red> Pyro Cannon </color> + <color=red> Pepper Popper </color> \nو زیرگونه آن <color=red> Kaledera Eruptor </color> \nتبدیل: <color=red> Kernel-pult </color> <-> <color=red> Cabbage-pult </color>",
+      "desc": "باز کردن قفل <color=red> توپ ولکان </color> : <color=red> توپ آتشین </color> + <color=red> فلفل ترکنده </color> \nو زیرگونه آن <color=red> فوران‌کننده کیل </color> \nتبدیل: <color=red> منجنیق دانه ذرت </color> <-> <color=red> منجنیق کلم </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极爆破加农炮</color>\n火焰加农炮+樱桃辣椒</nobr>\n<nobr>解锁<color=red>究极爆破迫击炮</color></nobr>\n玉米投手←→卷心菜投手"
@@ -3608,7 +3608,7 @@
     },
     "19": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Princess Solarnova </color> : <color=red> Torchflower </color> + <color=red> Golden Sunflower </color>",
+      "desc": "باز کردن قفل <color=red> نواختر خورشیدی شاهزاده </color> : <color=red> گل مشعل </color> + <color=red> گل آفتابگردان طلایی </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极向日葵</color>\n火炬向日葵+金向日葵</nobr>"
@@ -3616,7 +3616,7 @@
     },
     "20": {
       "name": "",
-      "desc": "باز کردن قفل Maelonstrom: <color=red> Winter Melon </color> + <color=red> Rift-pult </color> \nو زیرگونه آن <color=red> Fungularity </color> \nتبدیل: <color=red> Melon-pult </color> <-> <color=red> Doom-shroom </color>",
+      "desc": "باز کردن قفل Maelonstrom: <color=red> خربزه زمستانی </color> + <color=red> منجنیق شکاف </color> \nو زیرگونه آن <color=red> تکینگی قارچی </color> \nتبدیل: <color=red> منجنیق خربزه </color> <-> <color=red> قارچ نابودی </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极冰神西瓜</color>\n冰瓜+超时空西瓜投手</nobr>\n<nobr>解锁<color=red>究极冰神毁灭菇</color></nobr>\n西瓜投手←→毁灭菇"
@@ -3624,7 +3624,7 @@
     },
     "21": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Prometheus Liontail </color> : <color=red> Flame Cattail </color> + <color=red> Pepper Popper </color> \nو زیرگونه آن <color=red> Deucalion-shroom </color> \nتبدیل: <color=red> Cattail </color> <-> <color=red> Sea-shroom </color>",
+      "desc": "باز کردن قفل <color=red> دم شیری پرومته </color> : <color=red> دم‌گربه‌ای شعله‌ای </color> + <color=red> فلفل ترکنده </color> \nو زیرگونه آن <color=red> قارچ دوکالیون </color> \nتبدیل: <color=red> دم‌گربه‌ای </color> <-> <color=red> قارچ دریایی </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极爆焱猫尾草</color>\n火焰猫尾草+樱桃辣椒</nobr>\n<nobr>解锁<color=red>究极爆焱海蘑菇</color></nobr>\n猫尾草←→海蘑菇"
@@ -3632,7 +3632,7 @@
     },
     "22": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Scylla Leviathan </color> : <color=red> Minnow-shroom </color> + <color=red> Kraken-shroom </color>",
+      "desc": "باز کردن قفل <color=red> لویتان اسکیلا </color> : <color=red> قارچ ماهی ریز </color> + <color=red> قارچ کراکن </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极海妖菇</color>\n海妖菇+海蘑菇群</nobr>"
@@ -3640,7 +3640,7 @@
     },
     "23": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Cryolina Reaper </color> : <color=red> Spicicle </color> + <color=red> Spicicle </color> \nو زیرگونه آن <color=red> Habanero Weeper </color> \nتبدیل: ×3 + <color=red> Jicamagic </color> <-> <color=red> Puff-shroom </color>",
+      "desc": "باز کردن قفل <color=red> دروگر کرایولینا </color> : <color=red> قندیل تند یخی </color> + <color=red> قندیل تند یخی </color> \nو زیرگونه آن <color=red> فلفل هابانروی گریان </color> \nتبدیل: ×3 + <color=red> جادوی جیکاما </color> <-> <color=red> قارچ پفی </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极黑曜石辣椒菇</color>\n黑曜石辣椒菇x2</nobr>\n<nobr>解锁<color=red>究极黑曜石小辣椒菇</color></nobr>\n融合洋芋←→小喷菇"
@@ -3648,7 +3648,7 @@
     },
     "24": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Photon Splitter </color> : <color=red> Split Beam </color> + <color=red> Chrono Pea </color> \nو زیرگونه آن <color=red> Axion Orbiter </color> \nتبدیل: <color=red> Plantern </color> <-> <color=red> Garlic </color>",
+      "desc": "باز کردن قفل <color=red> شکاف‌دهنده فوتونی </color> : <color=red> پرتو دوشاخه </color> + <color=red> نخود زمانی </color> \nو زیرگونه آن <color=red> مدارگرد اکسیون </color> \nتبدیل: <color=red> فانوس گیاهی </color> <-> <color=red> سیر </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极流光射手   </color></nobr>\n流光中继射手+超时空豌豆射手\n<nobr>解锁<color=red>究极影蚀射手   </color></nobr>\n路灯花←→大蒜"
@@ -3656,7 +3656,7 @@
     },
     "25": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Buckshot Commando </color> : <color=red> Football Gatling </color> + <color=red> Buckshooter </color> \nو زیرگونه آن <color=red> Synchronizer Snipea </color> \nتبدیل: <color=red> Football Helmet </color> <-> <color=red> Chrono Core </color>",
+      "desc": "باز کردن قفل <color=red> کماندوی ساچمه‌ای </color> : <color=red> گتلینگ فوتبالی </color> + <color=red> تیرانداز ساچمه‌ای </color> \nو زیرگونه آن <color=red> نخود تک‌تیرانداز همگام‌ساز </color> \nتبدیل: <color=red> کلاه فوتبال </color> <-> <color=red> هسته زمانی </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极黑橄榄机枪射手</color></nobr>\n橄榄机枪射手+铁桶豌豆射手\n<nobr>解锁<color=red>究极超时空狙击射手</color></nobr>\n橄榄帽←→时空碎片"
@@ -3664,7 +3664,7 @@
     },
     "26": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Obsidian Jugger-nut </color> : <color=red> Spicicle </color> > <color=red> Jugger-nut </color>",
+      "desc": "باز کردن قفل <color=red> گردوی شکست‌ناپذیر ابسیدینی </color> : <color=red> قندیل تند یخی </color> > <color=red> گردوی شکست‌ناپذیر </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极堡垒坚果</color>\n堡垒坚果+黑曜石辣椒菇</nobr>"
@@ -3672,7 +3672,7 @@
     },
     "27": {
       "name": "",
-      "desc": "باز کردن قفل <color=red> Firnessence Panacea </color> : <color=red> Firnurse </color> + <color=red> Aloe Nivea </color>",
+      "desc": "باز کردن قفل <color=red> اکسیر برفی جامع </color> : <color=red> پرستار برفی </color> + <color=red> آلوئه برفی </color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极小松炉</color>\n超级小松炉+雪棘芦荟</nobr>"
@@ -3890,7 +3890,7 @@
     },
     "1012": {
       "name": "",
-      "desc": "<color=#AF4900> هر بار که یک </color> فیوژن انجام می دهید یک <color=red> Plant Giftbox </color> بدست می آورید",
+      "desc": "<color=#AF4900> هر بار که یک </color> فیوژن انجام می دهید یک <color=red> جعبه هدیه گیاه </color> بدست می آورید",
       "source": {
         "name": "",
         "desc": "每次融合，获得一个随机礼盒"
@@ -3954,7 +3954,7 @@
     },
     "2006": {
       "name": "",
-      "desc": "<color=#007FFF> یک <color=red> Endoflame بسیار کمیاب </color> که تعداد زیادی امتیاز را در خود جای می دهد ظاهر می شود (شما 20 هزار امتیاز کسب می کنید) </color>",
+      "desc": "<color=#007FFF> یک <color=red> شعله درونی بسیار کمیاب </color> که تعداد زیادی امتیاز را در خود جای می دهد ظاهر می شود (شما 20 هزار امتیاز کسب می کنید) </color>",
       "source": {
         "name": "",
         "desc": "超稀有的飘飘登场！爆出超多积分！"
@@ -3986,7 +3986,7 @@
     },
     "2010": {
       "name": "",
-      "desc": "<color=#007FFF> در شروع هر دور، یک ستاره <color=red> Imitater </color> بدست آورید. اگر روی گیاهی با شکل ستاره ای استفاده شود، به گونه ستاره ای آن گیاه </color> تبدیل می شود.",
+      "desc": "<color=#007FFF> در شروع هر دور، یک ستاره <color=red> کپی‌زن </color> بدست آورید. اگر روی گیاهی با شکل ستاره ای استفاده شود، به گونه ستاره ای آن گیاه </color> تبدیل می شود.",
       "source": {
         "name": "",
         "desc": "每一轮开始时，获得一张星辉模仿卡（模仿植物时，如果植物有星辉形态，则会生成一张星辉植物卡）"
@@ -3994,7 +3994,7 @@
     },
     "2011": {
       "name": "",
-      "desc": "<color=#007FFF> هر بار که دوباره در فروشگاه یا هنگام انتخاب Zombie Modifiers </color>، 500 امتیاز کسب کنید",
+      "desc": "<color=#007FFF> هر بار که دوباره در فروشگاه یا هنگام انتخاب زامبی Modifiers </color>، 500 امتیاز کسب کنید",
       "source": {
         "name": "",
         "desc": "每次刷新，获得500积分"

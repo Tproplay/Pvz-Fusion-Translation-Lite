@@ -234,7 +234,10 @@ def patch_text_assets(
                     if isinstance(text_val, str):
                         text_val = shape_rtl_for_unity(clean_size_tags(text_val), wrap_width=88, align_right=True)
                     detail["text"] = text_val
-                detail["type"] = almanac_type_map.get(detail.get("type"), detail.get("type"))
+                detail_type = almanac_type_map.get(detail.get("type"), detail.get("type"))
+                if isinstance(detail_type, str):
+                    detail_type = shape_rtl_for_unity(detail_type)
+                detail["type"] = detail_type
                 if orig_title in exact_strings:
                     detail["title"] = shape_rtl_for_unity(exact_strings[orig_title])
                 updated += 1
