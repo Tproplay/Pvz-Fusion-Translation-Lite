@@ -172,19 +172,26 @@ jobs:
           mkdir -p ~/.config/rclone
           printf '%s\n' "$RCLONE_GDRIVE_CONFIG" > ~/.config/rclone/rclone.conf
 
+          REMOTE_NAME="$(grep -m1 -E '^\[[^]]+\]' ~/.config/rclone/rclone.conf | tr -d '[]\r' || true)"
+          if [ -z "$REMOTE_NAME" ]; then
+            sed -i '1i [gdrive]' ~/.config/rclone/rclone.conf
+            REMOTE_NAME="gdrive"
+          fi
+          echo "Using rclone remote: $REMOTE_NAME"
+
           for file in dist/*; do
             fname="$(basename "$file")"
             # Extract language label from PvZ-Fusion-<ver>-<Language>-<Platform>.(zip|apk)
             label="$(echo "$fname" | sed -E 's/^PvZ-Fusion-[^-]+-([^-]+)-.*$/\1/')"
             if [ -n "${{ inputs.gdrive_version_folder_id }}" ]; then
               echo "Uploading $fname -> folder ${{ inputs.gdrive_version_folder_id }}/${label}/..."
-              rclone copyto "$file" "gdrive:${label}/${fname}" \
+              rclone copyto "$file" "${REMOTE_NAME}:${label}/${fname}" \
                 --drive-root-folder-id "${{ inputs.gdrive_version_folder_id }}" \
                 --transfers 2 \
                 --stats 10s
             else
               echo "Uploading $fname -> Pvz-Fusion-Translation-Releases/Version 4.2/${label}/..."
-              rclone copyto "$file" "gdrive:Pvz-Fusion-Translation-Releases/Version 4.2/${label}/${fname}" \
+              rclone copyto "$file" "${REMOTE_NAME}:Pvz-Fusion-Translation-Releases/Version 4.2/${label}/${fname}" \
                 --transfers 2 \
                 --stats 10s
             fi
