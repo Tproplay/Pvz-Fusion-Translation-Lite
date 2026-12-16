@@ -116,4 +116,4 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
 | **Custom Level Converter** | [`PvZ-Fusion-Custom-Level-Converter.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-Custom-Level-Converter.zip) | 26.22 KB | `58dab7bc19a64d71ddbab30fcc25a3af26ec5889525ec38b10980f08c16508c9` | [Converter Drive Mirror](https://drive.google.com/file/d/1-IDkf0dmqLkaIBYpWeSGc36VwwVnNsDd/view?usp=sharing) |
 
 ### 🌐 Google Drive Release Folder
-- [Version 4.2 Folder](https://drive.google.com/drive/folders/1wY730XxCc7oFpocK8AUOBmIa4r5t9MpB?usp=sharing)
+- [Version 4.2 Folder](https://drive.google.com/drive/folders/13-_YYffdW0_yJVgaGGvkU9yWBQS3jDfQ?usp=sharing)
