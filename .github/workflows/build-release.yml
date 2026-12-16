@@ -33,9 +33,9 @@ on:
         default: true
         type: boolean
       gdrive_version_folder_id:
-        description: "Google Drive folder ID for Version X.Y (e.g. Version 4.2)"
-        required: true
-        default: "1wY730XxCc7oFpocK8AUOBmIa4r5t9MpB"
+        description: "Optional Google Drive folder ID for Version X.Y (leave empty for drive.file auto-folder)"
+        required: false
+        default: ""
         type: string
       pc_drive_id:
         description: "Google Drive file ID for PC_PVZ-Fusion-4.2-Base.zip"
@@ -176,9 +176,16 @@ jobs:
             fname="$(basename "$file")"
             # Extract language label from PvZ-Fusion-<ver>-<Language>-<Platform>.(zip|apk)
             label="$(echo "$fname" | sed -E 's/^PvZ-Fusion-[^-]+-([^-]+)-.*$/\1/')"
-            echo "Uploading $fname -> Version/<$label>/..."
-            rclone copyto "$file" "gdrive:${label}/${fname}" \
-              --drive-root-folder-id "${{ inputs.gdrive_version_folder_id }}" \
-              --transfers 2 \
-              --stats 10s
+            if [ -n "${{ inputs.gdrive_version_folder_id }}" ]; then
+              echo "Uploading $fname -> folder ${{ inputs.gdrive_version_folder_id }}/${label}/..."
+              rclone copyto "$file" "gdrive:${label}/${fname}" \
+                --drive-root-folder-id "${{ inputs.gdrive_version_folder_id }}" \
+                --transfers 2 \
+                --stats 10s
+            else
+              echo "Uploading $fname -> Pvz-Fusion-Translation-Releases/Version 4.2/${label}/..."
+              rclone copyto "$file" "gdrive:Pvz-Fusion-Translation-Releases/Version 4.2/${label}/${fname}" \
+                --transfers 2 \
+                --stats 10s
+            fi
           done
