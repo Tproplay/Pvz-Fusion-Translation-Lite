@@ -1,89 +1,48 @@
 # Plants vs. Zombies: Fusion v[VERSION] — English Release (PC & Android)
 
-A complete, unified English translation release of **Plants vs. Zombies: Fusion  v[VERSION]** for both Windows PC and Android.
+A complete English translation release of **Plants vs. Zombies: Fusion (植物大战僵尸: 融合版) v[VERSION]** for both Windows PC and Android (available in **Lite** and **Enhanced** editions).
 
 ---
 
-## 📥 Downloads
-
-| Platform | File | Size | SHA-256 Checksum |
-| :--- | :--- | :--- | :--- |
-| **PC (Windows)** | `PvZ-Fusion-[VERSION]-English-PC.zip` | [SIZE_PC] | `[SHA256_PC]` |
-| **Android** | `PvZ-Fusion-[VERSION]-English-Android.apk` | [SIZE_APK] | `[SHA256_APK]` |
-| **Custom Level Converter** | `PvZ-Fusion-Custom-Level-Converter.zip` | [SIZE_CONVERTER] | `[SHA256_CONVERTER]` |
-
-### 🌐 Alternative Download Mirror (Google Drive)
-If you experience slow download speeds or issues downloading from GitHub Releases, you can use the Google Drive mirror:
-- **Google Drive Mirror Folder**: [Download from Google Drive](INSERT_GOOGLE_DRIVE_FOLDER_LINK_HERE)
-  - 🖥️ `PvZ-Fusion-[VERSION]-English-PC.zip`
-  - 📱 `PvZ-Fusion-[VERSION]-English-Android.apk`
-  - 🔧 `PvZ-Fusion-Custom-Level-Converter.zip`
+<!-- Optional: Remove this section on initial release; prepend new hotfixes at the top -->
+## 🚨 Hotfix [N] ([MONTH DAY, YEAR])
+- **[Category 1]**:
+  - [Summary of fix or addition.]
+- **[Category 2]**:
+  - [Summary of fix or addition.]
+- **Pipeline & Validation**:
+  - [Tooling, dump refresh, or build script updates.]
 
 ---
 
-## 🛠️ Installation & Setup
+## 🌟 What's New in v[VERSION]
 
-### Windows (PC)
-1. Download `PvZ-Fusion-[VERSION]-English-PC.zip`.
-2. Extract the ZIP archive into a folder of your choice.
-3. Run `PlantsVsZombiesRH.exe` to play.
-   *(No extra patching or mod managers required; all translation assets are already compiled and integrated).*
-
-### Android
-> [!TIP]
-> **No Uninstall Required**: If you were previously using an English translation from this repository, you **do not need to uninstall the previous version**! Because all builds from this repository use our consistent release signing key, you can install the updated APK directly over your existing installation and your saves and progress will be preserved automatically.
-> *(An uninstall is only needed if you are migrating from the official Chinese version or another build with a different signature).*
-
-1. **Back up your save data** before installing (see [Safe Save Migration](#-moving-save-files-safely) below).
-2. If you previously installed a manual translation or left an `il2cpp` / `global-metadata.dat` override inside:
-   ```text
-   /storage/emulated/0/Android/data/com.LanPiaoPiao.PlantsVsZombiesRH/files/il2cpp/
-   ```
-   **Delete the `il2cpp/` folder** so Android does not override the APK's built-in translation data with obsolete files.
-3. Install `PvZ-Fusion-[VERSION]-English-Android.apk` and launch the game.
+- **Updated to Official PvZ Fusion v[VERSION]**:
+  - Full English translation support for all newly added v[VERSION] plants, zombies, modes, modifiers, and UI strings.
+- **[N] New Plants**:
+  - **Standard Series**: `[Plant 1]`, `[Plant 2]`.
+  - **Odyssey & Harvest Mode**: `[Plant 3]`, `[Plant 4]`.
+- **[N] New Zombies**:
+  - `[Zombie 1]`, `[Zombie 2]`.
+- **New Mini-Games & Mode Updates**:
+  - **[Mode Name]** (`[Chinese Name]`): [Summary of translated UI, modifiers, and mechanics.]
+- **New Buffs, Synergies & Modifiers**:
+  - **Odyssey & Synergies**: `[Buff 1]`, `[Buff 2]`.
+  - **Travel & Difficulty Modifiers**: `[Modifier 1]`, `[Modifier 2]`.
+- **Almanac & Build Improvements**:
+  - [Updated `DetailStrings`, build scripts, or asset patching changes.]
 
 ---
 
-## 💾 Moving Save Files Safely
+## 📦 Downloads & Verification
 
-Do **not** overwrite an existing installation with an entire game directory or old asset caches.
+| Platform | File | Size | SHA-256 Checksum | Google Drive Mirror |
+| :--- | :--- | :--- | :--- | :--- |
+| **PC (Windows — Lite)** | [`PvZ-Fusion-[VERSION]-English-PC.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v[VERSION]/PvZ-Fusion-[VERSION]-English-PC.zip) | [SIZE_PC_LITE] | `[SHA256_PC_LITE]` | [PC Lite Drive Mirror]([DRIVE_PC_LITE_LINK]) |
+| **PC (Windows — Enhanced)** | [`PvZ-Fusion-[VERSION]-English-Enhanced-PC.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v[VERSION]/PvZ-Fusion-[VERSION]-English-Enhanced-PC.zip) | [SIZE_PC_ENHANCED] | `[SHA256_PC_ENHANCED]` | [PC Enhanced Drive Mirror]([DRIVE_PC_ENHANCED_LINK]) |
+| **Android (Lite)** | [`PvZ-Fusion-[VERSION]-English-Android.apk`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v[VERSION]/PvZ-Fusion-[VERSION]-English-Android.apk) | [SIZE_APK_LITE] | `[SHA256_APK_LITE]` | [Android Lite Drive Mirror]([DRIVE_APK_LITE_LINK]) |
+| **Android (Enhanced)** | [`PvZ-Fusion-[VERSION]-English-Enhanced-Android.apk`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v[VERSION]/PvZ-Fusion-[VERSION]-English-Enhanced-Android.apk) | [SIZE_APK_ENHANCED] | `[SHA256_APK_ENHANCED]` | [Android Enhanced Drive Mirror]([DRIVE_APK_ENHANCED_LINK]) |
+| **Custom Level Converter** | [`PvZ-Fusion-Custom-Level-Converter.zip`](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v[VERSION]/PvZ-Fusion-Custom-Level-Converter.zip) | [SIZE_CONVERTER] | `[SHA256_CONVERTER]` | [Converter Drive Mirror]([DRIVE_CONVERTER_LINK]) |
 
-### Android Save Path:
-```text
-/storage/emulated/0/Android/data/com.LanPiaoPiao.PlantsVsZombiesRH/files/
-```
-
-### Migration Steps:
-1. Copy and backup your `files/` folder to a safe location before uninstalling or updating.
-2. Install the new English APK.
-3. Launch the game once to reach the main menu, then exit completely.
-4. Restore **only your progress files**:
-   - `playerData.json` (Main profile, level progression, unlocks, and coins)
-   - *(Optional)* `Player/Saves/`, `GardenUnifiedData.json`, `CustomIZ.json`, `AutoChessSaves/`
-5. **Do NOT restore**: `il2cpp/`, `global-metadata.dat`, `data.unity3d`, or shader/render caches.
-
----
-
-## ✨ What's New in v[VERSION]
-
-### 📖 Almanac & Lore
-- Fully translated plant entries, descriptions, fusion recipes, and Sun costs.
-- Comprehensive zombie stats, armor types, and special abilities.
-- Game mechanics, environment rules, and Pantheon evolution trees.
-
-### 🎮 UI & Game Modes
-- Main menu, level select, and mode selectors.
-- Mini-games, Odyssey, Vasebreaker PVP, and Zen Garden shop.
-- Standardized typography and mobile layout formatting.
-
-### 🛠️ Custom Level Editor & Tools
-- Translated node descriptions, port types, canvas tools, and graph check dialogs.
-- 100% save-file and level-file compatibility with official Chinese releases.
-
----
-
-## ⚠️ Notes & Security Verification
-
-- **Pure Payload Replacement**: The APK uses original official game binaries, DEX code, and permissions. Only `data.unity3d` and `global-metadata.dat` are patched.
-- **Signed Release**: The Android APK is aligned and signed with standard release keys (v1, v2, and v3 signatures).
-- Verify the SHA-256 checksums provided above before running the executable or installing the APK.
+### 🌐 Google Drive Release Folder
+- [Version [VERSION] Folder]([DRIVE_FOLDER_LINK])

@@ -1,6 +1,6 @@
 {
   "^(\\d+)轮": "{1} Rounds",
-  "^开发人员名单\\s+": "<size=16>Credits\nProgram, Director: LanPiaoPiaoFly\nAnimation: LanPiaoPiaoFly\nArtist, Visual Director: FanyuToast\nVideo Editor: Mengluo\nAnimation Helper: Shameimaru Aya\nArt Helper: Landie</size>",
+  "^开发人员名单\\s+": "<size=80%>Credits\nProgram, Director: LanPiaoPiaoFly\nAnimation: LanPiaoPiaoFly\nArtist, Visual Director: FanyuToast\nVideo Editor: Mengluo\nAnimation Helper: Shameimaru Aya\nArt Helper: Landie</size>",
   "第(\\d+)已完成": "Level {1} Completed",
   "^确定退出吗？\\s+": "Are you sure you want to exit?\nProgress will not be saved!\nExcept for Survival Mode.",
   "下一阶段：(\\d+)分(\\d+)秒\\s+当前水分：(\\d+)/100\\s+当前成长阶段：(\\d+)/2\\s+成长值：(\\d+)/100": "<size=40>Cooldown: {1}:{2}\nHydration: {3}/100\nStage: {4}/2\nFavorability: {5}/100",
@@ -70,8 +70,8 @@
   "^升级植物需要消耗(\\d+)点阳光": "Upgrading Requires {1} Sun",
   "^生存(模式)?(：)([^\\\\s]+) (\\\\d+)轮已经完成": "Survival: {3} | {4} Flags Completed",
   "^升级植物需要消耗(\\d+)阳光": "Upgrading Requires {1} Sun",
-  "^制作组名单：\\s+制作人：蓝飘飘fly\\s+策划：蓝飘飘fly、机鱼\\s+": "Credits:\nProducer: LanPiaoPiaoFly\nDesigners: LanPiaoPiaoFly, JiYu\nProgramming: LanPiaoPiaoFly\nAnimation: LanPiaoPiaoFly, LanDie\nArt: JiYu, LanDie\nVideo Production: Mengluo\n\nSpecial thanks to the following friends for their help: (Sorted alphabetically)\nBeiChuangYaoWang, Lue nd, MC-Damai, QianTingWeiWeiMi, RongYing, Aya Shameimaru, ShiTu, TipYangShanMuYan, XiaoHuangJi, YunYao yoke, ZhuangBuChun",
-  "^快捷键一览：\\s+1：铲子\\s+": "Shortcuts:\n1: Shovel\tQ: Plant HP\n2: Glove\tW: Zombie HP\n3: Slow Mode\tE: Coffee Bean\n4: Mallet\tP: Toggle Zeppelin SFX\n5: Wheelbarrow   V: Toggle Zombie Glove\nC: View Plant in Almanac (on hover)\nH: View Plant Info (on hover)",
+  "^制作组名单：\\s+制作人：蓝飘飘fly\\s+策划：蓝飘飘fly、机鱼\\s+": "<size=0></size>",
+  "^快捷键一览：\\s+1：铲子\\s+": "<size=0></size>",
   "^坚果台球(\\d+)?": "Wall-nut Billiards {1}",
   "^剩余积分：(\\d+)点": "Remaining Points: {1}",
   "^但(.*)": "But, {1}",
