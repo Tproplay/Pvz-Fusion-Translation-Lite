@@ -267,7 +267,16 @@ def main() -> int:
                 }
             )
 
-        translated_text = shape_rtl_for_unity(translated_text.replace("\u2014", "-"))
+        translated_text = translated_text.replace("\u2014", "-")
+        if modifier_reason is not None and "：" in translated_text:
+            delim = "：\n" if "：\n" in translated_text else "："
+            mod_title, mod_body = translated_text.split(delim, 1)
+            translated_text = (
+                f"{shape_rtl_for_unity(mod_title)}{delim}"
+                f"{shape_rtl_for_unity(mod_body, wrap_width=38, align_right=True)}"
+            )
+        else:
+            translated_text = shape_rtl_for_unity(translated_text)
         final_methods.append(method)
         if CJK_RE.search(translated_text):
             cjk_after += 1

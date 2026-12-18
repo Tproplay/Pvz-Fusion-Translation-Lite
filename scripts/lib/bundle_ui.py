@@ -143,7 +143,17 @@ def _patch_parallel_universe_monos(
                     try:
                         s = raw[i + 4 : i + 4 + ln].decode("utf-8")
                         if s in pu_map:
-                            out_buf.extend(serialized_string(pu_map[s]))
+                            translated = pu_map[s]
+                            is_desc = ("\n" in translated) or len(translated) > 25 or translated.endswith((".", "!"))
+                            out_buf.extend(
+                                serialized_string(
+                                    shape_rtl_for_unity(
+                                        translated,
+                                        wrap_width=38 if is_desc else None,
+                                        align_right=is_desc,
+                                    )
+                                )
+                            )
                             i += 4 + padded_old
                             changed = True
                             pu_patched_strings += 1
