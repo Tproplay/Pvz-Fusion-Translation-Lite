@@ -1,0 +1,7 @@
+name = "pvz-fusion-gdrive-counter"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "CLICKS"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

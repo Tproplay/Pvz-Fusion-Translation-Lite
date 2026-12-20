@@ -25,6 +25,7 @@ if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from lib.common import DEFAULT_GAME_VERSION, configure_utf8_stdio, version_to_slug  # noqa: E402
+from sync_download_stats import sync_download_stats  # noqa: E402
 
 configure_utf8_stdio()
 
@@ -164,6 +165,14 @@ def publish_release(
         for p in (pc_zip, android_apk, harmony_fix_zip, converter_zip)
         if p and p.exists()
     ]
+
+    if existing_assets and assets_to_upload:
+        try:
+            updated, changed = sync_download_stats(owner=owner, repo=repo, token=token)
+            state = "updated" if changed else "unchanged"
+            print(f"Pre-upload download stats snapshot {state}: {updated['total_downloads']:,} total.")
+        except Exception as exc:
+            print(f"Warning: pre-upload download stats snapshot failed: {exc}", file=sys.stderr)
 
     for path, asset_name in assets_to_upload:
         if asset_name in existing_assets:

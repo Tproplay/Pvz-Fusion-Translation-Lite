@@ -26,6 +26,8 @@ tools/PvzFusionLocalizer/.vs/
 !/tests/**
 !/assets/
 !/assets/**
+!/stats/
+!/stats/**
 !/localization/
 !/localization/**
 
