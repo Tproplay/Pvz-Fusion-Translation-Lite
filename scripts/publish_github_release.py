@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -105,6 +106,24 @@ def upload_asset_with_curl(
     print(f"\nUploaded {asset_name} successfully.")
 
 
+def build_compact_release_body(owner: str, repo: str, notes_file: Path) -> str:
+    """Build a compact GitHub Release body: link to full notes + Downloads section."""
+    full_text = notes_file.read_text(encoding="utf-8")
+    repo_root = Path(__file__).resolve().parent.parent
+    try:
+        rel_path = notes_file.resolve().relative_to(repo_root).as_posix()
+    except ValueError:
+        return full_text
+
+    notes_url = f"https://github.com/{owner}/{repo}/blob/main/{rel_path}"
+    match = re.search(r"(?m)^## .*Downloads.*$", full_text)
+    if not match:
+        return f"📖 **Full Release Notes**: [{rel_path}]({notes_url})\n"
+
+    downloads_section = full_text[match.start():].strip()
+    return f"📖 **Full Release Notes**: [{rel_path}]({notes_url})\n\n{downloads_section}\n"
+
+
 def publish_release(
     owner: str = "Tproplay",
     repo: str = "Pvz-Fusion-Translation-Lite",
@@ -119,7 +138,7 @@ def publish_release(
     token = get_github_token()
 
     if notes_file and notes_file.exists():
-        body = notes_file.read_text(encoding="utf-8")
+        body = build_compact_release_body(owner, repo, notes_file)
     else:
         body = f"# PvZ Fusion {tag} English Release\n\nDual-platform release for Windows PC and Android."
 
