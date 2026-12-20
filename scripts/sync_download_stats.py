@@ -298,11 +298,16 @@ def sync_download_stats(
 
     if changed or not ledger_path.exists() or not badge_path.exists():
         ledger_path.parent.mkdir(parents=True, exist_ok=True)
-        ledger_path.write_text(json.dumps(updated, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        ledger_path.write_text(
+            json.dumps(updated, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
         badge_path.parent.mkdir(parents=True, exist_ok=True)
         badge_path.write_text(
             json.dumps(build_badge_payload(updated["total_downloads"]), indent=2) + "\n",
             encoding="utf-8",
+            newline="\n",
         )
         changed = True
 

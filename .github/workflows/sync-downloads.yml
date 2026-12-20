@@ -12,10 +12,16 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout main (sync script)
         uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Checkout download-stats branch
+        uses: actions/checkout@v4
+        with:
+          ref: download-stats
+          path: _stats
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -26,9 +32,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GDRIVE_STATS_URL: ${{ vars.GDRIVE_STATS_URL }}
-        run: python scripts/sync_download_stats.py
+        run: |
+          python scripts/sync_download_stats.py \
+            --ledger _stats/stats/downloads.json \
+            --badge _stats/stats/badge.json
 
       - name: Commit & push updated stats
+        working-directory: _stats
         run: |
           set -euo pipefail
           if [ -n "$(git status --porcelain stats/)" ]; then
@@ -36,7 +46,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add stats/downloads.json stats/badge.json
             git commit -m "chore(stats): update download counts [skip ci]"
-            git push origin HEAD:main
+            git push origin HEAD:download-stats
           else
             echo "No download count changes to commit."
           fi

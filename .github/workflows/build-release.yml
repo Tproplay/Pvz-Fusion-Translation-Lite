@@ -66,10 +66,16 @@ jobs:
     outputs:
       matrix: ${{ steps.build-matrix.outputs.matrix }}
     steps:
-      - name: Checkout main for download stats snapshot
+      - name: Checkout main (sync script)
         uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Checkout download-stats branch
+        uses: actions/checkout@v4
+        with:
+          ref: download-stats
+          path: _stats
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -82,13 +88,16 @@ jobs:
           GDRIVE_STATS_URL: ${{ vars.GDRIVE_STATS_URL }}
         run: |
           set -euo pipefail
-          python scripts/sync_download_stats.py
+          python scripts/sync_download_stats.py \
+            --ledger _stats/stats/downloads.json \
+            --badge _stats/stats/badge.json
+          cd _stats
           if [ -n "$(git status --porcelain stats/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add stats/downloads.json stats/badge.json
             git commit -m "chore(stats): snapshot download counts before release [skip ci]"
-            git push origin HEAD:main
+            git push origin HEAD:download-stats
           fi
 
       - name: Generate build matrix

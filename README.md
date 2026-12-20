@@ -4,7 +4,7 @@ A unified, repeatable English translation toolkit for both the **PC (Windows)** 
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/mDeAWbfnKP)
 [![GitHub Release](https://img.shields.io/github/v/release/Tproplay/Pvz-Fusion-Translation-Lite?logo=github)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases)
-[![Total Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FTproplay%2FPvz-Fusion-Translation-Lite%2Fmain%2Fstats%2Fbadge.json&logo=github)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases)
+[![Total Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FTproplay%2FPvz-Fusion-Translation-Lite%2Fdownload-stats%2Fstats%2Fbadge.json&logo=github)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases)
 
 Join our community on **[Discord (https://discord.gg/mDeAWbfnKP)](https://discord.gg/mDeAWbfnKP)** for updates, support, modding discussion, and reporting untranslated strings or bugs!
 
