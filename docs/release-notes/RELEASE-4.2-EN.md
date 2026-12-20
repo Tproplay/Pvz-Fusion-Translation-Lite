@@ -46,7 +46,7 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
 
 ## 🚨 Hotfix 3 (Nov 30, 2026)
 - **Nutris & Modifier Console Button Rendering**:
-  - Fixed `load_pc_translations` in [build_metadata_translation.py](file:///c:/Users/Tproplay/Desktop/Programming/Pvz%20Fusion%20Translation/scripts/build_metadata_translation.py) so non-CJK UI symbol keys (`←`, `→`, `↓`, `＋`, `－`) are loaded and translated in `global-metadata.dat` (`Left`, `Right`, `Down`, `+`, `-`), fixing blank Nutris directional buttons and blank `+`/`-` buttons in the Fruit Ninja Modifier Console.
+  - Fixed `load_pc_translations` in [build_metadata_translation.py](../../scripts/build_metadata_translation.py) so non-CJK UI symbol keys (`←`, `→`, `↓`, `＋`, `－`) are loaded and translated in `global-metadata.dat` (`Left`, `Right`, `Down`, `+`, `-`), fixing blank Nutris directional buttons and blank `+`/`-` buttons in the Fruit Ninja Modifier Console.
 - **Additional UI & Console Translations**:
   - Translated `无` -> `None`, `植物类型` -> `Plant Type`, `僵尸类型` -> `Zombie Type`, and `僵尸词条` -> `Zombie Modifier` (removed from `shooting_group_names.json`).
   - Added missing strings: Railgun HUD (`[1]Railgun: `, `Railgun cooldown reset`), `Precision Strike · `, Execution Log (`Start Recording`, `Clear`, `Clear Log`), `All card cooldowns cleared`, standalone `Cautious` lane descriptions, and modifier console error messages (`Name does not exist or is not unique...`, `Invalid command format...`).
@@ -83,7 +83,7 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
 - **Updated to Official PvZ Fusion v4.2**:
   - Full English translation support for all newly added v4.2 plants, zombies, modes, modifiers, and UI strings.
 - **New Adventure Mode: Parallel Universe (`平行时空`)**:
-  - Translated the standalone Parallel Universe Almanac stored in `MonoBehaviour` assets via [parallel_universe_monos.json](file:///c:/Users/Tproplay/Desktop/Programming/Pvz%20Fusion%20Translation/translation-data/Strings/parallel_universe_monos.json) (**29 Plants**, **11 Zombies**, and tutorial dialogues).
+  - Translated the standalone Parallel Universe Almanac stored in `MonoBehaviour` assets via [parallel_universe_monos.json](../../localization/en/Strings/modes/parallel_universe_monos.json) (**29 Plants**, **11 Zombies**, and tutorial dialogues).
   - Translated Parallel Universe UI & Quick Fusion strings (`View Fusions ({0})`, `Unlocked`, `Unlock {0} Plants of Your Choice`, `Confirm {0}/{1}`, `Upgrade: Attract`, etc.).
 - **20 New Plants**:
   - **Standard Series**: `Hypno Spikeweed`, `Potted Squash`, `Doom Spikeweed`, `Umbrella Spikeweed`, `Silver Spikeweed`, `Gold Spikeweed`, `Sun Threepeater`, `Triple Magnet-shroom`, `Triple Puff-shroom`, `Silver Threepeater`, `Gold Threepeater`, `Triple Hypno-shroom`, `Star Threepeater`, `Sky Threepeater`, `Triple Chomper`, `Triple Sea-shroom`, `Lumino-Squash`.
@@ -100,8 +100,8 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
   - **God Evolution**: Added Blessings & Curses (`Competitive Spirit`, `Forged in Fire`, `1437`, `Share the Spoils`), Tactics/Groups, Infinity Stone Transmutations, and `Hyper-Transmutation: Infinity`.
 - **Almanac & Build Improvements**:
   - Updated 6 modified `DetailStrings` entries (`Gameplay: Shovel`, `Plant Mechanics: Chill & Freeze`, `Plant Mechanics: Kelp Value`, `Plant Mechanics: Warp Status`, `Travel: Cursed Difficulty`, `Misc: Card Unlocks II`).
-  - Updated [build_bundle.py](file:///c:/Users/Tproplay/Desktop/Programming/Pvz%20Fusion%20Translation/scripts/build_bundle.py) to patch length-prefixed UTF-8 strings in Parallel Universe `MonoBehaviour` objects.
-  - Updated [build_metadata_translation.py](file:///c:/Users/Tproplay/Desktop/Programming/Pvz%20Fusion%20Translation/scripts/build_metadata_translation.py) to exclude `in_level_overrides` entries from modifier normalization validation.
+  - Updated [build_bundle.py](../../scripts/build_bundle.py) to patch length-prefixed UTF-8 strings in Parallel Universe `MonoBehaviour` objects.
+  - Updated [build_metadata_translation.py](../../scripts/build_metadata_translation.py) to exclude `in_level_overrides` entries from modifier normalization validation.
 
 ---
 
