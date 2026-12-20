@@ -79,6 +79,9 @@ blindly renamed derivative, and check only the original package's
 - Signing certificate SHA-256:
   `1f2552cc7dbfbbbee21d2ea7e77edf371a377902cdcb78ba4f3104e387cd7bc6`
 
+### 🌐 Google Drive Release Folder
+- [PvZ Fusion Translation Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder)
+
 ## What is included
 
 - current PC English translation data ported to Android 3.8.1;

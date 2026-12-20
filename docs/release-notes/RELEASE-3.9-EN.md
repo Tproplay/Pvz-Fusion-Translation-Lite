@@ -21,3 +21,6 @@ Early public test build based on the official Android 3.9 APK.
 File: `PvZ-Fusion-3.9-English-Android-Release-5.apk`
 
 SHA-256: `b8e077b75188473e886ceea096670b22d906435c16f4079a9a6f1aac3f58c0af`
+
+### 🌐 Google Drive Release Folder
+- [PvZ Fusion Translation Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder)

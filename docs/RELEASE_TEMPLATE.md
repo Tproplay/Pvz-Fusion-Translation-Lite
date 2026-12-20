@@ -46,3 +46,4 @@ A complete English translation release of **Plants vs. Zombies: Fusion (植物�
 
 ### 🌐 Google Drive Release Folder
 - [Version [VERSION] Folder]([DRIVE_FOLDER_LINK])
+- [PvZ Fusion Translation Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder)

@@ -27,3 +27,6 @@ Standalone Windows (`.NET 10` WPF) localization workbench and built-in stdio MCP
 |---|---|---|
 | `PvzFusionLocalizer-v2.0-win-x64-standalone.zip` | 56.19 MB | `b4a22cac854c1e94188bd5a9fda244a0290b816435089d9e36e3eca22c26f10f` |
 | `PvzFusionLocalizer-v2.0-win-x64-net10.zip` | 0.36 MB | `552e577397e0f878efdc04c122e73ab83b42caffc4e4ad5bf4141b8af92d2284` |
+
+### 🌐 Google Drive Mirror
+- [PvZ Fusion Translation Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder)

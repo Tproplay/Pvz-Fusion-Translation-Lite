@@ -50,6 +50,7 @@ If you experience slow download speeds or issues downloading from GitHub Release
 - 🖥️ **PC Version (Windows ZIP)**: [Google Drive Download](https://drive.google.com/file/d/1tthm97SKriP5Ix8KRSakh1mOA5TWT2jd/view?usp=sharing)
 - 📱 **Android Version (Signed APK)**: [Google Drive Download](https://drive.google.com/file/d/1AFrHBVx1wnsnwjDy74zSeFT2I5Ri0rMe/view?usp=drive_link)
 - 🔧 **BepInEx Mod Compatibility Fix**: [Google Drive Download](https://drive.google.com/file/d/1Ft6W1WTl91HcC0g7tOtjxBfXxl3JGM-q/view?usp=sharing)
+- 📁 **All Releases Folder**: [PvZ Fusion Translation Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder)
 
 ---
 
