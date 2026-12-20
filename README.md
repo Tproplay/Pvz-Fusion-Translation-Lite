@@ -16,13 +16,13 @@ This project provides automated tools to build, test, and package complete Engli
 
 | Platform | Primary Download (GitHub) | Alternative Mirror (Google Drive) |
 | :--- | :--- | :--- |
-| **PC (Windows — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-PC.zip) | [Google Drive Mirror](https://drive.google.com/file/d/144wpRsiN0O4dCPFkzwcwrfFgXONGgCq4/view?usp=sharing) |
-| **PC (Windows — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-PC.zip) | [Google Drive Mirror](https://drive.google.com/file/d/1D5P2gl2S7CM0XSKDiYgwDYf5cqttyyCj/view?usp=sharing) |
-| **Android (APK — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Android.apk) | [Google Drive Mirror](https://drive.google.com/file/d/1xLQUsHAmRqggBsJV7WXIbdWJKRurUkSH/view?usp=sharing) |
-| **Android (APK — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-Android.apk) | [Google Drive Mirror](https://drive.google.com/file/d/1gxgoQ1r9K0nkC3HpS16Um_aFYM3yC5jP/view?usp=sharing) |
-| **Custom Level Converter** | [GitHub Release Download](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-Custom-Level-Converter.zip) | [Google Drive Mirror](https://drive.google.com/file/d/1-IDkf0dmqLkaIBYpWeSGc36VwwVnNsDd/view?usp=sharing) |
+| **PC (Windows — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-PC.zip) | [Google Drive Mirror](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-pc-lite) |
+| **PC (Windows — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-PC.zip) | [Google Drive Mirror](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-pc-enhanced) |
+| **Android (APK — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Android.apk) | [Google Drive Mirror](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-android-lite) |
+| **Android (APK — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-Android.apk) | [Google Drive Mirror](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-android-enhanced) |
+| **Custom Level Converter** | [GitHub Release Download](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-Custom-Level-Converter.zip) | [Google Drive Mirror](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-converter) |
 
-> 📁 **Google Drive Folder**: Access all v4.2 downloads in the [Version 4.2 Folder](https://drive.google.com/drive/folders/13-_YYffdW0_yJVgaGGvkU9yWBQS3jDfQ?usp=sharing), or browse all versions in the [PvZ Fusion Translation Releases Folder](https://drive.google.com/drive/folders/1BK-rXgwEvcMMiHCLsjI6xRRbH0_JEIu7?usp=sharing).
+> 📁 **Google Drive Folder**: Access all v4.2 downloads in the [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder), or browse all versions in the [PvZ Fusion Translation Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder).
 >
 > 🔀 **Lite vs. Enhanced**: Not sure which version to pick? See [docs/EDITIONS.md](docs/EDITIONS.md).
 >
