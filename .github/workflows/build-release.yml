@@ -46,6 +46,11 @@ on:
         required: false
         default: ""
         type: string
+      gdrive_archive_password:
+        description: "Password used to encrypt archives uploaded to Google Drive (.7z with header encryption)"
+        required: false
+        default: "Tproplay"
+        type: string
       pc_drive_id:
         description: "Google Drive file ID for PC_PVZ-Fusion-4.2-Base.zip"
         required: true
@@ -287,11 +292,16 @@ jobs:
         if: inputs.upload_to_gdrive
         env:
           RCLONE_GDRIVE_CONFIG: ${{ secrets.RCLONE_GDRIVE_CONFIG }}
+          GDRIVE_ARCHIVE_PASSWORD: ${{ inputs.gdrive_archive_password }}
         run: |
           set -euo pipefail
           if [ -z "$RCLONE_GDRIVE_CONFIG" ]; then
             echo "::notice::RCLONE_GDRIVE_CONFIG secret is not set; skipping Google Drive upload."
             exit 0
+          fi
+
+          if ! command -v 7z >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
           fi
 
           curl -fsSL https://rclone.org/install.sh | sudo bash
@@ -304,15 +314,24 @@ jobs:
             REMOTE_NAME="gdrive"
           fi
 
+          mkdir -p gdrive_dist
+          ARCHIVE_PASS="${GDRIVE_ARCHIVE_PASSWORD:-Tproplay}"
+
           for file in dist/*; do
+            [ -f "$file" ] || continue
             fname="$(basename "$file")"
+            out_name="${fname}.7z"
+            out_path="${PWD}/gdrive_dist/${out_name}"
+
+            (cd dist && 7z a -t7z -mhe=on -mx=0 -p"$ARCHIVE_PASS" "$out_path" "$fname" >/dev/null)
+
             if [ -n "${{ inputs.gdrive_version_folder_id }}" ]; then
-              rclone copyto "$file" "${REMOTE_NAME}:${{ matrix.label }}/${fname}" \
+              rclone copyto "$out_path" "${REMOTE_NAME}:${{ matrix.label }}/${out_name}" \
                 --drive-root-folder-id "${{ inputs.gdrive_version_folder_id }}" \
                 --transfers 2 \
                 --stats 10s
             else
-              rclone copyto "$file" "${REMOTE_NAME}:Pvz-Fusion-Translation-Releases/Version 4.2/${{ matrix.label }}/${fname}" \
+              rclone copyto "$out_path" "${REMOTE_NAME}:Pvz-Fusion-Translation-Releases/Version 4.2/${{ matrix.label }}/${out_name}" \
                 --transfers 2 \
                 --stats 10s
             fi
