@@ -27,11 +27,18 @@ public partial class MainWindow : Window
     private double _panOriginX;
     private double _panOriginY;
     private TextBox? _activeTagEditor;
-    private bool _isSyncingZenScroll;
     private bool _isApplyingUndoRedo;
-    private double _zenScrollRatio;
-    private readonly Dictionary<ScrollViewer, (double Offset, long Tick)> _zenExpectedOffsets = new();
     private int _lastSearchCheckIndex = -1;
+    private string _lastNonEditorOnlyLayout = "SideBySide";
+    private System.Windows.Threading.DispatcherTimer? _followCaretDebounce;
+    private TextBox? _pendingFollowCaretEditor;
+    private PvzFusionLocalizer.Models.ZenFieldCard? _pendingFollowCaretCard;
+    private readonly List<(int Start, int Length)> _zenFindMatches = new();
+    private int _zenFindMatchIndex = -1;
+    private Border? _activeFindBar;
+    private TextBox? _activeFindTextBox;
+    private TextBlock? _activeFindCountText;
+    private CheckBox? _activeFindIncludeEnCheck;
 
     public MainWindow(bool debugMode = false)
     {
@@ -52,20 +59,14 @@ public partial class MainWindow : Window
 
         Loaded += OnMainWindowLoaded;
 
-        ZenSourceBox.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnZenPaneScrollChanged));
-        ZenEnglishRefBox.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnZenPaneScrollChanged));
-        ZenTargetEditorBox.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnZenPaneScrollChanged));
-        ZenAlmanacInfoBox.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnZenPaneScrollChanged));
-        ZenAlmanacIntroduceBox.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnZenPaneScrollChanged));
-        ZenPreviewScrollViewer.ScrollChanged += OnZenPaneScrollChanged;
-        ZenAlmanacPreviewScrollViewer.ScrollChanged += OnZenPaneScrollChanged;
-        ZenRegexPreviewScrollViewer.ScrollChanged += OnZenPaneScrollChanged;
-        ZenSourceBox.SizeChanged += (_, _) => UpdateZenSyncScrollVisibility();
-        ZenTargetEditorBox.SizeChanged += (_, _) => UpdateZenSyncScrollVisibility();
-        ZenSourceBox.TextChanged += (_, _) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, UpdateZenSyncScrollVisibility);
-        ZenTargetEditorBox.TextChanged += (_, _) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, UpdateZenSyncScrollVisibility);
         TargetEditorBox.TextChanged += OnTargetEditorTextChanged;
-        ZenTargetEditorBox.TextChanged += OnTargetEditorTextChanged;
+
+        _followCaretDebounce = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
+        _followCaretDebounce.Tick += (_, _) =>
+        {
+            _followCaretDebounce.Stop();
+            ApplyFollowCaretHighlight();
+        };
 
         vm.PropertyChanged += (_, e) =>
         {
@@ -76,14 +77,22 @@ public partial class MainWindow : Window
                 {
                     EntriesGrid.ScrollIntoView(vm.SelectedEntry);
                 }
-                if (vm.SyncZenScroll)
+                CloseZenFindBar(returnFocus: false);
+                if (vm.IsZenMode)
                 {
-                    ResetZenScrollPositions();
+                    Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () =>
+                    {
+                        UpdateZenWorkspaceLayout();
+                        ZenFieldsScrollViewer?.ScrollToHome();
+                    });
                 }
             }
-            else if (e.PropertyName == nameof(MainViewModel.SyncZenScroll) && vm.SyncZenScroll)
+            else if (e.PropertyName is nameof(MainViewModel.IsStructuredZenEntry)
+                     or nameof(MainViewModel.ZenSingleLayoutMode)
+                     or nameof(MainViewModel.IsCompactSingleZenEntry))
             {
-                ApplyZenScrollRatio(_zenScrollRatio, except: null);
+                SyncZenTagModeButtons();
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, UpdateZenWorkspaceLayout);
             }
             else if (e.PropertyName == nameof(MainViewModel.SelectedTextureItem))
             {
@@ -111,22 +120,20 @@ public partial class MainWindow : Window
             ? new GridLength(Math.Max(140, s.InspectorRowHeight))
             : new GridLength(0);
 
-        double leftRatio = Math.Clamp(s.ZenLeftColumnRatio, 0.20, 0.60);
-        ZenLeftCol.Width = new GridLength(leftRatio, GridUnitType.Star);
-        ZenRightCol.Width = new GridLength(1.0 - leftRatio, GridUnitType.Star);
-
-        double editorRatio = Math.Clamp(s.ZenEditorRowRatio, 0.30, 0.80);
-        ZenEditorRow.Height = new GridLength(editorRatio, GridUnitType.Star);
-        ZenPreviewRow.Height = new GridLength(1.0 - editorRatio, GridUnitType.Star);
-
-        double sourceRatio = Math.Clamp(s.ZenSourceRowRatio, 0.20, 0.75);
-        ZenSourceRow.Height = new GridLength(sourceRatio, GridUnitType.Star);
-        ZenEnglishRow.Height = new GridLength(1.0 - sourceRatio, GridUnitType.Star);
-
         double fieldsRatio = Math.Clamp(s.ZenFieldsColumnRatio, 0.38, 0.78);
         ZenFieldsCol.Width = new GridLength(fieldsRatio, GridUnitType.Star);
         ZenStructuredPreviewCol.Width = new GridLength(1.0 - fieldsRatio, GridUnitType.Star);
         SyncZenTagModeButtons();
+    }
+
+    private string ResolveEffectiveSingleLayoutMode()
+    {
+        if (!string.IsNullOrEmpty(Vm.ZenSingleLayoutMode))
+        {
+            return Vm.ZenSingleLayoutMode;
+        }
+        double width = ZenStructuredGrid?.ActualWidth ?? ActualWidth;
+        return width > 1400 ? "SideBySide" : "Stacked";
     }
 
     private void SyncZenTagModeButtons()
@@ -137,61 +144,11 @@ public partial class MainWindow : Window
         if (TagModeHideBtn != null) TagModeHideBtn.IsChecked = mode == "Hide";
         if (ZhShowBtn != null) ZhShowBtn.IsChecked = Vm.ZenShowSourceByDefault;
         if (ZhHideBtn != null) ZhHideBtn.IsChecked = !Vm.ZenShowSourceByDefault;
-    }
 
-    private void OnZenSplitterDragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
-    {
-        double totalW = ZenLeftCol.ActualWidth + ZenRightCol.ActualWidth;
-        double totalH = ZenEditorRow.ActualHeight + ZenPreviewRow.ActualHeight;
-        double totalSrcH = ZenSourceRow.ActualHeight + ZenEnglishRow.ActualHeight;
-        if (totalW > 0 && totalH > 0)
-        {
-            double srcRatio = totalSrcH > 0 ? ZenSourceRow.ActualHeight / totalSrcH : Vm.Settings.ZenSourceRowRatio;
-            Vm.SaveZenLayoutMetrics(ZenLeftCol.ActualWidth / totalW, ZenEditorRow.ActualHeight / totalH, srcRatio);
-        }
-    }
-
-    private void UpdateZenSyncScrollVisibility()
-    {
-        if (ZenSyncScrollCheckBox == null) return;
-        if (Vm.IsStructuredZenEntry)
-        {
-            ZenSyncScrollCheckBox.Visibility = Visibility.Collapsed;
-            return;
-        }
-        var srcSv = FindDescendantScrollViewer(ZenSourceBox);
-        var tgtSv = FindDescendantScrollViewer(ZenTargetEditorBox);
-        bool bothOverflow = srcSv != null && tgtSv != null
-                            && srcSv.ScrollableHeight > 0.5
-                            && tgtSv.ScrollableHeight > 0.5;
-        ZenSyncScrollCheckBox.Visibility = bothOverflow ? Visibility.Visible : Visibility.Collapsed;
-    }
-
-    private void OnZenTagQuickFixClick(object sender, RoutedEventArgs e)
-    {
-        var fix = Vm.ZenTagQuickFix;
-        if (fix == null || !ZenTargetEditorBox.IsVisible) return;
-
-        int start = Math.Clamp(fix.Start, 0, ZenTargetEditorBox.Text.Length);
-        int len = Math.Clamp(fix.Length, 0, ZenTargetEditorBox.Text.Length - start);
-
-        Vm.UndoService.EnsureInitialized(Vm.SelectedEntry, ZenTargetEditorBox.CaretIndex);
-        ZenTargetEditorBox.Focus();
-        _isApplyingUndoRedo = true;
-        try
-        {
-            using (ZenTargetEditorBox.DeclareChangeBlock())
-            {
-                ZenTargetEditorBox.Select(start, len);
-                ZenTargetEditorBox.SelectedText = fix.Replacement;
-            }
-            ZenTargetEditorBox.CaretIndex = Math.Min(start + fix.Replacement.Length, ZenTargetEditorBox.Text.Length);
-        }
-        finally
-        {
-            _isApplyingUndoRedo = false;
-        }
-        Vm.UndoService.RecordEdit(Vm.SelectedEntry, ZenTargetEditorBox.Text, ZenTargetEditorBox.CaretIndex, forceNewStep: true);
+        var singleMode = ResolveEffectiveSingleLayoutMode();
+        if (LayoutSideBySideBtn != null) LayoutSideBySideBtn.IsChecked = singleMode == "SideBySide";
+        if (LayoutStackedBtn != null) LayoutStackedBtn.IsChecked = singleMode == "Stacked";
+        if (LayoutEditorOnlyBtn != null) LayoutEditorOnlyBtn.IsChecked = singleMode == "EditorOnly";
     }
 
     private void SaveCurrentLayoutMetrics()
@@ -210,26 +167,6 @@ public partial class MainWindow : Window
         SaveCurrentLayoutMetrics();
     }
 
-    private IEnumerable<ScrollViewer> EnumerateVisibleZenScrollViewers()
-    {
-        if (FindDescendantScrollViewer(ZenSourceBox) is { } s1) yield return s1;
-        if (FindDescendantScrollViewer(ZenEnglishRefBox) is { } s2) yield return s2;
-
-        if (ZenTargetEditorBox.IsVisible && FindDescendantScrollViewer(ZenTargetEditorBox) is { } s3)
-        {
-            yield return s3;
-        }
-        else if (Vm.IsAlmanacTableSelected)
-        {
-            if (ZenAlmanacInfoBox.IsVisible && FindDescendantScrollViewer(ZenAlmanacInfoBox) is { } s3Info) yield return s3Info;
-            if (ZenAlmanacIntroduceBox.IsVisible && FindDescendantScrollViewer(ZenAlmanacIntroduceBox) is { } s3Intro) yield return s3Intro;
-        }
-
-        if (ZenPreviewScrollViewer.IsVisible) yield return ZenPreviewScrollViewer;
-        if (ZenAlmanacPreviewScrollViewer.IsVisible) yield return ZenAlmanacPreviewScrollViewer;
-        if (ZenRegexPreviewScrollViewer.IsVisible) yield return ZenRegexPreviewScrollViewer;
-    }
-
     private static ScrollViewer? FindDescendantScrollViewer(DependencyObject? root)
     {
         if (root == null) return null;
@@ -242,64 +179,6 @@ public partial class MainWindow : Window
             if (found != null) return found;
         }
         return null;
-    }
-
-    private void OnZenPaneScrollChanged(object sender, ScrollChangedEventArgs e)
-    {
-        if (!Vm.IsZenMode || !Vm.SyncZenScroll || _isSyncingZenScroll) return;
-        var srcSv = (e.OriginalSource as ScrollViewer) ?? (sender as ScrollViewer);
-        if (srcSv == null) return;
-
-        if (_zenExpectedOffsets.TryGetValue(srcSv, out var expected)
-            && Environment.TickCount64 - expected.Tick <= 150
-            && Math.Abs(srcSv.VerticalOffset - expected.Offset) < 0.75)
-        {
-            return;
-        }
-
-        if (e.ExtentHeightChange != 0 || e.ViewportHeightChange != 0 || Math.Abs(e.VerticalChange) < 0.01)
-        {
-            return;
-        }
-
-        double ratio = srcSv.ScrollableHeight > 0
-            ? Math.Clamp(srcSv.VerticalOffset / srcSv.ScrollableHeight, 0.0, 1.0)
-            : 0.0;
-        _zenScrollRatio = ratio;
-        ApplyZenScrollRatio(ratio, except: srcSv);
-    }
-
-    private void ApplyZenScrollRatio(double ratio, ScrollViewer? except)
-    {
-        if (_isSyncingZenScroll) return;
-        _isSyncingZenScroll = true;
-        try
-        {
-            long now = Environment.TickCount64;
-            foreach (var sv in EnumerateVisibleZenScrollViewers())
-            {
-                if (ReferenceEquals(sv, except)) continue;
-                double target = sv.ScrollableHeight > 0 ? ratio * sv.ScrollableHeight : 0.0;
-                _zenExpectedOffsets[sv] = (target, now);
-                if (Math.Abs(sv.VerticalOffset - target) >= 0.25)
-                {
-                    sv.ScrollToVerticalOffset(target);
-                }
-            }
-        }
-        finally
-        {
-            _isSyncingZenScroll = false;
-        }
-    }
-
-    private void ResetZenScrollPositions()
-    {
-        _zenScrollRatio = 0.0;
-        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () =>
-        {
-            ApplyZenScrollRatio(0.0, except: null);
-        });
     }
 
     private void ClampWindowToWorkArea()
@@ -359,7 +238,7 @@ public partial class MainWindow : Window
             Vm.IsZenMode = !Vm.IsZenMode;
             if (Vm.IsZenMode)
             {
-                Dispatcher.BeginInvoke(() => ZenTargetEditorBox.Focus());
+                Dispatcher.BeginInvoke(() => FocusActiveOrFirstZenEditor());
             }
             e.Handled = true;
         }
@@ -373,6 +252,11 @@ public partial class MainWindow : Window
             else if (Vm.IsMoreMenuOpen)
             {
                 Vm.IsMoreMenuOpen = false;
+                e.Handled = true;
+            }
+            else if (Vm.IsZenMode && _activeFindBar?.Visibility == Visibility.Visible)
+            {
+                CloseZenFindBar(returnFocus: true);
                 e.Handled = true;
             }
             else if (Vm.IsZenMode)
@@ -448,11 +332,25 @@ public partial class MainWindow : Window
         }
         else if (mods == ModifierKeys.Control && key == Key.F)
         {
+            if (Vm.IsZenMode)
+            {
+                OpenZenFindBar();
+                e.Handled = true;
+                return;
+            }
             Vm.IsZenMode = false;
             Vm.ActiveSection = "Editor";
             EntrySearchBox.Focus();
             EntrySearchBox.SelectAll();
             e.Handled = true;
+        }
+        else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.P)
+        {
+            if (Vm.IsZenMode && !Vm.IsStructuredZenEntry)
+            {
+                ToggleSingleZenPreview();
+                e.Handled = true;
+            }
         }
         else if (mods == ModifierKeys.Control && key == Key.H)
         {
@@ -463,6 +361,12 @@ public partial class MainWindow : Window
         }
         else if (mods == ModifierKeys.Control && key == Key.G)
         {
+            if (Vm.IsZenMode && Vm.ZenEntryTotalCount > 0)
+            {
+                OpenZenJumpInput();
+                e.Handled = true;
+                return;
+            }
             Vm.ActiveSection = "Editor";
             Vm.IsGlossaryOpen = !Vm.IsGlossaryOpen;
             if (Vm.IsGlossaryOpen)
@@ -479,17 +383,9 @@ public partial class MainWindow : Window
                 e.Handled = true;
             }
         }
-        else if (mods == ModifierKeys.Control && key == Key.G)
-        {
-            if (Vm.IsZenMode && Vm.ZenEntryTotalCount > 0)
-            {
-                OpenZenJumpInput();
-                e.Handled = true;
-            }
-        }
         else if (mods == ModifierKeys.Alt && key == Key.Z)
         {
-            if (Vm.IsZenMode && Vm.IsStructuredZenEntry)
+            if (Vm.IsZenMode)
             {
                 Vm.ToggleActiveZenFieldSource();
                 e.Handled = true;
@@ -940,7 +836,11 @@ public partial class MainWindow : Window
         Vm.IsZenMode = !Vm.IsZenMode;
         if (Vm.IsZenMode)
         {
-            Dispatcher.BeginInvoke(() => ZenTargetEditorBox.Focus());
+            Dispatcher.BeginInvoke(() =>
+            {
+                UpdateZenWorkspaceLayout();
+                FocusActiveOrFirstZenEditor();
+            });
         }
     }
 
@@ -1190,8 +1090,8 @@ public partial class MainWindow : Window
         TextBox? box = null;
         if (_activeTagEditor != null && _activeTagEditor.IsVisible)
             box = _activeTagEditor;
-        else if (ZenTargetEditorBox.IsVisible)
-            box = ZenTargetEditorBox;
+        else if (Vm.IsZenMode && _activeZenFieldEditor != null && _activeZenFieldEditor.IsVisible)
+            box = _activeZenFieldEditor;
         else if (TargetEditorBox.IsVisible)
             box = TargetEditorBox;
         if (box == null) return;
@@ -1339,7 +1239,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        var box = Vm.IsZenMode ? ZenTargetEditorBox : TargetEditorBox;
+        var box = Vm.IsZenMode ? (_activeZenFieldEditor ?? TargetEditorBox) : TargetEditorBox;
         string current = box.Text ?? string.Empty;
         int selStart = box.SelectionStart;
         int selLen = box.SelectionLength;
@@ -1681,7 +1581,7 @@ public partial class MainWindow : Window
     {
         if (sender is TextBox editorBox
             && Vm.SelectedEntry != null
-            && (ReferenceEquals(editorBox, TargetEditorBox) || ReferenceEquals(editorBox, ZenTargetEditorBox)))
+            && ReferenceEquals(editorBox, TargetEditorBox))
         {
             var mods = Keyboard.Modifiers;
             if (mods == ModifierKeys.Control && e.Key == Key.Z)
@@ -1756,7 +1656,7 @@ public partial class MainWindow : Window
     {
         if (TagSuggestList.SelectedItem is RichTagSuggestion suggestion)
         {
-            var box = _activeTagEditor ?? (Vm.IsZenMode ? ZenTargetEditorBox : TargetEditorBox);
+            var box = _activeTagEditor ?? (Vm.IsZenMode ? (_activeZenFieldEditor ?? TargetEditorBox) : TargetEditorBox);
             ApplyTagSuggestion(box, suggestion);
         }
     }
@@ -1950,40 +1850,50 @@ public partial class MainWindow : Window
 
     private void OnZenStructuredGridSizeChanged(object sender, SizeChangedEventArgs e)
     {
-        if (ZenStructuredGrid == null) return;
-        bool narrow = e.NewSize.Width > 0 && e.NewSize.Width < 1300;
-        if (narrow == _isZenNarrowLayout) return;
-        _isZenNarrowLayout = narrow;
+        UpdateZenWorkspaceLayout();
+    }
 
-        if (narrow)
+    private void UpdateZenWorkspaceLayout()
+    {
+        if (ZenStructuredGrid == null || ZenFieldsPanel == null || ZenStructuredPreviewPanel == null) return;
+
+        double w = ZenStructuredGrid.ActualWidth > 0 ? ZenStructuredGrid.ActualWidth : ActualWidth;
+
+        if (Vm.IsStructuredZenEntry)
         {
-            // Move preview below fields
+            ZenStructuredPreviewPanel.Visibility = Visibility.Visible;
+            ZenStructuredPreviewPanel.MaxHeight = double.PositiveInfinity;
+            ZenStructuredSplitter.Visibility = Visibility.Visible;
+
+            bool narrow = w > 0 && w < 1300;
+            _isZenNarrowLayout = narrow;
+
+            if (narrow)
+            {
+                ApplyStackedLayout(editorRatio: 1.4 / 2.4, compact: false);
+            }
+            else
+            {
+                double ratio = Math.Clamp(Vm.Settings.ZenFieldsColumnRatio, 0.38, 0.78);
+                ApplySideBySideLayout(ratio);
+            }
+            return;
+        }
+
+        // Single-string entry layout
+        var mode = ResolveEffectiveSingleLayoutMode();
+        if (mode != "EditorOnly")
+        {
+            _lastNonEditorOnlyLayout = mode;
+        }
+
+        if (mode == "EditorOnly")
+        {
             ZenFieldsCol.Width = new GridLength(1, GridUnitType.Star);
+            ZenFieldsCol.MinWidth = 0;
             ZenStructuredSplitterCol.Width = new GridLength(0);
             ZenStructuredPreviewCol.Width = new GridLength(0);
             ZenStructuredPreviewCol.MinWidth = 0;
-
-            ZenFieldsRow.Height = new GridLength(1.4, GridUnitType.Star);
-            ZenStructuredSplitterRow.Height = new GridLength(8);
-            ZenStructuredPreviewRow.Height = new GridLength(1.0, GridUnitType.Star);
-
-            Grid.SetColumn(ZenFieldsPanel, 0);
-            Grid.SetRow(ZenFieldsPanel, 0);
-            Grid.SetColumn(ZenStructuredSplitter, 0);
-            Grid.SetRow(ZenStructuredSplitter, 1);
-            ZenStructuredSplitter.Width = double.NaN;
-            ZenStructuredSplitter.Height = 8;
-            Grid.SetColumn(ZenStructuredPreviewPanel, 0);
-            Grid.SetRow(ZenStructuredPreviewPanel, 2);
-        }
-        else
-        {
-            // Side-by-side: fields left (~62%), sticky preview right (~38%)
-            double ratio = Math.Clamp(Vm.Settings.ZenFieldsColumnRatio, 0.38, 0.78);
-            ZenFieldsCol.Width = new GridLength(ratio, GridUnitType.Star);
-            ZenStructuredSplitterCol.Width = new GridLength(8);
-            ZenStructuredPreviewCol.Width = new GridLength(1.0 - ratio, GridUnitType.Star);
-            ZenStructuredPreviewCol.MinWidth = 280;
 
             ZenFieldsRow.Height = new GridLength(1, GridUnitType.Star);
             ZenStructuredSplitterRow.Height = new GridLength(0);
@@ -1991,24 +1901,364 @@ public partial class MainWindow : Window
 
             Grid.SetColumn(ZenFieldsPanel, 0);
             Grid.SetRow(ZenFieldsPanel, 0);
-            Grid.SetColumn(ZenStructuredSplitter, 1);
-            Grid.SetRow(ZenStructuredSplitter, 0);
-            ZenStructuredSplitter.Width = 8;
-            ZenStructuredSplitter.Height = double.NaN;
-            Grid.SetColumn(ZenStructuredPreviewPanel, 2);
-            Grid.SetRow(ZenStructuredPreviewPanel, 0);
+            ZenStructuredSplitter.Visibility = Visibility.Collapsed;
+            ZenStructuredPreviewPanel.Visibility = Visibility.Collapsed;
+            return;
         }
+
+        ZenStructuredPreviewPanel.Visibility = Visibility.Visible;
+        ZenStructuredSplitter.Visibility = Visibility.Visible;
+
+        double previewRatio = Math.Clamp(Vm.Settings.ZenSinglePreviewRatio, 0.20, 0.55);
+        if (Vm.IsCompactSingleZenEntry)
+        {
+            // Compact short entry: card sizes to content, preview is a small strip below
+            _isZenNarrowLayout = true;
+            ZenStructuredPreviewPanel.MaxHeight = 220;
+            ApplyStackedLayout(editorRatio: 1.0 - previewRatio, compact: true);
+        }
+        else if (mode == "Stacked")
+        {
+            _isZenNarrowLayout = true;
+            ZenStructuredPreviewPanel.MaxHeight = double.PositiveInfinity;
+            ApplyStackedLayout(editorRatio: 1.0 - previewRatio, compact: false);
+        }
+        else
+        {
+            _isZenNarrowLayout = false;
+            ZenStructuredPreviewPanel.MaxHeight = double.PositiveInfinity;
+            ApplySideBySideLayout(1.0 - previewRatio);
+        }
+    }
+
+    private void ApplySideBySideLayout(double fieldsRatio)
+    {
+        ZenFieldsCol.Width = new GridLength(fieldsRatio, GridUnitType.Star);
+        ZenFieldsCol.MinWidth = 360;
+        ZenStructuredSplitterCol.Width = new GridLength(8);
+        ZenStructuredPreviewCol.Width = new GridLength(1.0 - fieldsRatio, GridUnitType.Star);
+        ZenStructuredPreviewCol.MinWidth = 260;
+
+        ZenFieldsRow.Height = new GridLength(1, GridUnitType.Star);
+        ZenStructuredSplitterRow.Height = new GridLength(0);
+        ZenStructuredPreviewRow.Height = new GridLength(0);
+
+        Grid.SetColumn(ZenFieldsPanel, 0);
+        Grid.SetRow(ZenFieldsPanel, 0);
+        Grid.SetColumn(ZenStructuredSplitter, 1);
+        Grid.SetRow(ZenStructuredSplitter, 0);
+        ZenStructuredSplitter.Width = 8;
+        ZenStructuredSplitter.Height = double.NaN;
+        Grid.SetColumn(ZenStructuredPreviewPanel, 2);
+        Grid.SetRow(ZenStructuredPreviewPanel, 0);
+    }
+
+    private void ApplyStackedLayout(double editorRatio, bool compact)
+    {
+        ZenFieldsCol.Width = new GridLength(1, GridUnitType.Star);
+        ZenFieldsCol.MinWidth = 0;
+        ZenStructuredSplitterCol.Width = new GridLength(0);
+        ZenStructuredPreviewCol.Width = new GridLength(0);
+        ZenStructuredPreviewCol.MinWidth = 0;
+
+        if (compact)
+        {
+            ZenFieldsRow.Height = GridLength.Auto;
+            ZenStructuredSplitterRow.Height = new GridLength(8);
+            ZenStructuredPreviewRow.Height = GridLength.Auto;
+        }
+        else
+        {
+            ZenFieldsRow.Height = new GridLength(editorRatio, GridUnitType.Star);
+            ZenStructuredSplitterRow.Height = new GridLength(8);
+            ZenStructuredPreviewRow.Height = new GridLength(1.0 - editorRatio, GridUnitType.Star);
+        }
+
+        Grid.SetColumn(ZenFieldsPanel, 0);
+        Grid.SetRow(ZenFieldsPanel, 0);
+        Grid.SetColumn(ZenStructuredSplitter, 0);
+        Grid.SetRow(ZenStructuredSplitter, 1);
+        ZenStructuredSplitter.Width = double.NaN;
+        ZenStructuredSplitter.Height = 8;
+        Grid.SetColumn(ZenStructuredPreviewPanel, 0);
+        Grid.SetRow(ZenStructuredPreviewPanel, 2);
     }
 
     private void OnZenStructuredSplitterDragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
     {
-        if (_isZenNarrowLayout) return;
-        double totalW = ZenFieldsCol.ActualWidth + ZenStructuredPreviewCol.ActualWidth;
-        if (totalW > 0)
+        if (Vm.IsStructuredZenEntry)
         {
-            Vm.SaveZenFieldsColumnRatio(ZenFieldsCol.ActualWidth / totalW);
+            if (_isZenNarrowLayout) return;
+            double totalW = ZenFieldsCol.ActualWidth + ZenStructuredPreviewCol.ActualWidth;
+            if (totalW > 0)
+            {
+                Vm.SaveZenFieldsColumnRatio(ZenFieldsCol.ActualWidth / totalW);
+            }
+            return;
+        }
+
+        if (ResolveEffectiveSingleLayoutMode() == "EditorOnly" || Vm.IsCompactSingleZenEntry) return;
+        if (_isZenNarrowLayout)
+        {
+            double totalH = ZenFieldsRow.ActualHeight + ZenStructuredPreviewRow.ActualHeight;
+            if (totalH > 0)
+            {
+                Vm.SaveZenSinglePreviewRatio(ZenStructuredPreviewRow.ActualHeight / totalH);
+            }
+        }
+        else
+        {
+            double totalW = ZenFieldsCol.ActualWidth + ZenStructuredPreviewCol.ActualWidth;
+            if (totalW > 0)
+            {
+                Vm.SaveZenSinglePreviewRatio(ZenStructuredPreviewCol.ActualWidth / totalW);
+            }
         }
     }
+
+    private void OnZenSingleLayoutClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Primitives.ToggleButton btn && btn.Tag is string mode)
+        {
+            Vm.ZenSingleLayoutMode = mode;
+            SyncZenTagModeButtons();
+            UpdateZenWorkspaceLayout();
+        }
+    }
+
+    private void ToggleSingleZenPreview()
+    {
+        var cur = ResolveEffectiveSingleLayoutMode();
+        Vm.ZenSingleLayoutMode = cur == "EditorOnly" ? _lastNonEditorOnlyLayout : "EditorOnly";
+        SyncZenTagModeButtons();
+        UpdateZenWorkspaceLayout();
+    }
+
+    private void OnZenFontToggleClick(object sender, RoutedEventArgs e)
+    {
+        Vm.ZenEditorFont = Vm.IsZenEditorMono ? "Proportional" : "Mono";
+    }
+
+    private void FocusActiveOrFirstZenEditor()
+    {
+        if (_activeZenFieldEditor != null && _activeZenFieldEditor.IsVisible)
+        {
+            _activeZenFieldEditor.Focus();
+            return;
+        }
+        var first = FindVisualChildren<TextBox>(ZenFieldsItemsControl)
+            .FirstOrDefault(tb => tb.Tag is string && tb.Name != "ZenFindTextBox");
+        if (first != null)
+        {
+            _activeZenFieldEditor = first;
+            first.Focus();
+        }
+    }
+
+    private void OnZenFieldEditorSelectionChanged(object sender, RoutedEventArgs e)
+    {
+        if (!Vm.IsZenMode || !Vm.ZenFollowCaret) return;
+        if (sender is not TextBox tb || tb.DataContext is not PvzFusionLocalizer.Models.ZenFieldCard card) return;
+        _pendingFollowCaretEditor = tb;
+        _pendingFollowCaretCard = card;
+        _followCaretDebounce?.Stop();
+        _followCaretDebounce?.Start();
+    }
+
+    private void ApplyFollowCaretHighlight()
+    {
+        var tb = _pendingFollowCaretEditor;
+        var card = _pendingFollowCaretCard;
+        if (tb == null || card == null || !Vm.ZenFollowCaret) return;
+
+        int matchedIdx = ParagraphMatcher.MatchParagraphIndex(tb.Text, tb.CaretIndex, card.EnglishText);
+        card.HighlightedParagraphIndex = matchedIdx;
+
+        // Scroll the matching EN paragraph into view only if it's outside the viewport — never steal focus
+        if (matchedIdx < 0 || !card.IsSingleFieldEntry) return;
+        var container = FindVisualAncestor<Border>(tb);
+        if (container == null) return;
+
+        var enHost = FindVisualChildren<StackPanel>(container)
+            .FirstOrDefault(sp => sp.Tag as string == "ENRefBlocks");
+        if (enHost != null && matchedIdx < enHost.Children.Count && enHost.Children[matchedIdx] is Border targetBorder)
+        {
+            if (IsBorderOutsideScrollViewer(targetBorder, ZenFieldsScrollViewer))
+            {
+                targetBorder.BringIntoView();
+            }
+        }
+    }
+
+    private static bool IsBorderOutsideScrollViewer(FrameworkElement elem, ScrollViewer sv)
+    {
+        if (sv == null || !elem.IsLoaded) return false;
+        try
+        {
+            var pt = elem.TransformToAncestor(sv).Transform(new Point(0, 0));
+            return pt.Y < 0 || pt.Y + elem.ActualHeight > sv.ViewportHeight;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private static T? FindVisualAncestor<T>(DependencyObject? child) where T : DependencyObject
+    {
+        var cur = child;
+        while (cur != null)
+        {
+            if (cur is T typed) return typed;
+            cur = VisualTreeHelper.GetParent(cur);
+        }
+        return null;
+    }
+
+    // --- In-Entry Find Bar (Ctrl+F in Zen Mode) ---
+
+    private void ResolveActiveFindControls()
+    {
+        DependencyObject scope = _activeZenFieldEditor != null
+            ? (DependencyObject?)FindVisualAncestor<Border>(_activeZenFieldEditor) ?? ZenFieldsItemsControl
+            : ZenFieldsItemsControl;
+        _activeFindBar = FindVisualChildren<Border>(scope).FirstOrDefault(b => b.Name == "ZenInEntryFindBar");
+        if (_activeFindBar == null) return;
+        _activeFindTextBox = FindVisualChildren<TextBox>(_activeFindBar).FirstOrDefault(t => t.Name == "ZenFindTextBox");
+        _activeFindCountText = FindVisualChildren<TextBlock>(_activeFindBar).FirstOrDefault(t => t.Name == "ZenFindCountText");
+        _activeFindIncludeEnCheck = FindVisualChildren<CheckBox>(_activeFindBar).FirstOrDefault(c => c.Name == "ZenFindIncludeEnCheck");
+    }
+
+    private void OpenZenFindBar()
+    {
+        ResolveActiveFindControls();
+        if (_activeFindBar == null || _activeFindTextBox == null) return;
+        _activeFindBar.Visibility = Visibility.Visible;
+        _activeFindTextBox.Focus();
+        _activeFindTextBox.SelectAll();
+        RunZenFind(jumpToMatch: false);
+    }
+
+    private void CloseZenFindBar(bool returnFocus)
+    {
+        if (_activeFindBar != null)
+        {
+            _activeFindBar.Visibility = Visibility.Collapsed;
+        }
+        _zenFindMatches.Clear();
+        _zenFindMatchIndex = -1;
+        if (_activeFindCountText != null) _activeFindCountText.Text = string.Empty;
+        if (returnFocus) FocusActiveOrFirstZenEditor();
+    }
+
+    private void RunZenFind(bool jumpToMatch)
+    {
+        _zenFindMatches.Clear();
+        _zenFindMatchIndex = -1;
+
+        var query = _activeFindTextBox?.Text ?? string.Empty;
+        if (string.IsNullOrEmpty(query))
+        {
+            if (_activeFindCountText != null) _activeFindCountText.Text = string.Empty;
+            return;
+        }
+
+        var tb = _activeZenFieldEditor;
+        var text = tb?.Text ?? string.Empty;
+        int idx = 0;
+        while ((idx = text.IndexOf(query, idx, StringComparison.OrdinalIgnoreCase)) >= 0)
+        {
+            _zenFindMatches.Add((idx, query.Length));
+            idx += Math.Max(1, query.Length);
+        }
+
+        bool includeEn = _activeFindIncludeEnCheck?.IsChecked == true;
+        int enMatches = 0;
+        if (includeEn && tb?.DataContext is PvzFusionLocalizer.Models.ZenFieldCard card && !string.IsNullOrEmpty(card.EnglishText))
+        {
+            int eIdx = 0;
+            while ((eIdx = card.EnglishText.IndexOf(query, eIdx, StringComparison.OrdinalIgnoreCase)) >= 0)
+            {
+                enMatches++;
+                eIdx += Math.Max(1, query.Length);
+            }
+        }
+
+        if (_zenFindMatches.Count == 0)
+        {
+            if (_activeFindCountText != null)
+            {
+                _activeFindCountText.Text = enMatches > 0 ? $"0 target · {enMatches} EN" : "No matches";
+            }
+            return;
+        }
+
+        _zenFindMatchIndex = 0;
+        UpdateFindCountLabel(enMatches);
+        if (jumpToMatch) SelectCurrentZenFindMatch();
+    }
+
+    private void UpdateFindCountLabel(int enMatches = 0)
+    {
+        if (_activeFindCountText == null) return;
+        string baseText = _zenFindMatches.Count == 0
+            ? "No matches"
+            : $"{_zenFindMatchIndex + 1} of {_zenFindMatches.Count}";
+        _activeFindCountText.Text = enMatches > 0 ? $"{baseText} (+{enMatches} EN)" : baseText;
+    }
+
+    private void StepZenFind(int delta)
+    {
+        if (_zenFindMatches.Count == 0)
+        {
+            RunZenFind(jumpToMatch: true);
+            return;
+        }
+        _zenFindMatchIndex = (_zenFindMatchIndex + delta + _zenFindMatches.Count) % _zenFindMatches.Count;
+        UpdateFindCountLabel();
+        SelectCurrentZenFindMatch();
+    }
+
+    private void SelectCurrentZenFindMatch()
+    {
+        var tb = _activeZenFieldEditor;
+        if (tb == null || _zenFindMatchIndex < 0 || _zenFindMatchIndex >= _zenFindMatches.Count) return;
+        var (start, len) = _zenFindMatches[_zenFindMatchIndex];
+        tb.Select(start, len);
+        int line = tb.GetLineIndexFromCharacterIndex(start);
+        if (line >= 0) tb.ScrollToLine(line);
+        tb.BringIntoView();
+    }
+
+    private void OnZenFindTextChanged(object sender, TextChangedEventArgs e)
+    {
+        ResolveActiveFindControls();
+        RunZenFind(jumpToMatch: true);
+    }
+
+    private void OnZenFindOptionChanged(object sender, RoutedEventArgs e)
+    {
+        ResolveActiveFindControls();
+        RunZenFind(jumpToMatch: false);
+    }
+
+    private void OnZenFindTextBoxKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            StepZenFind(Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? -1 : 1);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape)
+        {
+            CloseZenFindBar(returnFocus: true);
+            e.Handled = true;
+        }
+    }
+
+    private void OnZenFindNextClick(object sender, RoutedEventArgs e) => StepZenFind(1);
+    private void OnZenFindPrevClick(object sender, RoutedEventArgs e) => StepZenFind(-1);
+    private void OnZenFindCloseClick(object sender, RoutedEventArgs e) => CloseZenFindBar(returnFocus: true);
 
     private void OnZenTagModeClick(object sender, RoutedEventArgs e)
     {

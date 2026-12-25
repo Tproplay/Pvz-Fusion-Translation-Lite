@@ -18,6 +18,7 @@ public sealed class ZenFieldCard : INotifyPropertyChanged
     private bool _isMissingTargetField;
     private bool _isSourceExpanded;
     private bool _isSourceCopied;
+    private int _highlightedParagraphIndex = -1;
     private IReadOnlyList<LintSpan> _lintSpans = Array.Empty<LintSpan>();
     private IReadOnlyList<TagPairSpan> _tagPairs = Array.Empty<TagPairSpan>();
     private string _warning = string.Empty;
@@ -29,12 +30,55 @@ public sealed class ZenFieldCard : INotifyPropertyChanged
     public required string Label { get; init; }
     public required string SourceText { get; init; }
     public required string EnglishText { get; init; }
-    public bool IsSingleLine => FieldName.Equals("Name", StringComparison.OrdinalIgnoreCase);
-    public bool SupportsRichText => FieldSegment.SupportsRichText(FieldName);
+    public bool IsSingleFieldEntry { get; init; }
+    public bool IsSingleLine => !IsSingleFieldEntry && FieldName.Equals("Name", StringComparison.OrdinalIgnoreCase);
+    public bool SupportsRichText { get; init; } = true;
     public bool ShowFormattingToolbar => _isFocused && SupportsRichText;
     public int MinLines => IsSingleLine ? 1 : 3;
     public double MinEditorHeight => IsSingleLine ? 30 : 76;
     public int TabIndexOrder { get; init; }
+
+    public int HighlightedParagraphIndex
+    {
+        get => _highlightedParagraphIndex;
+        set
+        {
+            if (_highlightedParagraphIndex == value) return;
+            _highlightedParagraphIndex = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public string TextStatsSummary
+    {
+        get
+        {
+            var text = _targetText ?? string.Empty;
+            int lines = ParagraphMatcher.CountLines(text);
+            int words = CountWords(RichTextHelper.StripTags(text));
+            return $"{TextFormatHelper.Plural(lines, "line")} · {TextFormatHelper.Plural(words, "word")}";
+        }
+    }
+
+    private static int CountWords(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return 0;
+        int count = 0;
+        bool inWord = false;
+        foreach (char c in text)
+        {
+            if (char.IsWhiteSpace(c))
+            {
+                inWord = false;
+            }
+            else if (!inWord)
+            {
+                inWord = true;
+                count++;
+            }
+        }
+        return count;
+    }
 
     public bool IsMissingTargetField
     {
@@ -131,6 +175,7 @@ public sealed class ZenFieldCard : INotifyPropertyChanged
             OnPropertyChanged(nameof(VisibleLength));
             OnPropertyChanged(nameof(LengthSummary));
             OnPropertyChanged(nameof(LengthState));
+            OnPropertyChanged(nameof(TextStatsSummary));
         }
     }
 
@@ -143,6 +188,7 @@ public sealed class ZenFieldCard : INotifyPropertyChanged
         OnPropertyChanged(nameof(VisibleLength));
         OnPropertyChanged(nameof(LengthSummary));
         OnPropertyChanged(nameof(LengthState));
+        OnPropertyChanged(nameof(TextStatsSummary));
     }
 
     public void MarkSaved()

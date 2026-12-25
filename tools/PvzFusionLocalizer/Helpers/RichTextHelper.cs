@@ -106,6 +106,41 @@ public static partial class RichTextHelper
             typeof(RichTextHelper),
             new PropertyMetadata(true, OnReferencePropsChanged));
 
+    public static readonly DependencyProperty ReferenceBlocksTextProperty =
+        DependencyProperty.RegisterAttached(
+            "ReferenceBlocksText",
+            typeof(string),
+            typeof(RichTextHelper),
+            new PropertyMetadata(string.Empty, OnReferenceBlocksPropsChanged));
+
+    public static readonly DependencyProperty HighlightedParagraphIndexProperty =
+        DependencyProperty.RegisterAttached(
+            "HighlightedParagraphIndex",
+            typeof(int),
+            typeof(RichTextHelper),
+            new PropertyMetadata(-1, OnHighlightedParagraphIndexChanged));
+
+    public static readonly DependencyProperty ReferenceFontSizeProperty =
+        DependencyProperty.RegisterAttached(
+            "ReferenceFontSize",
+            typeof(double),
+            typeof(RichTextHelper),
+            new PropertyMetadata(12.5, OnReferenceBlocksPropsChanged));
+
+    public static readonly DependencyProperty ReferenceLineHeightProperty =
+        DependencyProperty.RegisterAttached(
+            "ReferenceLineHeight",
+            typeof(double),
+            typeof(RichTextHelper),
+            new PropertyMetadata(18.0, OnReferenceBlocksPropsChanged));
+
+    public static readonly DependencyProperty ReferenceFontFamilyProperty =
+        DependencyProperty.RegisterAttached(
+            "ReferenceFontFamily",
+            typeof(FontFamily),
+            typeof(RichTextHelper),
+            new PropertyMetadata(null, OnReferenceBlocksPropsChanged));
+
     public static string GetUnityText(DependencyObject obj) => (string)obj.GetValue(UnityTextProperty);
     public static void SetUnityText(DependencyObject obj, string value) => obj.SetValue(UnityTextProperty, value);
 
@@ -138,6 +173,21 @@ public static partial class RichTextHelper
 
     public static bool GetShowColorSwatches(DependencyObject obj) => (bool)obj.GetValue(ShowColorSwatchesProperty);
     public static void SetShowColorSwatches(DependencyObject obj, bool value) => obj.SetValue(ShowColorSwatchesProperty, value);
+
+    public static string GetReferenceBlocksText(DependencyObject obj) => (string)obj.GetValue(ReferenceBlocksTextProperty);
+    public static void SetReferenceBlocksText(DependencyObject obj, string value) => obj.SetValue(ReferenceBlocksTextProperty, value);
+
+    public static int GetHighlightedParagraphIndex(DependencyObject obj) => (int)obj.GetValue(HighlightedParagraphIndexProperty);
+    public static void SetHighlightedParagraphIndex(DependencyObject obj, int value) => obj.SetValue(HighlightedParagraphIndexProperty, value);
+
+    public static double GetReferenceFontSize(DependencyObject obj) => (double)obj.GetValue(ReferenceFontSizeProperty);
+    public static void SetReferenceFontSize(DependencyObject obj, double value) => obj.SetValue(ReferenceFontSizeProperty, value);
+
+    public static double GetReferenceLineHeight(DependencyObject obj) => (double)obj.GetValue(ReferenceLineHeightProperty);
+    public static void SetReferenceLineHeight(DependencyObject obj, double value) => obj.SetValue(ReferenceLineHeightProperty, value);
+
+    public static FontFamily? GetReferenceFontFamily(DependencyObject obj) => (FontFamily?)obj.GetValue(ReferenceFontFamilyProperty);
+    public static void SetReferenceFontFamily(DependencyObject obj, FontFamily? value) => obj.SetValue(ReferenceFontFamilyProperty, value);
 
     [GeneratedRegex(@"<(/?)(color|b|i|u|size|align|alpha)(?:=([^>]+))?>", RegexOptions.IgnoreCase)]
     private static partial Regex TagRegex();
@@ -533,8 +583,89 @@ public static partial class RichTextHelper
 
     private static void OnReferencePropsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (d is not TextBlock tb) return;
-        RenderReferenceText(tb);
+        if (d is TextBlock tb)
+        {
+            RenderReferenceText(tb);
+        }
+        else if (d is StackPanel sp && sp.ReadLocalValue(ReferenceBlocksTextProperty) != DependencyProperty.UnsetValue)
+        {
+            RenderReferenceBlocks(sp);
+        }
+    }
+
+    private static void OnReferenceBlocksPropsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is StackPanel sp)
+        {
+            RenderReferenceBlocks(sp);
+        }
+    }
+
+    private static void OnHighlightedParagraphIndexChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not StackPanel sp) return;
+        int highlightIdx = (int)e.NewValue;
+        UpdateHighlightedParagraph(sp, highlightIdx);
+    }
+
+    private static void UpdateHighlightedParagraph(StackPanel sp, int highlightIdx)
+    {
+        var accentSoft = sp.TryFindResource("AccentSoftBrush") as Brush
+            ?? Application.Current?.TryFindResource("AccentSoftBrush") as Brush
+            ?? Brushes.Transparent;
+
+        for (int i = 0; i < sp.Children.Count; i++)
+        {
+            if (sp.Children[i] is Border border)
+            {
+                border.Background = i == highlightIdx ? accentSoft : Brushes.Transparent;
+            }
+        }
+    }
+
+    private static void RenderReferenceBlocks(StackPanel sp)
+    {
+        sp.Children.Clear();
+        var raw = GetReferenceBlocksText(sp);
+        if (string.IsNullOrEmpty(raw)) return;
+
+        var mode = GetTagDisplayMode(sp);
+        bool showSwatches = GetShowColorSwatches(sp);
+        double fontSize = GetReferenceFontSize(sp);
+        double lineHeight = GetReferenceLineHeight(sp);
+        var fontFamily = GetReferenceFontFamily(sp);
+        int highlightIdx = GetHighlightedParagraphIndex(sp);
+        var accentSoft = sp.TryFindResource("AccentSoftBrush") as Brush
+            ?? Application.Current?.TryFindResource("AccentSoftBrush") as Brush
+            ?? Brushes.Transparent;
+        var textSecondary = sp.TryFindResource("TextSecondaryBrush") as Brush
+            ?? Application.Current?.TryFindResource("TextSecondaryBrush") as Brush
+            ?? Brushes.LightGray;
+
+        var paras = ParagraphMatcher.SplitParagraphs(raw);
+        for (int i = 0; i < paras.Count; i++)
+        {
+            var tb = new TextBlock
+            {
+                TextWrapping = TextWrapping.Wrap,
+                FontSize = fontSize,
+                LineHeight = lineHeight,
+                Foreground = textSecondary
+            };
+            if (fontFamily != null) tb.FontFamily = fontFamily;
+            PopulateReferenceInlines(tb, paras[i].Text, mode, showSwatches);
+
+            var border = new Border
+            {
+                Tag = i,
+                CornerRadius = new CornerRadius(4),
+                Padding = new Thickness(6, 3, 6, 3),
+                Margin = new Thickness(-6, i == 0 ? 0 : 6, -6, 0),
+                Background = i == highlightIdx ? accentSoft : Brushes.Transparent,
+                Child = tb
+            };
+            sp.Children.Add(border);
+        }
     }
 
     /// <summary>
@@ -547,12 +678,14 @@ public static partial class RichTextHelper
         tb.Inlines.Clear();
         var raw = GetReferenceText(tb);
         if (string.IsNullOrEmpty(raw)) return;
+        PopulateReferenceInlines(tb, raw, GetTagDisplayMode(tb), GetShowColorSwatches(tb));
+    }
 
-        var mode = GetTagDisplayMode(tb);
+    private static void PopulateReferenceInlines(TextBlock tb, string raw, string mode, bool showSwatches)
+    {
         var normalized = raw.Replace("\r\n", "\n").Replace("\\n", "\n");
         var tagBrush = ResolveTagBrush(tb);
         var placeholderBrush = ResolvePlaceholderBrush(tb);
-        bool showSwatches = GetShowColorSwatches(tb);
         var swatchBorderBrush = tb.TryFindResource("BorderStrongBrush") as Brush
             ?? Application.Current?.TryFindResource("BorderStrongBrush") as Brush
             ?? Brushes.Gray;
