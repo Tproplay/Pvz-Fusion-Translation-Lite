@@ -1258,10 +1258,10 @@
                                             <!-- 2. Dedicated Suburban Almanac Card Preview -->
                                             <DockPanel Visibility="{Binding IsAlmanacTableSelected, Converter={StaticResource BoolToVis}}">
                                                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
-                                                    <Border DockPanel.Dock="Right" Background="{DynamicResource PrimarySoftBrush}" CornerRadius="5" Padding="6,1">
-                                                        <TextBlock Text="{Binding AlmanacActiveField, StringFormat=Editing: {0}}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                                    <Border DockPanel.Dock="Right" Background="{DynamicResource InfoSoftBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="6,1">
+                                                        <TextBlock Text="{Binding AlmanacActiveField, StringFormat=Entry: {0}}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}"/>
                                                     </Border>
-                                                    <TextBlock Text="ALMANAC CARD PREVIEW" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="ALMANAC CARD PREVIEW" Style="{StaticResource SectionLabel}" VerticalAlignment="Center"/>
                                                 </DockPanel>
                                                 <Border Background="{Binding AlmanacOuterBg}" BorderBrush="{Binding AlmanacOuterBorder}" BorderThickness="2" CornerRadius="10" Padding="12,10,12,12">
                                                     <DockPanel>
@@ -1409,53 +1409,471 @@
                         </Grid.RowDefinitions>
 
                         <!-- Slim Zen Header Bar -->
-                        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Padding="14,10" Margin="0,0,0,12">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
+                        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Padding="14,9" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
 
-                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="8,3" Margin="0,0,10,0">
-                                        <TextBlock Text="ZEN MODE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}"/>
-                                    </Border>
-                                    <TextBlock Text="{Binding SelectedTable.ShortName}" FontSize="15" FontWeight="Bold" Margin="0,0,12,0" VerticalAlignment="Center"/>
-                                    <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="8,2">
-                                        <TextBlock Text="{Binding ZenProgressLabel}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}"/>
-                                    </Border>
-                                </StackPanel>
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="8,3" Margin="0,0,10,0">
+                                            <TextBlock Text="ZEN MODE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding ZenHeaderTitle}" FontSize="14.5" FontWeight="Bold" Margin="0,0,12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="420" ToolTip="{Binding ZenHeaderTitle}"/>
+                                        <!-- Clickable entry counter / Ctrl+G jump -->
+                                        <Button x:Name="ZenJumpTriggerBtn"
+                                                Click="OnZenJumpTriggerClick"
+                                                Height="24"
+                                                Padding="8,0"
+                                                Background="{DynamicResource ElevatedBgBrush}"
+                                                BorderBrush="{DynamicResource BorderBrush}"
+                                                BorderThickness="1"
+                                                Cursor="Hand"
+                                                ToolTip="Click or press Ctrl+G to jump to an entry number">
+                                            <TextBlock Text="{Binding ZenProgressLabel}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}"/>
+                                        </Button>
+                                        <TextBox x:Name="ZenJumpInputBox"
+                                                 Width="72"
+                                                 Height="24"
+                                                 Padding="6,1"
+                                                 FontSize="11.5"
+                                                 VerticalContentAlignment="Center"
+                                                 Visibility="Collapsed"
+                                                 KeyDown="OnZenJumpInputKeyDown"
+                                                 LostFocus="OnZenJumpInputLostFocus"
+                                                 ToolTip="Enter entry number and press Enter (Esc to cancel)"/>
+                                    </StackPanel>
 
-                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Button Content="◀ Prev" Style="{StaticResource SecondaryButton}" Click="OnPrevEntryClick" Margin="0,0,5,0" ToolTip="Previous Entry (Alt+Left)"/>
-                                    <Button Content="Next ▶" Style="{StaticResource SecondaryButton}" Click="OnNextEntryClick" Margin="0,0,8,0" ToolTip="Next Entry (Alt+Right)"/>
-                                    <Button Content="Next Untranslated" Style="{StaticResource SecondaryButton}" Click="OnNextUntranslatedClick" Margin="0,0,5,0" ToolTip="Next Untranslated (F3)"/>
-                                    <Button Content="Next Warning" Style="{StaticResource SecondaryButton}" Click="OnNextWarningClick" Margin="0,0,10,0" ToolTip="Next Warning (Alt+W)"/>
-                                    <Button Content="Save (Ctrl+S)" Style="{StaticResource PrimaryButton}" Click="OnSaveClick" Margin="0,0,8,0"/>
-                                    <CheckBox x:Name="ZenSyncScrollCheckBox"
-                                              Content="Sync Scroll"
-                                              IsChecked="{Binding SyncZenScroll}"
-                                              VerticalAlignment="Center"
-                                              Margin="0,0,10,0"
-                                              Visibility="Collapsed"
-                                              ToolTip="Synchronize scrolling across overflowing Zen Mode panes"/>
-                                    <Button Style="{StaticResource IconButton}"
-                                            Content="&#xE793;"
-                                            Click="OnToggleThemeClick"
-                                            Margin="0,0,6,0"
-                                            ToolTip="{Binding ThemeToggleLabel}"/>
-                                    <Button Style="{StaticResource IconButton}"
-                                            Content="&#xE740;"
-                                            Click="OnToggleFullscreenClick"
-                                            Margin="0,0,8,0"
-                                            ToolTip="Toggle Fullscreen (F11)"/>
-                                    <Button Content="Exit Zen (Esc)" Style="{StaticResource AccentButton}" Click="OnToggleZenModeClick"/>
-                                </StackPanel>
-                            </Grid>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="◀ Prev" Style="{StaticResource SecondaryButton}" Click="OnPrevEntryClick" Margin="0,0,4,0" ToolTip="Previous Entry (Alt+Left)"/>
+                                        <Button Content="Next ▶" Style="{StaticResource SecondaryButton}" Click="OnNextEntryClick" Margin="0,0,8,0" ToolTip="Next Entry (Alt+Right)"/>
+                                        <Button Content="Next Untranslated" Style="{StaticResource SecondaryButton}" Click="OnNextUntranslatedClick" Margin="0,0,4,0" ToolTip="Next Untranslated (F3)"/>
+                                        <Button Content="Next Warning" Style="{StaticResource SecondaryButton}" Click="OnNextWarningClick" Margin="0,0,8,0" ToolTip="Next Warning (Alt+W)"/>
+                                        <Button Content="Revert Entry"
+                                                Style="{StaticResource SoftDangerButton}"
+                                                Click="OnRevertEntryClick"
+                                                IsEnabled="{Binding SelectedEntry.IsModified, FallbackValue=False}"
+                                                Margin="0,0,6,0"
+                                                ToolTip="Revert entire entry to last saved value (Ctrl+R)"/>
+                                        <Button Content="Save (Ctrl+S)" Style="{StaticResource PrimaryButton}" Click="OnSaveClick" Margin="0,0,8,0"/>
+                                        <CheckBox x:Name="ZenSyncScrollCheckBox"
+                                                  Content="Sync Scroll"
+                                                  IsChecked="{Binding SyncZenScroll}"
+                                                  VerticalAlignment="Center"
+                                                  Margin="0,0,8,0"
+                                                  Visibility="Collapsed"
+                                                  ToolTip="Synchronize scrolling across overflowing Zen Mode panes"/>
+                                        <Button Style="{StaticResource IconButton}"
+                                                Content="&#xE793;"
+                                                Click="OnToggleThemeClick"
+                                                Margin="0,0,4,0"
+                                                ToolTip="{Binding ThemeToggleLabel}"/>
+                                        <Button Style="{StaticResource IconButton}"
+                                                Content="&#xE740;"
+                                                Click="OnToggleFullscreenClick"
+                                                Margin="0,0,8,0"
+                                                ToolTip="Toggle Fullscreen (F11)"/>
+                                        <Button Content="Exit Zen (Esc)" Style="{StaticResource AccentButton}" Click="OnToggleZenModeClick"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Thin table translation progress bar -->
+                                <ProgressBar Height="3"
+                                             Minimum="0"
+                                             Maximum="1"
+                                             Value="{Binding ZenTableProgressRatio, Mode=OneWay}"
+                                             Foreground="{DynamicResource AccentBrush}"
+                                             Background="{DynamicResource ElevatedBgBrush}"
+                                             BorderThickness="0"
+                                             Margin="0,8,0,0"
+                                             ToolTip="{Binding ZenTableProgressLabel}"/>
+                            </StackPanel>
                         </Border>
 
-                        <!-- Zen Two-Column Translation Workspace -->
-                        <Grid Grid.Row="1">
+                        <!-- ========================================================= -->
+                        <!-- STRUCTURED (MULTI-FIELD) ZEN LAYOUT                       -->
+                        <!-- ========================================================= -->
+                        <Grid x:Name="ZenStructuredGrid"
+                              Grid.Row="1"
+                              SizeChanged="OnZenStructuredGridSizeChanged"
+                              Visibility="{Binding IsStructuredZenEntry, Converter={StaticResource BoolToVis}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition x:Name="ZenFieldsCol" Width="0.62*" MinWidth="420"/>
+                                <ColumnDefinition x:Name="ZenStructuredSplitterCol" Width="8"/>
+                                <ColumnDefinition x:Name="ZenStructuredPreviewCol" Width="0.38*" MinWidth="280"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition x:Name="ZenFieldsRow" Height="*"/>
+                                <RowDefinition x:Name="ZenStructuredSplitterRow" Height="0"/>
+                                <RowDefinition x:Name="ZenStructuredPreviewRow" Height="0"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Field Cards Column -->
+                            <DockPanel x:Name="ZenFieldsPanel" Grid.Column="0" Grid.Row="0">
+                                <!-- Top Toolbar: Tags Show | Dim | Hide + muted total -->
+                                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Tags:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                            <StackPanel Orientation="Horizontal">
+                                                <RadioButton x:Name="TagModeShowBtn" Content="Show" GroupName="ZenTagMode" Click="OnZenTagModeClick" Tag="Show" Padding="8,2" FontSize="11.5" Style="{StaticResource {x:Type ToggleButton}}"/>
+                                                <RadioButton x:Name="TagModeDimBtn" Content="Dim" GroupName="ZenTagMode" Click="OnZenTagModeClick" Tag="Dim" Padding="8,2" FontSize="11.5" Style="{StaticResource {x:Type ToggleButton}}"/>
+                                                <RadioButton x:Name="TagModeHideBtn" Content="Hide" GroupName="ZenTagMode" Click="OnZenTagModeClick" Tag="Hide" Padding="8,2" FontSize="11.5" Style="{StaticResource {x:Type ToggleButton}}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="FIELDS" Style="{StaticResource SectionLabel}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding SelectedEntry.LengthSummary}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <!-- Single scrollable column of Field Cards -->
+                                <ScrollViewer x:Name="ZenFieldsScrollViewer" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,4,0">
+                                    <ItemsControl x:Name="ZenFieldsItemsControl" ItemsSource="{Binding ZenFields}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border CornerRadius="{DynamicResource RadiusMd}"
+                                                        Background="{DynamicResource CardBgBrush}"
+                                                        BorderThickness="1"
+                                                        Padding="12"
+                                                        Margin="0,0,0,10">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsFocused}" Value="True">
+                                                                    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <StackPanel>
+                                                        <!-- Field Card Header -->
+                                                        <DockPanel Margin="0,0,0,8">
+                                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                <!-- Compact Formatting Toolbar (visible only on focused Field Card) -->
+                                                                <StackPanel Orientation="Horizontal" Margin="0,0,8,0"
+                                                                            Visibility="{Binding IsFocused, Converter={StaticResource BoolToVis}}">
+                                                                    <Button Content="B" FontWeight="Bold" FontSize="11" Height="24" MinWidth="24" Padding="5,0" Margin="0,0,3,0"
+                                                                            Style="{StaticResource SecondaryButton}"
+                                                                            Click="OnZenFormatBoldClick"
+                                                                            ToolTip="Wrap selection in &lt;b&gt;...&lt;/b&gt;"/>
+                                                                    <Button Content="I" FontStyle="Italic" FontSize="11" Height="24" MinWidth="24" Padding="5,0" Margin="0,0,3,0"
+                                                                            Style="{StaticResource SecondaryButton}"
+                                                                            Click="OnZenFormatItalicClick"
+                                                                            ToolTip="Wrap selection in &lt;i&gt;...&lt;/i&gt;"/>
+                                                                    <Button Height="24" Padding="6,0" FontSize="11" Margin="0,0,3,0"
+                                                                            Style="{StaticResource SecondaryButton}"
+                                                                            Click="OnZenFormatColorClick"
+                                                                            ToolTip="Wrap selection or edit &lt;color=...&gt; tag in this field">
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                            <Ellipse Width="8" Height="8" VerticalAlignment="Center" Margin="0,0,4,0">
+                                                                                <Ellipse.Fill>
+                                                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                                                        <GradientStop Color="#F43F5E" Offset="0"/>
+                                                                                        <GradientStop Color="#FACC15" Offset="0.5"/>
+                                                                                        <GradientStop Color="#38BDF8" Offset="1"/>
+                                                                                    </LinearGradientBrush>
+                                                                                </Ellipse.Fill>
+                                                                            </Ellipse>
+                                                                            <TextBlock Text="Color" VerticalAlignment="Center"/>
+                                                                        </StackPanel>
+                                                                    </Button>
+                                                                    <Button Content="Size" FontSize="11" Height="24" Padding="6,0"
+                                                                            Style="{StaticResource SecondaryButton}"
+                                                                            Click="OnZenFormatSizeClick"
+                                                                            ToolTip="Wrap selection in &lt;size=36&gt;...&lt;/size&gt;"/>
+                                                                </StackPanel>
+
+                                                                <!-- Copy from English -->
+                                                                <Button Style="{StaticResource IconButton}"
+                                                                        Width="26" Height="26" FontSize="12"
+                                                                        Content="&#xE8C8;"
+                                                                        Margin="0,0,3,0"
+                                                                        Click="OnZenFieldCopyEnglishClick"
+                                                                        ToolTip="Copy English reference into this field (undoable)"/>
+                                                                <!-- Revert field -->
+                                                                <Button Style="{StaticResource IconButton}"
+                                                                        Width="26" Height="26" FontSize="12"
+                                                                        Content="&#xE7A7;"
+                                                                        Click="OnZenFieldRevertClick"
+                                                                        IsEnabled="{Binding IsModified}"
+                                                                        ToolTip="Revert this field to last saved value (undoable)"/>
+                                                            </StackPanel>
+
+                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding Label}"
+                                                                           FontSize="12.5"
+                                                                           FontWeight="SemiBold"
+                                                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                                                           Margin="0,0,8,0"
+                                                                           VerticalAlignment="Center"/>
+                                                                <Border Background="{DynamicResource WarningSoftBrush}"
+                                                                        CornerRadius="{DynamicResource RadiusSm}"
+                                                                        Padding="6,1" Margin="0,0,6,0"
+                                                                        Visibility="{Binding IsMissingTargetField, Converter={StaticResource BoolToVis}}">
+                                                                    <TextBlock Text="Missing in target" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource WarningTextBrush}"/>
+                                                                </Border>
+                                                                <local:LengthChip Summary="{Binding LengthSummary}" State="{Binding LengthState}" Margin="0,0,6,0"/>
+                                                                <Border Background="{DynamicResource WarningSoftBrush}"
+                                                                        CornerRadius="{DynamicResource RadiusSm}"
+                                                                        Padding="6,1"
+                                                                        Visibility="{Binding HasOverflow, Converter={StaticResource BoolToVis}}">
+                                                                    <TextBlock Text="{Binding OverflowLabel}" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource WarningTextBrush}"/>
+                                                                </Border>
+                                                            </StackPanel>
+                                                        </DockPanel>
+
+                                                        <!-- Field Card Body: Left Reference (38%) | Right Editor (62%) -->
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="0.38*"/>
+                                                                <ColumnDefinition Width="12"/>
+                                                                <ColumnDefinition Width="0.62*"/>
+                                                            </Grid.ColumnDefinitions>
+
+                                                            <!-- Reference Stack (ZH above EN) -->
+                                                            <StackPanel Grid.Column="0">
+                                                                <TextBlock Text="ZH" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,2"/>
+                                                                <TextBox IsReadOnly="True"
+                                                                         BorderThickness="0"
+                                                                         Background="Transparent"
+                                                                         Padding="0"
+                                                                         TextWrapping="Wrap"
+                                                                         FontSize="12.5"
+                                                                         FontFamily="Microsoft YaHei UI, Segoe UI, sans-serif"
+                                                                         Foreground="{DynamicResource TextSecondaryBrush}"
+                                                                         Visibility="Collapsed"
+                                                                         Text="{Binding SourceText, Mode=OneWay}"/>
+                                                                <TextBlock TextWrapping="Wrap"
+                                                                           FontSize="12.5"
+                                                                           LineHeight="19"
+                                                                           FontFamily="Microsoft YaHei UI, Segoe UI, sans-serif"
+                                                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                                                           helpers:RichTextHelper.ReferenceText="{Binding SourceText}"
+                                                                           helpers:RichTextHelper.TagDisplayMode="{Binding DataContext.ZenTagDisplayMode, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                           helpers:RichTextHelper.ShowColorSwatches="True"
+                                                                           Margin="0,0,0,8"/>
+
+                                                                <TextBlock Text="EN" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,2"/>
+                                                                <TextBlock TextWrapping="Wrap"
+                                                                           FontSize="12.5"
+                                                                           LineHeight="18"
+                                                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                                                           helpers:RichTextHelper.ReferenceText="{Binding EnglishText}"
+                                                                           helpers:RichTextHelper.TagDisplayMode="{Binding DataContext.ZenTagDisplayMode, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                           helpers:RichTextHelper.ShowColorSwatches="True"/>
+                                                            </StackPanel>
+
+                                                            <!-- Auto-growing Field Editor -->
+                                                            <TextBox Grid.Column="2"
+                                                                     Tag="{Binding FieldName}"
+                                                                     Text="{Binding TargetText, UpdateSourceTrigger=PropertyChanged}"
+                                                                     AcceptsReturn="True"
+                                                                     TextWrapping="Wrap"
+                                                                     HorizontalScrollBarVisibility="Disabled"
+                                                                     VerticalScrollBarVisibility="Auto"
+                                                                     VerticalContentAlignment="Top"
+                                                                     MinHeight="{Binding MinEditorHeight}"
+                                                                     MaxHeight="280"
+                                                                     FontFamily="Cascadia Code, Consolas, monospace"
+                                                                     FontSize="13.5"
+                                                                     TabIndex="{Binding TabIndexOrder}"
+                                                                     GotFocus="OnZenFieldEditorGotFocus"
+                                                                     TextChanged="OnZenFieldEditorTextChanged"
+                                                                     PreviewTextInput="OnEditorPreviewTextInput"
+                                                                     PreviewKeyDown="OnZenFieldEditorPreviewKeyDown"
+                                                                     helpers:TextBoxLintSquiggles.Spans="{Binding LintSpans}"
+                                                                     helpers:TextBoxLintSquiggles.TagPairs="{Binding TagPairs}"
+                                                                     helpers:TextBoxPlaceholder.Text="Enter translation..."/>
+                                                        </Grid>
+
+                                                        <!-- Per-field Warning Banner + Tag Quick-Fix -->
+                                                        <Border Background="{DynamicResource WarningSoftBrush}"
+                                                                BorderBrush="{DynamicResource WarningBrush}"
+                                                                BorderThickness="1"
+                                                                CornerRadius="{DynamicResource RadiusSm}"
+                                                                Padding="8,5"
+                                                                Margin="0,8,0,0"
+                                                                Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}">
+                                                            <DockPanel>
+                                                                <Button DockPanel.Dock="Right"
+                                                                        Content="{Binding TagQuickFixLabel}"
+                                                                        Click="OnZenFieldTagQuickFixClick"
+                                                                        Padding="8,2"
+                                                                        FontSize="11"
+                                                                        Margin="8,0,0,0"
+                                                                        Visibility="{Binding HasTagQuickFix, Converter={StaticResource BoolToVis}}"
+                                                                        ToolTip="Apply quick tag fix (undoable with Ctrl+Z)"/>
+                                                                <TextBlock Text="{Binding Warning}"
+                                                                           Foreground="{DynamicResource WarningTextBrush}"
+                                                                           FontSize="11.5"
+                                                                           TextWrapping="Wrap"
+                                                                           VerticalAlignment="Center"/>
+                                                            </DockPanel>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </DockPanel>
+
+                            <!-- Splitter (Horizontal on wide window, Vertical when narrow) -->
+                            <GridSplitter x:Name="ZenStructuredSplitter"
+                                          Grid.Column="1" Grid.Row="0"
+                                          Width="8"
+                                          HorizontalAlignment="Stretch"
+                                          VerticalAlignment="Stretch"
+                                          DragCompleted="OnZenStructuredSplitterDragCompleted"/>
+
+                            <!-- Sticky Almanac Card Preview Panel -->
+                            <Border x:Name="ZenStructuredPreviewPanel"
+                                    Grid.Column="2" Grid.Row="0"
+                                    Style="{StaticResource CardBorder}">
+                                <DockPanel>
+                                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                        <!-- Status chip restyled neutral/Info (NOT green) -->
+                                        <Border DockPanel.Dock="Right" Background="{DynamicResource InfoSoftBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="7,1">
+                                            <TextBlock Text="{Binding AlmanacActiveField, StringFormat=Entry: {0}}" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}"/>
+                                        </Border>
+                                        <TextBlock Text="PREVIEW" Style="{StaticResource SectionLabel}" VerticalAlignment="Center"/>
+                                    </DockPanel>
+
+                                    <!-- Overflow Warning Banner directly under preview -->
+                                    <Border DockPanel.Dock="Bottom"
+                                            Background="{DynamicResource WarningSoftBrush}"
+                                            BorderBrush="{DynamicResource WarningBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="{DynamicResource RadiusSm}"
+                                            Padding="9,6"
+                                            Margin="0,8,0,0"
+                                            Visibility="{Binding HasZenPreviewOverflow, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock Text="{Binding ZenPreviewOverflowMessage}"
+                                                   Foreground="{DynamicResource WarningTextBrush}"
+                                                   FontSize="11.5"
+                                                   TextWrapping="Wrap"/>
+                                    </Border>
+
+                                    <!-- Scaled Almanac Card Preview (keeps aspect ratio, scrolls if taller) -->
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <Viewbox Stretch="Uniform" StretchDirection="Both" VerticalAlignment="Top" MaxWidth="460">
+                                            <Border Width="420"
+                                                    Background="{Binding AlmanacOuterBg}"
+                                                    BorderBrush="{Binding AlmanacOuterBorder}"
+                                                    BorderThickness="2"
+                                                    CornerRadius="10"
+                                                    Padding="14,12,14,14">
+                                                <DockPanel>
+                                                    <!-- Clickable Name Region -->
+                                                    <Border DockPanel.Dock="Top"
+                                                            Cursor="Hand"
+                                                            CornerRadius="4"
+                                                            Padding="4,2"
+                                                            Margin="0,0,0,8"
+                                                            BorderThickness="2"
+                                                            MouseLeftButtonDown="OnPreviewRegionClick"
+                                                            Tag="Name"
+                                                            ToolTip="{Binding AlmanacCardHeaderTooltip}">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="BorderBrush" Value="Transparent"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsPreviewNameFocused}" Value="True">
+                                                                        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <TextBlock x:Name="ZenPreviewNameBlock"
+                                                                   Text="{Binding AlmanacCardHeaderText}"
+                                                                   Foreground="{Binding AlmanacTitleFg}"
+                                                                   FontSize="18"
+                                                                   FontWeight="Bold"
+                                                                   HorizontalAlignment="Center"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   SizeChanged="OnZenPreviewBlockSizeChanged">
+                                                            <TextBlock.Effect>
+                                                                <DropShadowEffect BlurRadius="2" ShadowDepth="1.5" Color="#000000" Opacity="0.8"/>
+                                                            </TextBlock.Effect>
+                                                        </TextBlock>
+                                                    </Border>
+
+                                                    <!-- Inner Cream/Lavender Card -->
+                                                    <Border Background="{Binding AlmanacInnerBg}"
+                                                            BorderBrush="{Binding AlmanacInnerBorder}"
+                                                            BorderThickness="2"
+                                                            CornerRadius="6"
+                                                            Padding="10">
+                                                        <StackPanel>
+                                                            <!-- Clickable Info Region -->
+                                                            <Border Cursor="Hand"
+                                                                    CornerRadius="4"
+                                                                    Padding="4"
+                                                                    Margin="0,0,0,8"
+                                                                    BorderThickness="2"
+                                                                    MouseLeftButtonDown="OnPreviewRegionClick"
+                                                                    Tag="Info"
+                                                                    ToolTip="Click to focus Info editor">
+                                                                <Border.Style>
+                                                                    <Style TargetType="Border">
+                                                                        <Setter Property="BorderBrush" Value="Transparent"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsPreviewInfoFocused}" Value="True">
+                                                                                <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Border.Style>
+                                                                <StackPanel x:Name="ZenPreviewInfoBlock"
+                                                                            helpers:RichTextHelper.RichBlocksText="{Binding AlmanacPreviewInfo}"
+                                                                            helpers:RichTextHelper.LightSurface="True"
+                                                                            helpers:RichTextHelper.BlockFontSize="13"
+                                                                            SizeChanged="OnZenPreviewBlockSizeChanged"/>
+                                                            </Border>
+
+                                                            <!-- Clickable Introduce Region -->
+                                                            <Border Cursor="Hand"
+                                                                    CornerRadius="4"
+                                                                    Padding="4"
+                                                                    BorderThickness="2"
+                                                                    MouseLeftButtonDown="OnPreviewRegionClick"
+                                                                    Tag="Introduce"
+                                                                    ToolTip="Click to focus Introduce editor">
+                                                                <Border.Style>
+                                                                    <Style TargetType="Border">
+                                                                        <Setter Property="BorderBrush" Value="Transparent"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsPreviewIntroduceFocused}" Value="True">
+                                                                                <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Border.Style>
+                                                                <StackPanel x:Name="ZenPreviewIntroduceBlock"
+                                                                            helpers:RichTextHelper.RichBlocksText="{Binding AlmanacPreviewIntroduce}"
+                                                                            helpers:RichTextHelper.LightSurface="True"
+                                                                            helpers:RichTextHelper.BlockFontSize="13"
+                                                                            SizeChanged="OnZenPreviewBlockSizeChanged"/>
+                                                            </Border>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DockPanel>
+                                            </Border>
+                                        </Viewbox>
+                                    </ScrollViewer>
+                                </DockPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- ========================================================= -->
+                        <!-- SINGLE-FIELD ZEN TWO-COLUMN WORKSPACE (preserved)         -->
+                        <!-- ========================================================= -->
+                        <Grid Grid.Row="1" Visibility="{Binding IsStructuredZenEntry, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition x:Name="ZenLeftCol" Width="0.33*" MinWidth="260"/>
                                 <ColumnDefinition Width="8"/>
@@ -1488,6 +1906,7 @@
                                                  VerticalScrollBarVisibility="Auto"
                                                  VerticalContentAlignment="Top"
                                                  helpers:TextBoxLintSquiggles.TagPairs="{Binding SourceTagPairs}"
+                                                 FontFamily="Microsoft YaHei UI, Segoe UI, sans-serif"
                                                  FontSize="14"/>
                                     </Grid>
                                 </Border>
@@ -1553,7 +1972,6 @@
                                                         <TextBlock Text="Color Picker" VerticalAlignment="Center"/>
                                                     </StackPanel>
                                                 </Button>
-                                                <Button Content="Revert Entry" Style="{StaticResource SoftDangerButton}" Click="OnRevertEntryClick" Height="26" Padding="10,0" FontSize="11" ToolTip="Revert entry to last saved value (Ctrl+R)"/>
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                 <TextBlock Text="TARGET TRANSLATION" Style="{StaticResource SectionAccentLabel}" Margin="0,0,10,0" VerticalAlignment="Center"/>
@@ -1561,61 +1979,28 @@
                                             </StackPanel>
                                         </DockPanel>
 
-                                        <Grid Grid.Row="1">
-                                            <TextBox x:Name="ZenTargetEditorBox"
-                                                     Visibility="{Binding IsAlmanacTableSelected, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"
-                                                     Text="{Binding SelectedEntry.TargetText, UpdateSourceTrigger=PropertyChanged}"
-                                                     AcceptsReturn="True"
-                                                     TextWrapping="Wrap"
-                                                     HorizontalScrollBarVisibility="Disabled"
-                                                     VerticalContentAlignment="Top"
-                                                     VerticalScrollBarVisibility="Auto"
-                                                     VerticalAlignment="Stretch"
-                                                     FontFamily="Cascadia Code, Consolas, monospace"
-                                                     FontSize="14.5"
-                                                     PreviewTextInput="OnEditorPreviewTextInput"
-                                                     PreviewKeyDown="OnEditorPreviewKeyDown"
-                                                     helpers:TextBoxLintSquiggles.Spans="{Binding TargetLintSpans}"
-                                                     helpers:TextBoxLintSquiggles.TagPairs="{Binding TargetTagPairs}"
-                                                     helpers:TextBoxPlaceholder.Text="Write your translation here (type &lt; for tag suggestions)..."/>
+                                        <TextBox x:Name="ZenTargetEditorBox"
+                                                 Grid.Row="1"
+                                                 Text="{Binding SelectedEntry.TargetText, UpdateSourceTrigger=PropertyChanged}"
+                                                 AcceptsReturn="True"
+                                                 TextWrapping="Wrap"
+                                                 HorizontalScrollBarVisibility="Disabled"
+                                                 VerticalContentAlignment="Top"
+                                                 VerticalScrollBarVisibility="Auto"
+                                                 VerticalAlignment="Stretch"
+                                                 FontFamily="Cascadia Code, Consolas, monospace"
+                                                 FontSize="14.5"
+                                                 PreviewTextInput="OnEditorPreviewTextInput"
+                                                 PreviewKeyDown="OnEditorPreviewKeyDown"
+                                                 helpers:TextBoxLintSquiggles.Spans="{Binding TargetLintSpans}"
+                                                 helpers:TextBoxLintSquiggles.TagPairs="{Binding TargetTagPairs}"
+                                                 helpers:TextBoxPlaceholder.Text="Write your translation here (type &lt; for tag suggestions)..."/>
 
-                                            <Grid Visibility="{Binding IsAlmanacTableSelected, Converter={StaticResource BoolToVis}}">
-                                                <Grid.RowDefinitions>
-                                                    <RowDefinition Height="Auto"/>
-                                                    <RowDefinition Height="Auto"/>
-                                                    <RowDefinition Height="Auto"/>
-                                                    <RowDefinition Height="1*"/>
-                                                    <RowDefinition Height="Auto"/>
-                                                    <RowDefinition Height="1*"/>
-                                                </Grid.RowDefinitions>
-                                                <TextBlock Grid.Row="0" Text="NAME (SYNCED WITH TYPE)" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,3"/>
-                                                <TextBox Grid.Row="1" Text="{Binding SelectedEntry.AlmanacName, UpdateSourceTrigger=PropertyChanged}"
-                                                         FontFamily="Cascadia Code, Consolas, monospace" FontSize="13.5" Margin="0,0,0,8"
-                                                         helpers:TextBoxLintSquiggles.Spans="{Binding AlmanacNameLintSpans}"
-                                                         helpers:TextBoxLintSquiggles.TagPairs="{Binding AlmanacNameTagPairs}"
-                                                         helpers:TextBoxPlaceholder.Text="Plant / Zombie name..."/>
-
-                                                <TextBlock Grid.Row="2" Text="INFO (STATS &amp; SUMMARY)" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,3"/>
-                                                <TextBox x:Name="ZenAlmanacInfoBox"
-                                                         Grid.Row="3" Text="{Binding SelectedEntry.AlmanacInfo, UpdateSourceTrigger=PropertyChanged}"
-                                                         AcceptsReturn="True" TextWrapping="Wrap" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
-                                                         FontFamily="Cascadia Code, Consolas, monospace" FontSize="13.5" Margin="0,0,0,8"
-                                                         PreviewTextInput="OnEditorPreviewTextInput" PreviewKeyDown="OnEditorPreviewKeyDown"
-                                                         helpers:TextBoxLintSquiggles.Spans="{Binding AlmanacInfoLintSpans}"
-                                                         helpers:TextBoxLintSquiggles.TagPairs="{Binding AlmanacInfoTagPairs}"
-                                                         helpers:TextBoxPlaceholder.Text="Almanac info..."/>
-
-                                                <TextBlock Grid.Row="4" Text="INTRODUCE (FLAVOR TEXT)" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,3"/>
-                                                <TextBox x:Name="ZenAlmanacIntroduceBox"
-                                                         Grid.Row="5" Text="{Binding SelectedEntry.AlmanacIntroduce, UpdateSourceTrigger=PropertyChanged}"
-                                                         AcceptsReturn="True" TextWrapping="Wrap" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
-                                                         FontFamily="Cascadia Code, Consolas, monospace" FontSize="13.5"
-                                                         PreviewTextInput="OnEditorPreviewTextInput" PreviewKeyDown="OnEditorPreviewKeyDown"
-                                                         helpers:TextBoxLintSquiggles.Spans="{Binding AlmanacIntroduceLintSpans}"
-                                                         helpers:TextBoxLintSquiggles.TagPairs="{Binding AlmanacIntroduceTagPairs}"
-                                                         helpers:TextBoxPlaceholder.Text="Almanac flavor text..."/>
-                                            </Grid>
-                                        </Grid>
+                                        <!-- Hidden legacy Almanac textboxes retained only to avoid breaking named code-behind references -->
+                                        <StackPanel Visibility="Collapsed">
+                                            <TextBox x:Name="ZenAlmanacInfoBox"/>
+                                            <TextBox x:Name="ZenAlmanacIntroduceBox"/>
+                                        </StackPanel>
 
                                         <Border Grid.Row="2"
                                                 Background="{DynamicResource WarningSoftBrush}"
@@ -1661,10 +2046,10 @@
 
                                         <DockPanel Visibility="{Binding IsAlmanacTableSelected, Converter={StaticResource BoolToVis}}">
                                             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                                                <Border DockPanel.Dock="Right" Background="{DynamicResource PrimarySoftBrush}" CornerRadius="5" Padding="7,1">
-                                                    <TextBlock Text="{Binding AlmanacActiveField, StringFormat=Editing: {0}}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                                <Border DockPanel.Dock="Right" Background="{DynamicResource InfoSoftBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="7,1">
+                                                    <TextBlock Text="{Binding AlmanacActiveField, StringFormat=Entry: {0}}" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}"/>
                                                 </Border>
-                                                <TextBlock Text="ALMANAC CARD PREVIEW" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center"/>
+                                                <TextBlock Text="PREVIEW" Style="{StaticResource SectionLabel}" VerticalAlignment="Center"/>
                                             </DockPanel>
                                             <Border Background="{Binding AlmanacOuterBg}" BorderBrush="{Binding AlmanacOuterBorder}" BorderThickness="2" CornerRadius="10" Padding="14,12,14,14">
                                                 <DockPanel>
@@ -1675,7 +2060,8 @@
                                                                FontWeight="Bold"
                                                                HorizontalAlignment="Center"
                                                                TextTrimming="CharacterEllipsis"
-                                                               Margin="0,0,0,10">
+                                                               Margin="0,0,0,10"
+                                                               ToolTip="{Binding AlmanacCardHeaderTooltip}">
                                                         <TextBlock.Effect>
                                                             <DropShadowEffect BlurRadius="2" ShadowDepth="1.5" Color="#000000" Opacity="0.8"/>
                                                         </TextBlock.Effect>
@@ -1698,7 +2084,7 @@
                                         </DockPanel>
 
                                         <DockPanel Visibility="{Binding IsRegexTableSelected, Converter={StaticResource BoolToVis}}">
-                                            <TextBlock DockPanel.Dock="Top" Text="LIVE REGEX RULE TESTER" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" Margin="0,0,0,8"/>
+                                            <TextBlock DockPanel.Dock="Top" Text="LIVE REGEX RULE TESTER" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
                                             <TextBox DockPanel.Dock="Top"
                                                      Text="{Binding RegexTestInput, UpdateSourceTrigger=PropertyChanged}"
                                                      helpers:TextBoxPlaceholder.Text="Paste sample Chinese string to test..."

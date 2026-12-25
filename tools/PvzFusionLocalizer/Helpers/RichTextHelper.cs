@@ -85,6 +85,27 @@ public static partial class RichTextHelper
             typeof(RichTextHelper),
             new PropertyMetadata(13.0, OnRenderPropsChanged));
 
+    public static readonly DependencyProperty ReferenceTextProperty =
+        DependencyProperty.RegisterAttached(
+            "ReferenceText",
+            typeof(string),
+            typeof(RichTextHelper),
+            new PropertyMetadata(string.Empty, OnReferencePropsChanged));
+
+    public static readonly DependencyProperty TagDisplayModeProperty =
+        DependencyProperty.RegisterAttached(
+            "TagDisplayMode",
+            typeof(string),
+            typeof(RichTextHelper),
+            new PropertyMetadata("Dim", OnReferencePropsChanged));
+
+    public static readonly DependencyProperty ShowColorSwatchesProperty =
+        DependencyProperty.RegisterAttached(
+            "ShowColorSwatches",
+            typeof(bool),
+            typeof(RichTextHelper),
+            new PropertyMetadata(true, OnReferencePropsChanged));
+
     public static string GetUnityText(DependencyObject obj) => (string)obj.GetValue(UnityTextProperty);
     public static void SetUnityText(DependencyObject obj, string value) => obj.SetValue(UnityTextProperty, value);
 
@@ -109,6 +130,15 @@ public static partial class RichTextHelper
     public static double GetBlockFontSize(DependencyObject obj) => (double)obj.GetValue(BlockFontSizeProperty);
     public static void SetBlockFontSize(DependencyObject obj, double value) => obj.SetValue(BlockFontSizeProperty, value);
 
+    public static string GetReferenceText(DependencyObject obj) => (string)obj.GetValue(ReferenceTextProperty);
+    public static void SetReferenceText(DependencyObject obj, string value) => obj.SetValue(ReferenceTextProperty, value);
+
+    public static string GetTagDisplayMode(DependencyObject obj) => (string)obj.GetValue(TagDisplayModeProperty);
+    public static void SetTagDisplayMode(DependencyObject obj, string value) => obj.SetValue(TagDisplayModeProperty, value);
+
+    public static bool GetShowColorSwatches(DependencyObject obj) => (bool)obj.GetValue(ShowColorSwatchesProperty);
+    public static void SetShowColorSwatches(DependencyObject obj, bool value) => obj.SetValue(ShowColorSwatchesProperty, value);
+
     [GeneratedRegex(@"<(/?)(color|b|i|u|size|align|alpha)(?:=([^>]+))?>", RegexOptions.IgnoreCase)]
     private static partial Regex TagRegex();
 
@@ -121,8 +151,18 @@ public static partial class RichTextHelper
     [GeneratedRegex(@"(<(?:/?)(?:color|b|i|u|size|align|alpha)(?:=[^>]+)?>)|(\{\d+\}|\$\d+|\\(?:d|D|s|S|w|W|b|B|n|r|t)|[\^\$\(\)\[\]\*\+\?\|])", RegexOptions.IgnoreCase)]
     private static partial Regex RegexSyntaxTokenRegex();
 
-    private static readonly Brush TagSyntaxBrush = CreateFrozenBrush("#F59E0B");
-    private static readonly Brush RegexSyntaxBrush = CreateFrozenBrush("#38BDF8");
+    private static readonly Brush FallbackTagBrush = CreateFrozenBrush("#B3CBD5E1");
+    private static readonly Brush FallbackPlaceholderBrush = CreateFrozenBrush("#38BDF8");
+
+    private static Brush ResolveTagBrush(DependencyObject? d = null) =>
+        (d as FrameworkElement)?.TryFindResource("TagBrush") as Brush
+        ?? Application.Current?.TryFindResource("TagBrush") as Brush
+        ?? FallbackTagBrush;
+
+    private static Brush ResolvePlaceholderBrush(DependencyObject? d = null) =>
+        (d as FrameworkElement)?.TryFindResource("PlaceholderBrush") as Brush
+        ?? Application.Current?.TryFindResource("PlaceholderBrush") as Brush
+        ?? FallbackPlaceholderBrush;
 
     private static Brush CreateFrozenBrush(string hex)
     {
@@ -437,6 +477,8 @@ public static partial class RichTextHelper
     private static void RenderSyntaxHighlighted(TextBlock tb, string text, bool isRegexMode)
     {
         var rx = isRegexMode ? RegexSyntaxTokenRegex() : TagAndPlaceholderRegex();
+        var tagBrush = ResolveTagBrush(tb);
+        var placeholderBrush = ResolvePlaceholderBrush(tb);
         int pos = 0;
         foreach (Match match in rx.Matches(text))
         {
@@ -447,8 +489,7 @@ public static partial class RichTextHelper
 
             var run = new Run(match.Value)
             {
-                Foreground = match.Groups[1].Success ? TagSyntaxBrush : RegexSyntaxBrush,
-                FontWeight = FontWeights.SemiBold
+                Foreground = match.Groups[1].Success ? tagBrush : placeholderBrush
             };
             tb.Inlines.Add(run);
             pos = match.Index + match.Length;
@@ -457,6 +498,92 @@ public static partial class RichTextHelper
         if (pos < text.Length)
         {
             tb.Inlines.Add(new Run(text[pos..]));
+        }
+    }
+
+    private static void OnReferencePropsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not TextBlock tb) return;
+        RenderReferenceText(tb);
+    }
+
+    /// <summary>
+    /// Renders read-only reference text (Source ZH / English EN) WITHOUT applying game &lt;color=...&gt; colors
+    /// so dark colors like #8B0000 or #3D1400 remain completely legible.
+    /// Supports Show | Dim | Hide tag display modes and optional 8px inline color swatches before &lt;color=...&gt; tags.
+    /// </summary>
+    private static void RenderReferenceText(TextBlock tb)
+    {
+        tb.Inlines.Clear();
+        var raw = GetReferenceText(tb);
+        if (string.IsNullOrEmpty(raw)) return;
+
+        var mode = GetTagDisplayMode(tb);
+        var normalized = raw.Replace("\r\n", "\n").Replace("\\n", "\n");
+        var tagBrush = ResolveTagBrush(tb);
+        var placeholderBrush = ResolvePlaceholderBrush(tb);
+        bool showSwatches = GetShowColorSwatches(tb);
+        var swatchBorderBrush = tb.TryFindResource("BorderStrongBrush") as Brush
+            ?? Application.Current?.TryFindResource("BorderStrongBrush") as Brush
+            ?? Brushes.Gray;
+
+        int pos = 0;
+        foreach (Match match in TagAndPlaceholderRegex().Matches(normalized))
+        {
+            if (match.Index > pos)
+            {
+                tb.Inlines.Add(new Run(normalized[pos..match.Index]));
+            }
+
+            bool isTag = match.Groups[1].Success;
+            if (isTag)
+            {
+                if (!string.Equals(mode, "Hide", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (showSwatches && match.Value.StartsWith("<color=", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var arg = match.Value[7..^1];
+                        var color = TryParseUnityColor(arg, lightSurface: false);
+                        if (color.HasValue)
+                        {
+                            var swatch = new Border
+                            {
+                                Width = 8,
+                                Height = 8,
+                                CornerRadius = new CornerRadius(2),
+                                Background = new SolidColorBrush(color.Value),
+                                BorderBrush = swatchBorderBrush,
+                                BorderThickness = new Thickness(1),
+                                Margin = new Thickness(1, 0, 2, 0),
+                                VerticalAlignment = VerticalAlignment.Center
+                            };
+                            swatch.Background.Freeze();
+                            tb.Inlines.Add(new InlineUIContainer(swatch)
+                            {
+                                BaselineAlignment = BaselineAlignment.Center
+                            });
+                        }
+                    }
+
+                    var run = new Run(match.Value);
+                    if (!string.Equals(mode, "Show", StringComparison.OrdinalIgnoreCase))
+                    {
+                        run.Foreground = tagBrush;
+                    }
+                    tb.Inlines.Add(run);
+                }
+            }
+            else
+            {
+                tb.Inlines.Add(new Run(match.Value) { Foreground = placeholderBrush });
+            }
+
+            pos = match.Index + match.Length;
+        }
+
+        if (pos < normalized.Length)
+        {
+            tb.Inlines.Add(new Run(normalized[pos..]));
         }
     }
 

@@ -51,6 +51,8 @@
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0F172A"/>
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="#334155"/>
     <SolidColorBrush x:Key="TextMutedBrush" Color="#64748B"/>
+    <SolidColorBrush x:Key="TagBrush" Color="#B3334155"/>
+    <SolidColorBrush x:Key="PlaceholderBrush" Color="#0284C7"/>
     <SolidColorBrush x:Key="TerminalTextBrush" Color="#E2E8F0"/>
 
     <!-- Accents -->

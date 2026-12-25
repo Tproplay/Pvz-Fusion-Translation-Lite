@@ -1,0 +1,207 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using PvzFusionLocalizer.Helpers;
+using PvzFusionLocalizer.Services;
+
+namespace PvzFusionLocalizer.Models;
+
+/// <summary>
+/// View-model item representing a single field card (e.g. Name, Info, Introduce) in the
+/// structured Zen Mode editor layout.
+/// </summary>
+public sealed class ZenFieldCard : INotifyPropertyChanged
+{
+    private readonly Action<ZenFieldCard, string> _onTargetChanged;
+    private string _targetText;
+    private string _originalTargetText;
+    private bool _isFocused;
+    private bool _isMissingTargetField;
+    private IReadOnlyList<LintSpan> _lintSpans = Array.Empty<LintSpan>();
+    private IReadOnlyList<TagPairSpan> _tagPairs = Array.Empty<TagPairSpan>();
+    private string _warning = string.Empty;
+    private TagQuickFix? _tagQuickFix;
+    private double _overflowLines;
+
+    public required string FieldName { get; init; }
+    public required string Label { get; init; }
+    public required string SourceText { get; init; }
+    public required string EnglishText { get; init; }
+    public bool IsSingleLine => FieldName.Equals("Name", StringComparison.OrdinalIgnoreCase);
+    public int MinLines => IsSingleLine ? 1 : 3;
+    public double MinEditorHeight => IsSingleLine ? 34 : 78;
+    public int TabIndexOrder { get; init; }
+
+    public bool IsMissingTargetField
+    {
+        get => _isMissingTargetField;
+        set
+        {
+            if (_isMissingTargetField == value) return;
+            _isMissingTargetField = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public bool IsFocused
+    {
+        get => _isFocused;
+        set
+        {
+            if (_isFocused == value) return;
+            _isFocused = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public string OriginalTargetText => _originalTargetText;
+
+    public bool IsModified => !string.Equals(_targetText, _originalTargetText, StringComparison.Ordinal);
+
+    public string TargetText
+    {
+        get => _targetText;
+        set
+        {
+            if (_targetText == value) return;
+            _targetText = value;
+            if (!string.IsNullOrEmpty(value) && _isMissingTargetField)
+            {
+                _isMissingTargetField = false;
+                OnPropertyChanged(nameof(IsMissingTargetField));
+            }
+            _onTargetChanged(this, value);
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsModified));
+            OnPropertyChanged(nameof(VisibleLength));
+            OnPropertyChanged(nameof(LengthSummary));
+            OnPropertyChanged(nameof(LengthState));
+        }
+    }
+
+    public void SetTargetWithoutCallback(string value)
+    {
+        if (_targetText == value) return;
+        _targetText = value;
+        OnPropertyChanged(nameof(TargetText));
+        OnPropertyChanged(nameof(IsModified));
+        OnPropertyChanged(nameof(VisibleLength));
+        OnPropertyChanged(nameof(LengthSummary));
+        OnPropertyChanged(nameof(LengthState));
+    }
+
+    public void MarkSaved()
+    {
+        _originalTargetText = _targetText;
+        OnPropertyChanged(nameof(IsModified));
+    }
+
+    public int VisibleLength => RichTextHelper.StripTags(_targetText).Length;
+    public int EnglishVisibleLength => RichTextHelper.StripTags(EnglishText).Length;
+
+    public string LengthSummary
+    {
+        get
+        {
+            int tgt = VisibleLength;
+            int en = EnglishVisibleLength;
+            if (en == 0) return $"{tgt} chars";
+            double ratio = (double)tgt / en;
+            return $"{tgt} chars ({ratio:0.0}x EN)";
+        }
+    }
+
+    public EntryLengthState LengthState
+    {
+        get
+        {
+            int tgt = VisibleLength;
+            int en = EnglishVisibleLength;
+            if (en <= 0 || tgt <= en) return EntryLengthState.Success;
+            double ratio = (double)tgt / en;
+            return ratio <= 1.2 ? EntryLengthState.Warn : EntryLengthState.Danger;
+        }
+    }
+
+    public IReadOnlyList<LintSpan> LintSpans
+    {
+        get => _lintSpans;
+        set { _lintSpans = value; OnPropertyChanged(); }
+    }
+
+    public IReadOnlyList<TagPairSpan> TagPairs
+    {
+        get => _tagPairs;
+        set { _tagPairs = value; OnPropertyChanged(); }
+    }
+
+    public string Warning
+    {
+        get => _warning;
+        set
+        {
+            if (_warning == value) return;
+            _warning = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasWarning));
+        }
+    }
+
+    public bool HasWarning => !string.IsNullOrEmpty(_warning);
+
+    public TagQuickFix? TagQuickFix
+    {
+        get => _tagQuickFix;
+        set
+        {
+            _tagQuickFix = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasTagQuickFix));
+            OnPropertyChanged(nameof(TagQuickFixLabel));
+        }
+    }
+
+    public bool HasTagQuickFix => _tagQuickFix != null;
+    public string TagQuickFixLabel => _tagQuickFix?.Label ?? string.Empty;
+
+    public double OverflowLines
+    {
+        get => _overflowLines;
+        set
+        {
+            if (Math.Abs(_overflowLines - value) < 0.05) return;
+            _overflowLines = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasOverflow));
+            OnPropertyChanged(nameof(OverflowLabel));
+        }
+    }
+
+    public bool HasOverflow => _overflowLines >= 0.5;
+
+    public string OverflowLabel
+    {
+        get
+        {
+            if (_overflowLines < 0.5) return string.Empty;
+            int approx = Math.Max(1, (int)Math.Ceiling(_overflowLines));
+            return $"~{TextFormatHelper.Plural(approx, "line")} over";
+        }
+    }
+
+    public ZenFieldCard(
+        string initialTarget,
+        string originalTarget,
+        bool isMissingTargetField,
+        Action<ZenFieldCard, string> onTargetChanged)
+    {
+        _targetText = initialTarget;
+        _originalTargetText = originalTarget;
+        _isMissingTargetField = isMissingTargetField;
+        _onTargetChanged = onTargetChanged;
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    private void OnPropertyChanged([CallerMemberName] string? name = null) =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+}

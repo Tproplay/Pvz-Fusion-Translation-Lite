@@ -70,6 +70,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _showInspectorReference = true;
     private bool _showInspectorPreview = true;
     private bool _syncZenScroll;
+    private string _zenTagDisplayMode = "Dim";
+    private string _zenActiveFieldName = string.Empty;
+    private bool _isUpdatingZenFields;
+    private readonly Dictionary<TranslationEntry, Dictionary<string, int>> _fieldOverflowWarnings = new();
+    private string _zenPreviewOverflowMessage = string.Empty;
+
+    public ObservableCollection<ZenFieldCard> ZenFields { get; } = new();
+    public IReadOnlyList<(string Key, string Reason)> LastRoundTripFailures { get; private set; } = Array.Empty<(string, string)>();
 
     // O(1) cached locale-wide KPIs
     private int _overallTotalCount;
@@ -283,6 +291,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _showInspectorReference = _settings.ShowInspectorReference;
         _showInspectorPreview = _settings.ShowInspectorPreview;
         _syncZenScroll = _settings.SyncZenScroll;
+        _zenTagDisplayMode = string.IsNullOrWhiteSpace(_settings.ZenTagDisplayMode) ? "Dim" : _settings.ZenTagDisplayMode;
         _selectedPageSizeOption = PageSizeOptions.FirstOrDefault(o => o.Size == _settings.PageSize) ?? PageSizeOptions[1];
 
         _isRestoringSearchSettings = true;
@@ -724,6 +733,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
             _selectedEntry = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(ZenProgressLabel));
+            OnPropertyChanged(nameof(ZenHeaderTitle));
+            OnPropertyChanged(nameof(ZenEntryDisplayName));
+            OnPropertyChanged(nameof(ZenEntryNumber));
+            OnPropertyChanged(nameof(ZenEntryTotalCount));
+            OnPropertyChanged(nameof(ZenTableProgressRatio));
+            OnPropertyChanged(nameof(ZenTableProgressLabel));
+            OnPropertyChanged(nameof(IsStructuredZenEntry));
+            RebuildZenFields();
             RefreshInsertableTokens();
             EvaluateRegexTest();
             NotifyAlmanacPreview();
@@ -934,6 +951,117 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    public bool IsStructuredZenEntry =>
+        SelectedEntry != null
+        && (SelectedEntry.IsCombinedAlmanac || FieldSegment.HasFieldMarkers(SelectedEntry.TargetText) || FieldSegment.HasFieldMarkers(SelectedEntry.SourceChinese) || FieldSegment.HasFieldMarkers(SelectedEntry.EnglishReference));
+
+    public string ZenTagDisplayMode
+    {
+        get => _zenTagDisplayMode;
+        set
+        {
+            var normalized = value is "Show" or "Dim" or "Hide" ? value : "Dim";
+            if (_zenTagDisplayMode == normalized) return;
+            _zenTagDisplayMode = normalized;
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
+
+    public string ZenActiveFieldName
+    {
+        get => _zenActiveFieldName;
+        set
+        {
+            if (_zenActiveFieldName == value) return;
+            _zenActiveFieldName = value;
+            foreach (var card in ZenFields)
+            {
+                card.IsFocused = string.Equals(card.FieldName, value, StringComparison.OrdinalIgnoreCase);
+            }
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsPreviewNameFocused));
+            OnPropertyChanged(nameof(IsPreviewInfoFocused));
+            OnPropertyChanged(nameof(IsPreviewIntroduceFocused));
+        }
+    }
+
+    public bool IsPreviewNameFocused => string.Equals(_zenActiveFieldName, "Name", StringComparison.OrdinalIgnoreCase);
+    public bool IsPreviewInfoFocused => string.Equals(_zenActiveFieldName, "Info", StringComparison.OrdinalIgnoreCase);
+    public bool IsPreviewIntroduceFocused => string.Equals(_zenActiveFieldName, "Introduce", StringComparison.OrdinalIgnoreCase);
+
+    public string ZenEntryDisplayName
+    {
+        get
+        {
+            if (SelectedEntry == null) return string.Empty;
+            if (SelectedEntry.IsCombinedAlmanac && !string.IsNullOrWhiteSpace(SelectedEntry.AlmanacEnglishName))
+            {
+                return RichTextHelper.StripTags(SelectedEntry.AlmanacEnglishName).Trim();
+            }
+            if (IsStructuredZenEntry)
+            {
+                var enSegs = FieldSegment.Parse(SelectedEntry.EnglishReference);
+                var nameSeg = enSegs.FirstOrDefault(s => s.Name.Equals("Name", StringComparison.OrdinalIgnoreCase));
+                if (nameSeg != null && !string.IsNullOrWhiteSpace(nameSeg.Text))
+                {
+                    return RichTextHelper.StripTags(nameSeg.Text).Trim();
+                }
+            }
+            return SelectedEntry.EffectiveDisplayKey;
+        }
+    }
+
+    public string ZenHeaderTitle
+    {
+        get
+        {
+            var tableName = SelectedTable?.ShortName ?? string.Empty;
+            var entryName = ZenEntryDisplayName;
+            if (string.IsNullOrEmpty(entryName)) return tableName;
+            return string.IsNullOrEmpty(tableName) ? entryName : $"{tableName} · {entryName}";
+        }
+    }
+
+    public int ZenEntryNumber =>
+        SelectedEntry == null || _filteredEntries.Count == 0
+            ? 0
+            : Math.Max(0, _filteredEntries.IndexOf(SelectedEntry) + 1);
+
+    public int ZenEntryTotalCount => _filteredEntries.Count;
+
+    public double ZenTableProgressRatio =>
+        SelectedTable == null || SelectedTable.TotalCount <= 0
+            ? 0.0
+            : Math.Clamp((double)SelectedTable.TranslatedCount / SelectedTable.TotalCount, 0.0, 1.0);
+
+    public string ZenTableProgressLabel =>
+        SelectedTable == null
+            ? string.Empty
+            : $"{SelectedTable.TranslatedCount:N0} / {SelectedTable.TotalCount:N0} translated ({ZenTableProgressRatio * 100:0}%)";
+
+    public string ZenPreviewOverflowMessage
+    {
+        get => _zenPreviewOverflowMessage;
+        private set
+        {
+            if (_zenPreviewOverflowMessage == value) return;
+            _zenPreviewOverflowMessage = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasZenPreviewOverflow));
+        }
+    }
+
+    public bool HasZenPreviewOverflow => !string.IsNullOrEmpty(_zenPreviewOverflowMessage);
+
+    public bool JumpToEntryNumber(int oneBasedNumber)
+    {
+        if (_filteredEntries.Count == 0) return false;
+        int clamped = Math.Clamp(oneBasedNumber, 1, _filteredEntries.Count);
+        SelectEntryJumpingToPage(_filteredEntries[clamped - 1]);
+        return true;
+    }
+
     // --- Live Almanac Card Preview ---
 
     public string AlmanacPreviewTitle => GetAlmanacField("name", fallbackField: "type", fallbackToEnglish: true);
@@ -947,6 +1075,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             return string.IsNullOrEmpty(AlmanacPreviewTitle) ? $"({id})" : $"{AlmanacPreviewTitle}({id})";
         }
     }
+    public string AlmanacCardHeaderTooltip => "Format matches in-game Almanac: Name(seedType ID)";
     public string AlmanacPreviewType => GetAlmanacField("type", fallbackField: "name", fallbackToEnglish: true);
     public string AlmanacPreviewInfo => GetAlmanacField("info", fallbackToEnglish: true);
     public string AlmanacPreviewIntroduce => GetAlmanacField("introduce", fallbackToEnglish: true);
@@ -1942,6 +2071,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         if (SelectedEntry == null) return;
         UndoService.Clear(SelectedEntry);
         SelectedEntry.Revert();
+        SyncZenFieldsFromEntry();
         StatusMessage = $"Reverted '{SelectedEntry.Key}' to last saved value.";
     }
 
@@ -2581,6 +2711,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
             GlobalSearchTableOptions.Add(new SearchTableOption(table.ShortName, table));
         }
 
+        // Validate byte-for-byte round-trip fidelity of all structured entries (debug/diagnostics)
+        var allLoadedStructured = _tableCache.Values.SelectMany(l => l);
+        LastRoundTripFailures = FieldSegment.ValidateRoundTrip(allLoadedStructured);
+        if (LastRoundTripFailures.Count > 0)
+        {
+            AppendLog($"WARNING: {LastRoundTripFailures.Count} structured entry round-trip mismatch(es) detected.");
+        }
+
         BuildGlossaryFromCache();
 
         var texList = _repo.ListTextureItems(SelectedLocale.Code);
@@ -2676,7 +2814,15 @@ public sealed class MainViewModel : INotifyPropertyChanged
         if (SelectedLocale != null)
         {
             var lintKind = entry.Key.EndsWith(".type", StringComparison.Ordinal) ? TableKind.FlatDict : table.Kind;
-            entry.Warning = TranslationLinter.Validate(entry, lintKind, SelectedLocale.Code);
+            var msg = TranslationLinter.Validate(entry, lintKind, SelectedLocale.Code);
+
+            if (_fieldOverflowWarnings.TryGetValue(entry, out var overflows) && overflows.Count > 0)
+            {
+                var overflowMsg = string.Join(" ", overflows.Select(kv => $"[{kv.Key}] Overflows card area (~{TextFormatHelper.Plural(kv.Value, "line")} over)."));
+                msg = string.IsNullOrEmpty(msg) ? overflowMsg : $"{msg} {overflowMsg}";
+            }
+
+            entry.Warning = msg;
         }
 
         // O(1) incremental KPI update — no 13,000-row scan on keystroke
@@ -2694,10 +2840,282 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _entrySnapshots[entry] = next;
 
         NotifyAggregateStats();
+        OnPropertyChanged(nameof(ZenTableProgressRatio));
+        OnPropertyChanged(nameof(ZenTableProgressLabel));
 
         if (ReferenceEquals(entry, SelectedEntry))
         {
             RefreshLintSpans();
+        }
+    }
+
+    public void UpdateZenFieldOverflow(string fieldName, double overflowLines)
+    {
+        var entry = SelectedEntry;
+        var table = SelectedTable;
+        if (entry == null || table == null) return;
+
+        var card = ZenFields.FirstOrDefault(f => f.FieldName.Equals(fieldName, StringComparison.OrdinalIgnoreCase));
+        if (card != null)
+        {
+            card.OverflowLines = overflowLines;
+        }
+
+        int approxLines = overflowLines >= 0.5 ? Math.Max(1, (int)Math.Ceiling(overflowLines)) : 0;
+        if (!_fieldOverflowWarnings.TryGetValue(entry, out var map))
+        {
+            if (approxLines == 0)
+            {
+                RefreshZenPreviewOverflowMessage();
+                return;
+            }
+            map = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            _fieldOverflowWarnings[entry] = map;
+        }
+
+        bool changed = false;
+        if (approxLines > 0)
+        {
+            if (!map.TryGetValue(fieldName, out int prev) || prev != approxLines)
+            {
+                map[fieldName] = approxLines;
+                changed = true;
+            }
+        }
+        else if (map.Remove(fieldName))
+        {
+            changed = true;
+        }
+
+        RefreshZenPreviewOverflowMessage();
+        if (changed)
+        {
+            ApplyLintValidation(entry, table);
+        }
+    }
+
+    private void RefreshZenPreviewOverflowMessage()
+    {
+        var overflowing = ZenFields.Where(f => f.HasOverflow).ToList();
+        if (overflowing.Count == 0)
+        {
+            ZenPreviewOverflowMessage = string.Empty;
+            return;
+        }
+        var parts = overflowing.Select(f => $"{f.FieldName} ({f.OverflowLabel})");
+        ZenPreviewOverflowMessage = $"Card overflow: {string.Join(", ", parts)}";
+    }
+
+    public void RebuildZenFields()
+    {
+        ZenFields.Clear();
+        _zenPreviewOverflowMessage = string.Empty;
+        OnPropertyChanged(nameof(ZenPreviewOverflowMessage));
+        OnPropertyChanged(nameof(HasZenPreviewOverflow));
+
+        var entry = SelectedEntry;
+        if (entry == null || !IsStructuredZenEntry)
+        {
+            ZenActiveFieldName = string.Empty;
+            return;
+        }
+
+        var srcSegs = entry.IsCombinedAlmanac
+            ? new FieldSegment[]
+            {
+                new("Name", entry.AlmanacSourceName),
+                new("Info", entry.AlmanacSourceInfo),
+                new("Introduce", entry.AlmanacSourceIntroduce)
+            }
+            : FieldSegment.Parse(entry.SourceChinese);
+
+        var enSegs = entry.IsCombinedAlmanac
+            ? new FieldSegment[]
+            {
+                new("Name", entry.AlmanacEnglishName),
+                new("Info", entry.AlmanacEnglishInfo),
+                new("Introduce", entry.AlmanacEnglishIntroduce)
+            }
+            : FieldSegment.Parse(entry.EnglishReference);
+
+        var tgtSegs = entry.IsCombinedAlmanac
+            ? new FieldSegment[]
+            {
+                new("Name", entry.AlmanacName),
+                new("Info", entry.AlmanacInfo),
+                new("Introduce", entry.AlmanacIntroduce)
+            }
+            : FieldSegment.Parse(entry.TargetText);
+
+        var origSegs = entry.IsCombinedAlmanac
+            ? FieldSegment.Parse(entry.OriginalTargetText)
+            : FieldSegment.Parse(entry.OriginalTargetText);
+
+        var orderedNames = FieldSegment.GetOrderedFieldNames(srcSegs, enSegs, tgtSegs);
+        int tabOrder = 1;
+        foreach (var name in orderedNames)
+        {
+            var srcVal = srcSegs.FirstOrDefault(s => s.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.Text ?? string.Empty;
+            var enVal = enSegs.FirstOrDefault(s => s.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.Text ?? string.Empty;
+            var tgtSeg = tgtSegs.FirstOrDefault(s => s.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+            var origSeg = origSegs.FirstOrDefault(s => s.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+
+            bool isMissing = !entry.IsCombinedAlmanac && tgtSeg == null;
+            var tgtVal = tgtSeg?.Text ?? string.Empty;
+            var origVal = origSeg?.Text ?? string.Empty;
+
+            var card = new ZenFieldCard(tgtVal, origVal, isMissing, OnZenFieldTargetChanged)
+            {
+                FieldName = name,
+                Label = FieldSegment.GetFieldDisplayLabel(name),
+                SourceText = srcVal,
+                EnglishText = enVal,
+                TabIndexOrder = tabOrder++
+            };
+
+            if (_fieldOverflowWarnings.TryGetValue(entry, out var map) && map.TryGetValue(name, out int over))
+            {
+                card.OverflowLines = over;
+            }
+
+            ZenFields.Add(card);
+        }
+
+        if (ZenFields.Count > 0)
+        {
+            ZenActiveFieldName = ZenFields[0].FieldName;
+        }
+        RefreshZenFieldLints();
+        RefreshZenPreviewOverflowMessage();
+    }
+
+    private void OnZenFieldTargetChanged(ZenFieldCard card, string newValue)
+    {
+        if (_isUpdatingZenFields || SelectedEntry == null) return;
+        _isUpdatingZenFields = true;
+        try
+        {
+            if (SelectedEntry.IsCombinedAlmanac)
+            {
+                switch (card.FieldName)
+                {
+                    case "Name":
+                        SelectedEntry.AlmanacName = newValue;
+                        break;
+                    case "Info":
+                        SelectedEntry.AlmanacInfo = newValue;
+                        break;
+                    case "Introduce":
+                        SelectedEntry.AlmanacIntroduce = newValue;
+                        break;
+                    default:
+                        var segs = ZenFields.Select(f => new FieldSegment(f.FieldName, f.TargetText)).ToList();
+                        SelectedEntry.TargetText = FieldSegment.Compose(segs);
+                        break;
+                }
+            }
+            else
+            {
+                var segs = ZenFields.Select(f => new FieldSegment(f.FieldName, f.TargetText)).ToList();
+                SelectedEntry.TargetText = FieldSegment.Compose(segs);
+            }
+            NotifyAlmanacPreview();
+            RefreshZenFieldLints();
+        }
+        finally
+        {
+            _isUpdatingZenFields = false;
+        }
+    }
+
+    public void SyncZenFieldsFromEntry()
+    {
+        if (_isUpdatingZenFields || SelectedEntry == null || ZenFields.Count == 0) return;
+        _isUpdatingZenFields = true;
+        try
+        {
+            var entry = SelectedEntry;
+            var tgtSegs = entry.IsCombinedAlmanac
+                ? new FieldSegment[]
+                {
+                    new("Name", entry.AlmanacName),
+                    new("Info", entry.AlmanacInfo),
+                    new("Introduce", entry.AlmanacIntroduce)
+                }
+                : FieldSegment.Parse(entry.TargetText);
+
+            foreach (var card in ZenFields)
+            {
+                var seg = tgtSegs.FirstOrDefault(s => s.Name.Equals(card.FieldName, StringComparison.OrdinalIgnoreCase));
+                card.SetTargetWithoutCallback(seg?.Text ?? string.Empty);
+            }
+            NotifyAlmanacPreview();
+            RefreshZenFieldLints();
+        }
+        finally
+        {
+            _isUpdatingZenFields = false;
+        }
+    }
+
+    public void CopyZenFieldFromEnglish(ZenFieldCard card)
+    {
+        if (SelectedEntry == null || SelectedEntry.IsProtected) return;
+        UndoService.EnsureInitialized(SelectedEntry, 0, card.FieldName);
+        card.TargetText = card.EnglishText;
+        UndoService.RecordEdit(SelectedEntry, SelectedEntry.TargetText, card.TargetText.Length, forceNewStep: true, fieldName: card.FieldName);
+    }
+
+    public void RevertZenField(ZenFieldCard card)
+    {
+        if (SelectedEntry == null || SelectedEntry.IsProtected) return;
+        UndoService.EnsureInitialized(SelectedEntry, 0, card.FieldName);
+        card.TargetText = card.OriginalTargetText;
+        UndoService.RecordEdit(SelectedEntry, SelectedEntry.TargetText, card.TargetText.Length, forceNewStep: true, fieldName: card.FieldName);
+    }
+
+    public void ApplyZenFieldTagQuickFix(ZenFieldCard card)
+    {
+        var fix = card.TagQuickFix;
+        if (fix == null || SelectedEntry == null || SelectedEntry.IsProtected) return;
+        UndoService.EnsureInitialized(SelectedEntry, 0, card.FieldName);
+
+        var cur = card.TargetText ?? string.Empty;
+        int start = Math.Clamp(fix.Start, 0, cur.Length);
+        int len = Math.Clamp(fix.Length, 0, cur.Length - start);
+        var updated = cur.Remove(start, len).Insert(start, fix.Replacement);
+        card.TargetText = updated;
+        UndoService.RecordEdit(SelectedEntry, SelectedEntry.TargetText, start + fix.Replacement.Length, forceNewStep: true, fieldName: card.FieldName);
+    }
+
+    private void RefreshZenFieldLints()
+    {
+        if (SelectedEntry == null || SelectedLocale == null || ZenFields.Count == 0) return;
+
+        foreach (var card in ZenFields)
+        {
+            var spans = TranslationLinter.GetSpans(
+                card.TargetText, card.SourceText,
+                $"{SelectedEntry.Key}.{card.FieldName.ToLowerInvariant()}",
+                TableKind.AlmanacPlants, SelectedLocale.Code);
+            card.LintSpans = spans;
+            card.TagPairs = TranslationLinter.GetMatchedTagPairs(card.TargetText);
+            card.TagQuickFix = TranslationLinter.FindTagQuickFix(card.TargetText);
+
+            var tmp = new TranslationEntry
+            {
+                Key = $"{SelectedEntry.Key}.{card.FieldName.ToLowerInvariant()}",
+                SourceChinese = card.SourceText,
+                EnglishReference = card.EnglishText
+            };
+            tmp.SetTargetSilently(card.TargetText);
+            var warn = TranslationLinter.Validate(tmp, TableKind.AlmanacPlants, SelectedLocale.Code);
+            if (card.HasOverflow)
+            {
+                var over = $"Exceeds card area ({card.OverflowLabel}).";
+                warn = string.IsNullOrEmpty(warn) ? over : $"{warn} {over}";
+            }
+            card.Warning = warn;
         }
     }
 
@@ -3504,6 +3922,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.ShowInspectorReference = ShowInspectorReference;
         _settings.ShowInspectorPreview = ShowInspectorPreview;
         _settings.SyncZenScroll = SyncZenScroll;
+        _settings.ZenTagDisplayMode = ZenTagDisplayMode;
         _settings.SearchScope = SelectedSearchScope.ToString();
         _settings.SearchCaseSensitive = FindReplaceCaseSensitive;
         _settings.SearchUseRegex = FindReplaceUseRegex;
@@ -3535,6 +3954,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
         if (leftRatio is >= 0.15 and <= 0.65) _settings.ZenLeftColumnRatio = leftRatio;
         if (editorRowRatio is >= 0.25 and <= 0.85) _settings.ZenEditorRowRatio = editorRowRatio;
         if (sourceRowRatio is >= 0.20 and <= 0.75) _settings.ZenSourceRowRatio = sourceRowRatio;
+        SettingsService.Save(_settings);
+    }
+
+    public void SaveZenFieldsColumnRatio(double fieldsRatio)
+    {
+        if (fieldsRatio is >= 0.35 and <= 0.80) _settings.ZenFieldsColumnRatio = fieldsRatio;
         SettingsService.Save(_settings);
     }
 

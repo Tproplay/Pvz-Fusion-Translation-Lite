@@ -122,6 +122,19 @@ public partial class MainWindow : Window
         double sourceRatio = Math.Clamp(s.ZenSourceRowRatio, 0.20, 0.75);
         ZenSourceRow.Height = new GridLength(sourceRatio, GridUnitType.Star);
         ZenEnglishRow.Height = new GridLength(1.0 - sourceRatio, GridUnitType.Star);
+
+        double fieldsRatio = Math.Clamp(s.ZenFieldsColumnRatio, 0.38, 0.78);
+        ZenFieldsCol.Width = new GridLength(fieldsRatio, GridUnitType.Star);
+        ZenStructuredPreviewCol.Width = new GridLength(1.0 - fieldsRatio, GridUnitType.Star);
+        SyncZenTagModeButtons();
+    }
+
+    private void SyncZenTagModeButtons()
+    {
+        var mode = Vm.ZenTagDisplayMode;
+        if (TagModeShowBtn != null) TagModeShowBtn.IsChecked = mode == "Show";
+        if (TagModeDimBtn != null) TagModeDimBtn.IsChecked = mode == "Dim";
+        if (TagModeHideBtn != null) TagModeHideBtn.IsChecked = mode == "Hide";
     }
 
     private void OnZenSplitterDragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
@@ -139,6 +152,11 @@ public partial class MainWindow : Window
     private void UpdateZenSyncScrollVisibility()
     {
         if (ZenSyncScrollCheckBox == null) return;
+        if (Vm.IsStructuredZenEntry)
+        {
+            ZenSyncScrollCheckBox.Visibility = Visibility.Collapsed;
+            return;
+        }
         var srcSv = FindDescendantScrollViewer(ZenSourceBox);
         var tgtSv = FindDescendantScrollViewer(ZenTargetEditorBox);
         bool bothOverflow = srcSv != null && tgtSv != null
@@ -456,6 +474,14 @@ public partial class MainWindow : Window
             if (Vm.ActiveSection == "Editor")
             {
                 Vm.SelectNextUntranslated();
+                e.Handled = true;
+            }
+        }
+        else if (mods == ModifierKeys.Control && key == Key.G)
+        {
+            if (Vm.IsZenMode && Vm.ZenEntryTotalCount > 0)
+            {
+                OpenZenJumpInput();
                 e.Handled = true;
             }
         }
@@ -1904,6 +1930,333 @@ public partial class MainWindow : Window
         if (BuildLogList.Items.Count > 0)
         {
             BuildLogList.ScrollIntoView(BuildLogList.Items[^1]);
+        }
+    }
+
+    // --- Structured Zen Mode Handlers ---
+
+    private TextBox? _activeZenFieldEditor;
+    private bool _isZenNarrowLayout;
+
+    private void OnZenStructuredGridSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (ZenStructuredGrid == null) return;
+        bool narrow = e.NewSize.Width > 0 && e.NewSize.Width < 1300;
+        if (narrow == _isZenNarrowLayout) return;
+        _isZenNarrowLayout = narrow;
+
+        if (narrow)
+        {
+            // Move preview below fields
+            ZenFieldsCol.Width = new GridLength(1, GridUnitType.Star);
+            ZenStructuredSplitterCol.Width = new GridLength(0);
+            ZenStructuredPreviewCol.Width = new GridLength(0);
+            ZenStructuredPreviewCol.MinWidth = 0;
+
+            ZenFieldsRow.Height = new GridLength(1.4, GridUnitType.Star);
+            ZenStructuredSplitterRow.Height = new GridLength(8);
+            ZenStructuredPreviewRow.Height = new GridLength(1.0, GridUnitType.Star);
+
+            Grid.SetColumn(ZenFieldsPanel, 0);
+            Grid.SetRow(ZenFieldsPanel, 0);
+            Grid.SetColumn(ZenStructuredSplitter, 0);
+            Grid.SetRow(ZenStructuredSplitter, 1);
+            ZenStructuredSplitter.Width = double.NaN;
+            ZenStructuredSplitter.Height = 8;
+            Grid.SetColumn(ZenStructuredPreviewPanel, 0);
+            Grid.SetRow(ZenStructuredPreviewPanel, 2);
+        }
+        else
+        {
+            // Side-by-side: fields left (~62%), sticky preview right (~38%)
+            double ratio = Math.Clamp(Vm.Settings.ZenFieldsColumnRatio, 0.38, 0.78);
+            ZenFieldsCol.Width = new GridLength(ratio, GridUnitType.Star);
+            ZenStructuredSplitterCol.Width = new GridLength(8);
+            ZenStructuredPreviewCol.Width = new GridLength(1.0 - ratio, GridUnitType.Star);
+            ZenStructuredPreviewCol.MinWidth = 280;
+
+            ZenFieldsRow.Height = new GridLength(1, GridUnitType.Star);
+            ZenStructuredSplitterRow.Height = new GridLength(0);
+            ZenStructuredPreviewRow.Height = new GridLength(0);
+
+            Grid.SetColumn(ZenFieldsPanel, 0);
+            Grid.SetRow(ZenFieldsPanel, 0);
+            Grid.SetColumn(ZenStructuredSplitter, 1);
+            Grid.SetRow(ZenStructuredSplitter, 0);
+            ZenStructuredSplitter.Width = 8;
+            ZenStructuredSplitter.Height = double.NaN;
+            Grid.SetColumn(ZenStructuredPreviewPanel, 2);
+            Grid.SetRow(ZenStructuredPreviewPanel, 0);
+        }
+    }
+
+    private void OnZenStructuredSplitterDragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
+    {
+        if (_isZenNarrowLayout) return;
+        double totalW = ZenFieldsCol.ActualWidth + ZenStructuredPreviewCol.ActualWidth;
+        if (totalW > 0)
+        {
+            Vm.SaveZenFieldsColumnRatio(ZenFieldsCol.ActualWidth / totalW);
+        }
+    }
+
+    private void OnZenTagModeClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Primitives.ToggleButton btn && btn.Tag is string mode)
+        {
+            Vm.ZenTagDisplayMode = mode;
+            SyncZenTagModeButtons();
+        }
+    }
+
+    private void OpenZenJumpInput()
+    {
+        ZenJumpTriggerBtn.Visibility = Visibility.Collapsed;
+        ZenJumpInputBox.Text = Vm.ZenEntryNumber > 0 ? Vm.ZenEntryNumber.ToString() : string.Empty;
+        ZenJumpInputBox.Visibility = Visibility.Visible;
+        ZenJumpInputBox.Focus();
+        ZenJumpInputBox.SelectAll();
+    }
+
+    private void CloseZenJumpInput(bool commit)
+    {
+        if (commit && int.TryParse(ZenJumpInputBox.Text.Trim(), out int num))
+        {
+            Vm.JumpToEntryNumber(num);
+        }
+        ZenJumpInputBox.Visibility = Visibility.Collapsed;
+        ZenJumpTriggerBtn.Visibility = Visibility.Visible;
+    }
+
+    private void OnZenJumpTriggerClick(object sender, RoutedEventArgs e) => OpenZenJumpInput();
+
+    private void OnZenJumpInputKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            CloseZenJumpInput(commit: true);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape)
+        {
+            CloseZenJumpInput(commit: false);
+            e.Handled = true;
+        }
+    }
+
+    private void OnZenJumpInputLostFocus(object sender, RoutedEventArgs e)
+    {
+        if (ZenJumpInputBox.IsVisible)
+        {
+            CloseZenJumpInput(commit: false);
+        }
+    }
+
+    private void OnZenFieldEditorGotFocus(object sender, RoutedEventArgs e)
+    {
+        if (sender is TextBox tb && tb.DataContext is PvzFusionLocalizer.Models.ZenFieldCard card)
+        {
+            _activeZenFieldEditor = tb;
+            _activeTagEditor = tb;
+            Vm.ZenActiveFieldName = card.FieldName;
+            Vm.UndoService.EnsureInitialized(Vm.SelectedEntry, tb.CaretIndex, card.FieldName);
+        }
+    }
+
+    private void OnZenFieldEditorTextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (_isApplyingUndoRedo || sender is not TextBox tb || tb.DataContext is not PvzFusionLocalizer.Models.ZenFieldCard card || Vm.SelectedEntry == null)
+        {
+            return;
+        }
+        Vm.UndoService.RecordEdit(Vm.SelectedEntry, Vm.SelectedEntry.TargetText, tb.CaretIndex, fieldName: card.FieldName);
+    }
+
+    private void OnZenFieldEditorPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (sender is TextBox tb && tb.DataContext is PvzFusionLocalizer.Models.ZenFieldCard card && Vm.SelectedEntry != null)
+        {
+            var mods = Keyboard.Modifiers;
+            if (mods == ModifierKeys.Control && e.Key == Key.Z)
+            {
+                if (Vm.UndoService.TryUndo(Vm.SelectedEntry, out var undoText, out var undoCaret, out var undoField))
+                {
+                    ApplyStructuredUndoRedo(undoText, undoCaret, undoField);
+                }
+                e.Handled = true;
+                return;
+            }
+            if ((mods == ModifierKeys.Control && e.Key == Key.Y)
+                || (mods == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.Z))
+            {
+                if (Vm.UndoService.TryRedo(Vm.SelectedEntry, out var redoText, out var redoCaret, out var redoField))
+                {
+                    ApplyStructuredUndoRedo(redoText, redoCaret, redoField);
+                }
+                e.Handled = true;
+                return;
+            }
+        }
+
+        OnEditorPreviewKeyDown(sender, e);
+    }
+
+    private void ApplyStructuredUndoRedo(string targetText, int caretIndex, string fieldName)
+    {
+        if (Vm.SelectedEntry == null) return;
+        _isApplyingUndoRedo = true;
+        try
+        {
+            Vm.SelectedEntry.TargetText = targetText;
+            Vm.SyncZenFieldsFromEntry();
+            if (!string.IsNullOrEmpty(fieldName))
+            {
+                FocusZenFieldEditor(fieldName, caretIndex);
+            }
+        }
+        finally
+        {
+            _isApplyingUndoRedo = false;
+        }
+    }
+
+    private void FocusZenFieldEditor(string fieldName, int? caretIndex = null)
+    {
+        Vm.ZenActiveFieldName = fieldName;
+        Dispatcher.BeginInvoke(() =>
+        {
+            foreach (var tb in FindVisualChildren<TextBox>(ZenFieldsItemsControl))
+            {
+                if (tb.Tag is string tag && tag.Equals(fieldName, StringComparison.OrdinalIgnoreCase))
+                {
+                    tb.Focus();
+                    tb.BringIntoView();
+                    if (caretIndex.HasValue)
+                    {
+                        tb.CaretIndex = Math.Clamp(caretIndex.Value, 0, tb.Text.Length);
+                    }
+                    _activeZenFieldEditor = tb;
+                    break;
+                }
+            }
+        });
+    }
+
+    private void OnPreviewRegionClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.Tag is string fieldName)
+        {
+            FocusZenFieldEditor(fieldName);
+            e.Handled = true;
+        }
+    }
+
+    private void OnZenFieldCopyEnglishClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is PvzFusionLocalizer.Models.ZenFieldCard card)
+        {
+            Vm.CopyZenFieldFromEnglish(card);
+            FocusZenFieldEditor(card.FieldName, card.TargetText.Length);
+        }
+    }
+
+    private void OnZenFieldRevertClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is PvzFusionLocalizer.Models.ZenFieldCard card)
+        {
+            Vm.RevertZenField(card);
+            FocusZenFieldEditor(card.FieldName, card.TargetText.Length);
+        }
+    }
+
+    private void OnZenFieldTagQuickFixClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is PvzFusionLocalizer.Models.ZenFieldCard card)
+        {
+            Vm.ApplyZenFieldTagQuickFix(card);
+            FocusZenFieldEditor(card.FieldName);
+        }
+    }
+
+    private void WrapActiveZenFieldSelection(string openTag, string closeTag)
+    {
+        var tb = _activeZenFieldEditor;
+        if (tb == null || tb.DataContext is not PvzFusionLocalizer.Models.ZenFieldCard card || Vm.SelectedEntry == null || Vm.SelectedEntry.IsProtected)
+        {
+            return;
+        }
+
+        Vm.UndoService.EnsureInitialized(Vm.SelectedEntry, tb.CaretIndex, card.FieldName);
+        int start = tb.SelectionStart;
+        int len = tb.SelectionLength;
+        string selected = len > 0 ? tb.SelectedText : string.Empty;
+        string replacement = $"{openTag}{selected}{closeTag}";
+
+        using (tb.DeclareChangeBlock())
+        {
+            tb.Select(start, len);
+            tb.SelectedText = replacement;
+        }
+        int newCaret = len > 0 ? start + replacement.Length : start + openTag.Length;
+        tb.CaretIndex = Math.Clamp(newCaret, 0, tb.Text.Length);
+        tb.Focus();
+        Vm.UndoService.RecordEdit(Vm.SelectedEntry, Vm.SelectedEntry.TargetText, tb.CaretIndex, forceNewStep: true, fieldName: card.FieldName);
+    }
+
+    private void OnZenFormatBoldClick(object sender, RoutedEventArgs e) => WrapActiveZenFieldSelection("<b>", "</b>");
+    private void OnZenFormatItalicClick(object sender, RoutedEventArgs e) => WrapActiveZenFieldSelection("<i>", "</i>");
+    private void OnZenFormatSizeClick(object sender, RoutedEventArgs e) => WrapActiveZenFieldSelection("<size=36>", "</size>");
+
+    private void OnZenFormatColorClick(object sender, RoutedEventArgs e)
+    {
+        var tb = _activeZenFieldEditor;
+        if (tb == null || Vm.SelectedEntry == null || Vm.SelectedEntry.IsProtected) return;
+        var existingTag = TextBoxLintSquiggles.FindColorTagAtIndex(tb, tb.CaretIndex);
+        UnityColorPickerPopup.OpenForTextBox(tb, existingTag, sender as UIElement ?? tb);
+    }
+
+    private void OnZenPreviewBlockSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (!Vm.IsStructuredZenEntry || sender is not FrameworkElement fe) return;
+
+        string? fieldName = null;
+        double maxHeight = 0;
+
+        if (ReferenceEquals(fe, ZenPreviewNameBlock))
+        {
+            fieldName = "Name";
+            maxHeight = PvzFusionLocalizer.Models.AlmanacCardMetrics.NameMaxHeight;
+        }
+        else if (ReferenceEquals(fe, ZenPreviewInfoBlock))
+        {
+            fieldName = "Info";
+            maxHeight = PvzFusionLocalizer.Models.AlmanacCardMetrics.InfoMaxHeight;
+        }
+        else if (ReferenceEquals(fe, ZenPreviewIntroduceBlock))
+        {
+            fieldName = "Introduce";
+            maxHeight = PvzFusionLocalizer.Models.AlmanacCardMetrics.IntroduceMaxHeight;
+        }
+
+        if (fieldName == null) return;
+        double excess = e.NewSize.Height - maxHeight;
+        double overflowLines = excess > PvzFusionLocalizer.Models.AlmanacCardMetrics.OverflowTolerancePx
+            ? excess / PvzFusionLocalizer.Models.AlmanacCardMetrics.ApproxLineHeight
+            : 0.0;
+        Vm.UpdateZenFieldOverflow(fieldName, overflowLines);
+    }
+
+    private static IEnumerable<T> FindVisualChildren<T>(DependencyObject root) where T : DependencyObject
+    {
+        int count = VisualTreeHelper.GetChildrenCount(root);
+        for (int i = 0; i < count; i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is T typed) yield return typed;
+            foreach (var grandChild in FindVisualChildren<T>(child))
+            {
+                yield return grandChild;
+            }
         }
     }
 }

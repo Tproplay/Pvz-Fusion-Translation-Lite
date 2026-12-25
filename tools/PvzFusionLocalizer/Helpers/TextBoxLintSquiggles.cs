@@ -178,12 +178,13 @@ public static class TextBoxLintSquiggles
     {
         private static readonly Dictionary<Color, Brush> BrushCache = new();
         private static readonly Pen YellowSquigglePen = CreateFrozenPen(Color.FromRgb(0xFA, 0xCC, 0x15), 1.4);
-        private static readonly Brush[] PairTextBrushes = CreatePairTextBrushes();
 
         private IReadOnlyList<LintSpan> _spans = Array.Empty<LintSpan>();
         private IReadOnlyList<TagPairSpan> _tagPairs = Array.Empty<TagPairSpan>();
         private string _cachedText = string.Empty;
         private Brush? _cachedDefaultBrush;
+        private Brush? _cachedTagBrush;
+        private Brush? _cachedPlaceholderBrush;
         private Brush[] _charBrushes = Array.Empty<Brush>();
 
         public LintSquiggleAdorner(TextBox adornedElement) : base(adornedElement)
@@ -212,26 +213,6 @@ public static class TextBoxLintSquiggles
             };
             pen.Freeze();
             return pen;
-        }
-
-        private static Brush[] CreatePairTextBrushes()
-        {
-            Color[] colors =
-            {
-                Color.FromRgb(0x38, 0xBD, 0xF8), // Cyan
-                Color.FromRgb(0xC0, 0x84, 0xFC), // Violet
-                Color.FromRgb(0x34, 0xD3, 0x99), // Emerald
-                Color.FromRgb(0xF4, 0x72, 0xB6), // Pink
-                Color.FromRgb(0xFB, 0x92, 0x3C), // Orange
-                Color.FromRgb(0x60, 0xA5, 0xFA), // Blue
-            };
-
-            var result = new Brush[colors.Length];
-            for (int i = 0; i < colors.Length; i++)
-            {
-                result[i] = GetFrozenBrush(colors[i]);
-            }
-            return result;
         }
 
         public void Update(IReadOnlyList<LintSpan>? spans, IReadOnlyList<TagPairSpan>? tagPairs)
@@ -294,51 +275,38 @@ public static class TextBoxLintSquiggles
         private void EnsureCharBrushes(TextBox tb, string text)
         {
             var defaultBrush = tb.TryFindResource("TextPrimaryBrush") as Brush ?? Brushes.White;
-            if (ReferenceEquals(_cachedText, text) && ReferenceEquals(_cachedDefaultBrush, defaultBrush) && _charBrushes.Length == text.Length)
+            var tagBrush = tb.TryFindResource("TagBrush") as Brush ?? GetFrozenBrush(Color.FromArgb(0xB3, 0xCB, 0xD5, 0xE1));
+            var placeholderBrush = tb.TryFindResource("PlaceholderBrush") as Brush ?? GetFrozenBrush(Color.FromRgb(0x38, 0xBD, 0xF8));
+
+            if (ReferenceEquals(_cachedText, text)
+                && ReferenceEquals(_cachedDefaultBrush, defaultBrush)
+                && ReferenceEquals(_cachedTagBrush, tagBrush)
+                && ReferenceEquals(_cachedPlaceholderBrush, placeholderBrush)
+                && _charBrushes.Length == text.Length)
             {
                 return;
             }
 
             _cachedText = text;
             _cachedDefaultBrush = defaultBrush;
+            _cachedTagBrush = tagBrush;
+            _cachedPlaceholderBrush = placeholderBrush;
             var brushes = new Brush[text.Length];
             Array.Fill(brushes, defaultBrush);
 
-            foreach (var pair in _tagPairs.Where(p => p.TagName == "color").OrderBy(p => p.OpenStart))
+            // Highlight all rich-text tags uniformly with muted TagBrush (never game color values)
+            foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(
+                         text,
+                         @"</?(?:color|b|i|u|size|align|alpha)(?:=[^>]+)?>",
+                         System.Text.RegularExpressions.RegexOptions.IgnoreCase))
             {
-                var parsed = RichTextHelper.TryParseUnityColor(pair.ColorArg);
-                if (!parsed.HasValue) continue;
-
-                var b = GetFrozenBrush(parsed.Value);
-                int spanEnd = pair.CloseStart >= 0
-                    ? Math.Min(text.Length, pair.CloseStart + pair.CloseLength)
-                    : text.Length;
-                for (int i = Math.Max(0, pair.OpenStart); i < spanEnd; i++)
+                for (int i = m.Index; i < Math.Min(text.Length, m.Index + m.Length); i++)
                 {
-                    brushes[i] = b;
+                    brushes[i] = tagBrush;
                 }
             }
 
-            foreach (var pair in _tagPairs.Where(p => p.TagName != "color"))
-            {
-                var b = pair.CloseStart >= 0
-                    ? PairTextBrushes[Math.Abs(pair.PairIndex) % PairTextBrushes.Length]
-                    : GetFrozenBrush(Color.FromRgb(0xF5, 0x9E, 0x0B));
-                for (int i = Math.Max(0, pair.OpenStart); i < Math.Min(text.Length, pair.OpenStart + pair.OpenLength); i++)
-                {
-                    brushes[i] = b;
-                }
-                if (pair.CloseStart >= 0)
-                {
-                    for (int i = Math.Max(0, pair.CloseStart); i < Math.Min(text.Length, pair.CloseStart + pair.CloseLength); i++)
-                    {
-                        brushes[i] = b;
-                    }
-                }
-            }
-
-            // Highlight placeholders ({0}, {1}, $1) in Info blue
-            var placeholderBrush = GetFrozenBrush(Color.FromRgb(0x38, 0xBD, 0xF8));
+            // Highlight placeholders ({0}, {1}, $1) in Info blue (PlaceholderBrush)
             foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, @"\{[0-9]+\}|\$[0-9]+"))
             {
                 for (int i = m.Index; i < Math.Min(text.Length, m.Index + m.Length); i++)
