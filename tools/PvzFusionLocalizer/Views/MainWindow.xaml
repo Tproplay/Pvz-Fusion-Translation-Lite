@@ -1441,6 +1441,12 @@
                                                  KeyDown="OnZenJumpInputKeyDown"
                                                  LostFocus="OnZenJumpInputLostFocus"
                                                  ToolTip="Enter entry number and press Enter (Esc to cancel)"/>
+                                        <TextBlock Text="{Binding ZenTableProgressPercentText}"
+                                                   FontSize="11.5"
+                                                   Foreground="{DynamicResource TextMutedBrush}"
+                                                   Margin="8,0,0,0"
+                                                   VerticalAlignment="Center"
+                                                   ToolTip="{Binding ZenTableProgressLabel}"/>
                                     </StackPanel>
 
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
@@ -1454,7 +1460,25 @@
                                                 IsEnabled="{Binding SelectedEntry.IsModified, FallbackValue=False}"
                                                 Margin="0,0,6,0"
                                                 ToolTip="Revert entire entry to last saved value (Ctrl+R)"/>
-                                        <Button Content="Save (Ctrl+S)" Style="{StaticResource PrimaryButton}" Click="OnSaveClick" Margin="0,0,8,0"/>
+                                        <Button Style="{StaticResource PrimaryButton}"
+                                                Click="OnSaveClick"
+                                                IsEnabled="{Binding HasCurrentTableUnsaved}"
+                                                Margin="0,0,8,0"
+                                                ToolTip="Save current table (Ctrl+S)">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Save (Ctrl+S)" VerticalAlignment="Center"/>
+                                                <Border Background="#FFFFFF"
+                                                        CornerRadius="9"
+                                                        Padding="6,1"
+                                                        Margin="7,0,0,0"
+                                                        Visibility="{Binding CurrentTableUnsavedCount, Converter={StaticResource IntPosToVis}}">
+                                                    <TextBlock Text="{Binding CurrentTableUnsavedCount}"
+                                                               FontSize="11"
+                                                               FontWeight="Bold"
+                                                               Foreground="#047857"/>
+                                                </Border>
+                                            </StackPanel>
+                                        </Button>
                                         <CheckBox x:Name="ZenSyncScrollCheckBox"
                                                   Content="Sync Scroll"
                                                   IsChecked="{Binding SyncZenScroll}"
@@ -1477,12 +1501,12 @@
                                 </Grid>
 
                                 <!-- Thin table translation progress bar -->
-                                <ProgressBar Height="3"
+                                <ProgressBar Height="2"
                                              Minimum="0"
                                              Maximum="1"
                                              Value="{Binding ZenTableProgressRatio, Mode=OneWay}"
                                              Foreground="{DynamicResource AccentBrush}"
-                                             Background="{DynamicResource ElevatedBgBrush}"
+                                             Background="{DynamicResource BorderBrush}"
                                              BorderThickness="0"
                                              Margin="0,8,0,0"
                                              ToolTip="{Binding ZenTableProgressLabel}"/>
@@ -1585,14 +1609,16 @@
                                                                             ToolTip="Wrap selection in &lt;size=36&gt;...&lt;/size&gt;"/>
                                                                 </StackPanel>
 
-                                                                <!-- Copy from English -->
-                                                                <Button Style="{StaticResource IconButton}"
-                                                                        Width="26" Height="26" FontSize="12"
-                                                                        Content="&#xE896;"
-                                                                        Margin="0,0,3,0"
+                                                                <!-- Copy EN button -->
+                                                                <Button Style="{StaticResource SecondaryButton}"
+                                                                        Content="Copy EN"
+                                                                        Height="26"
+                                                                        Padding="8,0"
+                                                                        FontSize="11"
+                                                                        Margin="0,0,4,0"
                                                                         Click="OnZenFieldCopyEnglishClick"
-                                                                        ToolTip="Copy from English"
-                                                                        AutomationProperties.Name="Copy from English"/>
+                                                                        ToolTip="Replace this field with the English text"
+                                                                        AutomationProperties.Name="Copy EN"/>
                                                                 <!-- Revert field -->
                                                                 <Button Style="{StaticResource IconButton}"
                                                                         Width="26" Height="26" FontSize="12"
@@ -1751,16 +1777,15 @@
                                                     CornerRadius="10"
                                                     Padding="14,12,14,14">
                                                 <DockPanel>
-                                                    <!-- Clickable Name Region -->
+                                                    <!-- Clickable Name Region (matches in-game Almanac title verbatim, no tooltip) -->
                                                     <Border DockPanel.Dock="Top"
                                                             Cursor="Hand"
-                                                            CornerRadius="4"
-                                                            Padding="4,2"
+                                                            CornerRadius="{DynamicResource RadiusSm}"
+                                                            Padding="7,5"
                                                             Margin="0,0,0,8"
                                                             BorderThickness="2"
                                                             MouseLeftButtonDown="OnPreviewRegionClick"
-                                                            Tag="Name"
-                                                            ToolTip="{Binding AlmanacCardHeaderTooltip}">
+                                                            Tag="Name">
                                                         <Border.Style>
                                                             <Style TargetType="Border">
                                                                 <Setter Property="BorderBrush" Value="Transparent"/>
@@ -1794,8 +1819,8 @@
                                                         <StackPanel>
                                                             <!-- Clickable Info Region -->
                                                             <Border Cursor="Hand"
-                                                                    CornerRadius="4"
-                                                                    Padding="4"
+                                                                    CornerRadius="{DynamicResource RadiusSm}"
+                                                                    Padding="7,6"
                                                                     Margin="0,0,0,8"
                                                                     BorderThickness="2"
                                                                     MouseLeftButtonDown="OnPreviewRegionClick"
@@ -1820,8 +1845,8 @@
 
                                                             <!-- Clickable Introduce Region -->
                                                             <Border Cursor="Hand"
-                                                                    CornerRadius="4"
-                                                                    Padding="4"
+                                                                    CornerRadius="{DynamicResource RadiusSm}"
+                                                                    Padding="7,6"
                                                                     BorderThickness="2"
                                                                     MouseLeftButtonDown="OnPreviewRegionClick"
                                                                     Tag="Introduce"
@@ -1848,14 +1873,15 @@
                                             </Border>
                                             </Viewbox>
 
-                                            <!-- Overflow Warning Banner directly under preview card (clickable field names) -->
-                                            <Border Background="{DynamicResource WarningSoftBrush}"
-                                                    BorderBrush="{DynamicResource WarningBrush}"
-                                                    BorderThickness="1"
-                                                    CornerRadius="{DynamicResource RadiusSm}"
-                                                    Padding="9,6"
-                                                    Margin="0,10,0,0"
-                                                    Visibility="{Binding HasZenPreviewOverflow, Converter={StaticResource BoolToVis}}">
+                                            <!-- Fixed-height slot under preview card so card never jumps when overflow banner toggles -->
+                                            <Grid MinHeight="64" Margin="0,10,0,0">
+                                                <Border Background="{DynamicResource WarningSoftBrush}"
+                                                        BorderBrush="{DynamicResource WarningBrush}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="{DynamicResource RadiusSm}"
+                                                        Padding="9,6"
+                                                        VerticalAlignment="Top"
+                                                        Visibility="{Binding HasZenPreviewOverflow, Converter={StaticResource BoolToVis}}">
                                                 <StackPanel>
                                                     <TextBlock Text="Card overflow" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource WarningTextBrush}" Margin="0,0,0,4"/>
                                                     <ItemsControl ItemsSource="{Binding ZenOverflowItems}">
@@ -1878,8 +1904,9 @@
                                                             </DataTemplate>
                                                         </ItemsControl.ItemTemplate>
                                                     </ItemsControl>
-                                                </StackPanel>
-                                            </Border>
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
                                         </StackPanel>
                                     </ScrollViewer>
                                 </DockPanel>

@@ -1039,7 +1039,15 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string ZenTableProgressLabel =>
         SelectedTable == null
             ? string.Empty
-            : $"{SelectedTable.TranslatedCount:N0} / {SelectedTable.TotalCount:N0} translated ({ZenTableProgressRatio * 100:0}%)";
+            : $"{SelectedTable.TranslatedCount:N0} of {SelectedTable.TotalCount:N0} translated in this table";
+
+    public string ZenTableProgressPercentText =>
+        SelectedTable == null
+            ? string.Empty
+            : $"{ZenTableProgressRatio * 100:0}%";
+
+    public bool HasCurrentTableUnsaved => SelectedTable?.ModifiedCount > 0;
+    public int CurrentTableUnsavedCount => SelectedTable?.ModifiedCount ?? 0;
 
     public string ZenPreviewOverflowMessage
     {
@@ -1970,11 +1978,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         FlushPendingLint();
         if (_repo == null || SelectedLocale == null || SelectedTable == null) return;
+        if (IsZenMode && SelectedTable.ModifiedCount == 0) return;
         if (!_tableCache.TryGetValue(SelectedTable.Id, out var allEntries)) return;
         _repo.SaveTable(SelectedLocale.Code, SelectedTable, allEntries);
         RecalculateTableStats(SelectedTable, allEntries);
         RecalculateOverallStats();
         TablesView.Refresh();
+        OnPropertyChanged(nameof(HasCurrentTableUnsaved));
+        OnPropertyChanged(nameof(CurrentTableUnsavedCount));
+        OnPropertyChanged(nameof(ZenTableProgressRatio));
+        OnPropertyChanged(nameof(ZenTableProgressLabel));
+        OnPropertyChanged(nameof(ZenTableProgressPercentText));
         StatusMessage = $"Saved {SelectedTable.RelativePath} ({SelectedLocale.Code})";
     }
 
@@ -2875,6 +2889,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         NotifyAggregateStats();
         OnPropertyChanged(nameof(ZenTableProgressRatio));
         OnPropertyChanged(nameof(ZenTableProgressLabel));
+        OnPropertyChanged(nameof(ZenTableProgressPercentText));
+        OnPropertyChanged(nameof(HasCurrentTableUnsaved));
+        OnPropertyChanged(nameof(CurrentTableUnsavedCount));
 
         if (ReferenceEquals(entry, SelectedEntry))
         {
