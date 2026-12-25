@@ -322,6 +322,11 @@ def patch_audio(
         for field in copy_fields:
             if hasattr(ab_clip, field) and hasattr(game_clip, field):
                 setattr(game_clip, field, getattr(ab_clip, field))
+        # On Android, Streaming (2) from the APK causes FMOD I/O underruns/glitches
+        # during heavy waves (especially with paired base + drum tracks).
+        # CompressedInMemory (1) keeps compact Vorbis bytes in RAM with zero disk I/O.
+        if platform == "android" and game_clip.m_LoadType == 2:
+            game_clip.m_LoadType = 1
         game_clip.m_Resource.m_Source = "resources.resource"
         game_clip.m_Resource.m_Offset = new_offset
         game_clip.m_Resource.m_Size = len(fsb_slice)
@@ -333,6 +338,7 @@ def patch_audio(
                 "path_id": obj.path_id,
                 "offset": new_offset,
                 "size": len(fsb_slice),
+                "load_type": game_clip.m_LoadType,
                 "frequency": game_clip.m_Frequency,
                 "channels": game_clip.m_Channels,
                 "length": round(float(game_clip.m_Length), 3),
