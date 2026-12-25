@@ -20,15 +20,18 @@ public sealed class ZenFieldCard : INotifyPropertyChanged
     private IReadOnlyList<TagPairSpan> _tagPairs = Array.Empty<TagPairSpan>();
     private string _warning = string.Empty;
     private TagQuickFix? _tagQuickFix;
-    private double _overflowLines;
+    private int _relativeOverflowLines;
+    private int _absoluteOverflowLines;
 
     public required string FieldName { get; init; }
     public required string Label { get; init; }
     public required string SourceText { get; init; }
     public required string EnglishText { get; init; }
     public bool IsSingleLine => FieldName.Equals("Name", StringComparison.OrdinalIgnoreCase);
+    public bool SupportsRichText => FieldSegment.SupportsRichText(FieldName);
+    public bool ShowFormattingToolbar => _isFocused && SupportsRichText;
     public int MinLines => IsSingleLine ? 1 : 3;
-    public double MinEditorHeight => IsSingleLine ? 34 : 78;
+    public double MinEditorHeight => IsSingleLine ? 30 : 76;
     public int TabIndexOrder { get; init; }
 
     public bool IsMissingTargetField
@@ -50,6 +53,7 @@ public sealed class ZenFieldCard : INotifyPropertyChanged
             if (_isFocused == value) return;
             _isFocused = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(ShowFormattingToolbar));
         }
     }
 
@@ -163,28 +167,51 @@ public sealed class ZenFieldCard : INotifyPropertyChanged
     public bool HasTagQuickFix => _tagQuickFix != null;
     public string TagQuickFixLabel => _tagQuickFix?.Label ?? string.Empty;
 
-    public double OverflowLines
+    public int RelativeOverflowLines
     {
-        get => _overflowLines;
+        get => _relativeOverflowLines;
         set
         {
-            if (Math.Abs(_overflowLines - value) < 0.05) return;
-            _overflowLines = value;
+            if (_relativeOverflowLines == value) return;
+            _relativeOverflowLines = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasOverflow));
             OnPropertyChanged(nameof(OverflowLabel));
         }
     }
 
-    public bool HasOverflow => _overflowLines >= 0.5;
+    public int AbsoluteOverflowLines
+    {
+        get => _absoluteOverflowLines;
+        set
+        {
+            if (_absoluteOverflowLines == value) return;
+            _absoluteOverflowLines = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasOverflow));
+            OnPropertyChanged(nameof(OverflowLabel));
+        }
+    }
+
+    public bool HasOverflow => _relativeOverflowLines > 0 || _absoluteOverflowLines > 0;
 
     public string OverflowLabel
     {
         get
         {
-            if (_overflowLines < 0.5) return string.Empty;
-            int approx = Math.Max(1, (int)Math.Ceiling(_overflowLines));
-            return $"~{TextFormatHelper.Plural(approx, "line")} over";
+            if (_relativeOverflowLines > 0 && _absoluteOverflowLines > 0)
+            {
+                return $"+{TextFormatHelper.Plural(_relativeOverflowLines, "line")} vs EN · ~{TextFormatHelper.Plural(_absoluteOverflowLines, "line")} over card";
+            }
+            if (_relativeOverflowLines > 0)
+            {
+                return $"+{TextFormatHelper.Plural(_relativeOverflowLines, "line")} vs EN";
+            }
+            if (_absoluteOverflowLines > 0)
+            {
+                return $"~{TextFormatHelper.Plural(_absoluteOverflowLines, "line")} over card";
+            }
+            return string.Empty;
         }
     }
 

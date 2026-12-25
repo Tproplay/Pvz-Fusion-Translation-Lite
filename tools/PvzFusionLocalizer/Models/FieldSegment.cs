@@ -15,8 +15,9 @@ public enum ZenTagDisplayMode
 }
 
 /// <summary>
-/// Layout constants used to detect Almanac card text overflow.
-/// Based on the preview card's inner text area at 100% scale (since the exact Unity TMP rect dimensions are not exported in the localization JSON).
+/// Layout constants used to measure Almanac card text for overflow detection.
+/// Overflow uses a relative baseline by default (target rendered lines vs English rendered lines).
+/// Absolute max heights are only enforced when explicitly configured (&gt; 0).
 /// </summary>
 public static class AlmanacCardMetrics
 {
@@ -26,20 +27,20 @@ public static class AlmanacCardMetrics
     /// <summary>Inner scrollable text area width at 100% scale (CardWidth minus outer/inner padding and borders).</summary>
     public const double TextAreaWidth = 360.0;
 
-    /// <summary>Max comfortable rendered height for the Info block at 100% scale before warning (~7 lines at 13px / 1.46 line-height).</summary>
-    public const double InfoMaxHeight = 145.0;
+    /// <summary>Font size used by the Info and Introduce preview blocks at 100% scale.</summary>
+    public const double BodyFontSize = 13.0;
 
-    /// <summary>Max comfortable rendered height for the Introduce block at 100% scale before warning (~10 lines at 13px / 1.46 line-height).</summary>
-    public const double IntroduceMaxHeight = 195.0;
+    /// <summary>Font size used by the Name preview title at 100% scale.</summary>
+    public const double TitleFontSize = 18.0;
 
-    /// <summary>Max comfortable rendered height for the Name title line.</summary>
-    public const double NameMaxHeight = 36.0;
-
-    /// <summary>Default line height used when converting pixel overflow to approximate line counts.</summary>
+    /// <summary>Default line height used when converting rendered pixel height to approximate line counts (13px * 1.46).</summary>
     public const double ApproxLineHeight = 19.0;
 
-    /// <summary>Minimum pixel overflow before reporting a warning (avoids 1px rounding jitter).</summary>
-    public const double OverflowTolerancePx = 4.0;
+    /// <summary>Minimum pixel excess before reporting a line overflow (avoids sub-pixel rounding jitter).</summary>
+    public const double OverflowTolerancePx = 2.0;
+
+    /// <summary>Optional absolute height limit (px) for the inner text area. 0 = unset (disabled).</summary>
+    public const double DefaultAbsoluteTextAreaMaxHeight = 0.0;
 }
 
 /// <summary>
@@ -163,6 +164,13 @@ public sealed record FieldSegment(string Name, string Text)
         "Introduce" => "Introduce · flavor text",
         _ => fieldName
     };
+
+    /// <summary>
+    /// Central per-field-type setting indicating whether the field supports rich-text tags.
+    /// Plain-text fields (Name) return false so the formatting toolbar is hidden.
+    /// </summary>
+    public static bool SupportsRichText(string fieldName) =>
+        !fieldName.Equals("Name", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Checks byte-for-byte round-trip fidelity (Parse -> Compose) for every structured entry.

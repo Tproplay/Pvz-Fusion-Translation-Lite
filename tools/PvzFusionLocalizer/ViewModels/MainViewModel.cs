@@ -73,10 +73,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private string _zenTagDisplayMode = "Dim";
     private string _zenActiveFieldName = string.Empty;
     private bool _isUpdatingZenFields;
-    private readonly Dictionary<TranslationEntry, Dictionary<string, int>> _fieldOverflowWarnings = new();
+    private readonly Dictionary<TranslationEntry, Dictionary<string, string>> _fieldOverflowWarnings = new();
     private string _zenPreviewOverflowMessage = string.Empty;
 
     public ObservableCollection<ZenFieldCard> ZenFields { get; } = new();
+    public ObservableCollection<ZenFieldCard> ZenOverflowItems { get; } = new();
     public IReadOnlyList<(string Key, string Reason)> LastRoundTripFailures { get; private set; } = Array.Empty<(string, string)>();
 
     // O(1) cached locale-wide KPIs
@@ -1052,7 +1053,39 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
     }
 
-    public bool HasZenPreviewOverflow => !string.IsNullOrEmpty(_zenPreviewOverflowMessage);
+    public bool HasZenPreviewOverflow => ZenOverflowItems.Count > 0;
+
+    public string ZenFieldsTotalLengthSummary
+    {
+        get
+        {
+            if (ZenFields.Count == 0) return SelectedEntry?.LengthSummary ?? string.Empty;
+            int tgt = 0;
+            int en = 0;
+            foreach (var f in ZenFields)
+            {
+                tgt += f.VisibleLength;
+                en += f.EnglishVisibleLength;
+            }
+            System.Diagnostics.Debug.Assert(tgt == ZenFields.Sum(f => f.VisibleLength), "Total visible chars must equal sum of per-field counts.");
+            if (en == 0) return $"{tgt} chars";
+            double ratio = (double)tgt / en;
+            return $"{tgt} chars ({ratio:0.0}x EN)";
+        }
+    }
+
+    public EntryLengthState ZenFieldsTotalLengthState
+    {
+        get
+        {
+            if (ZenFields.Count == 0) return SelectedEntry?.LengthState ?? EntryLengthState.Success;
+            int tgt = ZenFields.Sum(f => f.VisibleLength);
+            int en = ZenFields.Sum(f => f.EnglishVisibleLength);
+            if (en <= 0 || tgt <= en) return EntryLengthState.Success;
+            double ratio = (double)tgt / en;
+            return ratio <= 1.2 ? EntryLengthState.Warn : EntryLengthState.Danger;
+        }
+    }
 
     public bool JumpToEntryNumber(int oneBasedNumber)
     {
@@ -2818,7 +2851,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
             if (_fieldOverflowWarnings.TryGetValue(entry, out var overflows) && overflows.Count > 0)
             {
-                var overflowMsg = string.Join(" ", overflows.Select(kv => $"[{kv.Key}] Overflows card area (~{TextFormatHelper.Plural(kv.Value, "line")} over)."));
+                var overflowMsg = string.Join(" ", overflows.Select(kv => $"[{kv.Key}] {kv.Value}"));
                 msg = string.IsNullOrEmpty(msg) ? overflowMsg : $"{msg} {overflowMsg}";
             }
 
@@ -2849,40 +2882,62 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
     }
 
-    public void UpdateZenFieldOverflow(string fieldName, double overflowLines)
+    public void EvaluateZenFieldOverflow(ZenFieldCard card)
     {
         var entry = SelectedEntry;
         var table = SelectedTable;
         if (entry == null || table == null) return;
 
-        var card = ZenFields.FirstOrDefault(f => f.FieldName.Equals(fieldName, StringComparison.OrdinalIgnoreCase));
-        if (card != null)
+        double fontSize = card.IsSingleLine ? AlmanacCardMetrics.TitleFontSize : AlmanacCardMetrics.BodyFontSize;
+        double width = AlmanacCardMetrics.TextAreaWidth;
+
+        // 1. Relative baseline check (default): target rendered lines vs English reference rendered lines
+        int targetLines = RichTextHelper.MeasureRenderedLines(card.TargetText, width, fontSize, lightSurface: true);
+        int enLines = RichTextHelper.MeasureRenderedLines(card.EnglishText, width, fontSize, lightSurface: true);
+        int tolerance = Math.Max(0, _settings.OverflowToleranceLines);
+
+        int relOver = 0;
+        if (enLines > 0 && targetLines > enLines + tolerance)
         {
-            card.OverflowLines = overflowLines;
+            relOver = targetLines - enLines;
         }
 
-        int approxLines = overflowLines >= 0.5 ? Math.Max(1, (int)Math.Ceiling(overflowLines)) : 0;
-        if (!_fieldOverflowWarnings.TryGetValue(entry, out var map))
+        // Debug guarantee: target equal to English must never produce a relative overflow warning
+        System.Diagnostics.Debug.Assert(
+            !(string.Equals(card.TargetText, card.EnglishText, StringComparison.Ordinal) && relOver > 0),
+            $"Relative overflow must be 0 when target equals English ({entry.Key}.{card.FieldName}).");
+
+        // 2. Optional independent absolute card height check (only when configured > 0)
+        int absOver = 0;
+        double maxAbsHeight = _settings.AbsoluteCardTextAreaMaxHeight;
+        if (maxAbsHeight > 0)
         {
-            if (approxLines == 0)
+            double targetHeight = RichTextHelper.MeasureRenderedHeight(card.TargetText, width, fontSize, lightSurface: true);
+            if (targetHeight > maxAbsHeight + AlmanacCardMetrics.OverflowTolerancePx)
             {
-                RefreshZenPreviewOverflowMessage();
-                return;
+                absOver = Math.Max(1, (int)Math.Ceiling((targetHeight - maxAbsHeight) / AlmanacCardMetrics.ApproxLineHeight));
             }
-            map = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            _fieldOverflowWarnings[entry] = map;
         }
+
+        card.RelativeOverflowLines = relOver;
+        card.AbsoluteOverflowLines = absOver;
 
         bool changed = false;
-        if (approxLines > 0)
+        if (card.HasOverflow)
         {
-            if (!map.TryGetValue(fieldName, out int prev) || prev != approxLines)
+            if (!_fieldOverflowWarnings.TryGetValue(entry, out var map))
             {
-                map[fieldName] = approxLines;
+                map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                _fieldOverflowWarnings[entry] = map;
+            }
+            var label = card.OverflowLabel;
+            if (!map.TryGetValue(card.FieldName, out var prev) || prev != label)
+            {
+                map[card.FieldName] = label;
                 changed = true;
             }
         }
-        else if (map.Remove(fieldName))
+        else if (_fieldOverflowWarnings.TryGetValue(entry, out var map) && map.Remove(card.FieldName))
         {
             changed = true;
         }
@@ -2896,14 +2951,21 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private void RefreshZenPreviewOverflowMessage()
     {
-        var overflowing = ZenFields.Where(f => f.HasOverflow).ToList();
-        if (overflowing.Count == 0)
+        ZenOverflowItems.Clear();
+        foreach (var f in ZenFields.Where(f => f.HasOverflow))
+        {
+            ZenOverflowItems.Add(f);
+        }
+        if (ZenOverflowItems.Count == 0)
         {
             ZenPreviewOverflowMessage = string.Empty;
-            return;
         }
-        var parts = overflowing.Select(f => $"{f.FieldName} ({f.OverflowLabel})");
-        ZenPreviewOverflowMessage = $"Card overflow: {string.Join(", ", parts)}";
+        else
+        {
+            var parts = ZenOverflowItems.Select(f => $"{f.FieldName} ({f.OverflowLabel})");
+            ZenPreviewOverflowMessage = $"Card overflow: {string.Join(", ", parts)}";
+        }
+        OnPropertyChanged(nameof(HasZenPreviewOverflow));
     }
 
     public void RebuildZenFields()
@@ -2973,11 +3035,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 TabIndexOrder = tabOrder++
             };
 
-            if (_fieldOverflowWarnings.TryGetValue(entry, out var map) && map.TryGetValue(name, out int over))
-            {
-                card.OverflowLines = over;
-            }
-
             ZenFields.Add(card);
         }
 
@@ -2985,8 +3042,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             ZenActiveFieldName = ZenFields[0].FieldName;
         }
+        foreach (var card in ZenFields)
+        {
+            EvaluateZenFieldOverflow(card);
+        }
         RefreshZenFieldLints();
         RefreshZenPreviewOverflowMessage();
+        OnPropertyChanged(nameof(ZenFieldsTotalLengthSummary));
+        OnPropertyChanged(nameof(ZenFieldsTotalLengthState));
     }
 
     private void OnZenFieldTargetChanged(ZenFieldCard card, string newValue)
@@ -3020,7 +3083,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 SelectedEntry.TargetText = FieldSegment.Compose(segs);
             }
             NotifyAlmanacPreview();
+            EvaluateZenFieldOverflow(card);
             RefreshZenFieldLints();
+            OnPropertyChanged(nameof(ZenFieldsTotalLengthSummary));
+            OnPropertyChanged(nameof(ZenFieldsTotalLengthState));
         }
         finally
         {
@@ -3048,9 +3114,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
             {
                 var seg = tgtSegs.FirstOrDefault(s => s.Name.Equals(card.FieldName, StringComparison.OrdinalIgnoreCase));
                 card.SetTargetWithoutCallback(seg?.Text ?? string.Empty);
+                EvaluateZenFieldOverflow(card);
             }
             NotifyAlmanacPreview();
             RefreshZenFieldLints();
+            OnPropertyChanged(nameof(ZenFieldsTotalLengthSummary));
+            OnPropertyChanged(nameof(ZenFieldsTotalLengthState));
         }
         finally
         {

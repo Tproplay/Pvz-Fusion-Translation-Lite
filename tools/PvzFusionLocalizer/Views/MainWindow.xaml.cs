@@ -2215,35 +2215,17 @@ public partial class MainWindow : Window
         UnityColorPickerPopup.OpenForTextBox(tb, existingTag, sender as UIElement ?? tb);
     }
 
+    private void OnZenOverflowFieldClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.Tag is string fieldName)
+        {
+            FocusZenFieldEditor(fieldName);
+        }
+    }
+
     private void OnZenPreviewBlockSizeChanged(object sender, SizeChangedEventArgs e)
     {
-        if (!Vm.IsStructuredZenEntry || sender is not FrameworkElement fe) return;
-
-        string? fieldName = null;
-        double maxHeight = 0;
-
-        if (ReferenceEquals(fe, ZenPreviewNameBlock))
-        {
-            fieldName = "Name";
-            maxHeight = PvzFusionLocalizer.Models.AlmanacCardMetrics.NameMaxHeight;
-        }
-        else if (ReferenceEquals(fe, ZenPreviewInfoBlock))
-        {
-            fieldName = "Info";
-            maxHeight = PvzFusionLocalizer.Models.AlmanacCardMetrics.InfoMaxHeight;
-        }
-        else if (ReferenceEquals(fe, ZenPreviewIntroduceBlock))
-        {
-            fieldName = "Introduce";
-            maxHeight = PvzFusionLocalizer.Models.AlmanacCardMetrics.IntroduceMaxHeight;
-        }
-
-        if (fieldName == null) return;
-        double excess = e.NewSize.Height - maxHeight;
-        double overflowLines = excess > PvzFusionLocalizer.Models.AlmanacCardMetrics.OverflowTolerancePx
-            ? excess / PvzFusionLocalizer.Models.AlmanacCardMetrics.ApproxLineHeight
-            : 0.0;
-        Vm.UpdateZenFieldOverflow(fieldName, overflowLines);
+        // Overflow is now measured synchronously against the English baseline in MainViewModel.EvaluateZenFieldOverflow.
     }
 
     private static IEnumerable<T> FindVisualChildren<T>(DependencyObject root) where T : DependencyObject

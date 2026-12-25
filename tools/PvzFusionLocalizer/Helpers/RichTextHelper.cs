@@ -392,6 +392,36 @@ public static partial class RichTextHelper
         }
     }
 
+    /// <summary>
+    /// Measures the rendered height (in logical px) of rich text using the exact same block layout,
+    /// font size, and line-height as the Almanac card preview.
+    /// </summary>
+    public static double MeasureRenderedHeight(string? raw, double width, double fontSize = 13.0, bool lightSurface = true)
+    {
+        if (string.IsNullOrEmpty(raw) || width <= 0) return 0.0;
+
+        var panel = new StackPanel
+        {
+            Width = width
+        };
+        SetLightSurface(panel, lightSurface);
+        SetBlockFontSize(panel, fontSize);
+        SetRichBlocksText(panel, raw);
+        panel.Measure(new Size(width, double.PositiveInfinity));
+        return panel.DesiredSize.Height;
+    }
+
+    /// <summary>
+    /// Computes the approximate rendered line count of rich text using the exact preview layout.
+    /// </summary>
+    public static int MeasureRenderedLines(string? raw, double width, double fontSize = 13.0, bool lightSurface = true)
+    {
+        double h = MeasureRenderedHeight(raw, width, fontSize, lightSurface);
+        if (h <= 0.5) return 0;
+        double lineHeight = Math.Round(fontSize * 1.46, 1);
+        return Math.Max(1, (int)Math.Ceiling((h - 2.0) / Math.Max(1.0, lineHeight)));
+    }
+
     private static TextBlock CreateBlockTextBlock(TextAlignment align, bool lightSurface, double fontSize)
     {
         Brush fg = lightSurface
