@@ -71,6 +71,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private bool _showInspectorPreview = true;
     private bool _syncZenScroll;
     private string _zenTagDisplayMode = "Dim";
+    private bool _zenShowSourceByDefault;
+    private readonly Dictionary<string, bool> _zenSourceExpandedByFieldType = new(StringComparer.OrdinalIgnoreCase);
     private string _zenActiveFieldName = string.Empty;
     private bool _isUpdatingZenFields;
     private readonly Dictionary<TranslationEntry, Dictionary<string, string>> _fieldOverflowWarnings = new();
@@ -293,6 +295,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _showInspectorPreview = _settings.ShowInspectorPreview;
         _syncZenScroll = _settings.SyncZenScroll;
         _zenTagDisplayMode = string.IsNullOrWhiteSpace(_settings.ZenTagDisplayMode) ? "Dim" : _settings.ZenTagDisplayMode;
+        _zenShowSourceByDefault = _settings.ZenShowSourceByDefault;
         _selectedPageSizeOption = PageSizeOptions.FirstOrDefault(o => o.Size == _settings.PageSize) ?? PageSizeOptions[1];
 
         _isRestoringSearchSettings = true;
@@ -966,6 +969,41 @@ public sealed class MainViewModel : INotifyPropertyChanged
             _zenTagDisplayMode = normalized;
             OnPropertyChanged();
             PersistSettings();
+        }
+    }
+
+    public bool ZenShowSourceByDefault
+    {
+        get => _zenShowSourceByDefault;
+        set
+        {
+            if (_zenShowSourceByDefault == value) return;
+            _zenShowSourceByDefault = value;
+            _zenSourceExpandedByFieldType.Clear();
+            foreach (var card in ZenFields)
+            {
+                card.IsSourceExpanded = card.ShouldAutoExpandSource || value;
+            }
+            OnPropertyChanged();
+            PersistSettings();
+        }
+    }
+
+    public void ToggleZenFieldSourceExpanded(ZenFieldCard card)
+    {
+        if (!card.HasSourceText) return;
+        bool next = !card.IsSourceExpanded;
+        card.IsSourceExpanded = next;
+        _zenSourceExpandedByFieldType[card.FieldName] = next;
+    }
+
+    public void ToggleActiveZenFieldSource()
+    {
+        if (string.IsNullOrEmpty(_zenActiveFieldName)) return;
+        var card = ZenFields.FirstOrDefault(f => f.FieldName.Equals(_zenActiveFieldName, StringComparison.OrdinalIgnoreCase));
+        if (card != null)
+        {
+            ToggleZenFieldSourceExpanded(card);
         }
     }
 
@@ -3052,6 +3090,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 TabIndexOrder = tabOrder++
             };
 
+            card.IsSourceExpanded = card.ShouldAutoExpandSource
+                || (_zenSourceExpandedByFieldType.TryGetValue(name, out bool remembered)
+                    ? remembered
+                    : _zenShowSourceByDefault);
+
             ZenFields.Add(card);
         }
 
@@ -4009,6 +4052,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.ShowInspectorPreview = ShowInspectorPreview;
         _settings.SyncZenScroll = SyncZenScroll;
         _settings.ZenTagDisplayMode = ZenTagDisplayMode;
+        _settings.ZenShowSourceByDefault = ZenShowSourceByDefault;
         _settings.SearchScope = SelectedSearchScope.ToString();
         _settings.SearchCaseSensitive = FindReplaceCaseSensitive;
         _settings.SearchUseRegex = FindReplaceUseRegex;

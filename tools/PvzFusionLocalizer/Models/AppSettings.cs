@@ -45,6 +45,8 @@ public sealed class AppSettings
     public double ZenSourceRowRatio { get; set; } = 0.42;
     public double ZenFieldsColumnRatio { get; set; } = 0.62;
     public string ZenTagDisplayMode { get; set; } = "Dim";
+    public bool ZenShowSourceByDefault { get; set; } = false;
+    public string TranslatorUrlTemplate { get; set; } = string.Empty;
     public int OverflowToleranceLines { get; set; } = 0;
     public double AbsoluteCardTextAreaMaxHeight { get; set; } = 0.0;
     public string SearchScope { get; set; } = "All";

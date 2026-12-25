@@ -16,6 +16,8 @@ public sealed class ZenFieldCard : INotifyPropertyChanged
     private string _originalTargetText;
     private bool _isFocused;
     private bool _isMissingTargetField;
+    private bool _isSourceExpanded;
+    private bool _isSourceCopied;
     private IReadOnlyList<LintSpan> _lintSpans = Array.Empty<LintSpan>();
     private IReadOnlyList<TagPairSpan> _tagPairs = Array.Empty<TagPairSpan>();
     private string _warning = string.Empty;
@@ -56,6 +58,56 @@ public sealed class ZenFieldCard : INotifyPropertyChanged
             OnPropertyChanged(nameof(ShowFormattingToolbar));
         }
     }
+
+    public bool HasSourceText => !string.IsNullOrEmpty(SourceText);
+
+    public bool ShouldAutoExpandSource =>
+        HasSourceText
+        && (string.IsNullOrWhiteSpace(EnglishText)
+            || string.Equals(EnglishText.Trim(), SourceText.Trim(), StringComparison.Ordinal));
+
+    public string SourceFirstLine
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(SourceText)) return string.Empty;
+            var normalized = SourceText.Replace("\r\n", "\n").Replace("\r", "\n");
+            foreach (var line in normalized.Split('\n'))
+            {
+                var trimmed = line.Trim();
+                if (!string.IsNullOrEmpty(trimmed)) return trimmed;
+            }
+            return normalized.Trim();
+        }
+    }
+
+    public bool IsSourceExpanded
+    {
+        get => _isSourceExpanded;
+        set
+        {
+            if (_isSourceExpanded == value) return;
+            _isSourceExpanded = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ShowCollapsedSourceStrip));
+        }
+    }
+
+    public bool ShowCollapsedSourceStrip => HasSourceText && !_isSourceExpanded;
+
+    public bool IsSourceCopied
+    {
+        get => _isSourceCopied;
+        set
+        {
+            if (_isSourceCopied == value) return;
+            _isSourceCopied = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CopyZhLabel));
+        }
+    }
+
+    public string CopyZhLabel => _isSourceCopied ? "Copied" : "Copy ZH";
 
     public string OriginalTargetText => _originalTargetText;
 

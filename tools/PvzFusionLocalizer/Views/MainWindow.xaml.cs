@@ -135,6 +135,8 @@ public partial class MainWindow : Window
         if (TagModeShowBtn != null) TagModeShowBtn.IsChecked = mode == "Show";
         if (TagModeDimBtn != null) TagModeDimBtn.IsChecked = mode == "Dim";
         if (TagModeHideBtn != null) TagModeHideBtn.IsChecked = mode == "Hide";
+        if (ZhShowBtn != null) ZhShowBtn.IsChecked = Vm.ZenShowSourceByDefault;
+        if (ZhHideBtn != null) ZhHideBtn.IsChecked = !Vm.ZenShowSourceByDefault;
     }
 
     private void OnZenSplitterDragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
@@ -482,6 +484,14 @@ public partial class MainWindow : Window
             if (Vm.IsZenMode && Vm.ZenEntryTotalCount > 0)
             {
                 OpenZenJumpInput();
+                e.Handled = true;
+            }
+        }
+        else if (mods == ModifierKeys.Alt && key == Key.Z)
+        {
+            if (Vm.IsZenMode && Vm.IsStructuredZenEntry)
+            {
+                Vm.ToggleActiveZenFieldSource();
                 e.Handled = true;
             }
         }
@@ -2006,6 +2016,52 @@ public partial class MainWindow : Window
         {
             Vm.ZenTagDisplayMode = mode;
             SyncZenTagModeButtons();
+        }
+    }
+
+    private void OnZenShowSourceClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Primitives.ToggleButton btn && btn.Tag is string val)
+        {
+            Vm.ZenShowSourceByDefault = string.Equals(val, "Show", StringComparison.OrdinalIgnoreCase);
+            SyncZenTagModeButtons();
+        }
+    }
+
+    private async void OnZenFieldCopyZhClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement fe || fe.DataContext is not PvzFusionLocalizer.Models.ZenFieldCard card)
+        {
+            return;
+        }
+        if (string.IsNullOrEmpty(card.SourceText)) return;
+        try
+        {
+            Clipboard.SetText(card.SourceText);
+            card.IsSourceCopied = true;
+            await Task.Delay(1400);
+            card.IsSourceCopied = false;
+        }
+        catch (System.Runtime.InteropServices.COMException)
+        {
+            // Clipboard temporarily locked by another process
+        }
+    }
+
+    private void OnZenFieldToggleZhClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is PvzFusionLocalizer.Models.ZenFieldCard card)
+        {
+            Vm.ToggleZenFieldSourceExpanded(card);
+        }
+    }
+
+    private void OnZenFieldSourceStripClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is PvzFusionLocalizer.Models.ZenFieldCard card)
+        {
+            Vm.ToggleZenFieldSourceExpanded(card);
+            e.Handled = true;
         }
     }
 

@@ -1533,17 +1533,28 @@
 
                             <!-- Field Cards Column -->
                             <DockPanel x:Name="ZenFieldsPanel" Grid.Column="0" Grid.Row="0">
-                                <!-- Top Toolbar: Tags Show | Dim | Hide + exact total -->
+                                <!-- Top Toolbar: Chinese Show | Hide, Tags Show | Dim | Hide + exact total -->
                                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" ToolTip="Tag display in reference text">
-                                        <TextBlock Text="Tags:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                                            <StackPanel Orientation="Horizontal">
-                                                <RadioButton x:Name="TagModeShowBtn" Content="Show" GroupName="ZenTagMode" Click="OnZenTagModeClick" Tag="Show" Style="{StaticResource SegmentedRadioButton}"/>
-                                                <RadioButton x:Name="TagModeDimBtn" Content="Dim" GroupName="ZenTagMode" Click="OnZenTagModeClick" Tag="Dim" Style="{StaticResource SegmentedRadioButton}"/>
-                                                <RadioButton x:Name="TagModeHideBtn" Content="Hide" GroupName="ZenTagMode" Click="OnZenTagModeClick" Tag="Hide" Style="{StaticResource SegmentedRadioButton}"/>
-                                            </StackPanel>
-                                        </Border>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0" ToolTip="Default Chinese reference visibility in Field Cards">
+                                            <TextBlock Text="Chinese:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                            <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <RadioButton x:Name="ZhShowBtn" Content="Show" GroupName="ZenZhDefault" Click="OnZenShowSourceClick" Tag="Show" Style="{StaticResource SegmentedRadioButton}"/>
+                                                    <RadioButton x:Name="ZhHideBtn" Content="Hide" GroupName="ZenZhDefault" Click="OnZenShowSourceClick" Tag="Hide" Style="{StaticResource SegmentedRadioButton}"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" ToolTip="Tag display in reference text">
+                                            <TextBlock Text="Tags:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                            <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <RadioButton x:Name="TagModeShowBtn" Content="Show" GroupName="ZenTagMode" Click="OnZenTagModeClick" Tag="Show" Style="{StaticResource SegmentedRadioButton}"/>
+                                                    <RadioButton x:Name="TagModeDimBtn" Content="Dim" GroupName="ZenTagMode" Click="OnZenTagModeClick" Tag="Dim" Style="{StaticResource SegmentedRadioButton}"/>
+                                                    <RadioButton x:Name="TagModeHideBtn" Content="Hide" GroupName="ZenTagMode" Click="OnZenTagModeClick" Tag="Hide" Style="{StaticResource SegmentedRadioButton}"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </StackPanel>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="FIELDS" Style="{StaticResource SectionLabel}" Margin="0,0,10,0" VerticalAlignment="Center"/>
@@ -1652,7 +1663,45 @@
                                                             </StackPanel>
                                                         </DockPanel>
 
-                                                        <!-- Field Card Body: Left Reference (38%) | Right Editor (62%) -->
+                                                        <!-- Collapsed One-Line Chinese (ZH) Strip -->
+                                                        <DockPanel Margin="0,0,0,6"
+                                                                   Visibility="{Binding ShowCollapsedSourceStrip, Converter={StaticResource BoolToVis}}">
+                                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                                                <Button Style="{StaticResource SecondaryButton}"
+                                                                        Content="{Binding CopyZhLabel}"
+                                                                        Height="22"
+                                                                        Padding="7,0"
+                                                                        FontSize="10.5"
+                                                                        Margin="0,0,4,0"
+                                                                        Click="OnZenFieldCopyZhClick"
+                                                                        ToolTip="Copy Chinese text"
+                                                                        AutomationProperties.Name="Copy Chinese text"/>
+                                                                <Button Style="{StaticResource IconButton}"
+                                                                        Width="22" Height="22" FontSize="10"
+                                                                        Content="&#xE70D;"
+                                                                        Click="OnZenFieldToggleZhClick"
+                                                                        ToolTip="Expand full Chinese text (Alt+Z)"
+                                                                        AutomationProperties.Name="Expand Chinese text"/>
+                                                            </StackPanel>
+                                                            <TextBlock DockPanel.Dock="Left"
+                                                                       Text="ZH"
+                                                                       FontSize="10"
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="{DynamicResource TextMutedBrush}"
+                                                                       VerticalAlignment="Center"
+                                                                       Margin="0,0,8,0"/>
+                                                            <TextBlock Text="{Binding SourceFirstLine}"
+                                                                       FontSize="12"
+                                                                       FontFamily="Microsoft YaHei UI, Segoe UI, sans-serif"
+                                                                       Foreground="{DynamicResource TextMutedBrush}"
+                                                                       TextTrimming="CharacterEllipsis"
+                                                                       VerticalAlignment="Center"
+                                                                       Cursor="Hand"
+                                                                       MouseLeftButtonDown="OnZenFieldSourceStripClick"
+                                                                       ToolTip="{Binding SourceText}"/>
+                                                        </DockPanel>
+
+                                                        <!-- Field Card Body: Left Reference (38%) | Right Editor (62%), both stretch to max height -->
                                                         <Grid>
                                                             <Grid.ColumnDefinitions>
                                                                 <ColumnDefinition Width="0.38*"/>
@@ -1660,28 +1709,38 @@
                                                                 <ColumnDefinition Width="0.62*"/>
                                                             </Grid.ColumnDefinitions>
 
-                                                            <!-- Reference Stack (ZH above EN) -->
-                                                            <StackPanel Grid.Column="0">
-                                                                <TextBlock Text="ZH" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,2"/>
-                                                                <TextBox IsReadOnly="True"
-                                                                         BorderThickness="0"
-                                                                         Background="Transparent"
-                                                                         Padding="0"
-                                                                         TextWrapping="Wrap"
-                                                                         FontSize="12.5"
-                                                                         FontFamily="Microsoft YaHei UI, Segoe UI, sans-serif"
-                                                                         Foreground="{DynamicResource TextSecondaryBrush}"
-                                                                         Visibility="Collapsed"
-                                                                         Text="{Binding SourceText, Mode=OneWay}"/>
-                                                                <TextBlock TextWrapping="Wrap"
-                                                                           FontSize="12.5"
-                                                                           LineHeight="19"
-                                                                           FontFamily="Microsoft YaHei UI, Segoe UI, sans-serif"
-                                                                           Foreground="{DynamicResource TextSecondaryBrush}"
-                                                                           helpers:RichTextHelper.ReferenceText="{Binding SourceText}"
-                                                                           helpers:RichTextHelper.TagDisplayMode="{Binding DataContext.ZenTagDisplayMode, RelativeSource={RelativeSource AncestorType=Window}}"
-                                                                           helpers:RichTextHelper.ShowColorSwatches="True"
-                                                                           Margin="0,0,0,8"/>
+                                                            <!-- Reference Stack (English default; expanded ZH above when toggled or auto-expanded) -->
+                                                            <StackPanel Grid.Column="0" VerticalAlignment="Top">
+                                                                <StackPanel Visibility="{Binding IsSourceExpanded, Converter={StaticResource BoolToVis}}" Margin="0,0,0,8">
+                                                                    <DockPanel Margin="0,0,0,2">
+                                                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                            <Button Style="{StaticResource SecondaryButton}"
+                                                                                    Content="{Binding CopyZhLabel}"
+                                                                                    Height="20"
+                                                                                    Padding="6,0"
+                                                                                    FontSize="10"
+                                                                                    Margin="0,0,3,0"
+                                                                                    Click="OnZenFieldCopyZhClick"
+                                                                                    ToolTip="Copy Chinese text"
+                                                                                    AutomationProperties.Name="Copy Chinese text"/>
+                                                                            <Button Style="{StaticResource IconButton}"
+                                                                                    Width="20" Height="20" FontSize="9"
+                                                                                    Content="&#xE70E;"
+                                                                                    Click="OnZenFieldToggleZhClick"
+                                                                                    ToolTip="Collapse Chinese text (Alt+Z)"
+                                                                                    AutomationProperties.Name="Collapse Chinese text"/>
+                                                                        </StackPanel>
+                                                                        <TextBlock Text="ZH" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                                                    </DockPanel>
+                                                                    <TextBlock TextWrapping="Wrap"
+                                                                               FontSize="12.5"
+                                                                               LineHeight="19"
+                                                                               FontFamily="Microsoft YaHei UI, Segoe UI, sans-serif"
+                                                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                                                               helpers:RichTextHelper.ReferenceText="{Binding SourceText}"
+                                                                               helpers:RichTextHelper.TagDisplayMode="{Binding DataContext.ZenTagDisplayMode, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                               helpers:RichTextHelper.ShowColorSwatches="True"/>
+                                                                </StackPanel>
 
                                                                 <TextBlock Text="EN" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,2"/>
                                                                 <TextBlock TextWrapping="Wrap"
@@ -1693,7 +1752,7 @@
                                                                            helpers:RichTextHelper.ShowColorSwatches="True"/>
                                                             </StackPanel>
 
-                                                            <!-- Auto-growing Field Editor (VerticalAlignment=Top so taller reference does not stretch single-line Name) -->
+                                                            <!-- Auto-growing Field Editor (stretches to match row height, no wasted space below) -->
                                                             <TextBox Grid.Column="2"
                                                                      Tag="{Binding FieldName}"
                                                                      Text="{Binding TargetText, UpdateSourceTrigger=PropertyChanged}"
@@ -1701,10 +1760,10 @@
                                                                      TextWrapping="Wrap"
                                                                      HorizontalScrollBarVisibility="Disabled"
                                                                      VerticalScrollBarVisibility="Auto"
-                                                                     VerticalAlignment="Top"
+                                                                     VerticalAlignment="Stretch"
                                                                      VerticalContentAlignment="Top"
                                                                      MinHeight="{Binding MinEditorHeight}"
-                                                                     MaxHeight="280"
+                                                                     MaxHeight="1200"
                                                                      FontFamily="Cascadia Code, Consolas, monospace"
                                                                      FontSize="13.5"
                                                                      TabIndex="{Binding TabIndexOrder}"
