@@ -1488,7 +1488,7 @@
     {
       "theZombieType": 135,
       "name": "Zombizilla",
-      "introduce": "<align=left><size=36><color=black>After being blocked by Zombizilla for a long time, the zombies finally decided to cultivate a powerhouse of their own. Although the final product of this experiment wasn't completely controllable, it was successful enough. After all, he literally eats everything... Oh god, who let him out?!</color>",
+      "introduce": "<align=left><size=36><color=black>After being blocked by Cherrizilla for a long time, the zombies finally decided to cultivate a powerhouse of their own. Although the final product of this experiment wasn't completely controllable, it was successful enough. After all, he literally eats everything... Oh god, who let him out?!</color>",
       "info": "<size=36>It constantly strengthens its physique through tearing and biting.\n\n<color=black>Bite Damage: </color><color=#4B0082>50</color>\n<color=black>Chomp Damage: </color><color=#4B0082>1000/1.5s</color>\n<color=black>Toughness: </color><color=#4B0082>2200</color>\n<color=black>Movement Speed: </color><color=#4B0082>Slow</color>\n<color=black>Traits: </color><color=#4B0082>Immune to knockbacks. Deals damage in a 1.5 tile range in front. Heals for [10× bite damage (aka 10×50)] and spits out an explosive cherry afterwards. For the first 132 chomps, additionally restores Toughness for the same amount as bite damage (50).</color>",
       "source": {
         "name": "樱桃战神僵尸",

@@ -2,6 +2,8 @@
 
 This directory contains the Persian translation for **Plants vs. Zombies: Fusion (v4.2+)**, maintained independently from the English (`en`) localization.
 
+**Credits:** AmirHosein
+
 ## Directory Structure
 
 - `locale.json` — Locale metadata (`code`, `name`, `native_name`, `font`, `game_version`)

@@ -43,6 +43,16 @@ public sealed class AppSettings
     public double ZenLeftColumnRatio { get; set; } = 0.33;
     public double ZenEditorRowRatio { get; set; } = 0.60;
     public double ZenSourceRowRatio { get; set; } = 0.42;
+    public double ZenFieldsColumnRatio { get; set; } = 0.62;
+    public string ZenTagDisplayMode { get; set; } = "Dim";
+    public bool ZenShowSourceByDefault { get; set; } = false;
+    public string ZenSingleLayoutMode { get; set; } = string.Empty;
+    public double ZenSinglePreviewRatio { get; set; } = 0.35;
+    public bool ZenFollowCaret { get; set; } = true;
+    public string ZenEditorFont { get; set; } = "Mono";
+    public string TranslatorUrlTemplate { get; set; } = string.Empty;
+    public int OverflowToleranceLines { get; set; } = 0;
+    public double AbsoluteCardTextAreaMaxHeight { get; set; } = 0.0;
     public string SearchScope { get; set; } = "All";
     public bool SearchCaseSensitive { get; set; } = false;
     public bool SearchUseRegex { get; set; } = false;

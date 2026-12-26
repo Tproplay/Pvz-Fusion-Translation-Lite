@@ -85,6 +85,62 @@ public static partial class RichTextHelper
             typeof(RichTextHelper),
             new PropertyMetadata(13.0, OnRenderPropsChanged));
 
+    public static readonly DependencyProperty ReferenceTextProperty =
+        DependencyProperty.RegisterAttached(
+            "ReferenceText",
+            typeof(string),
+            typeof(RichTextHelper),
+            new PropertyMetadata(string.Empty, OnReferencePropsChanged));
+
+    public static readonly DependencyProperty TagDisplayModeProperty =
+        DependencyProperty.RegisterAttached(
+            "TagDisplayMode",
+            typeof(string),
+            typeof(RichTextHelper),
+            new PropertyMetadata("Dim", OnReferencePropsChanged));
+
+    public static readonly DependencyProperty ShowColorSwatchesProperty =
+        DependencyProperty.RegisterAttached(
+            "ShowColorSwatches",
+            typeof(bool),
+            typeof(RichTextHelper),
+            new PropertyMetadata(true, OnReferencePropsChanged));
+
+    public static readonly DependencyProperty ReferenceBlocksTextProperty =
+        DependencyProperty.RegisterAttached(
+            "ReferenceBlocksText",
+            typeof(string),
+            typeof(RichTextHelper),
+            new PropertyMetadata(string.Empty, OnReferenceBlocksPropsChanged));
+
+    public static readonly DependencyProperty HighlightedParagraphIndexProperty =
+        DependencyProperty.RegisterAttached(
+            "HighlightedParagraphIndex",
+            typeof(int),
+            typeof(RichTextHelper),
+            new PropertyMetadata(-1, OnHighlightedParagraphIndexChanged));
+
+    public static readonly DependencyProperty ReferenceFontSizeProperty =
+        DependencyProperty.RegisterAttached(
+            "ReferenceFontSize",
+            typeof(double),
+            typeof(RichTextHelper),
+            new PropertyMetadata(12.5, OnReferenceBlocksPropsChanged));
+
+    public static readonly DependencyProperty ReferenceLineHeightProperty =
+        DependencyProperty.RegisterAttached(
+            "ReferenceLineHeight",
+            typeof(double),
+            typeof(RichTextHelper),
+            new PropertyMetadata(18.0, OnReferenceBlocksPropsChanged));
+
+    public static readonly DependencyProperty ReferenceFontFamilyProperty =
+        DependencyProperty.RegisterAttached(
+            "ReferenceFontFamily",
+            typeof(FontFamily),
+            typeof(RichTextHelper),
+            new PropertyMetadata(null, OnReferenceBlocksPropsChanged));
+
     public static string GetUnityText(DependencyObject obj) => (string)obj.GetValue(UnityTextProperty);
     public static void SetUnityText(DependencyObject obj, string value) => obj.SetValue(UnityTextProperty, value);
 
@@ -109,6 +165,30 @@ public static partial class RichTextHelper
     public static double GetBlockFontSize(DependencyObject obj) => (double)obj.GetValue(BlockFontSizeProperty);
     public static void SetBlockFontSize(DependencyObject obj, double value) => obj.SetValue(BlockFontSizeProperty, value);
 
+    public static string GetReferenceText(DependencyObject obj) => (string)obj.GetValue(ReferenceTextProperty);
+    public static void SetReferenceText(DependencyObject obj, string value) => obj.SetValue(ReferenceTextProperty, value);
+
+    public static string GetTagDisplayMode(DependencyObject obj) => (string)obj.GetValue(TagDisplayModeProperty);
+    public static void SetTagDisplayMode(DependencyObject obj, string value) => obj.SetValue(TagDisplayModeProperty, value);
+
+    public static bool GetShowColorSwatches(DependencyObject obj) => (bool)obj.GetValue(ShowColorSwatchesProperty);
+    public static void SetShowColorSwatches(DependencyObject obj, bool value) => obj.SetValue(ShowColorSwatchesProperty, value);
+
+    public static string GetReferenceBlocksText(DependencyObject obj) => (string)obj.GetValue(ReferenceBlocksTextProperty);
+    public static void SetReferenceBlocksText(DependencyObject obj, string value) => obj.SetValue(ReferenceBlocksTextProperty, value);
+
+    public static int GetHighlightedParagraphIndex(DependencyObject obj) => (int)obj.GetValue(HighlightedParagraphIndexProperty);
+    public static void SetHighlightedParagraphIndex(DependencyObject obj, int value) => obj.SetValue(HighlightedParagraphIndexProperty, value);
+
+    public static double GetReferenceFontSize(DependencyObject obj) => (double)obj.GetValue(ReferenceFontSizeProperty);
+    public static void SetReferenceFontSize(DependencyObject obj, double value) => obj.SetValue(ReferenceFontSizeProperty, value);
+
+    public static double GetReferenceLineHeight(DependencyObject obj) => (double)obj.GetValue(ReferenceLineHeightProperty);
+    public static void SetReferenceLineHeight(DependencyObject obj, double value) => obj.SetValue(ReferenceLineHeightProperty, value);
+
+    public static FontFamily? GetReferenceFontFamily(DependencyObject obj) => (FontFamily?)obj.GetValue(ReferenceFontFamilyProperty);
+    public static void SetReferenceFontFamily(DependencyObject obj, FontFamily? value) => obj.SetValue(ReferenceFontFamilyProperty, value);
+
     [GeneratedRegex(@"<(/?)(color|b|i|u|size|align|alpha)(?:=([^>]+))?>", RegexOptions.IgnoreCase)]
     private static partial Regex TagRegex();
 
@@ -121,8 +201,18 @@ public static partial class RichTextHelper
     [GeneratedRegex(@"(<(?:/?)(?:color|b|i|u|size|align|alpha)(?:=[^>]+)?>)|(\{\d+\}|\$\d+|\\(?:d|D|s|S|w|W|b|B|n|r|t)|[\^\$\(\)\[\]\*\+\?\|])", RegexOptions.IgnoreCase)]
     private static partial Regex RegexSyntaxTokenRegex();
 
-    private static readonly Brush TagSyntaxBrush = CreateFrozenBrush("#F59E0B");
-    private static readonly Brush RegexSyntaxBrush = CreateFrozenBrush("#38BDF8");
+    private static readonly Brush FallbackTagBrush = CreateFrozenBrush("#B3CBD5E1");
+    private static readonly Brush FallbackPlaceholderBrush = CreateFrozenBrush("#38BDF8");
+
+    private static Brush ResolveTagBrush(DependencyObject? d = null) =>
+        (d as FrameworkElement)?.TryFindResource("TagBrush") as Brush
+        ?? Application.Current?.TryFindResource("TagBrush") as Brush
+        ?? FallbackTagBrush;
+
+    private static Brush ResolvePlaceholderBrush(DependencyObject? d = null) =>
+        (d as FrameworkElement)?.TryFindResource("PlaceholderBrush") as Brush
+        ?? Application.Current?.TryFindResource("PlaceholderBrush") as Brush
+        ?? FallbackPlaceholderBrush;
 
     private static Brush CreateFrozenBrush(string hex)
     {
@@ -352,6 +442,36 @@ public static partial class RichTextHelper
         }
     }
 
+    /// <summary>
+    /// Measures the rendered height (in logical px) of rich text using the exact same block layout,
+    /// font size, and line-height as the Almanac card preview.
+    /// </summary>
+    public static double MeasureRenderedHeight(string? raw, double width, double fontSize = 13.0, bool lightSurface = true)
+    {
+        if (string.IsNullOrEmpty(raw) || width <= 0) return 0.0;
+
+        var panel = new StackPanel
+        {
+            Width = width
+        };
+        SetLightSurface(panel, lightSurface);
+        SetBlockFontSize(panel, fontSize);
+        SetRichBlocksText(panel, raw);
+        panel.Measure(new Size(width, double.PositiveInfinity));
+        return panel.DesiredSize.Height;
+    }
+
+    /// <summary>
+    /// Computes the approximate rendered line count of rich text using the exact preview layout.
+    /// </summary>
+    public static int MeasureRenderedLines(string? raw, double width, double fontSize = 13.0, bool lightSurface = true)
+    {
+        double h = MeasureRenderedHeight(raw, width, fontSize, lightSurface);
+        if (h <= 0.5) return 0;
+        double lineHeight = Math.Round(fontSize * 1.46, 1);
+        return Math.Max(1, (int)Math.Ceiling((h - 2.0) / Math.Max(1.0, lineHeight)));
+    }
+
     private static TextBlock CreateBlockTextBlock(TextAlignment align, bool lightSurface, double fontSize)
     {
         Brush fg = lightSurface
@@ -437,6 +557,8 @@ public static partial class RichTextHelper
     private static void RenderSyntaxHighlighted(TextBlock tb, string text, bool isRegexMode)
     {
         var rx = isRegexMode ? RegexSyntaxTokenRegex() : TagAndPlaceholderRegex();
+        var tagBrush = ResolveTagBrush(tb);
+        var placeholderBrush = ResolvePlaceholderBrush(tb);
         int pos = 0;
         foreach (Match match in rx.Matches(text))
         {
@@ -447,8 +569,7 @@ public static partial class RichTextHelper
 
             var run = new Run(match.Value)
             {
-                Foreground = match.Groups[1].Success ? TagSyntaxBrush : RegexSyntaxBrush,
-                FontWeight = FontWeights.SemiBold
+                Foreground = match.Groups[1].Success ? tagBrush : placeholderBrush
             };
             tb.Inlines.Add(run);
             pos = match.Index + match.Length;
@@ -457,6 +578,175 @@ public static partial class RichTextHelper
         if (pos < text.Length)
         {
             tb.Inlines.Add(new Run(text[pos..]));
+        }
+    }
+
+    private static void OnReferencePropsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is TextBlock tb)
+        {
+            RenderReferenceText(tb);
+        }
+        else if (d is StackPanel sp && sp.ReadLocalValue(ReferenceBlocksTextProperty) != DependencyProperty.UnsetValue)
+        {
+            RenderReferenceBlocks(sp);
+        }
+    }
+
+    private static void OnReferenceBlocksPropsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is StackPanel sp)
+        {
+            RenderReferenceBlocks(sp);
+        }
+    }
+
+    private static void OnHighlightedParagraphIndexChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not StackPanel sp) return;
+        int highlightIdx = (int)e.NewValue;
+        UpdateHighlightedParagraph(sp, highlightIdx);
+    }
+
+    private static void UpdateHighlightedParagraph(StackPanel sp, int highlightIdx)
+    {
+        var accentSoft = sp.TryFindResource("AccentSoftBrush") as Brush
+            ?? Application.Current?.TryFindResource("AccentSoftBrush") as Brush
+            ?? Brushes.Transparent;
+
+        for (int i = 0; i < sp.Children.Count; i++)
+        {
+            if (sp.Children[i] is Border border)
+            {
+                border.Background = i == highlightIdx ? accentSoft : Brushes.Transparent;
+            }
+        }
+    }
+
+    private static void RenderReferenceBlocks(StackPanel sp)
+    {
+        sp.Children.Clear();
+        var raw = GetReferenceBlocksText(sp);
+        if (string.IsNullOrEmpty(raw)) return;
+
+        var mode = GetTagDisplayMode(sp);
+        bool showSwatches = GetShowColorSwatches(sp);
+        double fontSize = GetReferenceFontSize(sp);
+        double lineHeight = GetReferenceLineHeight(sp);
+        var fontFamily = GetReferenceFontFamily(sp);
+        int highlightIdx = GetHighlightedParagraphIndex(sp);
+        var accentSoft = sp.TryFindResource("AccentSoftBrush") as Brush
+            ?? Application.Current?.TryFindResource("AccentSoftBrush") as Brush
+            ?? Brushes.Transparent;
+        var textSecondary = sp.TryFindResource("TextSecondaryBrush") as Brush
+            ?? Application.Current?.TryFindResource("TextSecondaryBrush") as Brush
+            ?? Brushes.LightGray;
+
+        var paras = ParagraphMatcher.SplitParagraphs(raw);
+        for (int i = 0; i < paras.Count; i++)
+        {
+            var tb = new TextBlock
+            {
+                TextWrapping = TextWrapping.Wrap,
+                FontSize = fontSize,
+                LineHeight = lineHeight,
+                Foreground = textSecondary
+            };
+            if (fontFamily != null) tb.FontFamily = fontFamily;
+            PopulateReferenceInlines(tb, paras[i].Text, mode, showSwatches);
+
+            var border = new Border
+            {
+                Tag = i,
+                CornerRadius = new CornerRadius(4),
+                Padding = new Thickness(6, 3, 6, 3),
+                Margin = new Thickness(-6, i == 0 ? 0 : 6, -6, 0),
+                Background = i == highlightIdx ? accentSoft : Brushes.Transparent,
+                Child = tb
+            };
+            sp.Children.Add(border);
+        }
+    }
+
+    /// <summary>
+    /// Renders read-only reference text (Source ZH / English EN) WITHOUT applying game &lt;color=...&gt; colors
+    /// so dark colors like #8B0000 or #3D1400 remain completely legible.
+    /// Supports Show | Dim | Hide tag display modes and optional 8px inline color swatches before &lt;color=...&gt; tags.
+    /// </summary>
+    private static void RenderReferenceText(TextBlock tb)
+    {
+        tb.Inlines.Clear();
+        var raw = GetReferenceText(tb);
+        if (string.IsNullOrEmpty(raw)) return;
+        PopulateReferenceInlines(tb, raw, GetTagDisplayMode(tb), GetShowColorSwatches(tb));
+    }
+
+    private static void PopulateReferenceInlines(TextBlock tb, string raw, string mode, bool showSwatches)
+    {
+        var normalized = raw.Replace("\r\n", "\n").Replace("\\n", "\n");
+        var tagBrush = ResolveTagBrush(tb);
+        var placeholderBrush = ResolvePlaceholderBrush(tb);
+        var swatchBorderBrush = tb.TryFindResource("BorderStrongBrush") as Brush
+            ?? Application.Current?.TryFindResource("BorderStrongBrush") as Brush
+            ?? Brushes.Gray;
+
+        int pos = 0;
+        foreach (Match match in TagAndPlaceholderRegex().Matches(normalized))
+        {
+            if (match.Index > pos)
+            {
+                tb.Inlines.Add(new Run(normalized[pos..match.Index]));
+            }
+
+            bool isTag = match.Groups[1].Success;
+            if (isTag)
+            {
+                if (!string.Equals(mode, "Hide", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (showSwatches && match.Value.StartsWith("<color=", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var arg = match.Value[7..^1];
+                        var color = TryParseUnityColor(arg, lightSurface: false);
+                        if (color.HasValue)
+                        {
+                            var swatch = new Border
+                            {
+                                Width = 8,
+                                Height = 8,
+                                CornerRadius = new CornerRadius(2),
+                                Background = new SolidColorBrush(color.Value),
+                                BorderBrush = swatchBorderBrush,
+                                BorderThickness = new Thickness(1),
+                                Margin = new Thickness(1, 0, 2, 0),
+                                VerticalAlignment = VerticalAlignment.Center
+                            };
+                            swatch.Background.Freeze();
+                            tb.Inlines.Add(new InlineUIContainer(swatch)
+                            {
+                                BaselineAlignment = BaselineAlignment.Center
+                            });
+                        }
+                    }
+
+                    var run = new Run(match.Value);
+                    if (!string.Equals(mode, "Show", StringComparison.OrdinalIgnoreCase))
+                    {
+                        run.Foreground = tagBrush;
+                    }
+                    tb.Inlines.Add(run);
+                }
+            }
+            else
+            {
+                tb.Inlines.Add(new Run(match.Value) { Foreground = placeholderBrush });
+            }
+
+            pos = match.Index + match.Length;
+        }
+
+        if (pos < normalized.Length)
+        {
+            tb.Inlines.Add(new Run(normalized[pos..]));
         }
     }
 

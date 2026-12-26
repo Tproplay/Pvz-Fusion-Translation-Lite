@@ -51,6 +51,8 @@
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F1F5F9"/>
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="#CBD5E1"/>
     <SolidColorBrush x:Key="TextMutedBrush" Color="#8B9BB4"/>
+    <SolidColorBrush x:Key="TagBrush" Color="#B3CBD5E1"/>
+    <SolidColorBrush x:Key="PlaceholderBrush" Color="#38BDF8"/>
     <SolidColorBrush x:Key="TerminalTextBrush" Color="#E2E8F0"/>
 
     <!-- Accents (PvZ Botanical Emerald + Fusion Violet) -->
