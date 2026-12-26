@@ -16,13 +16,19 @@ This project provides automated tools to build, test, and package complete Engli
 
 | Platform | Primary Download (GitHub) | Alternative Mirror (Google Drive) |
 | :--- | :--- | :--- |
-| **PC (Windows — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-PC.zip) | [Google Drive Mirror](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-pc-lite) |
-| **PC (Windows — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-PC.zip) | [Google Drive Mirror](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-pc-enhanced) |
-| **Android (APK — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Android.apk) | [Google Drive Mirror](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-android-lite) |
-| **Android (APK — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-Android.apk) | [Google Drive Mirror](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-android-enhanced) |
+| **PC (English — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-PC.zip) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
+| **PC (English — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-PC.zip) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
+| **Android (English — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Android.apk) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
+| **Android (English — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-Android.apk) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
+| **PC (Persian — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-PC.zip) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
+| **PC (Persian — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-Enhanced-PC.zip) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
+| **Android (Persian — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-Android.apk) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
+| **Android (Persian — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-Enhanced-Android.apk) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
 | **Custom Level Converter** | [GitHub Release Download](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-Custom-Level-Converter.zip) | [Google Drive Mirror](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-converter) |
 
 > 📁 **Google Drive Folder**: Access all v4.2 downloads in the [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder), or browse all versions in the [PvZ Fusion Translation Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder).
+>
+> 🔐 **Google Drive Archive Password**: `Tproplay` (`.7z` files on Google Drive use header encryption — extract with 7-Zip, WinRAR, or ZArchiver).
 >
 > 🔀 **Lite vs. Enhanced**: Not sure which version to pick? See [docs/EDITIONS.md](docs/EDITIONS.md).
 >
