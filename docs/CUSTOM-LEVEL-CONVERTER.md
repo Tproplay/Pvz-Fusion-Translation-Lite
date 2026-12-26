@@ -3,8 +3,8 @@
 A standalone CLI tool that translates PvZ Fusion **custom level JSON files** between Chinese, English, and Persian port names, so community-made levels load and connect correctly across localized builds.
 
 ### 📥 Downloads
-- **GitHub Release (Direct ZIP)**: [PvZ-Fusion-Custom-Level-Converter.zip](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.1/PvZ-Fusion-Custom-Level-Converter.zip)
-- **Google Drive Mirror**: [Google Drive Link](https://drive.google.com/file/d/1-IDkf0dmqLkaIBYpWeSGc36VwwVnNsDd/view?usp=sharing)
+- **GitHub Release (Direct ZIP)**: [PvZ-Fusion-Custom-Level-Converter.zip](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-Custom-Level-Converter.zip)
+- **Google Drive Mirror**: [Google Drive Link](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-converter)
 
 ---
 
