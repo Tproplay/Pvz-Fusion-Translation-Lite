@@ -1,6 +1,6 @@
 # Custom Level Port Converter
 
-A standalone CLI tool that translates PvZ Fusion **custom level JSON files** between Chinese and English port/node names, so community-made levels load and connect correctly in the English build.
+A standalone CLI tool that translates PvZ Fusion **custom level JSON files** between Chinese, English, and Persian port names, so community-made levels load and connect correctly across localized builds.
 
 ### 📥 Downloads
 - **GitHub Release (Direct ZIP)**: [PvZ-Fusion-Custom-Level-Converter.zip](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.1/PvZ-Fusion-Custom-Level-Converter.zip)
@@ -55,8 +55,15 @@ convert_level.bat path\to\levels_folder\
 Requires **Python 3.9+**. No extra packages needed — the script is self-contained.
 
 ```bash
-# Convert a single file (outputs my_level_en.json by default)
+# Convert a single file to English (outputs my_level_en.json by default)
 python convert_custom_level.py my_level.json
+
+# Convert Chinese -> Persian (outputs my_level_fa.json by default)
+python convert_custom_level.py my_level.json --direction cn2fa
+
+# Convert English -> Persian (or Persian -> English)
+python convert_custom_level.py my_level_en.json --direction en2fa
+python convert_custom_level.py my_level_fa.json --direction fa2en
 
 # Specify an explicit output file
 python convert_custom_level.py -i my_level.json -o my_level_translated.json
@@ -67,8 +74,9 @@ python convert_custom_level.py path/to/levels/
 # Overwrite the originals in-place, with automatic .bak backups
 python convert_custom_level.py path/to/levels/ --in-place --backup
 
-# Reverse convert: English to Chinese (for round-trip testing)
+# Reverse convert: English/Persian to Chinese (for round-trip testing)
 python convert_custom_level.py my_level_en.json --direction en2cn
+python convert_custom_level.py my_level_fa.json --direction fa2cn
 
 # Dry run: scan and report matches without writing any files
 python convert_custom_level.py my_level.json --dry-run
@@ -83,7 +91,7 @@ python convert_custom_level.py path/to/levels/ -q
 
 ```
 usage: convert_custom_level [-h] [-i INPUT] [-o OUTPUT]
-                            [-d {cn2en,en2cn}] [-w] [-b]
+                            [-d {cn2en,en2cn,cn2fa,fa2cn,en2fa,fa2en}] [-w] [-b]
                             [--map-file PATH] [--dry-run] [-q]
                             [target]
 
@@ -93,9 +101,13 @@ positional arguments:
 options:
   -i, --input PATH     Input level JSON file or directory
   -o, --output PATH    Output JSON file or directory
-                       (default: *_en.json beside the original)
+                       (default: *_en.json / *_fa.json / *_cn.json beside the original)
   -d, --direction      cn2en  Chinese to English  (default)
                        en2cn  English to Chinese
+                       cn2fa  Chinese to Persian
+                       fa2cn  Persian to Chinese
+                       en2fa  English to Persian
+                       fa2en  Persian to English
   -w, --in-place       Overwrite the input files directly
   -b, --backup         Write a .bak copy before overwriting (use with -w)
   --map-file PATH      Custom path to eventnode_port_map.json
@@ -146,14 +158,10 @@ If none is found, a built-in fallback dictionary of ~80 essential ports is used 
 
 ---
 
-## Port Map Coverage (v4.1)
+## Port Map Coverage (v4.2)
 
-The included `eventnode_port_map.json` covers all **272 EventNode classes** and **728 unique port mappings** extracted from the PvZ Fusion 4.1 `GameAssembly.dll`, including:
-
-- All execution flow ports: `触发`, `完成`, `失败`, `循环体`, `循环结束`, etc.
-- All data ports: `行`, `列`, `植物`, `僵尸`, `伤害`, `血量`, `阳光`, etc.
-- All `*_PortName` serialized field values from `BranchNode`, `MovePlantNode`, `WhileLoopNode`, and all other `EventNodeBase` subclasses
-- Hardcoded ports from hybrid nodes (`MoveZombieNode`, `CreateZombieNode`, `MergeMultipleChoiceOptionListsNode`, etc.)
+- **English**: `localization/en/Editor/eventnode_port_map.json` — **657** port mappings (`cn_to_en` / `en_to_cn`).
+- **Persian**: `localization/fa/Editor/eventnode_port_map.json` — **657** port mappings (`cn_to_fa` / `fa_to_cn`, synced from `localization/fa/Strings/core/translation_strings.json`: **613** Persian strings + **44** English fallbacks).
 
 ---
 
