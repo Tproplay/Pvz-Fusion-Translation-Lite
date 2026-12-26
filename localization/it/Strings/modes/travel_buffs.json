@@ -1,0 +1,4020 @@
+{
+  "advancedBuffs": {
+    "0": {
+      "name": "Chiamata alle armi",
+      "desc": "<color=red>Fungo-incantatrice</color> Sottospecie sbloccata\n<color=red>Fungo dell'Imperatrice</color> e <color=red>Fungo dell'Incantatrice</color>: Intervallo di evocazione 30s → 10s",
+      "source": {
+        "name": "",
+        "desc": "撒豆成兵：\n<nobr>·解锁<color=red>魅后菇</color></nobr>\n◆<color=red>魅帝菇</color>：召唤间隔从30秒降至10秒\n◆<color=red>魅后菇</color>：共享以上效果"
+      }
+    },
+    "1": {
+      "name": "Corpo d'élite",
+      "desc": "<color=red>Fungo dell'Imperatrice</color> e <color=red>Fungo dell'Incantatrice</color>: ora è possibile evocare gli zombi dell'Odissea",
+      "source": {
+        "name": "",
+        "desc": "精兵强将：\n◆<color=red>魅帝菇</color>：能召唤发怒的樱桃机枪读报僵尸、机枪黑橄榄僵尸、黑橄榄高坚果僵尸、特种武装巨人\n◆<color=red>魅后菇</color>：能召唤发怒的樱桃机枪读报僵尸"
+      }
+    },
+    "2": {
+      "name": "Overclock",
+      "desc": "<color=red>Fungo Gatling Frenzy</color> Sottospecie sbloccata\n<color=red>Gatling Doom</color>: niente più riposo dopo aver sparato un proiettile Ultimate Doom\nGli effetti si applicano anche alle varianti SP",
+      "source": {
+        "name": "",
+        "desc": "枕戈待旦：\n<nobr>·解锁<color=red>毁灭机枪胆小菇</color></nobr>\n◆<color=red>毁灭菇机枪射手</color>：发射大型子弹后不会休息\n◆<color=red>毁灭机枪胆小菇</color>：共享以上效果\n◆进阶形态共享以上效果"
+      }
+    },
+    "3": {
+      "name": "Eccessivo",
+      "desc": "<color=red>Gatling Doom</color>: ora spara un proiettile Ultimate Doom ogni 4 colpi\n<color=red>Fungo Gatling Frenzy</color>: Condivide l'effetto di cui sopra\nGli effetti si applicano anche alle varianti SP",
+      "source": {
+        "name": "",
+        "desc": "核能威慑：\n◆<color=red>毁灭菇机枪射手</color>：每第4发就能发射大型子弹\n◆<color=red>毁灭机枪胆小菇</color>：共享以上效果\n◆进阶形态共享以上效果"
+      }
+    },
+    "4": {
+      "name": "Fotosintesi",
+      "desc": "<color=red>Noce Solare Gemella</color>: Clicca Costo 500 → 200 Sole\n<color=red>Noce infernale gemella</color>: quantità di guarigione ×2\nGli effetti si applicano anche alle varianti SP",
+      "source": {
+        "name": "",
+        "desc": "妙手回春：\n◆<color=red>阳光帝果</color>：点击消耗的阳光降低至200\n◆<color=red>火焰帝果</color>：回血量翻倍\n◆进阶形态共享以上效果"
+      }
+    },
+    "5": {
+      "name": "Emopoiesi",
+      "desc": "<color=red>Noce infernale gemella</color> Sottospecie sbloccata\n<color=red>Noce solare doppia</color>: La resistenza si riduce di 10 per ogni colpo invece di 50\n<color=red>Noce Infernale Gemella</color>: costo del clic 500 → 200 HP\nGli effetti si applicano anche alle varianti SP",
+      "source": {
+        "name": "",
+        "desc": "无关痛痒：\n<nobr>·解锁<color=red>火焰帝果</color></nobr>\n◆<color=red>阳光帝果</color>：固定受伤降低至10点\n◆<color=red>火焰帝果</color>：点击消耗的血量降低至200\n◆进阶形态共享以上效果"
+      }
+    },
+    "6": {
+      "name": "Sentiero del dolore",
+      "desc": "<color=red>Noce di ossidiana</color> Sottospecie sbloccata\n<color=red>Roccia ossidiana</color> e <color=red> Noce spuntone</color>: danno moltiplicato per 5",
+      "source": {
+        "name": "",
+        "desc": "尸愁之路：\n<nobr>·解锁<color=red>玄钢地刺坚果</color></nobr>\n◆<color=red>玄钢地刺王</color>：攻击伤害×5\n◆<color=red>玄钢地刺坚果</color>：啃咬反伤×5"
+      }
+    },
+    "7": {
+      "name": "Pelle d'Acciaio",
+      "desc": "<color=red>Roccia ossidiana</color> e <color=red> Noce spuntone</color>: ottiene una riduzione del DAN del 95%",
+      "source": {
+        "name": "",
+        "desc": "百炼成钢：\n◆<color=red>玄钢地刺王</color>：受伤降低95%\n◆<color=red>玄钢地刺坚果</color>：共享以上效果"
+      }
+    },
+    "8": {
+      "name": "Fiamma Perforante",
+      "desc": "<color=red>Drone Phoenix</color> Sottospecie sbloccata\n<color=red>Phoenix Threepeater</color> e <color=red>Phoenix Drone</color>: i colpi ora possono perforare all'infinito e causare esplosioni infiammate all'impatto\nGli effetti si applicano anche alle varianti SP",
+      "source": {
+        "name": "",
+        "desc": "百步穿杨：\n<nobr>·解锁<color=red>飞火三线射手</color></nobr>\n◆<color=red>浴火三线射手</color>：子弹能无限穿透，并造成等量红温爆炸伤害\n◆<color=red>飞火三线射手</color>：共享以上效果\n◆进阶形态共享以上效果"
+      }
+    },
+    "9": {
+      "name": "Punto di fusione",
+      "desc": "<color=red>Phoenix Threepeater</color> e <color=red>Phoenix Drone</color>: bonus danno globale infiammato 50% → 150% e i normali proiettili accesi ora possono infliggere il debuff\nGli effetti si applicano anche alle varianti SP",
+      "source": {
+        "name": "",
+        "desc": "怒火攻心：\n火焰豌豆类子弹会施加红温状态。红温增伤幅度+100%"
+      }
+    },
+    "10": {
+      "name": "Frantumante",
+      "desc": "<color=red>Fungo ghiacciolo Gatling</color> e Fungo sunburst: i ghiaccioli ora perforano all'infinito e si dividono in due ghiaccioli diagonali all'impatto le prime cinque volte\nGli effetti si applicano anche alle varianti SP",
+      "source": {
+        "name": "",
+        "desc": "势如破竹：\n◆<color=red>寒冰机枪小喷菇</color>：子弹能无限穿透，横向子弹前5次命中时会上下斜向分裂\n◆<color=red>阳光机枪小喷菇</color>：共享以上效果\n◆进阶形态共享以上效果"
+      }
+    },
+    "11": {
+      "name": "Rompighiaccio",
+      "desc": "<color=red>Fungo Gatling Sunburst</color> Sottospecie sbloccata\n<color=red>Fungo ghiacciolo gatling</color>: danni agli zombi congelati/immuni al gelo 4× → 12×\nGli effetti si applicano anche alle varianti SP",
+      "source": {
+        "name": "",
+        "desc": "冻彻心扉：\n<nobr>·解锁<color=red>阳光机枪小喷菇</color></nobr>\n◆<color=red>寒冰机枪小喷菇</color>：子弹对处于冻结或免疫寒冷的单位造成的伤害再×3\n◆进阶形态共享以上效果"
+      }
+    },
+    "12": {
+      "name": "Penny Pincher",
+      "desc": "<color=red>Vaso radiante</color>: i costi di aggiornamento dai vasi d'argento ai vasi d'oro non supereranno gli 8k",
+      "source": {
+        "name": "",
+        "desc": "多多益善：\n金花盆的升级消耗最多为8000金钱"
+      }
+    },
+    "13": {
+      "name": "Economia solare",
+      "desc": "<color=red>Vaso radiante</color>: le monete che superano l'importo massimo verranno convertite in sole a un tasso di 2:1",
+      "source": {
+        "name": "",
+        "desc": "等价交换：\n超过持有上限的金钱会按照2:1的比例转化为阳光"
+      }
+    },
+    "14": {
+      "name": "Scudo intelligente",
+      "desc": "<color=red>Ombrello Aegis</color> Sottospecie sbloccata\n<color=red>Ombrello Midas</color> e <color=red>Ombrello Aegis</color>: attiva automaticamente l'Ultimate se gli zombi sono vicini",
+      "source": {
+        "name": "",
+        "desc": "人工智能：\n<nobr>·解锁<color=red>红宝石伞</color></nobr>\n◆<color=red>绿宝石伞</color>：僵尸靠近时会免费释放大招\n◆<color=red>红宝石伞</color>：共享以上效果"
+      }
+    },
+    "15": {
+      "name": "Fuoricampo",
+      "desc": "<color=red>Ombrello di Midas</color>: Aumento del danno 100% → 300%",
+      "source": {
+        "name": "",
+        "desc": "弹射起步：\n<color=red>绿宝石伞</color>：对投手子弹的伤害增幅从100%增加到300%"
+      }
+    },
+    "16": {
+      "name": "Maestro dei droni",
+      "desc": "<color=red>Aristocattail</color>: Danno attacco drone ×3\n<color=red>Thunder Bunnyon</color>: il Drone evocato non viene più nerfato e spara normalmente 60 colpi",
+      "source": {
+        "name": "",
+        "desc": "我是梦珞：\n◆<color=red>魔法猫尾草</color>：魔法浮游炮伤害×3\n◆<color=red>魔法兔耳葱</color>：协助召唤的浮游炮会发射60发子弹"
+      }
+    },
+    "17": {
+      "name": "Ricamo",
+      "desc": "<color=red>Thunder Bunnyon</color> Sottospecie sbloccata\n<color=red>Aristocattail</color>: Danno da attacco regolare ×5\n<color=red>Coniglietto del tuono</color>: attacco fisico ×3",
+      "source": {
+        "name": "",
+        "desc": "我也是梦珞：\n<nobr>·解锁<color=red>魔法兔耳葱</color></nobr>\n◆<color=red>魔法猫尾草</color>：追踪子弹伤害×5\n◆<color=red>魔法兔耳葱</color>：魔法闪电伤害×3"
+      }
+    },
+    "18": {
+      "name": "Fusione controllata",
+      "desc": "<color=red>Fungo dell'avarizia</color> Sottospecie sbloccata\n<color=red>Fungo della calamità</color>: tutte le esplosioni del <color=red>Fungo della calamità</color> ora sono senza crateri",
+      "source": {
+        "name": "",
+        "desc": "可控核聚变：\n<nobr>·解锁<color=red>贪欲菇</color></nobr>\n◆所有毁灭菇爆炸不留坑洞"
+      }
+    },
+    "19": {
+      "name": "War Machine",
+      "desc": "<color=red>Fungo della calamità</color>: ora genera 3 Gargantuar e Zomboni corazzati ipnotizzati extra quando esplode",
+      "source": {
+        "name": "",
+        "desc": "人多势众：\n<color=red>幻灭菇</color>：爆炸时召唤3个魅惑武装巨人和额外的魅惑雪橇车僵尸"
+      }
+    },
+    "20": {
+      "name": "Motore numismatico",
+      "desc": "<color=red>Tycoonwood</color> e <color=red>Magnate Plantern</color>: aumento dell'1% del danno ai proiettili/laser delle monete per ogni 1000 monete che possiedi",
+      "source": {
+        "name": "",
+        "desc": "大富翁：\n◆<color=red>摇钱三线火炬</color>：每持有1000金钱，使增幅的攻击载体的伤害增加1%\n◆<color=red>摇钱三线路灯花</color>：共享以上效果"
+      }
+    },
+    "21": {
+      "name": "Pioggia d'oro",
+      "desc": "<color=red>Fioraia del magnate</color> Sottospecie sbloccata\n<color=red>Tycoonwood</color>: i proiettili delle monete ora infliggono danni da schizzi",
+      "source": {
+        "name": "",
+        "desc": "好运连连：\n<nobr>·解锁<color=red>摇钱三线路灯花</color></nobr>\n◆<color=red>摇钱三线火炬</color>：钱币子弹能造成火焰豌豆一样的溅射伤害"
+      }
+    },
+    "22": {
+      "name": "Dinamo di cristallo",
+      "desc": "<color=red>Ombrello Boreas</color> Sottospecie sbloccata\n<color=red>Ombrello Pharos</color>: Limite di energia ×10, Velocità di recupero ×20, Velocità di guarigione ×2\n<color=red>Ombrello di Borea</color>: il danno in modalità dispersione aumenta linearmente fino a ×4, il danno in modalità concentrazione ×4",
+      "source": {
+        "name": "",
+        "desc": "量子护盾：\n<nobr>·解锁<color=red>寒晶仙萤伞</color></nobr>\n◆<color=red>流光仙萤伞</color>：能量上限和回能速度大幅增加，治疗频率翻倍\n◆<color=red>寒晶仙萤伞</color>：各阶段伤害会提升至最高4倍"
+      }
+    },
+    "23": {
+      "name": "Focalizzazione energetica",
+      "desc": "<color=red>Ombrello Pharos</color>: danno da attacco normale ×3, danno da esplosione ×10, intervallo di attacco → 2s\n<color=red>Ombrello Boreas</color>: Il raggio criogenico in modalità Focus ora applica il congelamento per 1 secondo",
+      "source": {
+        "name": "",
+        "desc": "高能射线：\n◆<color=red>流光仙萤伞</color>：激光伤害、爆炸伤害及频率大幅提升\n◆<color=red>寒晶仙萤伞</color>：聚焦阶段的光束会施加1秒冻结"
+      }
+    },
+    "24": {
+      "name": "Occhio cieco",
+      "desc": "<color=red>Squadra Buck-shroom</color>: la frequenza prevista dei colpi alla testa del cecchino è stata aumentata a una volta ogni 5 secondi\n<color=red>Squadrone Buck-strike</color>: Attacco fisico ×3",
+      "source": {
+        "name": "",
+        "desc": "枪枪爆头：\n◆<color=red>铁豆小队</color>：狙击爆头频率的期望提升至5秒1次\n◆<color=red>铁豆突击队</color>：伤害x3"
+      }
+    },
+    "25": {
+      "name": "Scossa del guscio",
+      "desc": "<color=red>Squadrone Buck-strike</color> Sottospecie sbloccata\n<color=red>Squadra Buck-shroom</color>: contraccolpo del cannone antiproiettile ×2, attacco fisico ×3\n<color=red>Squadrone Buck-strike</color>: Attacco fisico ×3",
+      "source": {
+        "name": "",
+        "desc": "开炮：\n<nobr>·解锁<color=red>铁豆突击队</color></nobr>\n◆<color=red>铁豆小队</color>：防空炮的击退幅度翻倍，伤害x3\n◆<color=red>铁豆突击队</color>：伤害x3"
+      }
+    },
+    "26": {
+      "name": "Azionamento del flusso",
+      "desc": "<color=red>Magnete Dyson</color> Sottospecie sbloccata\n<color=red>Magnete Tesla</color>: Portata di attacco ×2\n<color=red>Magnete Dyson</color>: CD di produzione del metallo dimezzato",
+      "source": {
+        "name": "",
+        "desc": "电磁涡轮：\n<nobr>·解锁<color=red>磁力菇后</color></nobr>\n◆<color=red>磁力菇王</color>：铁器吸取半径翻倍\n◆<color=red>磁力菇后</color>：铁器生产时间减半"
+      }
+    },
+    "27": {
+      "name": "Magnetomania",
+      "desc": "<color=red>Magnete Tesla</color>: assorbe 3 oggetti metallici contemporaneamente, danneggiando Giga Zombi tridente o Giga <color=red>Football</color> Zombi ×3\n<color=red>Magnete Dyson</color>: quantità di guarigione ×3, limite di produzione extra di oggetti metallici (3 + (n/m)/4) → (3 + (n/m)/3)",
+      "source": {
+        "name": "",
+        "desc": "万磁王：\n◆<color=red>磁力菇王</color>：一次能吸3个铁器，对黑橄榄、三叉戟橄榄的辐射伤害×3\n◆<color=red>磁力菇后</color>：对磁力植物的治疗量×3，额外生产的铁器数量上限提升"
+      }
+    },
+    "28": {
+      "name": "Rovina certa",
+      "desc": "<color=red>Wicked Undertater</color> Sottospecie sbloccata\n<color=red>Grim Arbiter</color> e <color=red>Wicked Undertater</color>: il rilascio dei pacchetti di semi è ora garantito",
+      "source": {
+        "name": "",
+        "desc": "罪恶之力：\n<nobr>·解锁<color=red>死神土豆雷</color></nobr>\n◆<color=red>死神大嘴花</color>：杀死植物后一定掉落卡牌\n◆<color=red>死神土豆雷</color>：共享以上效果"
+      }
+    },
+    "29": {
+      "name": "Collegamento Eldritch",
+      "desc": "<color=red>Tristo Giudice</color> e <color=red>Wicked Undertater</color>: trasferimento del danno dell'anima dello zombi ×2",
+      "source": {
+        "name": "",
+        "desc": "深度定制：\n◆<color=red>死神大嘴花</color>：召唤的巫毒虚影的伤害转移比例×2\n◆<color=red>死神土豆雷</color>：共享以上效果"
+      }
+    },
+    "30": {
+      "name": "Ricaduta persistente",
+      "desc": "<color=red>Big Bang Cherry</color> e <color=red>Big Crunch Squash</color>: durata iniziale della zuppa di particelle aumentata da 7 a 10 secondi",
+      "source": {
+        "name": "",
+        "desc": "核能射线：\n◆<color=red>核爆樱桃</color>：核能辐射区域的持续时间增加3秒\n◆<color=red>核爆窝瓜</color>：共享以上效果"
+      }
+    },
+    "31": {
+      "name": "Reazione a catena",
+      "desc": "<color=red>Big Crunch Squash</color> Sottospecie sbloccata\n<color=red>Big Bang Cherry</color> e <color=red>Big Crunch Squash</color>: i proiettili esplosivi e distruttivi hanno una piccola possibilità di trasformarsi in detriti cosmici con danni 12× quando colpiscono gli zombi",
+      "source": {
+        "name": "",
+        "desc": "链式反应：\n<nobr>·解锁<color=red>核爆窝瓜</color></nobr>\n◆爆炸樱桃、毁灭菇子弹及其变种子弹击中僵尸时有小概率变成12倍伤害的核能爆破子弹"
+      }
+    },
+    "32": {
+      "name": "Burro più appiccicoso",
+      "desc": "<color=red>Vaso Cornposter</color> Sottospecie sbloccata\n<color=red>Erba di Cornveyor</color> e <color=red>Vaso di Cornposter</color>: durata dello stordimento di Cornveyor e Burro di Cornposter ×3",
+      "source": {
+        "name": "",
+        "desc": "尸稠之路：\n<nobr>·解锁<color=red>窝油帝盆</color></nobr>\n◆<color=red>窝油帝刺</color>：攻击的定身时间x3\n◆<color=red>窝油帝盆</color>：共享以上效果"
+      }
+    },
+    "33": {
+      "name": "Presentazione",
+      "desc": "<color=red>Erba del trasportatore</color>: ora fa sì che gli zombi su di esso scivolino continuamente verso destra\n<color=red>Vaso Cornposter</color>: Probabilità di burro per la pianta superiore al 50% → 100%",
+      "source": {
+        "name": "",
+        "desc": "滑滑梯：\n◆<color=red>窝油帝刺</color>：使接触的僵尸持续向右滑动\n◆<color=red>窝油帝盆</color>：本格的玉米投手类植物必定投出特殊子弹"
+      }
+    },
+    "34": {
+      "name": "Risonanza Magnetica",
+      "desc": "<color=red>Omni Pumpkin</color>: All'ingresso, fornisce a tutte le piante magnetiche collegate uno scudo pari a 30 × numero di piante magnetiche\n<color=red>Quasar</color>: All'ingresso, si ripristina e fornisce invece un buff di attacco dello 0,5% × numero di piante magnetiche",
+      "source": {
+        "name": "",
+        "desc": "磁力护盾：\n◆<color=red>多功能南瓜</color>：出场时，使磁力系统中的植物获得磁力计数30倍的护盾\n◆<color=red>多功能杨桃</color>：出场时，使磁力系统中的植物拥有磁力计数0.5%的攻击力加成"
+      }
+    },
+    "35": {
+      "name": "Doppia polarità",
+      "desc": "<color=red>Omni Pumpkin</color> e <color=red>Quasar</color>: ora conta due volte per il numero di piante magnetiche",
+      "source": {
+        "name": "",
+        "desc": "磁能科技：\n◆<color=red>多功能南瓜</color>：被计入磁力植物数量时，额外计入一次\n◆<color=red>多功能杨桃</color>：共享以上效果"
+      }
+    },
+    "36": {
+      "name": "Respiro esplosivo",
+      "desc": "<color=red>Vaso Pyroboros</color> Sottospecie sbloccata\n<color=red>Torcia del Soffio di Drago</color>: Frequenza di esplosione ×2\n<color=red>Piroboros</color>: durata dell'aumento di velocità ×2",
+      "source": {
+        "name": "",
+        "desc": "爆裂连珠：\n<nobr>·解锁<color=red>烈焰盘龙盆</color></nobr>\n◆<color=red>烈焰竹龙</color>：吐息的爆炸频率翻倍\n◆<color=red>烈焰盘龙盆</color>：提供的速度加成时间翻倍"
+      }
+    },
+    "37": {
+      "name": "Momento di calore",
+      "desc": "<color=red>Dragonbreath Torcher</color>: ogni zombi colpito dal soffio di fuoco di <color=red>Dragonbreath Torcher</color> aumenta il danno del colpo successivo dello stesso attacco dell'1%, accumulandosi fino al 400%\n<color=red>Piroboros</color>: attiva gli effetti <color=red>Bomba alla ciliegia</color> e <color=red>Jalapeno</color> ogni 4 secondi",
+      "source": {
+        "name": "",
+        "desc": "烈火锋芒：\n◆<color=red>烈焰竹龙</color>：一轮吐息中，每命中一个僵尸，下一段伤害增加1%，最高增加400%\n◆<color=red>烈焰盘龙盆</color>：每4秒会释放樱桃炸弹和火爆辣椒效果"
+      }
+    },
+    "38": {
+      "name": "Fronte freddo",
+      "desc": "<color=red>Fungo dell'oblio</color> Sottospecie sbloccata\n<color=red>Fungo valanga</color>: +100 Energia iniziale\n<color=red>Fungo dell'oblio</color>: Danno ×2",
+      "source": {
+        "name": "",
+        "desc": "悬冰百丈：\n<nobr>·解锁<color=red>寂灭寒冰菇</color></nobr>\n◆<color=red>冷寂寒冰菇</color>：额外计入100层极寒之力\n◆<color=red>寂灭寒冰菇</color>：攻击力+100%"
+      }
+    },
+    "39": {
+      "name": "Orizzonte ghiacciato",
+      "desc": "<color=red>Fungo valanga</color>: Raggio di attacco ×2\n<color=red>Fungo dell'oblio</color>: Intervallo di attacco dimezzato",
+      "source": {
+        "name": "",
+        "desc": "冰封千里：\n◆<color=red>冷寂寒冰菇</color>：索敌半径翻倍\n◆<color=red>寂灭寒冰菇</color>：协同攻击间隔减半"
+      }
+    },
+    "40": {
+      "name": "Abilità Arcana",
+      "desc": "Ipnotizzatore <color=red>Tifa</color>: CD abilità dimezzato, raggio abilità +0,5 tessere",
+      "source": {
+        "name": "",
+        "desc": "泳池派对：\n<color=red>魔法猫娘·炫彩</color>：炫彩魔法冷却时间减半，作用半径增加0.5格"
+      }
+    },
+    "41": {
+      "name": "Morso d'amore",
+      "desc": "Ipnotizzatore <color=red>Tifa</color>: gli zombi ipnotizzati generati dalla sua abilità infliggono un ulteriore 30% di danni puri che ignorano la riduzione del danno quando mordono",
+      "source": {
+        "name": "",
+        "desc": "爱与记忆：\n<color=red>魔法猫娘·炫彩</color>：炫彩魔法魅惑的僵尸，会在啃咬时追加30%无视减伤的伤害"
+      }
+    },
+    "42": {
+      "name": "Weathering Gale",
+      "desc": "<color=red>Quetzalcoatl Blover</color>: bonus al danno dell'effetto vertigine 20% → 40% e gli attacchi riducono il valore DR di 10",
+      "source": {
+        "name": "",
+        "desc": "风蚀空旅：\n<color=red>风神三叶草</color>：施加的易伤效果翻倍，且会削减10点护甲"
+      }
+    },
+    "43": {
+      "name": "Venti veloci",
+      "desc": "<color=red>Quetzalcoatl Blover</color>: <color=red>Blover</color> genera CD 10s → 3s",
+      "source": {
+        "name": "",
+        "desc": "飓风相生：\n<color=red>风神三叶草</color>：生成三叶草的速度提高到三秒一次"
+      }
+    },
+    "44": {
+      "name": "Tripletta",
+      "desc": "<color=red>SP Cryomancer Pea</color>: ogni volta che il proiettile di <color=red>Cryomancer Pea</color> rimbalza, il suo danno aumenta del 10%. Al livello 2, quantità di rimbalzo x3",
+      "source": {
+        "name": "",
+        "desc": "举世无双：\n<color=red>魔法寒冰射手</color>：子弹每次弹射后，伤害额外增加10%\n魔力2级时，弹射次数×3"
+      }
+    },
+    "45": {
+      "name": "Incantato",
+      "desc": "<color=red>SP Cryomancer Pea</color>: i proiettili di <color=red>Cryomancer Pea</color> ora danno la priorità al bersaglio dei boss con gli HP più alti quando rimbalzano. Al livello 2, gli zombi colpiti da proiettili rimbalzanti subiscono +10% di danni aggiuntivi",
+      "source": {
+        "name": "",
+        "desc": "聪明绝顶：\n<color=red>魔法寒冰射手</color>：子弹优先弹射韧性最高的BOSS类僵尸\n魔力2级时，被子弹弹射过的僵尸，受到的伤害增加10%"
+      }
+    },
+    "46": {
+      "name": "Spazzino di salvataggio",
+      "desc": "<color=red>Scrigno di zucca Ender</color>: può immagazzinare oggetti metallici lasciati cadere e usarli per curare Giga Mecha-nuts; dando priorità a quello con gli HP più bassi",
+      "source": {
+        "name": "",
+        "desc": "自动化升级：\n<color=red>末影南瓜箱子</color>：能存储铁器掉落物，并优先对血量最低的超级机械坚果使用"
+      }
+    },
+    "47": {
+      "name": "Cassapanca grande",
+      "desc": "<color=red>Forziere di zucca Ender</color>: il limite di accumulo per ogni singolo slot è ora raddoppiato per tutti i forzieri <color=red>Zucca</color>.",
+      "source": {
+        "name": "",
+        "desc": "堆叠升级：\n所有南瓜箱子的单个槽位的堆叠上限翻倍"
+      }
+    },
+    "1000": {
+      "name": "Mani veloci",
+      "desc": "Il tempo di recupero dei guanti è ridotto di 10 secondi (nessun CD per il guanto vegetale) e ora possono spostare i mini-boss",
+      "source": {
+        "name": "",
+        "desc": "至极手速：植物手套挪动植物不再消耗冷却；僵尸手套冷却-10秒，能且优先移动领袖僵尸"
+      }
+    },
+    "1001": {
+      "name": "Fornitura di riserva",
+      "desc": "La ricarica di tutte le piante è dimezzata",
+      "source": {
+        "name": "",
+        "desc": "全息制冷：卡牌冷却减半"
+      }
+    },
+    "1002": {
+      "name": "Sole abbondante",
+      "desc": "Ogni Sole ora dà più valore\n5 → 15 → 25 → 50 → 75",
+      "source": {
+        "name": "",
+        "desc": "熠熠生辉：每个阳光的价值等级+1。5→15→25→50→75"
+      }
+    },
+    "1003": {
+      "name": "Destrezza",
+      "desc": "Il tempo di recupero dei guanti è stato dimezzato e ora possono spostare i mini-boss",
+      "source": {
+        "name": "",
+        "desc": "极速战备：手套的冷却速度翻倍，僵尸手套能且优先移动领袖僵尸"
+      }
+    },
+    "1004": {
+      "name": "Copia veloce",
+      "desc": "<color=red>Ricarica dell'Imitatore</color>: 5 minuti → 50 secondi",
+      "source": {
+        "name": "",
+        "desc": "复制中心：模仿者冷却时间降低至50秒"
+      }
+    },
+    "1005": {
+      "name": "L'ora del martello",
+      "desc": "Il tempo di recupero di Mallet è ridotto a 6 secondi",
+      "source": {
+        "name": "",
+        "desc": "运斤如风：锤子冷却降低为6秒"
+      }
+    },
+    "1006": {
+      "name": "Caricamento flessibile",
+      "desc": "You now have the option to re-pick your Plant Loadout during the game",
+      "source": {
+        "name": "",
+        "desc": "全副武装：游戏过程中可以在背包选择你的植物"
+      }
+    },
+    "1007": {
+      "name": "Colpo di grazia",
+      "desc": "Zombies take an additional 1800 damage when they take more than 1800 damage (after damage reduction)",
+      "source": {
+        "name": "",
+        "desc": "致命一击：僵尸受到超过1800的伤害（减伤后）时额外受到1800伤害"
+      }
+    },
+    "1008": {
+      "name": "Forza",
+      "desc": "Il danno delle piante è aumentato del 20%",
+      "source": {
+        "name": "",
+        "desc": "强力打击：植物的攻击力+20%"
+      }
+    },
+    "1009": {
+      "name": "Punizione Scissione",
+      "desc": "Zombies receive 20% more damage",
+      "source": {
+        "name": "",
+        "desc": "精准打击：僵尸受到的伤害+20%"
+      }
+    },
+    "1010": {
+      "name": "Intraprendenza",
+      "desc": "Tempi di rilancio del modificatore +2",
+      "source": {
+        "name": "",
+        "desc": "合理投资：旅行词条刷新次数+2"
+      }
+    },
+    "1011": {
+      "name": "Criostasi",
+      "desc": "The freeze time of all zombies is increased by 25%, and the slow rate from chill is increased by 10%",
+      "source": {
+        "name": "",
+        "desc": "极致之冰：僵尸受到冻结的时间增加25%，寒冷减速幅度增加10%"
+      }
+    },
+    "1012": {
+      "name": "Riserva solare",
+      "desc": "Ottieni 3000 Sole, quindi raddoppia la quantità totale di Sole dopo\nProtezione solare 50k → 100k",
+      "source": {
+        "name": "",
+        "desc": "聚光盆：使阳光上限增加5万，再获得3000阳光，然后使当前阳光翻倍"
+      }
+    },
+    "1013": {
+      "name": "Ciliegina sulla torta",
+      "desc": "True <color=red>Cherry Bomb</color>: Explosive cherries will now deal at least 1800 damage, have increased explosion range and cause Cremator damage",
+      "source": {
+        "name": "",
+        "desc": "真正的樱桃炸弹：植物方的樱桃爆炸伤害不会低于1800，范围扩大且造成灰烬伤害"
+      }
+    },
+    "1014": {
+      "name": "Riciclaggio",
+      "desc": "Cliccando sulla stessa pianta quando ce l'hai sul tuo Guanto la smonterai al costo di 500 Sun\nTempo di recupero di 20 secondi",
+      "source": {
+        "name": "",
+        "desc": "拆分：植物手套原地点击已选取的植物时，会花费500阳光将其按融合路线拆解成卡牌，冷却20秒"
+      }
+    },
+    "1015": {
+      "name": "Falange",
+      "desc": "When two identical plants are placed one above the other (adjacent in the same column), they gain a 50% damage bonus and a 50% damage reduction",
+      "source": {
+        "name": "",
+        "desc": "连连看：两株相同植物位于邻行同列时获得50%攻击力加成和50%减伤"
+      }
+    },
+    "1016": {
+      "name": "Fascino rivitalizzante",
+      "desc": "Gli zombi ipnotizzati ottengono un potenziamento del danno del 500% e una riduzione del danno dell'80% (ATTENZIONE: fa sì che anche gli zombi con giornale di ciliegie dell'Imperatrice/<color=red>Fungo-incantatrice</color> non perdano il loro giornale all'evocazione!!)",
+      "source": {
+        "name": "",
+        "desc": "肉身成圣：魅惑僵尸获得500%啃咬伤害加成和80%减伤"
+      }
+    },
+    "1017": {
+      "name": "Cascata Cosmica",
+      "desc": "Tutti i tempi di recupero degli attacchi delle Meteore sono dimezzati\nIl DAN base della Meteora è aumentato di 300 per ogni <color=red>Magnetar</color> sul campo",
+      "source": {
+        "name": "",
+        "desc": "斗转星移：所有的流星冷却缩短为原来的1/2，且场上每多一个究极杨桃大帝则提升300基础伤害"
+      }
+    },
+    "1018": {
+      "name": "Illuminismo",
+      "desc": "Aggiunge 4 livelli Lumos per l'intero campo",
+      "source": {
+        "name": "",
+        "desc": "灯火通明：为全场提供4点光照等级"
+      }
+    },
+    "1019": {
+      "name": "Secondo vento",
+      "desc": "Dopo che una pianta è stata curata, guarisce del 5% della sua salute attuale al secondo per i successivi 3 secondi (non cumulabile)",
+      "source": {
+        "name": "",
+        "desc": "强心针：植物受到治疗后，3秒内每秒回复5%韧性的血量，此效果期间不会重复触发"
+      }
+    },
+    "1020": {
+      "name": "Potenziamento curativo",
+      "desc": "Le piante ottengono un bonus di guarigione del 20%.",
+      "source": {
+        "name": "",
+        "desc": "高效恢复：植物获得20%治疗加成"
+      }
+    },
+    "1021": {
+      "name": "Intuizione ondata di freddo I",
+      "desc": "Upgrade <color=red>Cryomancer Pea</color> to <color=red>SP Cryomancer Pea</color> (Level 1)",
+      "source": {
+        "name": "",
+        "desc": "魔力升级：魔法寒冰射手魔力提升为1级"
+      }
+    },
+    "1022": {
+      "name": "Intuizione ondata di freddo II",
+      "desc": "Upgrade <color=red>SP Cryomancer Pea</color> to Level 2",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>魔力升级</color>：魔法寒冰射手魔力提升为2级"
+      }
+    },
+    "2000": {
+      "name": "Il giorno del giudizio",
+      "desc": "True <color=red>Doom-shroom</color>: Doom Shells will now release a craterless <color=red>Doom-shroom</color> explosion upon impact",
+      "source": {
+        "name": "",
+        "desc": "【<nobr>真正的毁灭菇</nobr>】：毁灭菇子弹会在命中时释放毁灭菇爆炸（不留坑洞）"
+      }
+    },
+    "2001": {
+      "name": "Formazione di linee",
+      "desc": "Abilita piantagione di colonne",
+      "source": {
+        "name": "",
+        "desc": "【排山倒海】：一种种一列"
+      }
+    },
+    "2002": {
+      "name": "Transcendence",
+      "desc": "You can upgrade 1 upgradable Epic Modifier",
+      "source": {
+        "name": "",
+        "desc": "【升级】：可以在查看词条界面<color=#FF7400>升级</color>1个强究词条：\n众星之力、蒜毒骤发、狂战士、蓄能帆\n※使用后可再次获取"
+      }
+    },
+    "2003": {
+      "name": "Difensore dell'Apice",
+      "desc": "Se un Tipo di Pianta ha inflitto il danno totale più alto sul campo, i suoi attacchi infliggono un 30% extra del danno originale come danno vero",
+      "source": {
+        "name": "",
+        "desc": "【绝对力量】：当本类型植物造成的总伤害为全场最高时，每次攻击额外造成30%原伤害的真实伤害"
+      }
+    },
+    "2004": {
+      "name": "Trigger Happy",
+      "desc": "Dopo aver sparato 50 volte (25 per le catapulte), le piante ottengono una velocità di attacco illimitata per 1 secondo",
+      "source": {
+        "name": "",
+        "desc": "【爽快射击】：植物射击50次后（投手需要的次数减半），接下来的1秒内获得无限射速"
+      }
+    },
+    "2005": {
+      "name": "Rubavita",
+      "desc": "Le piante ottengono l'1% di Lifesteal, curando la pianta con la percentuale di HP più bassa sul campo",
+      "source": {
+        "name": "",
+        "desc": "【生命偷取】：植物获得1%生命偷取，作用于全场血量百分比最低的植物"
+      }
+    },
+    "2006": {
+      "name": "Tattiche di agguato",
+      "desc": "The longer since a zombie was last damaged, the more damage it takes from the next hit. <1s: Damage * (1 + 9t); ≥1s: Damage * (10 + 9ln(t))",
+      "source": {
+        "name": "",
+        "desc": "【过载】：僵尸一段时间没有受到攻击后，下次受到的伤害大幅增加"
+      }
+    },
+    "2007": {
+      "name": "Tocco Corruttore",
+      "desc": "Tutti gli zombi sono ora sotto l'effetto Corruzione: ogni volta che uno zombi viene danneggiato, il successivo danno a quello zombi aumenta del 5% (si accumula all'infinito)",
+      "source": {
+        "name": "",
+        "desc": "【腐化】：僵尸每次受到伤害后，其此后受到的伤害+5%"
+      }
+    },
+    "2008": {
+      "name": "Purificazione",
+      "desc": "You can remove 1 non-mini-boss Zombie Modifier from the View Modifier menu",
+      "source": {
+        "name": "",
+        "desc": "【净化】：可以在查看词条界面消除1个非领袖僵尸词条\n※使用后可再次获取"
+      }
+    },
+    "2009": {
+      "name": "Fiammata di gloria",
+      "desc": "When hypnotized zombies die, they explode, dealing damage equal to 150% of their max HP to nearby zombies",
+      "source": {
+        "name": "",
+        "desc": "【定时炸弹】：魅惑僵尸死亡时会产生爆炸，对附近僵尸造成自身1.5倍韧性的伤害"
+      }
+    },
+    "2010": {
+      "name": "Sincronizzazione dello slancio",
+      "desc": "Per ogni bonus dell'1% alla velocità di attacco guadagnato da una pianta, riceve anche un bonus al danno di attacco dell'1%.",
+      "source": {
+        "name": "",
+        "desc": "【动量同调】：植物每拥有1%攻速加成，就获得1%攻击力加成"
+      }
+    },
+    "3000": {
+      "name": "Baluardo eterno",
+      "desc": "When Cherrizilla and <color=red>Obsidian Tall-nut</color> (or their subspecies) are both present, Cherrizilla/<color=red>Garlizilla</color> no longer has a maximum Toughness cap, and <color=red>Obsidian Tall-nut</color>/<color=red>Obsidian Mine</color> gains a 90% damage reduction",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【我是传奇】</color>：\n<color=red>究极樱桃战神</color>和<color=red>究极黑曜石高坚果</color>同时在场时：前者不再有血量上限，后者额外获得90%减伤\n<color=red>究极毒蒜战神、究极黑曜石土豆坚果</color>共享以上效果"
+      }
+    },
+    "3001": {
+      "name": "Convergenza Astrale",
+      "desc": "Se ci sono almeno 6 <color=red>Magnetar</color> e 6 <color=red>Helios Cabbages</color> sul campo, il Mini Sole evocato dal <color=red>Helios Cabbage</color> non scomparirà mai e continuerà a evocare Helios Meteor, mentre i <color=red>Magnetars</color> possono consumare il sole per infliggere più danni ma possono solo attaccare la sua corsia",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【星神合一】</color>：\n场上<color=red>究极杨桃大帝</color>和<color=red>究极太阳神卷心菜</color>数量均不小于6时：前者的子弹将如后者般金光闪闪；后者召唤的太阳恒存；且二者会合力召唤太阳神流星"
+      }
+    },
+    "3002": {
+      "name": "Total Firepower",
+      "desc": "<color=red>Gatling Cherrybomber</color> ora distribuisce i suoi colpi in modo uniforme su tre corsie con traiettorie seno e coseno, <color=red>Jalapeno</color> esplosioni Gli Squashwood infernali acquisiscono le proprietà delle esplosioni di <color=red>Cherry Bomb</color> e le ciliegie esplosive infliggono più danni proporzionali al numero di Gatling Cherrybombers dopo aver attraversato Infernal Squashwoods",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【火力全开】</color>：\n<color=red>究极樱桃射手</color>攻击时上下两行会有爆炸樱桃子弹协同射击；<color=red>究极火爆窝炬</color>的辣椒火焰将附带樱桃爆炸的属性；爆炸樱桃子弹会促进且按前者数量增伤后者的火焰"
+      }
+    },
+    "3003": {
+      "name": "Faro Celeste",
+      "desc": "When there are at least 6 <color=red>Magnetars</color> and 6 <color=red>Selene Cabbages</color> on the field, Selene's summoned Mini Moon will not disappear and each Selene provides massive Lumos levels, while <color=red>Magnetars</color> deal extra damage to the zombie with the highest amount of HP",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【星月护符】</color>：\n场上<color=red>究极杨桃大帝</color>和<color=red>究极月亮神卷心菜</color>数量均不小于6时：前者的子弹会额外伤害场上韧性最高的僵尸；后者会大量提升全场光照，且召唤的月亮恒存"
+      }
+    },
+    "3004": {
+      "name": "Orizzonte degli eventi",
+      "desc": "I meloni di grandine delle Fenditure della Nebulosa di Maelonstrom ora infliggono danni 6× e creano Singolarità, e <color=red>Cosmo-pult</color> lancia sempre Ultimate Black Holes. Quando un Ultimate Black Hole collassa, fa esplodere anche tutte le Singolarità per aumentare ulteriormente il proprio danno",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【永寂新星】</color>：\n<color=red>究极冰神西瓜</color>的星云的子弹伤害x6，且会生成黑洞扭曲；<color=red>究极超时空玉米</color>一定投出究极黑洞；究极黑洞坍缩时会引爆所有黑洞扭曲以增加自身坍缩伤害"
+      }
+    },
+    "3005": {
+      "name": "L'ira del cielo",
+      "desc": "Fai clic su un <color=red>Vulcannon</color> ricaricato mentre tieni un <color=red>Twin Inferno-nut</color> epico con il guanto per fare in modo che tutti i <color=red>Vulcannon</color> ricaricati sul campo eseguano un attacco sinergico verso il cielo. Ogni 8 colpi di Conchiglia Infernale richiamano una Meteora Infernale che infligge 80× danni, decimando tutti gli zombi sullo schermo",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【力量会给予希望】</color>：\n手套抓取<color=red>究极火焰帝果</color>给予<color=red>究极爆破加农炮</color>时，全场的后者会进行连携攻击，每8发炮弹形成一颗爆破陨石降落，对全场僵尸造成毁灭性打击"
+      }
+    },
+    "3006": {
+      "name": "Inferno di proiettili",
+      "desc": "When <color=red>Cherrybomber Drone</color> is placed above Epic <color=red>Gatling Frenzy-shroom</color>, the more they attack, the more bullets they fire in the next volley. This bonus decays after they stop attacking. (WARNING: Will lead to cancerous amounts of projectiles!!)",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【无限火力】</color>：\n<color=red>究极浮空樱桃射手</color>与<color=red>究极毁灭胆小菇</color>协同攻击时，发射的子弹数会疯狂增长。停止攻击后该增幅会逐渐衰减"
+      }
+    },
+    "3007": {
+      "name": "Ultranova",
+      "desc": "<color=red>Divisore fotonico</color> può agganciarsi a qualsiasi <color=red>Pianta Atomheart</color> più avanti (clicca per selezionare) per caricarla. Quando l'energia supera i 10k, la sua luminosità aumenta, infliggendo gravi danni e rallentando gli zombi nel suo raggio. A 100k, collassa in un buco nero ed esplode, devastando tutti gli zombi sullo schermo. (ATTENZIONE: contiene luci lampeggianti)",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【超新星爆发】</color>：\n<color=red>究极流光射手</color>可为任意行的<color=red>究极路灯花</color>输送光能。后者光能较高时进入超频攻击状态，最终在耀眼的光芒中爆发，对全场僵尸造成毁灭性打击"
+      }
+    },
+    "3008": {
+      "name": "Piccolo miracolo",
+      "desc": "When <color=red>Litter-pult</color> and <color=red>SP Gatling Icicle-shroom</color> are planted on the same tile, the latter's projectiles split one additional time. Both plants' normal and special projectiles inherit some properties from each other's shots. (WARNING: Will cause lag)",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【小小作战】</color>：\n<color=red>究极小投手</color>与<color=red>究极寒冰小喷菇</color>被密植在同一格时。前者的子弹会额外分裂一次；二者的普通子弹和特殊子弹将会获得对方子弹的部分特点"
+      }
+    },
+    "3009": {
+      "name": "Furia Elementale",
+      "desc": "<color=red>Doominator</color> ora genera <color=red>Noce alta di ossidiana</color> Zombi artiglio di ghiaccio, <color=red>Il proiettile principale del fungo napalm</color> si dividerà in un ulteriore melone di ossidiana; infliggendo danni AoE pari al potere di attacco originale del melone che aumenta del 100% per ogni pianta di ghiaccio, neve e fuoco presente sul prato e viene sbloccata una sinergia tra i debuff Enflamed e Chill",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【元素反应】</color>：\n<color=red>究极大喷菇</color>能生成黑曜石雪爪僵尸；<color=red>究极火神弹弹菇</color>主子弹额外分裂一个伤害受冰火植物数量增幅的黑曜石瓜；寒冷和红温状态相遇时会产生黑曜爆炸"
+      }
+    },
+    "3010": {
+      "name": "Inferno Omnicida",
+      "desc": "<color=red>Legno scintillante infernale</color> ora accende il prato invece di una singola corsia quando si generano piante piccanti. <color=red>I proiettili SP Phoenix Threepeater</color> e Drone si dividono in tutte le corsie quando si attraversa <color=red>Scintillante infernale</color>",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【星火燎原】</color>：\n<color=red>究极火爆星炬</color>释放一行辣椒火焰升级为每行释放；<color=red>究极浴火射手、究极飞火射手</color>的子弹被前者影响后会分裂为每行各一发"
+      }
+    },
+    "4000": {
+      "name": "Chibi abissale",
+      "desc": "Evoca un Chibi abissale che combatte per te (sostituisce l'attuale animale domestico). Il suo colpo di martello danneggia sia le piante vicine che gli zombi, garantisce una riduzione del danno del 90% alle piante colpite e infligge danni aumentati agli zombi in base agli HP delle piante vicine. Gli effetti del martello scalano con il livello XP.",
+      "source": {
+        "name": "",
+        "desc": "【缩小射线】：迷你黑曜石巨人将会随同作战。大范围锤击会损伤植物并暂时提供90%减伤，且以此增加对僵尸的威力。与原型领袖共场时，锤击频率提升。本系列词条只会生效一个"
+      }
+    },
+    "4001": {
+      "name": "Attaccante Junior",
+      "desc": "Summons a Striker Junior to fight for you (replaces current Pet). Every 3s, he moves to the plant with the lowest HP percentage and rallies the area, healing nearby plants and increasing damage taken by zombies. Rally effects scale with xp level",
+      "source": {
+        "name": "",
+        "desc": "【缩小射线】：迷你黑橄榄将军将会随同作战。在血量比例最低的植物处摇旗，使附近植物回复血量、僵尸受伤增加。与原型领袖共场时，将提供回血改为提供护盾。本系列词条只会生效一个"
+      }
+    },
+    "4002": {
+      "name": "Prototipo di Iceborg",
+      "desc": "Summons a Prototype Iceborg to fight for you (replaces current Pet). Every 3s, she targets the highest-HP lane and fires ice projectiles. Damage increases based on the number of chilled/frozen zombies, and gains infinite pierce & bonus xp if the Iceborg Executrix is on the field. Projectile damage scale with xp level",
+      "source": {
+        "name": "",
+        "desc": "【缩小射线】：迷你雪原女皇将会随同作战。每3秒甩出雪球和小冰锥，伤害随场上寒冷与冻结的僵尸数量增加。与原型领袖共场时，发射的小冰锥无限穿透。本系列词条只会生效一个"
+      }
+    },
+    "4003": {
+      "name": "La piccola Jill",
+      "desc": "Summons a Baby Jill to fight for you (replaces current Pet). Every 15s, she performs a random attack: summons high-tier hypnotized Clown-in-the-Box zombies per lane or throws out explosives (lane-wide or global). Explosion damage scales with xp level",
+      "source": {
+        "name": "",
+        "desc": "【缩小射线】：迷你玩偶匣皇后将会随同作战。每15秒随机触发一种：召唤小丑王僵尸、向前方扔出大量玩偶匣炸弹、在每个僵尸脚下引发玩偶匣爆炸。本系列词条只会生效一个"
+      }
+    },
+    "4004": {
+      "name": "Mini Pozeidon",
+      "desc": "Summons a Mini Pozeidon to fight for you (replaces current Pet). Every 5s, he throws his trident ahead, which pierces and damages zombies with explosions. If the mini-boss Pozeidon is present, throws 4 tridents in each lane every 10s instead",
+      "source": {
+        "name": "",
+        "desc": "【缩小射线】：迷你渊海三叉戟将会随同作战。每5秒向前方投出三叉戟，在穿刺及爆炸时伤害僵尸。与原型领袖共场时，每10秒在每行投出4个三叉戟。本系列词条只会生效一个"
+      }
+    },
+    "4005": {
+      "name": "Young Duke",
+      "desc": "Summons a Young Duke to fight for you (replaces current Pet). Rapidly fires iron pea bullets forward, and every 20 seconds she summons a column of mini warhorses to charge at the zombies and create Zombie Souls of the ones they hit. If the mini-boss Archduke Deathrider is present, her summoning interval is halved. (WARNING: Will cause MASSIVE lag!!)",
+      "source": {
+        "name": "",
+        "desc": "【缩小射线】：迷你黑橄榄大帅将会随同作战。快速发射小铁豆。每20秒召唤一列迷你战马冲杀僵尸并生成巫毒虚影。与原型领袖共场时，召唤战马所需时间减半。本系列词条只会生效一个"
+      }
+    },
+    "4006": {
+      "name": "Cucciolo dell'Impero",
+      "desc": "Evoca un Cucciolo Impero che combatta per te (sostituisce l'animale domestico attuale). Ogni 10 secondi, trasformerà un certo numero di zombi (in base al livello XP) in Chicken Jockey o Hydrofowl Zombies. Se è presente l'Arca dell'Anatra del mini-boss Impero, il numero massimo di trasformazioni viene raddoppiato.",
+      "source": {
+        "name": "",
+        "desc": "【缩小射线】：迷你小鬼国王将会随同作战。每10秒将一定数量的僵尸转化为鸡骑士或鸡快艇。与原型领袖共场时，转化数量上限翻倍。本系列词条只会生效一个"
+      }
+    },
+    "4007": {
+      "name": "Meccanismo del deltaplano",
+      "desc": "Summons a Skyglider Mecha to fight for you (replaces current Pet). Increases damage from plant-side <color=red>Jack-in-the-Box</color> explosions, and fires an explosive at zombies every 1.5s (every 3rd attack is fired across each row). If the mini-boss Skystrider Mecha is present, the pet's attack interval is halved.",
+      "source": {
+        "name": "",
+        "desc": "【缩小射线】：迷你鱼型裂空机甲将会随同作战。使植物方飞艇炸弹伤害增加。每1.5秒发射炮弹，每3次在每行发射。与原型领袖共场时，自身攻速翻倍。本系列词条只会生效一个"
+      }
+    },
+    "5000": {
+      "name": "L'uccisore di Golia",
+      "desc": "Le piante infliggono +100% ai mini-boss e ai boss",
+      "source": {
+        "name": "",
+        "desc": "【巨人杀手】：boss僵尸受到的伤害+100%"
+      }
+    },
+    "5001": {
+      "name": "Adattamento avverso",
+      "desc": "Le piante ottengono un bonus ai danni del 5% per ogni modificatore di zombi che possiedi",
+      "source": {
+        "name": "",
+        "desc": "【诅咒之力】：每拥有一个僵尸词条，植物攻击力+5%"
+      }
+    },
+    "5002": {
+      "name": "Lama Divina",
+      "desc": "Unlock <color=red>Swordsage Starfruit</color>",
+      "source": {
+        "name": "",
+        "desc": "【诸神黄昏】：获得究极剑仙杨桃的使用权限"
+      }
+    },
+    "5003": {
+      "name": "Maledizione dell'orgoglio",
+      "desc": "L'attacco e gli HP massimi delle piante dell'Odissea sono stati ridotti del 90%, ma tutte le altre piante ora hanno 40× attacco e HP massimi e 2× velocità d'attacco",
+      "source": {
+        "name": "",
+        "desc": "【倒反天罡】：究极系列植物的攻击与韧性减少90%，其他植物的攻击与韧性增加39倍，速度增加2倍"
+      }
+    },
+    "5004": {
+      "name": "Maledizione dell'avidità",
+      "desc": "I pacchetti di semi non necessitano più di essere ricaricati ma ogni utilizzo costa 15 volte il loro Sole base + 50% del Sole attuale del giocatore",
+      "source": {
+        "name": "",
+        "desc": "【贪婪诅咒】：植物卡牌不再消耗冷却，但阳光消耗x15且每次使用后损失当前阳光的一半"
+      }
+    },
+    "6000": {
+      "name": "Ultima Frontiera",
+      "desc": "Tosaerba: danno finale +200%, velocità d'attacco +300%",
+      "source": {
+        "name": "",
+        "desc": "后备能源：小推车的最终伤害+200%，射速+300%"
+      }
+    },
+    "6001": {
+      "name": "Maestria di Cherrizilla I",
+      "desc": "Cherrizilla: potere curativo +100%",
+      "source": {
+        "name": "",
+        "desc": "究极樱桃战神专精I：究极樱桃战神的回血量翻倍"
+      }
+    },
+    "6002": {
+      "name": "Maestria di Cherrizilla II",
+      "desc": "Cherrizilla: attacco fisico +50%",
+      "source": {
+        "name": "",
+        "desc": "究极樱桃战神专精II：究极樱桃战神造成的伤害+50%"
+      }
+    },
+    "6003": {
+      "name": "Maestria Gatling Cherrybomber I",
+      "desc": "<color=red>Gatling Cherrybomber</color>: Cherry e altre varianti del raggio di esplosione dei proiettili +50% e danno +100%",
+      "source": {
+        "name": "",
+        "desc": "究极樱桃射手专精I：究极樱桃射手的子弹及其变种子弹的樱桃爆炸范围+50%，伤害+100%"
+      }
+    },
+    "6004": {
+      "name": "Gatling Cherrybomber Mastery II",
+      "desc": "<color=red>Gatling Cherrybomber</color>: raggio di esplosione dei proiettili di Cherry e altre varianti -50% ma danno +300%",
+      "source": {
+        "name": "",
+        "desc": "究极樱桃射手专精II：究极樱桃射手的子弹及其变种子弹的樱桃爆炸范围-50%，但伤害+300%"
+      }
+    },
+    "6005": {
+      "name": "Maestria del Doominator I",
+      "desc": "<color=red>Doominator</color>: gli zombi congelati subiscono +50% di danni in più",
+      "source": {
+        "name": "",
+        "desc": "究极大喷菇专精I：被冻结的僵尸受到的伤害+50%"
+      }
+    },
+    "6006": {
+      "name": "Maestria del Doominator II",
+      "desc": "<color=red>Doominator</color>: gli zombi ipnotizzati infliggono 3× danni",
+      "source": {
+        "name": "",
+        "desc": "究极大喷菇专精II：魅惑僵尸的啃咬伤害×3"
+      }
+    },
+    "6007": {
+      "name": "Maestria del legno di zucca infernale I",
+      "desc": "<color=red>Legno di squash infernale</color>: l'effetto di <color=red>Jalapeno</color> cambia da istantaneo a DoT, infliggendo 1/3 del danno originale 10 volte in 1 secondo",
+      "source": {
+        "name": "",
+        "desc": "究极窝炬专精I：火爆辣椒效果改为1秒内释放10次原本1/3倍伤害的辣椒火焰"
+      }
+    },
+    "6008": {
+      "name": "Maestria infernale del legno di squash II",
+      "desc": "<color=red>Legno di zucca infernale</color>: conferisce ai proiettili +50% di danno prima di accenderli",
+      "source": {
+        "name": "",
+        "desc": "究极窝炬专精II：究极火爆窝炬先为子弹提供50%攻击力，再影响子弹"
+      }
+    },
+    "6009": {
+      "name": "Bastione di retroguardia",
+      "desc": "Le piante nella quinta colonna ottengono un aumento del 50% della resistenza massima e una riduzione del danno del 50%. Ogni colonna a sinistra riduce il limite del danno del 10% e aumenta la riduzione del danno del 10%",
+      "source": {
+        "name": "",
+        "desc": "推车保护：第五列植物获得50%韧性的限伤效果和50%减伤，每往左一列，限伤-10%，减伤+10%"
+      }
+    },
+    "7000": {
+      "name": "Evoluzione SP",
+      "desc": "Unlock <color=red>SP Gatling Doom</color> and <color=red>SP Gatling Frenzy-shroom</color>\nUse <color=red>Doom-shroom</color> to upgrade",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极毁灭菇射手</color>\n毁灭菇机枪射手+毁灭菇</nobr>\n<nobr>解锁<color=red>究极毁灭胆小菇</color>\n毁灭机枪胆小菇+毁灭菇</nobr>\n继承原转换配方"
+      }
+    },
+    "7001": {
+      "name": "Evoluzione SP",
+      "desc": "Unlock <color=red>SP Twin Solar-nut</color> and <color=red>SP Twin Inferno-nut</color>\nUse <color=red>Wall-nut</color> to upgrade",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极阳光帝果</color>\n阳光帝果+坚果</nobr>\n<nobr>解锁<color=red>究极火焰帝果</color>\n火焰帝果+坚果</nobr>\n继承原转换配方"
+      }
+    },
+    "7002": {
+      "name": "Evoluzione SP",
+      "desc": "Unlock <color=red>SP Phoenix Threepeater</color> and <color=red>SP Phoenix Drone</color>\nUse <color=red>Jalapeno</color> to upgrade",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极浴火射手</color>\n浴火三线射手+火爆辣椒</nobr>\n<nobr>解锁<color=red>究极飞火射手</color></nobr>\n继承原转换配方"
+      }
+    },
+    "7003": {
+      "name": "Evoluzione SP",
+      "desc": "Unlock <color=red>SP Gatling Icicle-shroom</color> and <color=red>SP Gatling Sunburst-shroom</color>\nUse <color=red>Peashooter</color> to upgrade",
+      "source": {
+        "name": "",
+        "desc": "<color=#800080>【SP进化】</color>：\n<nobr>解锁<color=red>究极寒冰小喷菇</color>\n寒冰机枪小喷菇+豌豆射手</nobr>\n<nobr>解锁<color=red>究极阳光小喷菇</color>\n阳光机枪小喷菇+豌豆射手</nobr>\n继承原转换配方"
+      }
+    },
+    "10000": {
+      "name": "Grazia solare",
+      "desc": "Guadagna immediatamente 100k Sun\nProtezione solare +100k",
+      "source": {
+        "name": "",
+        "desc": "超多阳光：立即获得10万阳光，并使阳光上限增加10万"
+      }
+    },
+    "10001": {
+      "name": "Giga Guardiano",
+      "desc": "Ottieni immediatamente 3 <color=red>Giga Mecha-nut</color> pacchetti di semi che iniziano con 640k HP",
+      "source": {
+        "name": "",
+        "desc": "鱼丸护体：立即获得3个超级机械保龄球卡牌，该植物拥有64万初始血量"
+      }
+    },
+    "10002": {
+      "name": "Promozione istantanea",
+      "desc": "Upgrade (1+n) random plants to Tier 1, where n is the number of Plant modifiers you currently have",
+      "source": {
+        "name": "",
+        "desc": "超级高手：将1+x株随机植物升至1级，x为你当前已拥有植物词条的数量"
+      }
+    },
+    "10003": {
+      "name": "Acceleratore",
+      "desc": "Raddoppia la velocità di (1+n) piante casuali, dove n è il numero di modificatori di piante che hai attualmente",
+      "source": {
+        "name": "",
+        "desc": "唯快不破：将1+x株随机植物的速度增加1倍，x为你当前已拥有植物词条的数量"
+      }
+    },
+    "10004": {
+      "name": "Totem of Undying",
+      "desc": "The next time zombies reach the house, it is ignored for 3s and knock all zombies back to the start",
+      "source": {
+        "name": "",
+        "desc": "不死图腾：下一次僵尸进家时，无视僵尸进家，持续3秒，并强制击退全场僵尸至底线"
+      }
+    },
+    "10005": {
+      "name": "Lancio di rifornimenti",
+      "desc": "Ottieni un <color=red>Scrigno di zucca</color> che contiene molti pacchetti di semi per le fusioni di Odyssey (nessuna sottospecie)",
+      "source": {
+        "name": "",
+        "desc": "应有尽有：获得一个南瓜箱子，里面装有非常多的究极植物"
+      }
+    },
+    "10006": {
+      "name": "Deus Ex Machina",
+      "desc": "Riporta tutti gli zombi all'inizio, quindi sconfiggi immediatamente tutti gli zombi",
+      "source": {
+        "name": "",
+        "desc": "规则之力：将全场僵尸击退至底线，然后秒杀全场僵尸"
+      }
+    },
+    "10007": {
+      "name": "Winter's Chosen One",
+      "desc": "Ottieni un Super <color=red>Blizzard Commando</color> con +1500% di danni e HP, +1000% di velocità e ottieni un <color=red>Coldsnap Bean extra</color>",
+      "source": {
+        "name": "",
+        "desc": "英雄登场：获得一个超级寒冰机枪射手，他额外具有1500%伤害、血量加成，1000%速度加成，并获得一个极寒冰豆"
+      }
+    },
+    "10008": {
+      "name": "Rialzo di calore",
+      "desc": "Ottieni una pianta Odissea casuale. Ogni nuova ondata di zombi ottiene +25% danni, +25% HP e +10% velocità",
+      "source": {
+        "name": "",
+        "desc": "战力飙升：获得一个随机的究极植物，每一波僵尸出现时，该植物获得25%伤害加成，25%血量加成，10%速度加成"
+      }
+    },
+    "10009": {
+      "name": "Patto di corruzione",
+      "desc": "Ottieni un pacchetto di semi <color=red>Shroomageddon</color>. Piantandolo ACCETTA la sfida:\nEvoca 3-6 zombi Odyssey casuali in ogni corsia (sì, TUTTI quelli possibili)\nSconfiggili tutti per sbloccare il modificatore \"Tocco corruttore\"",
+      "source": {
+        "name": "",
+        "desc": "腐化契约：现在获得一张究极忧郁菇卡牌，如果种下他则视为接受挑战：\n在每行召唤3~6个随机的究极僵尸（包含一切可能）\n全部击败后，获得词条【腐化】"
+      }
+    },
+    "10010": {
+      "name": "Rottura del limite",
+      "desc": "Tutti i danni da attacco delle piante x2",
+      "source": {
+        "name": "",
+        "desc": "终极时刻：植物造成的伤害翻倍"
+      }
+    },
+    "10011": {
+      "name": "Scudo di Forza",
+      "desc": "Tutte le piante ottengono 50 + (2% HP massimi) di scudo al secondo",
+      "source": {
+        "name": "",
+        "desc": "力场护盾：全场植物每秒获得50+2%最大生命值的护盾"
+      }
+    },
+    "10012": {
+      "name": "The Last Ditch",
+      "desc": "When you have 20 or more plants on the field, zombies reaching the house no longer results in game over, but causes all plants to have 1/3 chance to die instead",
+      "source": {
+        "name": "",
+        "desc": "力挽狂澜：僵尸进家时不再立即失败，改为场上的植物有1/3概率死亡\n进家时，若场上植物数量小于20株则立即失败"
+      }
+    },
+    "10013": {
+      "name": "Patto di Promozione",
+      "desc": "Ottieni un pacchetto di semi di <color=red>Omni Pumpkin</color>. Piantandolo ACCETTA la sfida:\nIl numero di zombi nelle prossime 20 ondate sarà raddoppiato\nSuperalo e tutte le piante sulla tessera <color=red>Omni Pumpkin</color> verranno promosse al livello 3",
+      "source": {
+        "name": "",
+        "desc": "英雄契约：现在获得一张多功能南瓜卡牌，如果种下他则视为接受挑战：\n在接下来的20波内，全体僵尸的数量翻倍\n随后将该植物所在格的全部植物升至3星"
+      }
+    },
+    "10014": {
+      "name": "Spazzatrice da giardino",
+      "desc": "Unleash all current lawnmowers and restore one full column of them",
+      "source": {
+        "name": "",
+        "desc": "草坪清理大师：释放当前小推车，并重新获得一列小推车"
+      }
+    },
+    "10015": {
+      "name": "Ritardo del destino",
+      "desc": "You will not game over if you manage to kill the zombie reaching your house within 1.5s",
+      "source": {
+        "name": "",
+        "desc": "起死回生：在僵尸进家的1.5秒内击杀这个僵尸，则不会使游戏失败"
+      }
+    },
+    "10016": {
+      "name": "Esercito dei cloni",
+      "desc": "Ottieni immediatamente 5 pacchetti di semi <color=red>Imitatore</color>.",
+      "source": {
+        "name": "",
+        "desc": "小复制：立即获得5张模仿者卡牌"
+      }
+    },
+    "10017": {
+      "name": "Radici condivise",
+      "desc": "Upon gaining a second copy of any plant for the first time, you receive an additional seed packet of that plant",
+      "source": {
+        "name": "",
+        "desc": "共生之礼：当你首次获得两个一样的植物时，额外获得一个该植物卡牌"
+      }
+    },
+    "10018": {
+      "name": "Catalizzatore di evoluzione",
+      "desc": "Using the glove to move a plant onto another plant of the same type and tier upgrades it by 1 tier",
+      "source": {
+        "name": "",
+        "desc": "融合召唤：使用手套将一个植物移动到其他同星级同类型的植物上时，会将该植物提升1级"
+      }
+    },
+    "10019": {
+      "name": "Il destino riforgiato",
+      "desc": "Ottieni immediatamente 10 vasi di riciclaggio dorati. Inoltre, ricevi 1 per ondata e 5 per bandiera (onda enorme)",
+      "source": {
+        "name": "",
+        "desc": "回收计划：立即获得10个超级黄金罐子卡牌，然后每一小波都获得1个，每一大波获得5个"
+      }
+    },
+    "11000": {
+      "name": "Distribuzione rapida",
+      "desc": "Trucco di livello: il tempo di recupero di Carriola è ridotto a 3 secondi",
+      "source": {
+        "name": "",
+        "desc": "关卡特性：手推车冷却降低至3秒"
+      }
+    },
+    "11001": {
+      "name": "Crescita istantanea",
+      "desc": "Trucco di livello: <color=red>Deucalione-fungo</color> inizia con 1000 fasi di crescita",
+      "source": {
+        "name": "",
+        "desc": "关卡特性：究极海蘑菇出场自带旅行10轮层数"
+      }
+    },
+    "12000": {
+      "name": "Salita: Inferno",
+      "desc": "<color=red>I meloni del fungo napalm</color> creano un ulteriore mare di fuoco quando colpiscono il terreno e possono dividersi fino a 2 volte in più quando colpiscono gli zombi",
+      "source": {
+        "name": "",
+        "desc": "质变-火海：火神的子弹命中地面时也会生成火海，命中僵尸最多额外分裂2次"
+      }
+    },
+    "12001": {
+      "name": "Ascesa: scoppio",
+      "desc": "When <color=red>Apeacalypse Minigun</color> is casting its ultimate ability, they will release 4 extra waves of Frostflame dealing 50 instances of damage each. Each instance deals damage equal to 10,000% of the turret's attack power to a random zombie in range",
+      "source": {
+        "name": "",
+        "desc": "质变-迸发：炮台在释放大招过程中额外释放4次火爆辣椒效果，每次造成50段伤害，每次伤害对敌方随机单体造成等同于炮台10000%攻击力的伤害"
+      }
+    },
+    "12002": {
+      "name": "Ascesa: vero obiettivo",
+      "desc": "<color=red>Il colpo critico di Reaper Snipea</color> ora sarà garantito",
+      "source": {
+        "name": "",
+        "desc": "质变-神枪手：死神猎手每一发子弹都会造成爆头伤害"
+      }
+    },
+    "12003": {
+      "name": "Ascesa: Esplosione",
+      "desc": "Threepeatato-mine's projectiles will now trigger a <color=red>Potato Mine</color> explosion when hitting a zombie",
+      "source": {
+        "name": "",
+        "desc": "质变-爆破：三线土豆雷发射的子弹升级为爆破子弹"
+      }
+    },
+    "12004": {
+      "name": "Ascesa: rovina",
+      "desc": "When <color=red>Doom Chomper</color> attacks, it will trigger a Doom explosion regardless of if it swallows a zombie or not. If it swallows a zombie, it will trigger two Doom explosions",
+      "source": {
+        "name": "",
+        "desc": "质变-毁灭：毁灭大嘴花攻击时没有吞噬僵尸也将释放爆炸，吞下则释放两次"
+      }
+    },
+    "12005": {
+      "name": "Ascesa: Oblio",
+      "desc": "<color=red>Shroomageddon</color> rilascia un'esplosione da 1 milione di danni <color=red>Doom-shroom</color> esplosione alla morte",
+      "source": {
+        "name": "",
+        "desc": "质变-湮灭：究极忧郁菇死亡时释放100万的爆炸伤害"
+      }
+    },
+    "12006": {
+      "name": "Ascesa: Scudo di Luce",
+      "desc": "<color=red>L'Ombrello Pharos</color> può consumare energia per respingere gli zombi in un'area 3×3 e gli attacchi regolari possono avere bersagli ×3",
+      "source": {
+        "name": "",
+        "desc": "质变-光盾：流光伞会消耗能量击退3x3范围内的僵尸，普攻目标数x3"
+      }
+    },
+    "12007": {
+      "name": "Ascesa: gravità",
+      "desc": "I buchi neri attireranno gli zombi con meno del 50% degli HP massimi",
+      "source": {
+        "name": "",
+        "desc": "质变-引力：黑洞会吸引生命值低于50%的僵尸"
+      }
+    },
+    "12008": {
+      "name": "Ascesa: Penetrazione",
+      "desc": "<color=red>Phoenix Threepeater</color> ora spara in tutte le corsie e i suoi proiettili perforano all'infinito",
+      "source": {
+        "name": "",
+        "desc": "质变-百步穿杨：浴火三线变为全线射手，子弹可无限穿透"
+      }
+    },
+    "12009": {
+      "name": "Ascesa: Le Fauci",
+      "desc": "<color=red>Tyrannoflora Lux</color> il raggio di attrazione dopo la digestione è notevolmente aumentato",
+      "source": {
+        "name": "",
+        "desc": "质变-吞噬：巨嘴花吞咽后的吸引范围大幅增加"
+      }
+    },
+    "12010": {
+      "name": "Ascesa: Raggio del Caos",
+      "desc": "Due raggi celesti adiacenti rilasciano periodicamente mini esplosioni di buchi neri",
+      "source": {
+        "name": "",
+        "desc": "质变-湮灭之核：相邻的两束天网之间会定期释放迷你黑洞爆炸"
+      }
+    },
+    "12011": {
+      "name": "Salita: Ricochet",
+      "desc": "<color=red>Squadra Buck-shroom</color> non può più colpire alla testa ma i proiettili rimbalzano sui bordi del prato (come <color=red>Split Pea</color>), fino a (numero di perforazioni + 2) volte",
+      "source": {
+        "name": "",
+        "desc": "质变-反弹：铁豆小队的狙击不再能爆头，但弹道触碰场地边缘后会反弹，反弹数为穿透数+2"
+      }
+    },
+    "12012": {
+      "name": "Ascesa: veteranità",
+      "desc": "<color=red>Imperatrice-fungo</color> ora evoca zombi con statistiche notevolmente aumentate",
+      "source": {
+        "name": "",
+        "desc": "质变-精英：魅帝菇召唤的僵尸强度大幅提高"
+      }
+    },
+    "12013": {
+      "name": "Ascesa: densità",
+      "desc": "<color=red>Buckshot Commando</color> spara proiettili ancora più grandi e potenti durante le mosse definitive",
+      "source": {
+        "name": "",
+        "desc": "质变-致密：超级黑橄榄机枪射手的大招会发射更强大的巨型子弹"
+      }
+    },
+    "12014": {
+      "name": "Ascesa: emorragia",
+      "desc": "Zombies targeted by any <color=red>Spikerock</color> continuously lose HP equal to 400% the attack for 2s",
+      "source": {
+        "name": "",
+        "desc": "质变-流血：被任意地刺王命中的僵尸会在2秒内持续损失相当于本次伤害400%的生命值"
+      }
+    },
+    "12015": {
+      "name": "Ascendere: Fortuna",
+      "desc": "<color=red>Soulrender Bamboo</color> ora può seguire i movimenti del mouse con miglioramenti alla velocità di attacco che aumentano la velocità di movimento e infliggono danni a tutti gli zombi catturati sulla sua strada",
+      "source": {
+        "name": "",
+        "desc": "质变-大运：究极冬笋路障会跟随鼠标移动，速度可提高移动速度，且遇到僵尸后强制执行撞击"
+      }
+    },
+    "12016": {
+      "name": "Ascesa: decrittazione",
+      "desc": "Zombies that spawn will be cursed with 3 stacks of Decryption Magic. Every wave, the zombie with the highest HP will gain 100 stacks of Decryption. Each stack increases the damage a zombie takes by 100%, and when a zombie cursed with Decryption dies their stacks will be spread to nearby zombies.",
+      "source": {
+        "name": "",
+        "desc": "质变-拿来吧你：普通攻击叠加解读的概率翻倍。敌方目标进入战斗时，魔法寒冰射手对其施加3层“解读”。每一波开始时，对全场血量最高的僵尸施加100层“解读”，每层解读额外使本次伤害提高100%，僵尸死亡后，将剩余解读层数传递给其他僵尸"
+      }
+    },
+    "12017": {
+      "name": "Ascesa: bomba a grappolo",
+      "desc": "<color=red>Il proiettile di Noce di melone</color> esplode a mezz'aria e si divide in diverse mini angurie lanciate contro gli zombi attraverso il campo",
+      "source": {
+        "name": "",
+        "desc": "质变-谁劈了我的瓜：西瓜坚果发射的西瓜飞到最高点时会瞬间炸开，并分裂成若干个小西瓜扔向全场僵尸"
+      }
+    },
+    "12018": {
+      "name": "Ascesa: Sbarramento dorato",
+      "desc": "<color=red>Melone dorato</color>L'Ultimate lancia inoltre meloni dorati contro tutti gli zombi e il numero di divisioni dell'Ultimate x2",
+      "source": {
+        "name": "",
+        "desc": "质变-人人有份：金瓜大招额外给全场僵尸发射西瓜，且大招分裂数x2"
+      }
+    },
+    "12019": {
+      "name": "Ascesa: sega temprata",
+      "desc": "<color=red>I proiettili di Lifereaver Spruce</color> ottengono uno 0,6% aggiuntivo del suo scudo attuale come attacco fisico, con un limite massimo al 300% del suo attacco base",
+      "source": {
+        "name": "",
+        "desc": "质变-固甲摧锋：究极云杉发射的子弹额外附带当前护盾量0.6%的攻击力，最高不超过基础攻击力的300%"
+      }
+    },
+    "12020": {
+      "name": "Ascesa: Eruzione Totale",
+      "desc": "Il raggio di mira di <color=red>Kaledera Eruptor</color> è +1 corsia sopra e sotto e spara a tutti i bersagli contemporaneamente (se il numero di bersagli è inferiore al conteggio massimo di dispersione, i colpi rimanenti vengono distribuiti uniformemente tra i bersagli)\nTempo di volo del proiettile ridotto del 50%",
+      "source": {
+        "name": "",
+        "desc": "质变-饱和弹射：火菜炮索敌范围上下额外拓展1行，同时向所有目标发射子弹。若索敌目标数小于最大散射数，将剩余弹药平均分配给索敌目标。子弹飞行时间降低50%"
+      }
+    },
+    "12021": {
+      "name": "Ascesa: abilità con la spada",
+      "desc": "Per ogni 2 spade giganti evocate <color=red>Swordsage Starfruit</color>, ogni attacco spara inoltre 1 spada corta rotante",
+      "source": {
+        "name": "",
+        "desc": "质变-万剑归宗：究极剑仙杨桃每有2发大剑，每次攻击额外发射1发旋转小剑"
+      }
+    },
+    "12022": {
+      "name": "Ascesa: Cerchio della Morte",
+      "desc": "I proiettili che circondano <color=red>Mag-nut</color> ora possono perforare all'infinito, ma la loro durata è ridotta a 10 secondi",
+      "source": {
+        "name": "",
+        "desc": "质变-杀戮光环：磁力坚果发射的子弹可无限穿透，但存在时间降低为10秒"
+      }
+    },
+    "12023": {
+      "name": "Ascesa: Conflagrazione",
+      "desc": "Gli attacchi di <color=red>Dragonbreath Torcher</color> rilasciano inoltre effetti <color=red>Jalapeno</color> in tutte le corsie",
+      "source": {
+        "name": "",
+        "desc": "质变-烈火燎原：烈焰竹龙的吐息时额外在全场释放火爆辣椒效果"
+      }
+    },
+    "12024": {
+      "name": "Ascesa: Gigantismo",
+      "desc": "<color=red>Noce alta di ossidiana</color> e le sue proiezioni olografiche hanno hitbox molto più grandi e sono immuni allo schiacciamento da parte dei boss\nCD di guarigione: 15s → 10s",
+      "source": {
+        "name": "",
+        "desc": "质变-虚无黑曜：究极黑曜石高坚果及其分身的碰撞体积大幅增加，且免疫boss碾压\n回血间隔15→10秒"
+      }
+    },
+    "12025": {
+      "name": "Ascendere: Evocazione",
+      "desc": "Il Gargantuar abissale ipnotizzato genera l'Imp abissale ipnotizzato quando colpisce",
+      "source": {
+        "name": "",
+        "desc": "质变-小鬼当家：魅惑黑曜石巨人砸击时会生成魅惑黑曜石小鬼僵尸"
+      }
+    },
+    "12026": {
+      "name": "Ascesa: Indice Magico",
+      "desc": "<color=red>Apeacalypse Railgun</color> ora spara un raggio di luce continuo",
+      "source": {
+        "name": "",
+        "desc": "质变-激光炮：究极激光炮台发射不间断的激光射线"
+      }
+    },
+    "12027": {
+      "name": "Ascendere: Dolore",
+      "desc": "<color=red>Melancholy Commando</color> ora scatena sempre la sua Ultimate, ma con metà dei proiettili",
+      "source": {
+        "name": "",
+        "desc": "质变-勃然大怒：超级机枪忧郁菇每次攻击一定释放大招，但大招子弹数减半"
+      }
+    },
+    "13000": {
+      "name": "Protezione contro le esplosioni",
+      "desc": "Il danno derivante dalle esplosioni di Zombie <color=red>Jack-in-the-Box</color> è ridotto a 1000",
+      "source": {
+        "name": "",
+        "desc": "爆炸保护：僵尸方的小丑爆炸伤害降低至1000"
+      }
+    },
+    "13001": {
+      "name": "Scudo Incantato",
+      "desc": "Le piante con Scudo recuperano HP pari allo 0,1% del loro Scudo ogni secondo",
+      "source": {
+        "name": "",
+        "desc": "护盾保护：持有护盾的植物每秒回复0.1%护盾量的生命值"
+      }
+    },
+    "13002": {
+      "name": "Voodoo Dummy",
+      "desc": "Summons a Dummy Zombie on the lawn which distributes 60% of damage taken equally among all zombies; can be moved with Zombie Glove.\nInstantly eliminates touched hypnotized zombies",
+      "source": {
+        "name": "",
+        "desc": "群攻-木桩：在场上生成一个木桩僵尸，木桩僵尸会把受到伤害的60%均摊给全场僵尸，可以使用僵尸手套移动木桩僵尸\n木桩会秒杀解除到的魅惑僵尸"
+      }
+    },
+    "13003": {
+      "name": "Voodoo Dummy - A",
+      "desc": "The Dummy Zombie now distributes 100% of the damage it takes among all zombies",
+      "source": {
+        "name": "",
+        "desc": "群攻-木桩：木桩僵尸的均摊比例提升至100%"
+      }
+    },
+    "13004": {
+      "name": "Voodoo Dummy - B",
+      "desc": "Evoca un ulteriore Zombie fittizio",
+      "source": {
+        "name": "",
+        "desc": "群攻-木桩：在场上多生成一个木桩僵尸"
+      }
+    },
+    "13005": {
+      "name": "Voodoo Dummy - X",
+      "desc": "When the Dummy Zombie takes damage, it also deals 100% of that damage to the zombie with the highest HP on the lawn",
+      "source": {
+        "name": "",
+        "desc": "木桩-弱点洞悉：木桩僵尸受到伤害时会额外对全场血量最高的僵尸造成100%伤害"
+      }
+    },
+    "13006": {
+      "name": "Esplosione solare",
+      "desc": "Summons a Solar Reactor that periodically damages all zombies on the lawn",
+      "source": {
+        "name": "",
+        "desc": "群攻-烈阳：在场上生成一个阳光反应器，周期性对全场僵尸造成伤害"
+      }
+    },
+    "13007": {
+      "name": "Esplosione solare - A",
+      "desc": "Riduce la CD di attacco del Reattore Solare del 50%",
+      "source": {
+        "name": "",
+        "desc": "群攻-烈阳：阳光反应器的攻击间隔降低50%"
+      }
+    },
+    "13008": {
+      "name": "Esplosione solare - B",
+      "desc": "Aumenta il danno del Reattore Solare del 100%",
+      "source": {
+        "name": "",
+        "desc": "群攻-烈阳：阳光反应器的伤害提高100%"
+      }
+    },
+    "13009": {
+      "name": "Esplosione solare - X",
+      "desc": "The Solar Reactor additionally calls down a Helios Meteor whenever it attacks",
+      "source": {
+        "name": "",
+        "desc": "烈阳-撕裂长空：阳光反应器攻击时额外释放太阳神流星落下"
+      }
+    },
+    "13010": {
+      "name": "Warhammer",
+      "desc": "Riduce il danno del Mallet, ma riduce il suo CD a 3s",
+      "source": {
+        "name": "",
+        "desc": "不朽-战锤：锤子的伤害降低，但冷却时间降低至3秒"
+      }
+    },
+    "13011": {
+      "name": "Warhammer - A",
+      "desc": "Aumenta notevolmente la portata effettiva dell'attacco del Maglio",
+      "source": {
+        "name": "",
+        "desc": "不朽-战锤：锤子的攻击范围大幅增加"
+      }
+    },
+    "13012": {
+      "name": "Warhammer - B",
+      "desc": "Riduce ulteriormente il CD del Mallet",
+      "source": {
+        "name": "",
+        "desc": "不朽-战锤：进一步降低锤子的冷却时间"
+      }
+    },
+    "13013": {
+      "name": "Warhammer - X",
+      "desc": "When the Mallet hits a zombie, summons a large hammer at its location that continuously damages zombies before disappearing after a while",
+      "source": {
+        "name": "",
+        "desc": "战锤-千锤百炼：锤子命中僵尸后，在原地生成一个大锤子，持续对僵尸造成伤害，一段时间后消失"
+      }
+    },
+    "13014": {
+      "name": "Bombardiere G-fish",
+      "desc": "Uno Skyglider Mecha combatterà per te",
+      "source": {
+        "name": "",
+        "desc": "支援-飞艇：获得一个迷你鱼型裂空机甲"
+      }
+    },
+    "13015": {
+      "name": "Bombardiere G-fish - A",
+      "desc": "Numero di attacchi richiesti affinché Skyglider Mecha possa lanciare uno sbarramento -1",
+      "source": {
+        "name": "",
+        "desc": "支援-裂空：迷你鱼型裂空机甲齐射所需攻击数-1"
+      }
+    },
+    "13016": {
+      "name": "Bombardiere G-fish - B",
+      "desc": "Riduce il CD di attacco di Skyglider Mecha",
+      "source": {
+        "name": "",
+        "desc": "支援-裂空：迷你鱼型裂空机甲攻击间隔降低"
+      }
+    },
+    "13017": {
+      "name": "Bombardiere G-fish - X",
+      "desc": "I proiettili di sbarramento del Mecha Skyglider possono continuare a dividersi mentre sono in volo",
+      "source": {
+        "name": "",
+        "desc": "裂空-苍穹之跃：迷你鱼型裂空机甲齐射时的子弹在空中可持续分裂"
+      }
+    },
+    "13018": {
+      "name": "Velo al chiaro di luna",
+      "desc": "Summons a Lunar Reactor that periodically restores HP to all plants on the lawn",
+      "source": {
+        "name": "",
+        "desc": "铁幕-明月：在场上生成一个月光反应器，周期性为全场植物回复生命值"
+      }
+    },
+    "13019": {
+      "name": "Velo al chiaro di luna - A",
+      "desc": "Aumenta notevolmente la quantità di HP ripristinati dal Reattore Lunare",
+      "source": {
+        "name": "",
+        "desc": "铁幕-明月：月光反应器的恢复量大幅提高"
+      }
+    },
+    "13020": {
+      "name": "Velo al chiaro di luna - B",
+      "desc": "Fornisce a tutte le piante sul prato uno scudo da 1000 HP ogni volta che il reattore lunare si attiva",
+      "source": {
+        "name": "",
+        "desc": "铁幕-明月：月光反应器生效时为全场植物赋予1000护盾"
+      }
+    },
+    "13021": {
+      "name": "Velo al chiaro di luna - X",
+      "desc": "Whenever the Lunar Reactor activates, moonlight descends upon every plant on the lawn, which instantly kills regular Zombies within a 3x3 area and makes plants invincible for a short time",
+      "source": {
+        "name": "",
+        "desc": "明月-照彻万川：月光反应器生效时，为全场每株植物降下月华\n月华会秒杀3x3范围内的普通僵尸，并使植物无敌一段时间"
+      }
+    },
+    "13022": {
+      "name": "Cortina di ferro",
+      "desc": "Riduce i danni subiti da tutte le piante del 20%",
+      "source": {
+        "name": "",
+        "desc": "铁幕-硬化：全体植物受到的伤害降低20%"
+      }
+    },
+    "13023": {
+      "name": "Cortina di ferro – A",
+      "desc": "Riduce i danni subiti da tutte le piante del 40%",
+      "source": {
+        "name": "",
+        "desc": "铁幕-硬化：全体植物受到的伤害降低40%"
+      }
+    },
+    "13024": {
+      "name": "Cortina di ferro - B",
+      "desc": "Riduce i danni subiti da tutte le piante del 60%",
+      "source": {
+        "name": "",
+        "desc": "铁幕-硬化：全体植物受到的伤害降低60%"
+      }
+    },
+    "13025": {
+      "name": "Cortina di ferro - X",
+      "desc": "Riduce del 90% i danni subiti da tutte le piante; ogni volta che una pianta perde HP, spara un proiettile pisello dalla sua posizione con un danno pari ai suoi HP massimi\nSe lo zombi ha il modificatore di contrattacco, l'effetto viene modificato in una riduzione dei danni subiti del 99%",
+      "source": {
+        "name": "",
+        "desc": "硬化-坚不可摧：全体植物受到的伤害降低90%，生命值降低时在原地发射一枚攻击力等同于自身最大生命值的豌豆子弹\n若拥有僵尸词条正当防卫则改为受到的伤害降低99%"
+      }
+    },
+    "13026": {
+      "name": "Fortuna • Prestito",
+      "desc": "Ottieni una pescata di Modificatore a 500 Fortuna, poi perdi 25 Fortuna",
+      "source": {
+        "name": "",
+        "desc": "幸运-交易：获得一次500幸运的词条抽取机会，随后扣除你25幸运"
+      }
+    },
+    "13027": {
+      "name": "Fortuna • Prestito - A",
+      "desc": "Ottieni una pescata di Modificatore a 1000 Fortuna, poi perdi 50 Fortuna",
+      "source": {
+        "name": "",
+        "desc": "幸运-交易：获得一次1000幸运的词条抽取机会，随后扣除你50幸运"
+      }
+    },
+    "13028": {
+      "name": "Fortuna • Prestito - B",
+      "desc": "Ottieni una pescata di Modificatore a 1500 Fortuna, poi perdi 75 Fortuna",
+      "source": {
+        "name": "",
+        "desc": "幸运-交易：获得一次1500幸运的词条抽取机会，随后扣除你75幸运"
+      }
+    },
+    "13029": {
+      "name": "Fortuna • Prestito - X",
+      "desc": "Imposta immediatamente la tua Fortuna a 250 e Rilancia a 5, triplica il tuo limite di Fortuna e ti impedisce permanentemente di selezionare Modificatori di Fortuna e [Intraprendenza]\nOgni estrazione di Modificatore garantisce 25 Fortuna, più un importo aggiuntivo pari al 20% della tua Fortuna attuale (fino a 100); scegliere Bronzo, Argento, Oro/Casuale o Diamante/Prismatico/Maledizione costa rispettivamente 20/40/60/100 Fortuna; ogni rilancio costa 50 Fortuna",
+      "source": {
+        "name": "",
+        "desc": "交易-孤注一掷：立即将你的幸运设置为250，刷新机会设置为5，并使幸运上限x3，且从此不再能抽取幸运与合理投资\n每次抽取词条时，获得25幸运，并额外获得当前幸运20%的幸运（最高100），选择木头、白银、黄金/随机、钻石/棱彩/诅咒将分别扣除20/40/60/100幸运，每次刷新消耗50幸运"
+      }
+    },
+    "13030": {
+      "name": "Fortuna • Taglia",
+      "desc": "Genera immediatamente un'ondata di zombi con 2× HP e velocità; sconfiggerli tutti garantisce un pareggio del modificatore a 500 fortuna",
+      "source": {
+        "name": "",
+        "desc": "幸运-宝藏：立即生成一波2倍血量和速度的僵尸，全部消灭后获得一次500幸运的词条抽取机会"
+      }
+    },
+    "13031": {
+      "name": "Fortuna • Taglia - A",
+      "desc": "Genera immediatamente un'ondata di zombi con 3× HP e velocità; sconfiggerli tutti garantisce un pareggio del modificatore a 1000 fortuna",
+      "source": {
+        "name": "",
+        "desc": "幸运-宝藏：立即生成一波3倍血量和速度的僵尸，全部消灭后获得一次1000幸运的词条抽取机会"
+      }
+    },
+    "13032": {
+      "name": "Fortuna • Taglia - B",
+      "desc": "Genera immediatamente un'ondata di zombi con 4× HP e velocità; sconfiggerli tutti garantisce un pareggio del modificatore a 1500 fortuna",
+      "source": {
+        "name": "",
+        "desc": "幸运-宝藏：立即生成一波4倍血量和速度的僵尸，全部消灭后获得一次1500幸运的词条抽取机会"
+      }
+    },
+    "13033": {
+      "name": "Fortuna • Taglia - X",
+      "desc": "Raddoppia immediatamente la tua attuale Fortuna e il tuo limite di Fortuna (se la tua Fortuna è negativa, il suo valore assoluto viene preso prima del raddoppio, ad esempio: -50 Fortuna → 100)",
+      "source": {
+        "name": "",
+        "desc": "宝藏-双倍幸运：立即使你当前幸运与幸运值上限翻倍\n若为负数则取绝对值后再翻倍，如-50幸运时：-50→100"
+      }
+    },
+    "13034": {
+      "name": "Combustione Infernale",
+      "desc": "Facendo clic in un punto qualsiasi si rilascia una combustione infernale nella posizione cliccata, con un CD da 10 secondi o 1 secondo se uccide uno zombi",
+      "source": {
+        "name": "",
+        "desc": "不朽-业火：点击任意地方时，在点击位置释放业火爆炸，这个技能有10秒的冷却，如果击杀了僵尸则将冷却降为1秒"
+      }
+    },
+    "13035": {
+      "name": "Combustione Infernale - A",
+      "desc": "Aumenta i danni della Combustione Infernale del 100%",
+      "source": {
+        "name": "",
+        "desc": "不朽-业火：业火获得100%伤害加成"
+      }
+    },
+    "13036": {
+      "name": "Combustione Infernale - B",
+      "desc": "Diminuisce il CD della Combustione Infernale e il CD all'uccisione del 50%",
+      "source": {
+        "name": "",
+        "desc": "不朽-业火：业火的冷却和击杀冷却降低50%"
+      }
+    },
+    "13037": {
+      "name": "Combustione Infernale - X",
+      "desc": "La Combustione Infernale ora può danneggiare le piante; uccidere una pianta attiva gli effetti di <color=red>Jalapeno</color> su tutte le corsie e aggiorna il CD; il danno aumenta in base al numero totale di modificatori di cui dispone la pianta",
+      "source": {
+        "name": "",
+        "desc": "业火-燃尽此生：业火可对植物造成伤害，击杀植物后后在全场释放火爆辣椒效果并刷新冷却，伤害基于该植物拿的总词条数而提高"
+      }
+    },
+    "13038": {
+      "name": "Combattente del prisma",
+      "desc": "Ottiene un Mecha Fighter che aggancia e attacca continuamente lo zombi più a sinistra",
+      "source": {
+        "name": "",
+        "desc": "支援-光棱：获得一艘机械飞船，持续锁定并攻击最靠左的僵尸"
+      }
+    },
+    "13039": {
+      "name": "Combattente Prismatico - A",
+      "desc": "Aumenta di 1 il numero di rifrazioni dell'attacco di Mecha Fighter",
+      "source": {
+        "name": "",
+        "desc": "支援-光棱：机械飞船的折射次数+1"
+      }
+    },
+    "13040": {
+      "name": "Combattente Prismatico - B",
+      "desc": "Aumenta di 2 il numero di rifrazioni dell'attacco di Mecha Fighter",
+      "source": {
+        "name": "",
+        "desc": "支援-光棱：机械飞船的折射次数+2"
+      }
+    },
+    "13041": {
+      "name": "Combattente Prismatico - X",
+      "desc": "Gli attacchi Prismatici di Mecha Figher ottengono una perforazione infinita e le rifrazioni possono colpire ripetutamente lo stesso bersaglio",
+      "source": {
+        "name": "",
+        "desc": "光棱-一枪穿雲：光凌改为无限穿透，且折射可重复命中同一目标"
+      }
+    },
+    "13042": {
+      "name": "Tempesta di fulmini",
+      "desc": "Summons Lightning Bolts to fight for you, periodically damaging zombies on the lawn",
+      "source": {
+        "name": "",
+        "desc": "护航-天罚：闪电将为你作战，间歇性对场上僵尸造成伤害"
+      }
+    },
+    "13043": {
+      "name": "Tempesta di fulmini - A",
+      "desc": "Aumenta la durata del Fulmine del 100%",
+      "source": {
+        "name": "",
+        "desc": "护航-天罚：闪电的持续时间提高100%"
+      }
+    },
+    "13044": {
+      "name": "Tempesta di fulmini - B",
+      "desc": "Aumenta la frequenza di attacco del Fulmine del 100%",
+      "source": {
+        "name": "",
+        "desc": "护航-天罚：闪电的攻击频率提高100%"
+      }
+    },
+    "13045": {
+      "name": "Tempesta di fulmini - X",
+      "desc": "The Lightning Bolts now attack continuously without interruption",
+      "source": {
+        "name": "",
+        "desc": "天罚-闪电风暴：闪电风暴将不间断的发动攻击"
+      }
+    },
+    "13046": {
+      "name": "Onnipotenza",
+      "desc": "Aumenta la fortuna di 25, il danno di attacco complessivo del 10%, 1 rilancio e riduzione del timer di rigenerazione del 10%",
+      "source": {
+        "name": "",
+        "desc": "沉淀-全能：幸运提高25，全体伤害增幅提高10%，获得1次刷新机会，复活时间降低10%"
+      }
+    },
+    "13047": {
+      "name": "Onnipotenza - A",
+      "desc": "Aumenta la fortuna di 50, l'attacco fisico complessivo del 20%, 2 rilanci e riduzione del timer di rigenerazione del 20%",
+      "source": {
+        "name": "",
+        "desc": "沉淀-全能：幸运提高50，全体伤害增幅提高20%，获得2次刷新机会，复活时间降低20%"
+      }
+    },
+    "13048": {
+      "name": "Onnipotenza - B",
+      "desc": "Aumenta la fortuna di 75, l'attacco fisico complessivo del 30%, 3 rilanci e riduzione del timer di rigenerazione del 30%",
+      "source": {
+        "name": "",
+        "desc": "沉淀-全能：幸运提高75，全体伤害增幅提高30%，获得3次刷新机会，复活时间降低30%"
+      }
+    },
+    "13049": {
+      "name": "Onnipotenza - X",
+      "desc": "Tutte le piante sul prato ricevono il 500% di HP bonus, il 300% di danno da attacco bonus indipendente, il 200% di velocità di attacco bonus, il 60% di probabilità di critico e il 150% di danno critico",
+      "source": {
+        "name": "",
+        "desc": "全能-无懈可击：在场的全体植物获得500%生命值加成，300%独立伤害增幅，200%速度增幅，60%幸运一击率，150%幸运一击伤害"
+      }
+    },
+    "14000": {
+      "name": "Nessun dolore, nessun guadagno",
+      "desc": "Uccidi tutte le tue piante e dimezza i danni indipendenti e i potenziamenti di velocità per tutte le tue piante;\nLo stesso accadrà dopo 20 ondate, ma questa volta i buff saranno raddoppiati",
+      "source": {
+        "name": "",
+        "desc": "不破不立：杀死你的全部植物，并将全场植物的独立伤害增幅和速度增幅减半\n在20波后重复这一操作，但改为增幅翻倍"
+      }
+    },
+    "14001": {
+      "name": "Tutto o niente",
+      "desc": "Se la tua fortuna è inferiore a 75, impostala immediatamente a 75. Quando non sono protetti dal sistema di pietà, i modificatori Argento e Oro vengono declassati alla qualità Bronzo, mentre quelli Diamante vengono aggiornati alla qualità Prismatica",
+      "source": {
+        "name": "",
+        "desc": "两极分化：若你的幸运低于75，则立即将幸运设置为75非保底时，你的白银、黄金词条降级为木头品质，但钻石词条升级为棱彩品质"
+      }
+    },
+    "14002": {
+      "name": "Alture",
+      "desc": "Le piante infliggono il 30% di danni in più quando sono sopra gli zombi e il 30% in meno di danni quando sono sotto gli zombi, a seconda della posizione verticale degli sprite sullo schermo",
+      "source": {
+        "name": "",
+        "desc": "傲慢：当你的植物在僵尸上方时，额外造成30%伤害，当你的植物在僵尸下方时，少造成30%伤害，方位以屏幕上下判定"
+      }
+    },
+    "14003": {
+      "name": "Istinto predatore",
+      "desc": "Le piante infliggono il 30% di danni in più agli zombi che hanno più del 50% di salute e il 30% in meno di danni a quelli che hanno meno del 50% di salute",
+      "source": {
+        "name": "",
+        "desc": "嫉妒：当僵尸血量高于50%时，额外造成30%伤害，当僵尸血量低于50%时，少造成30%伤害"
+      }
+    },
+    "15000": {
+      "name": "Maledizione di MCDXXXVII",
+      "desc": "La velocità d'attacco di <color=red>Magnetar</color> è dimezzata. Dopo 1.437 attacchi, inverti la maledizione, ogni raffica conta come 5 attacchi\nEffetto inverso: i proiettili <color=red>Quasar</color> di <color=red>Magnetar</color> ottengono 1.437 danni base aggiuntivi",
+      "source": {
+        "name": "",
+        "desc": "诅咒-壹肆叁柒：究极杨桃大帝的攻击间隔翻倍，在攻击1437次后反转诅咒，每轮攻击计入5次\n反转效果：发射的多功能子弹额外获得1437点基础伤害"
+      }
+    },
+    "15001": {
+      "name": "Benedizione del MCDXXXVII",
+      "desc": "<color=red>I proiettili Quasar</color> di <color=red>Magnetar</color> ottengono 1.437 danni base aggiuntivi",
+      "source": {
+        "name": "",
+        "desc": "祝福-壹肆叁柒：究极杨桃大帝发射的多功能子弹额外获得1437点基础伤害"
+      }
+    },
+    "15002": {
+      "name": "Maledizione dell'aggressione",
+      "desc": "<color=red>Il danno di Gatling Cherrybomber</color> è ridotto del 50%. Dopo aver inflitto un danno cumulativo di 300 milioni, inverti la maledizione\nEffetto inverso: ogni volta che <color=red>Gatling Cherrybomber</color> attacca, spara inoltre diversi proiettili dal lato sinistro dello schermo, con un attacco pari allo 0,0001% del danno cumulativo inflitto da altre piante",
+      "source": {
+        "name": "",
+        "desc": "诅咒-争强好胜：究极樱桃射手发射的子弹伤害降低50%，累计造成3亿伤害后反转诅咒\n反转效果：究极樱桃射手每次攻击，额外从屏幕左方发射若干樱桃子弹，攻击力等同于其他植物已造成伤害的0.0001%"
+      }
+    },
+    "15003": {
+      "name": "Benedizione dell'aggressione",
+      "desc": "Ogni volta che <color=red>Gatling Cherrybomber</color> attacca, spara inoltre diversi proiettili dal lato sinistro dello schermo, con un attacco pari allo 0,0001% del danno cumulativo inflitto dalle altre piante",
+      "source": {
+        "name": "",
+        "desc": "祝福-争强好胜：究极樱桃射手每次攻击，额外从屏幕左方发射若干樱桃子弹，攻击力等同于其他植物已造成伤害的0.0001%"
+      }
+    },
+    "15004": {
+      "name": "La maledizione dell'equità",
+      "desc": "Per ogni bersaglio di <color=red>Kaledera Eruptor</color>, il suo danno da proiettile viene ridotto dell'1%, fino a una riduzione massima del 70%. Dopo una riduzione cumulativa del 50.000% tramite questo effetto, inverti la maledizione\nEffetto inverso: per ogni bersaglio di <color=red>Kaledera Eruptor</color>, il suo danno da proiettile aumenta dell'1%",
+      "source": {
+        "name": "",
+        "desc": "诅咒-见者有份：究极火菜炮每有一个目标，发射的子弹伤害降低1%，最低降低为原来的30%，累计通过此方式降低50000%后反转诅咒\n反转效果：究极火菜炮每有一个目标，发射的子弹伤害增加1%"
+      }
+    },
+    "15005": {
+      "name": "Benedizione dell'equità",
+      "desc": "Per ogni bersaglio di <color=red>Kaledera Eruptor</color>, il suo danno da proiettile aumenta del 1%",
+      "source": {
+        "name": "",
+        "desc": "祝福-见者有份：究极火菜炮每有一个目标，发射的子弹伤害增加1%"
+      }
+    },
+    "15006": {
+      "name": "La maledizione della resistenza",
+      "desc": "<color=red>Mag-nut</color> non spara più proiettili. Dopo aver attirato 5.000 proiettili, inverti la maledizione\nEffetto inverso: ogni volta che <color=red>Mag-nut</color> attacca, spara inoltre un proiettile del tipo che ha attirato di più",
+      "source": {
+        "name": "",
+        "desc": "诅咒-千锤百炼：磁力坚果不再发射子弹，累计吸引5000发子弹后反转诅咒\n反转效果：每次攻击时，额外发射一颗已吸引子弹中数量最多的类型的子弹"
+      }
+    },
+    "15007": {
+      "name": "Benedizione della perseveranza",
+      "desc": "Ogni volta che <color=red>Mag-nut</color> attacca, spara inoltre un proiettile del tipo che ha attirato di più",
+      "source": {
+        "name": "",
+        "desc": "祝福-千锤百炼：磁力坚果每次攻击时，额外发射一颗已吸引子弹中数量最多的类型的子弹"
+      }
+    }
+  },
+  "ultimateBuffs": {
+    "0": {
+      "name": "Sete di sangue",
+      "desc": "Cherrizilla e <color=red>Garlizilla</color>: Recupero HP ×3",
+      "source": {
+        "name": "",
+        "desc": "嗜血如命：\n◆<nobr><color=red>究极樱桃战神</color></nobr>：回血量x3\n◆<nobr><color=red>究极毒蒜战神</color></nobr>：共享以上效果"
+      }
+    },
+    "1": {
+      "name": "Voracity",
+      "desc": "Cherrizilla e <color=red>Garlizilla</color>: CD Divora ridotto a 15 secondi",
+      "source": {
+        "name": "",
+        "desc": "极速吞噬：\n◆<nobr><color=red>究极樱桃战神</color></nobr>：吞噬冷却降低为15秒\n◆<nobr><color=red>究极毒蒜战神</color></nobr>：共享以上效果"
+      }
+    },
+    "2": {
+      "name": "Esplosione di megatoni",
+      "desc": "<color=red>Gatling Cherrybomber</color>: Ciliegie esplosive dalle piante danni x3",
+      "source": {
+        "name": "",
+        "desc": "力大砖飞：\n植物方造成的樱桃爆炸伤害x3"
+      }
+    },
+    "3": {
+      "name": "Ricarica rapida",
+      "desc": "<color=red>Gatling Cherrybomber</color> e <color=red>Drone Cherrybomber</color>: velocità d'attacco +100%",
+      "source": {
+        "name": "",
+        "desc": "快速填装：\n◆<nobr><color=red>究极樱桃射手</color></nobr>：攻击速度+100%\n◆<nobr><color=red>究极浮空樱桃射手</color></nobr>：共享以上效果"
+      }
+    },
+    "4": {
+      "name": "Zero assoluto",
+      "desc": "<color=red>Doominator</color>: velocità di attacco ×3; <color=red>Thornminator</color> attacco fisico ×3; Danno di attacco dello zombi Artiglio di ghiaccio ×3",
+      "source": {
+        "name": "",
+        "desc": "凛风刺骨：\n◆<nobr><color=red>究极大喷菇</color></nobr>：烟雾炮子的伤害频率x3\n◆<nobr><color=red>究极仙人掌</color></nobr>：子弹命中后造成的伤害x3\n◆雪爪僵尸伤害x3"
+      }
+    },
+    "5": {
+      "name": "Thermal Shock",
+      "desc": "<color=red>Doominator</color>: gli zombi subiranno il 30% della loro salute attuale come danno quando vengono scongelati",
+      "source": {
+        "name": "",
+        "desc": "三尺之寒：\n僵尸解除冻结时受到30%当前生命值的伤害"
+      }
+    },
+    "6": {
+      "name": "Efficienza",
+      "desc": "<color=red>Legno di zucca infernale</color> e <color=red>Legno scintillante</color>: i proiettili necessari per generare una pianta piccante sono dimezzati",
+      "source": {
+        "name": "",
+        "desc": "事半功倍：\n◆<nobr><color=red>究极火爆窝炬</color></nobr>：生产火爆植物所需的子弹数减半\n◆<nobr><color=red>究极火爆星炬</color></nobr>：共享以上效果"
+      }
+    },
+    "7": {
+      "name": "Surriscaldamento",
+      "desc": "<color=red>Legno di zucca infernale</color> e <color=red>Legno scintillante</color>: accende immediatamente la corsia quando non è possibile generare una pianta piccante",
+      "source": {
+        "name": "",
+        "desc": "窝红温了：\n◆<nobr><color=red>究极火爆窝炬</color></nobr>：生产对应火爆植物失败时将会直接释放火爆辣椒效果\n◆<nobr><color=red>究极火爆星炬</color></nobr>：共享以上效果"
+      }
+    },
+    "8": {
+      "name": "Tempesta di meteoriti",
+      "desc": "<color=red>Magnetar</color>: Intervallo di attacco 1s → 0,5s\n<color=red>Pulsar</color>: Limite di immagazzinamento ×2, raggio di attrazione notevolmente aumentato",
+      "source": {
+        "name": "",
+        "desc": "流星雨：\n◆<nobr><color=red>究极杨桃大帝</color></nobr>：攻击间隔降低至0.5秒\n◆<nobr><color=red>究极五叶草</color></nobr>：对星星子弹的吸引范围和吸附容量大幅增加"
+      }
+    },
+    "9": {
+      "name": "Sizigia",
+      "desc": "<color=red>Magnetar</color>: Lv1: danno base x2 e limite danno (300) aumentati a 3000; Lv2: danno base x3, limite danno rimosso\n<color=red>Pulsar</color>: +10% efficienza di attrazione e bonus ai danni per ogni diverso tipo di proiettili tirati dentro",
+      "source": {
+        "name": "",
+        "desc": "众星之力：\n◆<nobr><color=red>究极杨桃大帝</color></nobr>：子弹发射时伤害x2，伤害上限x10\n<color=#FF7400>升级</color>：上述效果变为子弹发射时伤害x3且无伤害上限\n◆<nobr><color=red>究极五叶草</color></nobr>：根据吸附的子弹种类数量，提高吸附效率和伤害增幅"
+      }
+    },
+    "10": {
+      "name": "Conto alla rovescia finale",
+      "desc": "<color=red>Shroomageddon</color>: danni da esplosione alla morte aumentati di 1 milione\n<color=red>Pianta Atomheart</color>: potenziamento di Lumos alla morte ×3",
+      "source": {
+        "name": "",
+        "desc": "万籁俱寂：\n◆<nobr><color=red>究极忧郁菇</color></nobr>：亡语追加100万灰烬伤害\n◆<nobr><color=red>究极路灯花</color></nobr>：亡语提供的光照等级x3"
+      }
+    },
+    "11": {
+      "name": "Volatile Barrier",
+      "desc": "<color=red>Shroomageddon</color>: diventa immune ai danni, ma muore istantaneamente dopo aver bloccato troppi colpi\n<color=red>Pianta Atomheart</color>: Attacco fisico ×3",
+      "source": {
+        "name": "",
+        "desc": "以爆制爆：\n◆<nobr><color=red>究极忧郁菇</color></nobr>：能免疫伤害，但频繁免疫会使自身立即死亡\n◆<nobr><color=red>究极路灯花</color></nobr>：伤害x3"
+      }
+    },
+    "12": {
+      "name": "Passo perfetto",
+      "desc": "<color=red>Poltiglia</color> e Pultputrefatta: il fuoco diffuso è ora garantito",
+      "source": {
+        "name": "",
+        "desc": "见者有份：\n◆<nobr><color=red>究极投手</color></nobr>：散射概率提升至100%\n◆<nobr><color=red>究极小投手</color></nobr>：共享以上效果"
+      }
+    },
+    "13": {
+      "name": "Toxic Overdose",
+      "desc": "<color=red>Poltiglia avvizzita</color> e Pultputrefatta: Lv1: l'accumulo di punti Veleno avvelenerà immediatamente lo zombi e il limite del valore del veleno → 120; Lv2: Rimosso il limite del valore del veleno",
+      "source": {
+        "name": "",
+        "desc": "蒜毒骤发：\n赋予蒜值会施加剧毒效果，且蒜值上限被突破时增加到120\n<color=#FF7400>升级</color>：蒜值上限被突破后不再有上限"
+      }
+    },
+    "14": {
+      "name": "Punto Zero",
+      "desc": "<color=red>Letteratore di pannocchie</color>: danno dell'esplosione principale ×4\n<color=red>Panmelonium</color>: Danno ×4",
+      "source": {
+        "name": "",
+        "desc": "中心爆破：\n◆<nobr><color=red>究极冷寂加农炮</color></nobr>：主炮的中心点爆炸伤害x4\n◆<nobr><color=red>究极冷寂榴弹炮</color></nobr>：共享以上效果"
+      }
+    },
+    "15": {
+      "name": "Batteria d'artiglieria",
+      "desc": "<color=red>Cob-literatore</color> e <color=red>Panmelonium</color>: Tempo di ricarica 36s → 12s",
+      "source": {
+        "name": "",
+        "desc": "兵贵神速：\n◆<nobr><color=red>究极冷寂加农炮</color></nobr>：装填时间降为1/3倍\n◆<nobr><color=red>究极冷寂榴弹炮</color></nobr>：共享以上效果"
+      }
+    },
+    "16": {
+      "name": "Eone Shell",
+      "desc": "Noce alta di ossidiana e <color=red>Miniera di ossidiana</color>: limite HP massimo ×3",
+      "source": {
+        "name": "",
+        "desc": "世纪之盾：\n◆<nobr><color=red>究极黑曜石高坚果</color></nobr>：韧性增加2倍\n◆<nobr><color=red>究极黑曜石土豆坚果</color></nobr>：共享以上效果"
+      }
+    },
+    "17": {
+      "name": "Scudo Guardiano",
+      "desc": "<color=red>Noce alta di ossidiana</color> e <color=red>Miniera di ossidiana</color>: ora può assorbire il danno diretto alle piante direttamente alla sua sinistra e destra",
+      "source": {
+        "name": "",
+        "desc": "两肋插刀：\n◆<nobr><color=red>究极黑曜石高坚果</color></nobr>：会为本格及左右两格植物承伤\n◆<nobr><color=red>究极黑曜石土豆坚果</color></nobr>：共享以上效果"
+      }
+    },
+    "18": {
+      "name": "La benevolenza del Salvatore",
+      "desc": "<color=red>Charmatron</color>: Soglia HP di ipnotizzazione aumentata dal 60% al 100%\n<color=red>Pumpkaptivator</color>: Danni agli zombi ipnotizzati catturati dimezzati",
+      "source": {
+        "name": "",
+        "desc": "普度众生：\n◆<nobr><color=red>究极魅惑菇</color></nobr>：子弹的魅惑血量阈值提高到100%\n◆<nobr><color=red>究极魅惑南瓜</color></nobr>：对魅惑僵尸的伤害减半"
+      }
+    },
+    "19": {
+      "name": "Ritmo incessante",
+      "desc": "<color=red>Charmatron</color>: Intervallo di attacco → 1 s, il livello di carica non scenderà sotto 2 e può essere alimentato con metallo per raggiungere il livello di carica 3 per 5 minuti\n<color=red>Pumpkaptivator</color>: Livello di carica 3 sbloccato",
+      "source": {
+        "name": "",
+        "desc": "永动机：\n◆<nobr><color=red>究极魅惑菇</color></nobr>：充能不会低于2级，可以手动消耗铁器充能至第3级，持续5分钟\n◆<nobr><color=red>究极魅惑南瓜</color></nobr>：解锁第3级充能"
+      }
+    },
+    "20": {
+      "name": "Ordinanza pesante",
+      "desc": "<color=red>Minigun di Apeacalypse</color> e cannone a rotaia: potenza d'attacco ×3",
+      "source": {
+        "name": "",
+        "desc": "阻冲之：\n◆<nobr><color=red>究极机枪炮台</color></nobr>：子弹和冷焰伤害x3\n◆<nobr><color=red>究极激光炮台</color></nobr>：激光伤害x3"
+      }
+    },
+    "21": {
+      "name": "Guida alla disperazione",
+      "desc": "<color=red>Minigun Apeacalypse</color>: Lv1: eseguire la mossa definitiva rimborsa 50k di energia; Lv2: Ultimate infligge anche il 20% di danni bonus che ignorano il DR\n<color=red>Apeacalypse Railgun</color>: Lv1: la difesa aumenta al diminuire degli HP. Sotto i 500 HP, diventa immune ai danni inferiori a 1k; Lv2: inferiore a 500 HP, danno base x2",
+      "source": {
+        "name": "",
+        "desc": "狂战士：\n◆<nobr><color=red>究极机枪炮台</color></nobr>：开大时返还5万能量\n<color=#FF7400>升级</color>：冷焰将附带原伤害20%的无视减伤的伤害\n◆<nobr><color=red>究极激光炮台</color></nobr>：随着血量逐渐降至500，防御力会提高\n<color=#FF7400>升级</color>：血量危急时，伤害x2"
+      }
+    },
+    "22": {
+      "name": "Sbalzo del perielio",
+      "desc": "<color=red>Helios Cabbage</color>: quando il sole supera i 15k, ciascuno degli attacchi di <color=red>Helios Cabbage</color> consuma lo 0,5% dell'eccesso per aumentare il danno da proiettile di 20 per 1 sole speso\n<color=red>Cavolo Selene</color>: danno aumentato di 3× per livello Lumos",
+      "source": {
+        "name": "",
+        "desc": "金光闪闪：\n◆<nobr><color=red>究极太阳神卷心菜</color></nobr>：子弹发射时，消耗超过15000部分的阳光的1/200，伤害增加消耗阳光数的20倍\n◆<nobr><color=red>究极月亮神卷心菜</color></nobr>：子弹受到的光照等级增伤×3"
+      }
+    },
+    "23": {
+      "name": "Zenith Radiance",
+      "desc": "<color=red>Cavolo Helios</color>: Il Mini Sole infligge 3× danni\n<color=red>Selene Cavolo</color>: Mini Luna cura 3×",
+      "source": {
+        "name": "",
+        "desc": "人造太阳：\n◆<nobr><color=red>究极太阳神卷心菜</color></nobr>：召唤的太阳伤害x3\n◆<nobr><color=red>究极月亮神卷心菜</color></nobr>：召唤的月亮治疗×3"
+      }
+    },
+    "24": {
+      "name": "Trinity Strike",
+      "desc": "Laser e <color=red>Zucca esplosiva</color>: Quantità di gregari 1 → 3",
+      "source": {
+        "name": "",
+        "desc": "三位一体：\n◆<nobr><color=red>究极激光南瓜</color></nobr>：僚机增加至3个\n◆<nobr><color=red>究极磁爆南瓜</color></nobr>：共享以上效果"
+      }
+    },
+    "25": {
+      "name": "Supremazia aerea",
+      "desc": "<color=red>Zucca laser</color>: DAN di Wingmen e Drone ×3",
+      "source": {
+        "name": "",
+        "desc": "镭射激光：\n◆<nobr><color=red>究极激光南瓜</color></nobr>：僚机伤害×3\n◆激光无人机伤害×3"
+      }
+    },
+    "26": {
+      "name": "Sovraccarico",
+      "desc": "<color=red>Fungo al napalm</color> e <color=red>Fungo al magma</color>: velocità di ricarica e carica massima ×3",
+      "source": {
+        "name": "",
+        "desc": "气定神闲：\n◆<nobr><color=red>究极火神弹弹菇</color></nobr>：蓄力收益和上限×3\n◆<nobr><color=red>究极火神黏黏菇</color></nobr>：共享以上效果"
+      }
+    },
+    "27": {
+      "name": "Terra bruciata",
+      "desc": "<color=red>Fungo al napalm</color>: Inferno ora dura 5 secondi (il doppio della durata)\n<color=red>Fungo di magma</color>: Danni al burro di magma ×3",
+      "source": {
+        "name": "",
+        "desc": "僵尸试图在火海中游泳：\n◆<nobr><color=red>究极火神弹弹菇</color></nobr>：火海持续时间提升至5秒\n◆<nobr><color=red>究极火神黏黏菇</color></nobr>：子弹及其产生的火焰伤害×3"
+      }
+    },
+    "28": {
+      "name": "Treasure Hoard",
+      "desc": "<color=red>Kelptain Barbadoro</color> e <color=red>Zombox avido di mare</color>: ottieni l'1% di velocità d'attacco per ogni 1000 punti posseduti",
+      "source": {
+        "name": "",
+        "desc": "厚积薄发：\n◆<nobr><color=red>究极贪欲水草</color></nobr>：每拥有1000积分，速度增加1%\n◆<nobr><color=red>究极贪欲盒草</color></nobr>：共享以上效果"
+      }
+    },
+    "29": {
+      "name": "Scommessa di generosità",
+      "desc": "<color=red>Barbadoro Kelptain</color> e <color=red>Zombox avido di mare</color>: il limite massimo di punti ricompensa per aver sconfitto gli zombi dorati è raddoppiato\nUtilizzando un <color=red>Pacchetto regalo pianta</color>/<color=red>Pacchetto regalo zombi</color> su una tessera vuota c'è la possibilità di generare un pacchetto di semi rispettivamente per <color=red>Barbadoro Kelptain</color>/<color=red>Zombbox avido di mare</color>",
+      "source": {
+        "name": "",
+        "desc": "匣中惊喜：\n◆<nobr><color=red>究极贪欲水草</color></nobr>：子弹在每轮关卡可获得的积分上限翻倍\n◆<nobr><color=red>究极贪欲盒草</color></nobr>：共享以上效果\n◆种植惊喜礼盒或模仿者、僵尸盲盒时，有概率生成这两种植物的卡牌"
+      }
+    },
+    "30": {
+      "name": "Disco di accrescimento",
+      "desc": "<color=red>Cosmo-pult</color>: conversione del danno di Ultimate Black Hole dai proiettili 60% → 80%\n<color=red>Astro-noce</color>: ottiene una riduzione del danno del 33% quando il suo buco nero è attivo",
+      "source": {
+        "name": "",
+        "desc": "无尽贪婪：\n◆<nobr><color=red>究极超时空玉米</color></nobr>：黑洞吸收子弹伤害的转化率提升至80%\n◆<nobr><color=red>究极超时空坚果</color></nobr>：开启黑洞时获得33%减伤"
+      }
+    },
+    "31": {
+      "name": "Dilatazione temporale",
+      "desc": "<color=red>Cosmo-pult</color> e <color=red>Astro-nut</color>: la durata e la durata massima di Ultimate Black Hole x2 e il suo danno aumentano del 2% ogni secondo in cui rimane attivo",
+      "source": {
+        "name": "",
+        "desc": "万劫不复：\n◆<nobr><color=red>究极超时空玉米</color></nobr>：黑洞的持续时间和存在时间上限翻倍，且每存在1秒，伤害增加2%\n◆<nobr><color=red>究极超时空坚果</color></nobr>：共享以上效果"
+      }
+    },
+    "32": {
+      "name": "Bordo duraturo",
+      "desc": "<color=red>Abete rosso Lifereaver</color>: le seghe mietitrici boreali ora durano 15 secondi\n<color=red>Bambù spezza-anime</color>: ora riceve solo 1/3 del danno in arrivo",
+      "source": {
+        "name": "",
+        "desc": "延时飞刃：\n◆<nobr><color=red>究极云杉</color></nobr>：子弹的存在时间x3\n◆<nobr><color=red>究极冬笋路障</color></nobr>：受到的伤害降低至1/3"
+      }
+    },
+    "33": {
+      "name": "Vitalità perenne",
+      "desc": "<color=red>Abete rosso Lifereaver</color>: la guarigione non è più divisa tra le piante\n<color=red>Bambù Soulrender</color>: recupero HP e scudo ×2",
+      "source": {
+        "name": "",
+        "desc": "生机永驻：\n◆<nobr><color=red>究极云杉</color></nobr>：治疗效果不再衰减\n◆<nobr><color=red>究极冬笋路障</color></nobr>：回血量和回盾量翻倍"
+      }
+    },
+    "34": {
+      "name": "Portata famelica",
+      "desc": "<color=red>Tyrannoflora Lux</color>: Portata dell'effetto di attacco ×2 (attualmente buggato e non fa nulla)",
+      "source": {
+        "name": "",
+        "desc": "深渊巨口：\n<nobr><color=red>究极灯笼巨嘴花</color></nobr>：攻击范围增加"
+      }
+    },
+    "35": {
+      "name": "Festa Luminosa",
+      "desc": "<color=red>Tyrannoflora Lux</color>: Fornisce 2 livelli di Lumos a un'area 5×5 durante la digestione",
+      "source": {
+        "name": "",
+        "desc": "光芒四射：\n<nobr><color=red>究极灯笼巨嘴花</color></nobr>：咀嚼期间为5x5范围提供2级光照"
+      }
+    },
+    "36": {
+      "name": "Volcanic Havoc",
+      "desc": "<color=red>Vulcannon</color>: Danni delle bombe vulcaniche ×3\n<color=red>Kaledera Eruptor</color>: Danni ai Cavoli Piro ×3",
+      "source": {
+        "name": "",
+        "desc": "爆米花：\n◆<nobr><color=red>究极爆破加农炮</color></nobr>：爆破爆米花伤害x3\n◆<nobr><color=red>究极爆破迫击炮</color></nobr>：爆破卷心菜伤害×3"
+      }
+    },
+    "37": {
+      "name": "Massa critica",
+      "desc": "<color=red>Vulcannon</color>: ora attiva le detonazioni termonucleari quando le esplosioni principali colpiscono bombe ciliegia o jalapenos\n<color=red>Kaledera Eruptor</color>: probabilità del 10% di attivare gli effetti <color=red>Bomba alla ciliegia</color> e <color=red>Jalapeno</color> nella posizione del barile e ignorare il limite bersaglio di 10",
+      "source": {
+        "name": "",
+        "desc": "超载：\n◆<nobr><color=red>究极爆破加农炮</color></nobr>：炮弹击中樱桃炸弹或火爆辣椒时会释放威力巨大的核爆\n◆<nobr><color=red>究极爆破迫击炮</color></nobr>：攻击时有10%概率爆发炮口焰，并无上限投射子弹"
+      }
+    },
+    "38": {
+      "name": "Ciclo di combustione",
+      "desc": "<color=red>Princess Solarnova</color>: quando un colpo solare colpisce uno zombi, fa esplodere anche i proiettili vicini",
+      "source": {
+        "name": "",
+        "desc": "连锁反应：\n<nobr><color=red>究极向日葵</color></nobr>：赤阳子弹命中僵尸后会根据自身攻击力引爆周围子弹"
+      }
+    },
+    "39": {
+      "name": "Banca di potere",
+      "desc": "<color=red>Princess Solarnova</color>: Limite energetico ×3, quantità di produzione solare dopo l'eccesso di stoccaggio ×3",
+      "source": {
+        "name": "",
+        "desc": "大容量：\n<nobr><color=red>究极向日葵</color></nobr>：存储能量上限x3，存储溢出后的阳光产量x3"
+      }
+    },
+    "40": {
+      "name": "Blocco del bersaglio",
+      "desc": "Maelonstrom: Nebula Rift ora si concentra sullo zombi con meno HP per la prima metà dello sbarramento\n<color=red>Fungularità</color>: ora crea solo un set di portali, ma generano flussi di particelle di ghiaccio x2",
+      "source": {
+        "name": "",
+        "desc": "集中轰炸：\n◆<nobr><color=red>究极冰神西瓜</color></nobr>：召唤的星云命中效率大幅提高\n◆<nobr><color=red>究极冰神毁灭菇</color></nobr>：创建的传送门收束至一列，生成的时空冰流总数翻倍"
+      }
+    },
+    "41": {
+      "name": "Concentrazione",
+      "desc": "Maelonstrom: danno Cryomelone ×6, ma con raggio di spruzzo ridotto\nMaelonstrom e <color=red>Fungularità</color>: gli zombi immuni a Chronoshift subiranno comunque danni pari al (tempo trascorso)% dei loro HP",
+      "source": {
+        "name": "",
+        "desc": "聚精会神：\n◆<nobr><color=red>究极冰神西瓜</color></nobr>：投掷子弹伤害×6，溅射范围减半\n◆boss和领袖僵尸在免疫传送状态时，仍会受到（传送状态时间）%血量的伤害"
+      }
+    },
+    "42": {
+      "name": "Ondata di caldo",
+      "desc": "<color=red>Prometheus Liontail</color>: frequenza dei danni del raggio di calore ×2\n<color=red>Fungo deucalione</color>: bonus al danno fornito dalle fasi di crescita totale ×3",
+      "source": {
+        "name": "",
+        "desc": "炙热射线：\n◆<nobr><color=red>究极爆焱猫尾草</color></nobr>：射线的伤害频率×2\n◆<nobr><color=red>究极爆焱海蘑菇</color></nobr>：总充能提供的伤害加成x3"
+      }
+    },
+    "43": {
+      "name": "Santo Fuoco",
+      "desc": "<color=red>Prometheus Liontail</color> e <color=red>Deucalione-fungo</color>: danno dei colpi normali ×3",
+      "source": {
+        "name": "",
+        "desc": "三昧真火：\n◆<nobr><color=red>究极爆焱猫尾草</color></nobr>：子弹伤害×3\n◆<nobr><color=red>究极爆焱海蘑菇</color></nobr>：共享以上效果"
+      }
+    },
+    "44": {
+      "name": "Frenesia alimentare",
+      "desc": "<color=red>Scilla Leviatano</color>: i servitori Tangler possono annegare fino a 3 zombi (o infliggere danni x3) e ogni zombi annegato ricompensa 10 accumuli di energia",
+      "source": {
+        "name": "",
+        "desc": "深海恐惧：\n<nobr><color=red>究极海妖菇</color></nobr>：眷族可以进行3次抓取，且每溺死一只僵尸，为本体提供10点充能"
+      }
+    },
+    "45": {
+      "name": "Attacco dello sciame",
+      "desc": "<color=red>Scilla Leviatano</color>: Spara 3 proiettili di attacco base contemporaneamente",
+      "source": {
+        "name": "",
+        "desc": "群体出动：\n<nobr><color=red>究极海妖菇</color></nobr>：一次可以发射3个海蘑菇子弹"
+      }
+    },
+    "46": {
+      "name": "Trophy Hunter",
+      "desc": "<color=red>Cryolina Reaper</color> e <color=red>Habanero Weeper</color>: il limite della carica dell'anima è stato aumentato a 10, ora ottiene 1 carica dell'anima ogni volta che un mini-boss muore",
+      "source": {
+        "name": "",
+        "desc": "斩将祭旗：\n◆<nobr><color=red>究极黑曜石辣椒菇</color></nobr>：每击杀1只领袖僵尸就恢复1层充能，充能上限提高到10层\n◆<nobr><color=red>究极黑曜石小辣椒菇</color></nobr>：共享以上效果"
+      }
+    },
+    "47": {
+      "name": "Tenda dell'Anima",
+      "desc": "<color=red>Cryolina Reaper</color> e <color=red>Habanero Weeper</color>: quando si utilizza una carica dell'anima, garantisce anche 1 s di invincibilità a tutte le piante",
+      "source": {
+        "name": "",
+        "desc": "黑曜护体：\n◆<nobr><color=red>究极黑曜石辣椒菇</color></nobr>：为植物回血时附带1秒无敌\n◆<nobr><color=red>究极黑曜石小辣椒菇</color></nobr>：共享以上效果"
+      }
+    },
+    "48": {
+      "name": "Condensatore Lumos",
+      "desc": "<color=red>Divisore fotonico</color>: Lv1: aumento del limite energetico di Lumos da 1000 a 2000; Lv2: Il limite energetico di Lumos è stato ulteriormente aumentato a 10k\n<color=red>Axion Orbiter</color>: Raggio danno proiettili +50%",
+      "source": {
+        "name": "",
+        "desc": "蓄能帆：\n◆<nobr><color=red>究极流光射手</color></nobr>：所有植物的光能上限增加到2000\n<color=#FF7400>升级</color>：光能上限→10000\n◆<nobr><color=red>究极影蚀射手</color></nobr>：毒蚀子弹伤害半径+50%"
+      }
+    },
+    "49": {
+      "name": "Scarica di energia",
+      "desc": "<color=red>Divisore fotonico</color>: aumenta l'efficienza del trasferimento del 50% e del 250% se l'energia del bersaglio è < 1000\n<color=red><color=red>Axion Orbiter</color></color>: ora spara 2 proiettili extra per ogni attacco",
+      "source": {
+        "name": "",
+        "desc": "能源补偿：\n◆<nobr><color=red>究极流光射手</color></nobr>：光能输送效率提高50%，对光能小于1000的目标额外提高250%\n◆<nobr><color=red>究极影蚀射手</color></nobr>：攻击时后脑勺额外发射2发子弹"
+      }
+    },
+    "50": {
+      "name": "Tempo di battaglia",
+      "desc": "<color=red>Buckshot Commando</color>: tutte le possibilità di attivazione definitiva dei Commandos ×3, <color=red>Peatato Commando</color> ora spara patate esplosive\n<color=red>Sincronizzatore Snipea</color>: Tutti gli Snipea ora sparano un colpo extra dopo un colpo alla testa",
+      "source": {
+        "name": "",
+        "desc": "极速爆发：\n◆<nobr><color=red>究极黑橄榄机枪射手</color></nobr>：释放大招的概率x3。超级机枪射手大都共享此效果，且土豆超级机枪射手子弹变为爆破土豆\n◆<nobr><color=red>究极超时空狙击射手</color></nobr>：爆头后立即追加一次普通射击。锁定型狙击射手共享此效果"
+      }
+    },
+    "51": {
+      "name": "Fuoco Concentrato",
+      "desc": "<color=red>Buckshot Commando</color>: Danno finale di tutti i Commandos ×2 e non più diffuso, <color=red>I proiettili di Melancholy Commando</color> ora cercano gli zombi\n<color=red>Sincronizzatore Snipea</color>: Tutti i Snipea richiedevano colpi prima di attivare il colpo alla testa dimezzato",
+      "source": {
+        "name": "",
+        "desc": "精准射击：\n◆<nobr><color=red>究极流光射手</color></nobr>：大招子弹伤害x2，散布收束。超级机枪射手大都共享此效果，且超级机枪忧郁菇子弹可以追踪\n◆<nobr><color=red>究极影蚀射手</color></nobr>：爆头所需射击次数减半。锁定型狙击射手共享此效果"
+      }
+    },
+    "52": {
+      "name": "Formazione di ossidiana",
+      "desc": "<color=red>Noce Jugger di ossidiana</color>: mentre sono sul prato, tutte le piante di ossidiana subiscono danni finali ridotti in base al numero di diverse piante di ossidiana presenti",
+      "source": {
+        "name": "",
+        "desc": "玄锁连营：\n<nobr><color=red>究极堡垒坚果</color></nobr>：在场时根据场上黑曜石植物的种类数，使所有黑曜石植物受到的最终伤害降低"
+      }
+    },
+    "53": {
+      "name": "Tempra del fuoco gelido",
+      "desc": "<color=red>Noce Jugger di ossidiana</color>: danno da tempra ×2",
+      "source": {
+        "name": "",
+        "desc": "冰淬火炼：\n<nobr><color=red>究极堡垒坚果</color></nobr>：淬炼伤害翻倍"
+      }
+    },
+    "54": {
+      "name": "Essenza ringiovanente",
+      "desc": "<color=red>Firnessence Panacea</color>: L'essenza aumenta i PS massimi delle piante dello 0,2% della loro Resistenza base per il round corrente",
+      "source": {
+        "name": "",
+        "desc": "坚毅灵光：\n<nobr><color=red>究极小松炉</color></nobr>：精华落地时，可使植物的韧性增加基础值的0.2%（每轮刷新）"
+      }
+    },
+    "55": {
+      "name": "Linfa vitale che scorre",
+      "desc": "<color=red>Firnessence Panacea</color>: potere curativo e scudo dell'essenza ×2\nNumero di rimozioni di congelamento e glaciazione ×3\nVelocità di recupero automatico dell'essenza ×2",
+      "source": {
+        "name": "",
+        "desc": "生机翻涌：\n<nobr><color=red>究极小松炉</color></nobr>：精华提供的血量与护盾量翻倍，解冻数量提升至3株，且精华自动储备速度翻倍"
+      }
+    }
+  },
+  "debuffs": {
+    "0": {
+      "name": "Svolta decisiva",
+      "desc": "<color=red>Ciliegia Gatling</color> Zombie giornale: capacità di camminare tra le piante quando il suo giornale è rotto\nProfessor Cherryz: -1 Giornale di riserva",
+      "source": {
+        "name": "",
+        "desc": "势不可挡：樱桃机枪读报僵尸愤怒的时候会无视植物\n未选取时，究极Z教授获得1份备用报纸"
+      }
+    },
+    "1": {
+      "name": "Immunità assoluta",
+      "desc": "<color=red>Ciliegia Gatling</color> Zombie giornale: ora immune a tutti gli effetti di stato\nProfessor Cherryz: -1 Giornale di riserva",
+      "source": {
+        "name": "",
+        "desc": "怒不可遏：樱桃机枪读报僵尸免疫绝大多数状态异常\n未选取时，究极Z教授获得1份备用报纸"
+      }
+    },
+    "2": {
+      "name": "Dissanguamento",
+      "desc": "Giga <color=red>Football-nut</color> Zombie: i morsi ora disabilitano la guarigione delle piante per 1 secondo",
+      "source": {
+        "name": "",
+        "desc": "伤情恶化：被黑橄榄高坚果僵尸攻击的植物在1秒内无法回血"
+      }
+    },
+    "3": {
+      "name": "Debilitazione",
+      "desc": "Giga <color=red>Football</color> Zombie: i morsi indeboliscono le piante, facendo loro ricevere 3× danni per 1 secondo",
+      "source": {
+        "name": "",
+        "desc": "深度创伤：被黑橄榄高坚果僵尸攻击的植物在1秒内受到的伤害x3"
+      }
+    },
+    "4": {
+      "name": "Marea",
+      "desc": "Sharkmarine: velocità di movimento ×2",
+      "source": {
+        "name": "",
+        "desc": "激流勇进：超级机械海豚的移动速度翻倍"
+      }
+    },
+    "5": {
+      "name": "Scafo rinforzato",
+      "desc": "Sharkmarine: ottiene una riduzione del danno del 50%.",
+      "source": {
+        "name": "",
+        "desc": "复合装甲：超级机械海豚获得50%伤害减免"
+      }
+    },
+    "6": {
+      "name": "Propulsione a getto",
+      "desc": "Kirov Zomppelin: Immunità ai Blovers\nVelocità di movimento x5",
+      "source": {
+        "name": "",
+        "desc": "防风引擎升级：基洛夫飞艇免疫三叶草效果，且飞行速度加快"
+      }
+    },
+    "7": {
+      "name": "Sciame di Ferro",
+      "desc": "Kirov Zomppelin: i droni evocati ora hanno 50× HP",
+      "source": {
+        "name": "",
+        "desc": "钢铁蜂群：基洛夫飞艇召唤的迷你基洛夫血量×50"
+      }
+    },
+    "8": {
+      "name": "Fusibile corto",
+      "desc": "Zombie clown sul pogo: ora esplode sempre alla morte e il tempo di ricarica del grande salto è ridotto del 90%\nZombie clown sulla moto d'acqua: danno bomba +500",
+      "source": {
+        "name": "",
+        "desc": "在劫难逃：小丑跳跳王死亡时一定爆炸，且蓄力时间降低90%；小丑爆破王炸弹伤害+500"
+      }
+    },
+    "9": {
+      "name": "Esplosione contagiosa",
+      "desc": "Zombie Clown-on-the-Pogo: gli zombi di tipo Jack-in-the-Box colpiti dall'esplosione si trasformeranno in zombi Clown-on-the-Pogo\nZombie clown sulla moto d'acqua: danno bomba +500",
+      "source": {
+        "name": "",
+        "desc": "连环爆炸：被玩偶匣爆炸影响的小丑类僵尸会变成小丑跳跳王；小丑爆破王炸弹伤害+500"
+      }
+    },
+    "10": {
+      "name": "Trident Torrents",
+      "desc": "Giga Noce di tridente Zombie e Fiocinatore <color=red>Frost Noce alta</color> Zombie: ora lancia 2 tridenti/arpioni di neve extra per ogni attacco\nPozeidon lancia 3 tridenti giganti",
+      "source": {
+        "name": "",
+        "desc": "饱和投射：超级三叉戟僵尸、冰封三叉戟僵尸攻击额外散射两发"
+      }
+    },
+    "11": {
+      "name": "Lancio sparso",
+      "desc": "Giga Zombie-noce tridente: ora ignora le piante di tipo Ombrello e attacca piante casuali",
+      "source": {
+        "name": "",
+        "desc": "轨迹多端：超级三叉戟僵尸现在无视伞类吸引，且随机挑选目标攻击"
+      }
+    },
+    "12": {
+      "name": "Cast premium",
+      "desc": "Zombie superstar: ora può evocare saltatori con l’asta super danzanti",
+      "source": {
+        "name": "",
+        "desc": "迅捷恶魔：舞王指挥官能召唤白色撑杆舞王"
+      }
+    },
+    "13": {
+      "name": "Valzer fantasma",
+      "desc": "Zombie superstar: ora attraversa gradualmente le piante quando scivola dentro",
+      "source": {
+        "name": "",
+        "desc": "幽灵舞步：舞王指挥官的滑步会无视植物阻挡"
+      }
+    },
+    "14": {
+      "name": "Scossa di assestamento",
+      "desc": "Undying Wraith: Explosion damage will now ignore immunities by Joker Pumpkins and other relevant plants",
+      "source": {
+        "name": "",
+        "desc": "煞气爆发：千年尸王死亡时的爆炸会造成物理伤害"
+      }
+    },
+    "15": {
+      "name": "Inseguimento spietato",
+      "desc": "Undying Wraith: Dash CD reduced\nAttack Power Greatly Increased",
+      "source": {
+        "name": "",
+        "desc": "猛鬼追魂：千年尸王的冲刺间隔降低，且攻击力大幅增加"
+      }
+    },
+    "16": {
+      "name": "Miriadi di tridenti",
+      "desc": "Trident Hwacha: Now immune to most status effects and throws 5× as many tridents",
+      "source": {
+        "name": "",
+        "desc": "锋雨无阻：三叉戟冲车免疫绝大多数控制，且投掷数量x5"
+      }
+    },
+    "17": {
+      "name": "Primo Colpo",
+      "desc": "Trident Hwacha: Now attacks in advance",
+      "source": {
+        "name": "",
+        "desc": "先箭之明：三叉戟冲车会提前攻击"
+      }
+    },
+    "18": {
+      "name": "Worldwide Parade",
+      "desc": "Michael Zomboni: ora si genera ad ogni round\nGenera uno zombi superstar extra quando muore",
+      "source": {
+        "name": "",
+        "desc": "巡游车队：每轮都会出现舞王冰车，且死亡时额外召唤一个舞王指挥官"
+      }
+    },
+    "19": {
+      "name": "A tutto gas",
+      "desc": "Michael Zomboni: Michael Zombonis e Jackson Velocità di movimento mondiale ×5",
+      "source": {
+        "name": "",
+        "desc": "风驰电掣：舞王冰车的移动速度大幅增加"
+      }
+    },
+    "20": {
+      "name": "Asso Drop",
+      "desc": "Gli zombi Bungee hanno la possibilità di rilasciare uno zombi dell'Odissea nella quarta colonna o più a destra e otterranno una riduzione del DAN del 90%",
+      "source": {
+        "name": "",
+        "desc": "进阶空降：蹦极僵尸获得90%减伤，且有概率在第四列或更右侧空投究极僵尸"
+      }
+    },
+    "21": {
+      "name": "Immortalità",
+      "desc": "L'Alpha Assassin Squad ora può riprendersi dall'inabilità infinita",
+      "source": {
+        "name": "",
+        "desc": "不屈：阿尔法僵尸小队能无限次从濒死中复苏"
+      }
+    },
+    "22": {
+      "name": "Vista lontana",
+      "desc": "Disco Frayer della Legione del Gelo: i raggi dissolutori ora prendono di mira la pianta più lontana nel raggio d'azione",
+      "source": {
+        "name": "",
+        "desc": "远距离锁定：镭射幽浮的激光将攻击范围内最远处的植物"
+      }
+    },
+    "23": {
+      "name": "Wide Suction",
+      "desc": "Disco Sfrangiatore della Legione del Gelo: Portata del Prosciugatore Sifone: 1 Tessera → Area 3×3",
+      "source": {
+        "name": "",
+        "desc": "范围打击：镭射幽浮的能量光束的吸引范围扩大到3x3"
+      }
+    },
+    "24": {
+      "name": "Confluenza Elementale",
+      "desc": "Gargantuar infuso di elementi: l'aspetto non ha più importanza, ora ha le abilità extra di tutte e quattro le affinità contemporaneamente",
+      "source": {
+        "name": "",
+        "desc": "武艺贯通：特种武装巨人会整合四种外表对应的特殊能力"
+      }
+    },
+    "25": {
+      "name": "Risveglio dell'Affinità",
+      "desc": "Gargantuar infuso di elementi: lo sfondamento ora fa apparire gli imp infusi di elementi corrispondenti",
+      "source": {
+        "name": "",
+        "desc": "震地呼唤：特种武装巨人锤击会生成外表对应的武装小鬼僵尸"
+      }
+    },
+    "26": {
+      "name": "Carica di velocità",
+      "desc": "Trident <color=red>Jugger-nut</color> Gargantuar: Trident reload Speed ×3",
+      "source": {
+        "name": "",
+        "desc": "应急装填：堡垒巨人填充三叉戟的速度x3"
+      }
+    },
+    "27": {
+      "name": "La benedizione di Pozeidone",
+      "desc": "Trident <color=red>Jugger-nut</color> Gargantuar: Now recovers 10% max HP when throwing tridents",
+      "source": {
+        "name": "",
+        "desc": "海神眷顾：堡垒巨人投掷三叉戟时回复10%韧性的血量"
+      }
+    },
+    "28": {
+      "name": "Ammortizzatore",
+      "desc": "<color=red>Giga Mecha-nut</color> Zombie: per i primi 50 colpi, tutti gli zombi subiscono solo 1 danno",
+      "source": {
+        "name": "",
+        "desc": "缓冲保护：僵尸受到的前50次伤害降低至1"
+      }
+    },
+    "29": {
+      "name": "Armatura reattiva",
+      "desc": "<color=red>Giga Mecha-nut</color> Zombie: tutti gli zombi ottengono 0,2 s di immunità al danno dopo ogni colpo a qualsiasi danno che non superi quello precedente; questo si attiva fino a 100 volte",
+      "source": {
+        "name": "",
+        "desc": "受击保护：僵尸前100次受伤后，在0.2秒内免疫不高于上次受伤值的伤害"
+      }
+    },
+    "30": {
+      "name": "Fuga precipitosa",
+      "desc": "War Elephant Zombie: Now spawns in groups of 3",
+      "source": {
+        "name": "",
+        "desc": "结群：黑橄榄巨象一次出场3只"
+      }
+    },
+    "31": {
+      "name": "Scorta Alfa",
+      "desc": "War Elephant Zombie: For each one on the field, mini-boss zombies gain +100 DR value",
+      "source": {
+        "name": "",
+        "desc": "拱卫：每只黑橄榄巨象在场时，都会使全体领袖僵尸获得100点护甲"
+      }
+    },
+    "32": {
+      "name": "Rivestimento isolante",
+      "desc": "Brigata di bob a pallettoni: immune al burro e al congelamento",
+      "source": {
+        "name": "",
+        "desc": "防雪镀层：机枪黑橄榄兵车免疫冻结与黄油定身"
+      }
+    },
+    "33": {
+      "name": "Ingresso lampo",
+      "desc": "Brigata di bob a pallettoni: entra in campo rapidamente, ma rallenta nel tempo",
+      "source": {
+        "name": "",
+        "desc": "驰援突进：机枪黑橄榄兵车将迅速进场，但速度会逐渐降低"
+      }
+    },
+    "34": {
+      "name": "Posizione del Cobra",
+      "desc": "Giga Football Acrobat Zombie & Giga <color=red>Football-nut</color> Acrobat Zombie: tira una volta immediatamente quando appare",
+      "source": {
+        "name": "",
+        "desc": "先声夺魁：黑橄榄武士及武士团长出场时立即翻滚一次"
+      }
+    },
+    "35": {
+      "name": "Inseguimento caldo",
+      "desc": "Giga Football Acrobat Zombie e Giga <color=red>Football-nut</color> Acrobat Zombie: infligge danni x2 dopo aver tirato",
+      "source": {
+        "name": "",
+        "desc": "乘胜追击：黑橄榄武士及武士团长翻滚后，攻击力翻倍"
+      }
+    },
+    "36": {
+      "name": "Undead March",
+      "desc": "<color=red>Commando pallettoni</color> Zombie: ora ignora le piante quando si muove",
+      "source": {
+        "name": "",
+        "desc": "死亡行军：机枪黑橄榄僵尸移动时会无视植物"
+      }
+    },
+    "37": {
+      "name": "La maledizione di Deathrider",
+      "desc": "<color=red>Commando pallettoni</color> Zombie: ora spara invece piselli di ferro maledetto",
+      "source": {
+        "name": "",
+        "desc": "帅令加身：机枪黑橄榄僵尸将发射诅咒铁豌豆"
+      }
+    },
+    "38": {
+      "name": "Cattivo fino alle ossa",
+      "desc": "Zombie del diavolo nella scatola: la maledizione si accumula dalla scatola delle bombe ×2 e rigenera una scatola delle bombe ogni 6 secondi",
+      "source": {
+        "name": "",
+        "desc": "恶贯满盈：黑袍小丑王施加的诅咒量翻倍，且投掷6秒后重新获得诅咒玩偶匣"
+      }
+    },
+    "39": {
+      "name": "Bomba replicante",
+      "desc": "Zombie del diavolo nella scatola: le scatole bomba ora sono immuni alla deflessione dell'ombrello e generano un altro zombie del diavolo nella scatola all'atterraggio",
+      "source": {
+        "name": "",
+        "desc": "大变活尸：黑袍小丑王的投掷物不会被保护伞弹走，且落地时召唤一个黑袍小丑王"
+      }
+    },
+    "40": {
+      "name": "Carica radicale",
+      "desc": "Zombie cavaliere nero: la carica ora applica accumuli di maledizione alle piante in un'area 3×3",
+      "source": {
+        "name": "",
+        "desc": "铁蹄荡川：黑橄榄骑兵僵尸冲锋结束时，施加诅咒的范围扩大至3×3"
+      }
+    },
+    "41": {
+      "name": "Costante",
+      "desc": "Zombie cavaliere nero: tutti gli zombi schiaccianti ora ricevono solo la metà del contraccolpo dalle piante anti-schiacciamento",
+      "source": {
+        "name": "",
+        "desc": "紧追不放：碾压类僵尸的碾压被抵抗时，受到的强制击退量减半"
+      }
+    },
+    "1000": {
+      "name": "Blackout",
+      "desc": "Your Sun will be reset to 0",
+      "source": {
+        "name": "",
+        "desc": "黯淡无光：令你的阳光数归零"
+      }
+    },
+    "1001": {
+      "name": "Bancarotta",
+      "desc": "Your Points will be reset to 0",
+      "source": {
+        "name": "",
+        "desc": "分文不剩：令你的积分数归零"
+      }
+    },
+    "1002": {
+      "name": "Spazio limitato",
+      "desc": "You can have no more than 120 plants on the field",
+      "source": {
+        "name": "",
+        "desc": "承载上限：你的植物数量不能超过120"
+      }
+    },
+    "1003": {
+      "name": "Wilting Blight",
+      "desc": "Tutte le tue piante esistenti hanno una probabilità di 1/3 di morire (applicate una volta)",
+      "source": {
+        "name": "",
+        "desc": "荒疫浩劫：你的每株植物有1/3概率会立即死亡"
+      }
+    },
+    "1004": {
+      "name": "Crescita necrotica",
+      "desc": "Zombie max HP increment rate after each round: 20% → 30%",
+      "source": {
+        "name": "",
+        "desc": "强尸健体：僵尸每轮的韧性成长倍率由20%增加至30%"
+      }
+    },
+    "1005": {
+      "name": "Resurrezione",
+      "desc": "Tutti gli zombi hanno una probabilità di 1/3 di rianimarsi al massimo dei PS dopo la morte",
+      "source": {
+        "name": "",
+        "desc": "阴魂不散：僵尸死亡时有1/3概率满血复活"
+      }
+    },
+    "1006": {
+      "name": "Mega Orda",
+      "desc": "Aumenta il limite massimo di zombi per ondata a 100",
+      "source": {
+        "name": "",
+        "desc": "百鬼夜行：每一波出现的僵尸数量最大值增加到100"
+      }
+    },
+    "1007": {
+      "name": "Veteran Forces",
+      "desc": "The maximum number of zombies each wave is halved, but all zombies have ×2 HP and Attack",
+      "source": {
+        "name": "",
+        "desc": "精英部队：每一轮出现的僵尸数量上限减半，但所有僵尸血量、攻击力x2"
+      }
+    },
+    "1008": {
+      "name": "Soppressione della guarigione",
+      "desc": "Tutte le cure e gli scudi sulle piante sono ridotti del 50%",
+      "source": {
+        "name": "",
+        "desc": "重症难题：植物受到的治疗量和护盾量减半"
+      }
+    },
+    "1009": {
+      "name": "Danno permanente",
+      "desc": "Le piante perdono HP massimi pari al 10% del danno ricevuto (fino al 40% e si ripristina tra un round e l'altro) quando subiscono danni",
+      "source": {
+        "name": "",
+        "desc": "永久创伤：植物受到伤害后，会扣除伤害量10%的韧性，最多扣到基础韧性的40%（每轮刷新）"
+      }
+    },
+    "1010": {
+      "name": "Inflazione",
+      "desc": "Tutte le piante ora costano 3× Sole",
+      "source": {
+        "name": "",
+        "desc": "经济危机：植物卡牌的价格x3"
+      }
+    },
+    "1011": {
+      "name": "Assalto irrequieto",
+      "desc": "Time before the first wave of zombie is reduced to 5s, and the interval between zombie waves is reduced to 15s",
+      "source": {
+        "name": "",
+        "desc": "急行军：第一波僵尸刷新时间降低至5秒，僵尸刷新间隔降低至15秒"
+      }
+    },
+    "1012": {
+      "name": "Sigillo della rovina",
+      "desc": "Tutte le piante ricevono 1,5 danni in più",
+      "source": {
+        "name": "",
+        "desc": "荆枝易折：植物方受到的伤害x1.5"
+      }
+    },
+    "1013": {
+      "name": "Warlord's Might",
+      "desc": "Gli zombi mini-boss ottengono un potenziamento del 30% alla velocità e agli HP massimi",
+      "source": {
+        "name": "",
+        "desc": "强化统领：领袖僵尸获得30%血量和速度加成"
+      }
+    },
+    "1014": {
+      "name": "Assalto totale",
+      "desc": "Gli zombi che non siano mini-boss ottengono un buff del 30% di velocità e HP massimi",
+      "source": {
+        "name": "",
+        "desc": "虎狼之师：非领袖僵尸获得30%血量和速度加成"
+      }
+    },
+    "1015": {
+      "name": "Fortezza Volante",
+      "desc": "Gli zombi volanti ora hanno 2× HP massimi",
+      "source": {
+        "name": "",
+        "desc": "重装空袭：飞行僵尸获得100%血量加成"
+      }
+    },
+    "1016": {
+      "name": "Danno collaterale",
+      "desc": "When Plants are killed, they deal damage equal to their max HP to other plants in a 3×3 Area",
+      "source": {
+        "name": "",
+        "desc": "株连草芥：植物被击杀时，对3x3范围植物造成等同于自身韧性的伤害"
+      }
+    },
+    "1017": {
+      "name": "Mutazione di massa",
+      "desc": "Tutti gli zombi non Odyssey ora hanno HP x2, attacco e velocità x1,5",
+      "source": {
+        "name": "",
+        "desc": "普适性威胁：非究极类僵尸获得100%血量和伤害加成，50%速度加成"
+      }
+    },
+    "1018": {
+      "name": "Diagnostica persa",
+      "desc": "Il display HP dell'impianto sarà ora disabilitato",
+      "source": {
+        "name": "",
+        "desc": "内讯不达：植物显血功能将被禁用"
+      }
+    },
+    "1019": {
+      "name": "Nebbia di guerra",
+      "desc": "Zombie's HP display will now be disabled",
+      "source": {
+        "name": "",
+        "desc": "敌情不明：僵尸显血功能将被禁用"
+      }
+    },
+    "2000": {
+      "name": "Crisi",
+      "desc": "Apparirà il Gargantuar Celestiale",
+      "source": {
+        "name": "",
+        "desc": "<nobr>强敌-特战金铠：</nobr>\n特种黄金巨人将会出现"
+      }
+    },
+    "2001": {
+      "name": "Crisi",
+      "desc": "<color=red>Gatling Doom</color> Apparirà lo zombie del giornale",
+      "source": {
+        "name": "",
+        "desc": "<nobr>强敌-末日裁决：</nobr>\n毁灭机枪读报僵尸将会出现"
+      }
+    },
+    "2002": {
+      "name": "Crisi",
+      "desc": "D.A.M.P. Apparirà il disco",
+      "source": {
+        "name": "",
+        "desc": "<nobr>强敌-幽浮诅咒：</nobr>\n特种机械飞碟将会出现"
+      }
+    },
+    "2003": {
+      "name": "Crisi",
+      "desc": "Apparirà Alpha Assassin Hitman",
+      "source": {
+        "name": "",
+        "desc": "<nobr>强敌-准心锁定：</nobr>\n阿尔法狙击手将会出现"
+      }
+    },
+    "2004": {
+      "name": "Crisi",
+      "desc": "Apparirà il Capitano Zombie del Cavaliere Buckshot",
+      "source": {
+        "name": "",
+        "desc": "<nobr>强敌-横扫千军：</nobr>\n机枪黑橄榄骑兵团长将会出现"
+      }
+    },
+    "2005": {
+      "name": "Crisi",
+      "desc": "Apparirà Giga <color=red>Football-nut</color> Acrobat Zombie",
+      "source": {
+        "name": "",
+        "desc": "<nobr>强敌-旗展千军：</nobr>\n黑橄榄高坚果武士团长将会出现"
+      }
+    },
+    "2006": {
+      "name": "Crisi",
+      "desc": "Il ramponiere <color=red>Frost Noce alta</color> Apparirà lo zombi",
+      "source": {
+        "name": "",
+        "desc": "<nobr>强敌-冰河覆疆：</nobr>\n冰封三叉戟僵尸将会出现"
+      }
+    },
+    "3000": {
+      "name": "Nemesi",
+      "desc": "Abyssal Gargantuar apparirà come mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-玄铠护军：</nobr>\n究极黑曜石巨人将会出现"
+      }
+    },
+    "3001": {
+      "name": "Zomboss Protocol",
+      "desc": "Gargantuar abissale: genera il Dr. Zomboss alla morte",
+      "source": {
+        "name": "",
+        "desc": "御驾亲征：黑曜石巨人死亡时会召唤僵王博士"
+      }
+    },
+    "3002": {
+      "name": "Nemesi",
+      "desc": "L'Arca del Papero dell'Impero apparirà come mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-鬼影王座：</nobr>\n究极小鬼国王将会出现"
+      }
+    },
+    "3003": {
+      "name": "Resilienza reale",
+      "desc": "Arca dell'anatra dell'Impero: ora recupera 500 HP ogni volta che schiva un attacco",
+      "source": {
+        "name": "",
+        "desc": "国王特权：究极小鬼国王闪避伤害时回复500点生命值"
+      }
+    },
+    "3004": {
+      "name": "Nemesi",
+      "desc": "Jackson Worldwide apparirà come un mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-巡演终站：</nobr>\n究极舞台巡演车将会出现"
+      }
+    },
+    "3005": {
+      "name": "Danza dell'Ombra",
+      "desc": "Jackson in tutto il mondo: ora ottiene una riduzione del danno in arrivo del 50%.",
+      "source": {
+        "name": "",
+        "desc": "合金舞台：究极舞台巡演车获得50%减伤"
+      }
+    },
+    "3006": {
+      "name": "Nemesi",
+      "desc": "Giga Football Striker apparirà come un mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-将旗招展：</nobr>\n究极黑橄榄将军将会出现"
+      }
+    },
+    "3007": {
+      "name": "Scarica di adrenalina",
+      "desc": "Giga Football Striker: ora ottiene buff 2 volte più velocemente",
+      "source": {
+        "name": "",
+        "desc": "战意激增：究极黑橄榄将军的成长速度翻倍"
+      }
+    },
+    "3008": {
+      "name": "Nemesi",
+      "desc": "Pozeidon apparirà come un mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-怒海狂涛：</nobr>\n究极渊海三叉戟将会出现"
+      }
+    },
+    "3010": {
+      "name": "Nemesi",
+      "desc": "<color=red>Ultra Mecha-nut</color> Lo zombi apparirà come mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-铁幕推进：</nobr>\n究极机械保龄球将会出现"
+      }
+    },
+    "3012": {
+      "name": "Nemesi",
+      "desc": "Skystrider Mecha apparirà come mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-乌云压境：</nobr>\n究极鱼型裂空机甲将会出现"
+      }
+    },
+    "3014": {
+      "name": "Nemesi",
+      "desc": "Il Professor Cherryz apparirà come mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-紧急授课：</nobr>\n究极Z教授将会出现"
+      }
+    },
+    "3016": {
+      "name": "Nemesi",
+      "desc": "La Regina Jill-in-the-Box apparirà come un mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-惊魂派对：</nobr>\n究极玩偶匣皇后将会出现"
+      }
+    },
+    "3018": {
+      "name": "Nemesi",
+      "desc": "Omega Assassin Squad apparirà come un mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-军团集结：</nobr>\n究极阿尔法小队将会出现"
+      }
+    },
+    "3020": {
+      "name": "Nemesi",
+      "desc": "L'Arciduca Deathrider apparirà come mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-铁骑纵横：</nobr>\n究极黑橄榄大帅将会出现"
+      }
+    },
+    "3021": {
+      "name": "Triste Ascensione",
+      "desc": "Arciduca Deathrider: l'Arciduca trasformerà il suo cavallo da guerra in una falce e aumenterà significativamente le sue abilità dopo essere smontato.",
+      "source": {
+        "name": "",
+        "desc": "血镰绽放：究极黑橄榄大帅落马后，会将战马化为镰刀，大幅增强自身能力"
+      }
+    },
+    "3022": {
+      "name": "Nemesi",
+      "desc": "Millennium Dragon & Warden apparirà come mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-不朽缚灵：</nobr>\n究极万年不化骨将会出现"
+      }
+    },
+    "3024": {
+      "name": "Nemesi",
+      "desc": "Cerasocetus Rider apparirà come un mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-巨鲸之怒：</nobr>\n究极古鲸骑士将会出现"
+      }
+    },
+    "3026": {
+      "name": "Nemesi",
+      "desc": "Re <color=red>Necroflame</color> apparirà come mini-boss",
+      "source": {
+        "name": "",
+        "desc": "<nobr>危机-世纪之花：</nobr>\n究极僵尸火红莲将会出现"
+      }
+    },
+    "4000": {
+      "name": "Presenza maestosa",
+      "desc": "Abyssal Gargantuar conferisce +400 DR a tutti gli zombi mentre sono presenti",
+      "source": {
+        "name": "",
+        "desc": "<nobr>领袖特质-禁卫：</nobr>\n究极黑曜石巨人在场时额外为全场僵尸提供400点护甲"
+      }
+    },
+    "4001": {
+      "name": "Presenza maestosa",
+      "desc": "L'Arca dell'Anatra dell'Impero conferisce +400 DR a tutti gli zombi mentre sono presenti",
+      "source": {
+        "name": "",
+        "desc": "<nobr>领袖特质-王座：</nobr>\n究极小鬼国王在场时额外为全场僵尸提供400点护甲"
+      }
+    },
+    "4002": {
+      "name": "Presenza maestosa",
+      "desc": "Giga Football Striker conferisce +400 DR a tutti gli zombi mentre sono presenti",
+      "source": {
+        "name": "",
+        "desc": "<nobr>领袖特质-将旗：</nobr>\n究极黑橄榄将军在场时额外为全场僵尸提供400点护甲"
+      }
+    },
+    "4003": {
+      "name": "Presenza maestosa",
+      "desc": "Jackson Worldwide garantisce un valore DR di +400 a tutti gli zombi mentre sono presenti",
+      "source": {
+        "name": "",
+        "desc": "<nobr>领袖特质-巨星：</nobr>\n究极舞台巡演车在场时额外为全场僵尸提供400点护甲"
+      }
+    },
+    "4004": {
+      "name": "Presenza maestosa",
+      "desc": "L'Arciduca Deathrider conferisce +400 DR a tutti gli zombi mentre sono presenti",
+      "source": {
+        "name": "",
+        "desc": "<nobr>领袖特质-大帅：</nobr>\n究极黑橄榄大帅在场时额外为全场僵尸提供400点护甲"
+      }
+    },
+    "5000": {
+      "name": "Anticorpo acquisito",
+      "desc": "Zombies gain a stalling status effect immunity for 3s after being continuously under any such effect for 5s",
+      "source": {
+        "name": "",
+        "desc": "忍无可忍：僵尸被同一种控制异常连续停止行动5秒后，在3秒内免疫任何控制异常"
+      }
+    },
+    "5001": {
+      "name": "Spirale di Furia",
+      "desc": "The Attack damage of all zombies on the field is +100% (linear) every 3s, up to 1M",
+      "source": {
+        "name": "",
+        "desc": "战争激励：僵尸方每行动3秒，获得100%攻击力加成，攻击力上限100万"
+      }
+    },
+    "5002": {
+      "name": "Risposta al dolore",
+      "desc": "Zombies gain 1 DR value when they receive more than 100 damage (after DR), up to +1000 DR value",
+      "source": {
+        "name": "",
+        "desc": "适应之力：僵尸每次受到高于100（减伤后）的伤害时，获得1点护甲,最多获得1000"
+      }
+    },
+    "5003": {
+      "name": "Zombie Parry",
+      "desc": "Zombies deal 100% damage back to plants when they dodge an attack, with a CD of 3s",
+      "source": {
+        "name": "",
+        "desc": "格挡反击：僵尸闪避时对附近植物造成100%反伤，冷却3秒"
+      }
+    },
+    "5004": {
+      "name": "Marchio della rovina",
+      "desc": "When a zombie deals crushing damage to a plant, that plant will gain curse stacks equal to [1%×(plant HP + plant Toughness)/2]",
+      "source": {
+        "name": "",
+        "desc": "灾辙咒印：僵尸的碾压伤害会对植物施加[1%×(植物血量+韧性)/2]的诅咒层数"
+      }
+    },
+    "10000": {
+      "name": "Sfidato",
+      "desc": "Perdi 75 punti di fortuna",
+      "source": {
+        "name": "",
+        "desc": "丢失幸运：幸运值降低75"
+      }
+    },
+    "10001": {
+      "name": "Reincarnazione: Tiryak",
+      "desc": "Zombies in the 1st loop of reincarnation have 20% more HP and Speed",
+      "source": {
+        "name": "",
+        "desc": "第一轮回强化：第一轮回的僵尸血量提高20%，速度提高20%"
+      }
+    },
+    "10002": {
+      "name": "Reincarnazione: Preta",
+      "desc": "Zombies in the 2nd loop of reincarnation have 40% more HP and 25% more Speed",
+      "source": {
+        "name": "",
+        "desc": "第二轮回强化：第二轮回的僵尸血量提高40%，速度提高25%"
+      }
+    },
+    "10003": {
+      "name": "Reincarnazione: Naraka",
+      "desc": "Zombies in the 3rd loop of reincarnation have 60% more HP and 30% more Speed",
+      "source": {
+        "name": "",
+        "desc": "第三轮回强化：第三轮回的僵尸血量提高60%，速度提高30%"
+      }
+    },
+    "10004": {
+      "name": "Crisi di Nemesi",
+      "desc": "I mini-boss appariranno casualmente durante le ondate di bandiere a partire dall'ondata 50",
+      "source": {
+        "name": "",
+        "desc": "领袖危机：从第50波开始，旗帜波时将刷新随机领袖"
+      }
+    },
+    "10005": {
+      "name": "Periodo di disgrazia",
+      "desc": "Le piante possono infliggere solo 1 danno agli zombi nei primi 2 secondi dopo la comparsa di una nuova ondata",
+      "source": {
+        "name": "",
+        "desc": "植物熄火：每一波开始后的前2秒内植物方造成的伤害降低至1点"
+      }
+    },
+    "10006": {
+      "name": "Maledizione dell'invidia",
+      "desc": "The plant type with the highest amount of cumulative damage deals only 70% damage, other plants deal 110% damage",
+      "source": {
+        "name": "",
+        "desc": "榜样激励：伤害统计面板排名第一的植物造成70%的原伤害，其他植物造成110%原伤害"
+      }
+    },
+    "10007": {
+      "name": "Esperto Fast-track",
+      "desc": "A partire dall'ondata 8, nelle prime 50 ondate del livello, verrà generato casualmente uno zombi che normalmente appare solo nelle ondate da 38 a 88",
+      "source": {
+        "name": "",
+        "desc": "人才引进：从第8波开始，在关卡的前50波中，每一波开始时会随机刷新一只第38波至88波才会出现的僵尸"
+      }
+    },
+    "10008": {
+      "name": "Zombie Ensemble",
+      "desc": "Gli zombi non mini-boss hanno la possibilità di generarne un altro quando appaiono; questa possibilità aumenta man mano che l'onda avanza",
+      "source": {
+        "name": "",
+        "desc": "成群结队：僵尸出现时，有概率额外出现一次（领袖和boss除外），概率随关卡波次提高"
+      }
+    },
+    "10009": {
+      "name": "Zombie Sacrifice",
+      "desc": "Gli zombi non mini-boss hanno la possibilità di scomparire immediatamente dopo la generazione e conferire a un altro zombi l'80% dei suoi HP; questa possibilità aumenta man mano che l'onda avanza",
+      "source": {
+        "name": "",
+        "desc": "特立独行：僵尸出现时，有概率立即消失，并使随机的一个其他僵尸获得自身80%生命值（对领袖和boss无效），概率随关卡波次提高"
+      }
+    },
+    "10010": {
+      "name": "Ibernazione",
+      "desc": "Le piante vengono congelate per 3 secondi dopo la rigenerazione",
+      "source": {
+        "name": "",
+        "desc": "冷冻冬眠：植物复活后被强制冻结3秒"
+      }
+    },
+    "10011": {
+      "name": "Knockout pesante",
+      "desc": "Le piante impiegano 1,5 volte più tempo per rigenerarsi",
+      "source": {
+        "name": "",
+        "desc": "神魂不稳：植物复活时间延长50%"
+      }
+    },
+    "10012": {
+      "name": "Esplosione del cervello a camme",
+      "desc": "Zombie evolution interval decreased to 4 waves",
+      "source": {
+        "name": "",
+        "desc": "步步紧逼：僵尸进化的波数降低至每4波一次"
+      }
+    },
+    "10013": {
+      "name": "Grand Theft Mow-to",
+      "desc": "I tosaerba sono disabilitati",
+      "source": {
+        "name": "",
+        "desc": "抢你小车：禁用小推车"
+      }
+    },
+    "10014": {
+      "name": "Male insidioso",
+      "desc": "When a plant disappears, a random zombie is spawned at its location with an HP and speed buff",
+      "source": {
+        "name": "",
+        "desc": "生化危机：植物消失时，在原地生成一只随机僵尸，该僵尸获得额外的血量和速度加成"
+      }
+    },
+    "10015": {
+      "name": "Ora di varietà di Jackson",
+      "desc": "Man mano che l'ondata avanza, Michael Zombies extra speciali ha sempre più possibilità di apparire",
+      "source": {
+        "name": "",
+        "desc": "舞影重重：关卡波次增加时，有概率出现一些特别的舞王僵尸，概率随波次提高"
+      }
+    },
+    "10016": {
+      "name": "Attacco coordinato",
+      "desc": "Zombie extra provenienti da altri percorsi hanno la possibilità di apparire ad ogni nuova ondata; questa possibilità aumenta man mano che l'onda avanza",
+      "source": {
+        "name": "",
+        "desc": "危机四伏：每一波僵尸刷新时，额外刷新随机路线的僵尸，数量随波次增加"
+      }
+    },
+    "10017": {
+      "name": "La rovina dell'eroe",
+      "desc": "Le piante con il maggior numero di modificatori vedono il loro buff di danno indipendente ridotto dell'1% ogni nuova ondata, fino a un minimo di 0",
+      "source": {
+        "name": "",
+        "desc": "英雄退场：每一波僵尸刷新时，词条数拿的最多的植物降低1%独立伤害增幅，最低为0"
+      }
+    },
+    "10018": {
+      "name": "Contrattacco",
+      "desc": "When zombies take damage, they spawn a zombie-side curse projectile with damage equal to 50% of the zombie's attack power (at least 100) against the plants; this can trigger at most once every 0.02s",
+      "source": {
+        "name": "",
+        "desc": "正当防卫：僵尸受到伤害时，原地生成一个僵尸方的诅咒子弹，伤害为自身攻击力的50%，最低100，0.02秒内最多触发1次"
+      }
+    },
+    "10019": {
+      "name": "Il ritorno del lacchè",
+      "desc": "A partire dall'ondata 51, 5 zombi che normalmente compaiono solo nelle ondate da 1 a 50 verranno generati casualmente, ma avranno un potenziamento 10× HP e 2× Velocità",
+      "source": {
+        "name": "",
+        "desc": "人才下沉：从第51波开始，每一波开始时会随机刷新5只第1波至50波才会出现的僵尸，但他获得10倍血量加成和1倍独立速度增幅"
+      }
+    },
+    "10020": {
+      "name": "Crave pedante",
+      "desc": "Con l'avanzare dell'ondata, gli zombi giornale extra speciali hanno sempre più possibilità di apparire",
+      "source": {
+        "name": "",
+        "desc": "老当益壮：关卡波次增加时，有概率出现一些特别的读报僵尸，概率随波次提高"
+      }
+    },
+    "10021": {
+      "name": "Sport estremo",
+      "desc": "Man mano che l'onda avanza, gli zombie Bungee extra speciali hanno sempre più possibilità di apparire",
+      "source": {
+        "name": "",
+        "desc": "飞来横祸：关卡波次增加时，有概率出现一些特别的蹦极僵尸，概率随波次提高"
+      }
+    },
+    "10022": {
+      "name": "Prestito fortunato",
+      "desc": "Guadagni 75 punti Fortuna, ma perdi 1 punto Fortuna ogni ondata a partire dalla 50a",
+      "source": {
+        "name": "",
+        "desc": "幸运贷款：获得75幸运，但从第50波开始后每一波开始时，丢失1点幸运"
+      }
+    },
+    "10023": {
+      "name": "Necropoli",
+      "desc": "All'inizio di ogni round appariranno sul prato 3 colonne di lapidi; sulle ondate di bandiere, questi evocano zombi idonei per l'ondata",
+      "source": {
+        "name": "",
+        "desc": "永眠之地：开局场上获得三列墓碑，旗帜波时，墓碑将会召唤本波僵尸"
+      }
+    },
+    "10024": {
+      "name": "Nitro Rush",
+      "desc": "3 zombi casuali ricevono un potenziamento della velocità del 100% ogni ondata dopo che gli zombi vengono generati",
+      "source": {
+        "name": "",
+        "desc": "闪电突袭：每一波刷新僵尸后，随机3只僵尸获得100%独立速度增幅"
+      }
+    },
+    "10025": {
+      "name": "Odore Putrido",
+      "desc": "A tutte le piante sul campo viene inflitta una maledizione pari al 5% degli HP massimi ogni 3 s",
+      "source": {
+        "name": "",
+        "desc": "腐朽之息：每3秒为全场植物施加5%最大生命值的诅咒"
+      }
+    },
+    "10026": {
+      "name": "Unholy Grail",
+      "desc": "Gli zombi non mini-boss hanno la possibilità di rigenerarsi come un altro zombi nella colonna più a destra della stessa corsia quando vengono uccisi; questa possibilità aumenta man mano che l'onda avanza",
+      "source": {
+        "name": "",
+        "desc": "秽土转生：僵尸死亡后有概率从本行最右侧复活为其他僵尸（对领袖和boss无效），概率随波次增加"
+      }
+    },
+    "10027": {
+      "name": "True Damage",
+      "desc": "When plants receive damage, they receive an additional true damage equal to 30% of the original damage",
+      "source": {
+        "name": "",
+        "desc": "真实伤害：植物受到伤害后，额外受到30%的真实伤害"
+      }
+    },
+    "10028": {
+      "name": "Guarisci le sanguisughe",
+      "desc": "When plants heal, they also heal a random zombie by 25% max HP; this healing can exceed max",
+      "source": {
+        "name": "",
+        "desc": "同步治疗：植物回复生命值时，使随机一个僵尸回复25%最大生命值，可过充"
+      }
+    },
+    "10029": {
+      "name": "Tocco del caos",
+      "desc": "Your plants are moved to random locations every 5th wave",
+      "source": {
+        "name": "",
+        "desc": "斗转星移：每5波，使你的植物移动到随机位置"
+      }
+    },
+    "10030": {
+      "name": "Apocalisse crescente",
+      "desc": "Wave interval is reduced, and each wave has a chance to immediately spawn the same zombies in this wave again; this chance increases as wave progresses",
+      "source": {
+        "name": "",
+        "desc": "战个痛快：刷新间隔缩短，每次刷新僵尸时，有概率重新刷新本波僵尸，概率随波次增加"
+      }
+    },
+    "10031": {
+      "name": "Detonazione disperata",
+      "desc": "Gli zombi che non siano mini-boss e non-boss esplodono immediatamente quando vengono colpiti quando i loro HP massimi sono inferiori al 5%",
+      "source": {
+        "name": "",
+        "desc": "小丑派对：僵尸血量低于5%时受击则立即自爆（对领袖和boss无效）"
+      }
+    },
+    "10032": {
+      "name": "Corno del Potere",
+      "desc": "Tutti gli zombi sul prato ricevono il 20% di HP e un potenziamento di velocità quando viene generata una nuova ondata",
+      "source": {
+        "name": "",
+        "desc": "随从号令：每一波僵尸刷新时，令全场僵尸提高20%生命值和20%速度"
+      }
+    },
+    "10033": {
+      "name": "Presenza Suprema",
+      "desc": "I boss ricevono un potenziamento HP del 30%, i loro zombi evocati ricevono un potenziamento HP del 60%.",
+      "source": {
+        "name": "",
+        "desc": "首领号令：boss僵尸获得30%血量加成，其召唤的僵尸获得60%血量加成"
+      }
+    },
+    "10034": {
+      "name": "Piccolo ma agile",
+      "desc": "Gli zombi non boss hanno il 30% in meno di HP massimi e dimensioni, ma sono più veloci del 100%.",
+      "source": {
+        "name": "",
+        "desc": "小鬼当家：非boss僵尸的生命值和体型降低30%，但速度提高100%"
+      }
+    },
+    "10035": {
+      "name": "Zombie gonfi",
+      "desc": "Gli zombi non boss hanno il 60% in più di HP massimi e dimensioni, ma la loro velocità è ridotta del 60%",
+      "source": {
+        "name": "",
+        "desc": "膨胀危机：非boss僵尸的生命值和体型提高60%，但速度降低60%"
+      }
+    },
+    "10036": {
+      "name": "Estetica economica",
+      "desc": "Aumenta gli effetti dei modificatori Argento e inferiori del 10%, mentre i modificatori Oro e Diamante li riducono del 30%",
+      "source": {
+        "name": "",
+        "desc": "廉价审美：白银及以下的词条加成变为原来的110%，黄金，钻石词条加成变为原来的70%"
+      }
+    },
+    "10037": {
+      "name": "Estetica squisita",
+      "desc": "Aumenta gli effetti dei modificatori dorati e superiori del 10%, mentre i modificatori bronzo e argento li riducono del 30%",
+      "source": {
+        "name": "",
+        "desc": "高贵审美：白银及以下的词条加成变为原来的70%，黄金，钻石词条加成变为原来的110%"
+      }
+    },
+    "10038": {
+      "name": "Il tocco di Mida",
+      "desc": "When not on pity system, all Modifiers that would be of Diamond quality are replaced by corresponding ones of Golden quality instead",
+      "source": {
+        "name": "",
+        "desc": "点钻成金：非保底时出现钻石品质时，以对应的黄金品质词条代替"
+      }
+    },
+    "10039": {
+      "name": "Potenza in numero",
+      "desc": "When you have 0/1/2/3/4/5/6 or more plants on the field, zombies receive 50%/60%/70%/80%/90%/100%/105% damage respectively",
+      "source": {
+        "name": "",
+        "desc": "恃强凌弱：场上植物数量为0/1/2/3/4/5/6及以上时，僵尸受到50%/60%/70%/80%/90%/100%/105%伤害"
+      }
+    },
+    "10040": {
+      "name": "Fodera d'argento",
+      "desc": "When not on pity system, Modifiers with different quality levels appear in Silver quality only; if you also have Midas Touch, Golden and Diamond quality Modifiers are downgraded to Bronze quality instead",
+      "source": {
+        "name": "",
+        "desc": "白银时代：非保底时，具有不同品质的词条只会出现白银品质，若拥有点钻成金，则将金、钻降级为木头"
+      }
+    },
+    "10041": {
+      "name": "Eone di Nyan",
+      "desc": "Zombies have a chance to disappear immediately upon spawning and spawn a <color=red>Nyan Squash</color> Zombie with its HP; this chance increases as wave progresses",
+      "source": {
+        "name": "",
+        "desc": "猫瓜纪元：僵尸出现时，有概率立即消失，并在原地生成一个继承血量的猫瓜僵尸，概率随波次增加"
+      }
+    },
+    "10042": {
+      "name": "Unhealthy Dying",
+      "desc": "0,5 secondi vengono aggiunti al timer di rigenerazione ogni volta che la tua pianta muore",
+      "source": {
+        "name": "",
+        "desc": "积重难返：植物每次复活，下一次复活时间增加0.5秒"
+      }
+    },
+    "10043": {
+      "name": "Penalità di esitazione",
+      "desc": "Meno 25 punti di Fortuna ogni volta che rilanci i Modificatori",
+      "source": {
+        "name": "",
+        "desc": "无理投资：刷新词条时降低25幸运"
+      }
+    },
+    "10044": {
+      "name": "Whims of Fate",
+      "desc": "Ogni estrazione di Modificatore lancia casualmente tra -27 e +23 Fortuna",
+      "source": {
+        "name": "",
+        "desc": "命运无常：每次抽取词条时，随机获得-27~23幸运"
+      }
+    }
+  },
+  "unlocks": {
+    "0": {
+      "name": "",
+      "desc": "Unlock Cherrizilla: <color=red>Chompzilla</color> + <color=red>Cherry Chomper</color>\nand its Subspecies <color=red>Garlizilla</color>\nConversion: <color=red>Cherry Bomb</color> <-> <color=red>Garlic</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极樱桃战神</color>\n超级大嘴花+樱桃大嘴花</nobr>\n<nobr>解锁<color=red>究极毒蒜战神</color></nobr>\n樱桃炸弹←→大蒜"
+      }
+    },
+    "1": {
+      "name": "",
+      "desc": "Unlock <color=red>Gatling Cherrybomber</color>: <color=red>Gatling Cherry</color> + <color=red>Explode-o-shooter</color>\nand its Subspecies <color=red>Cherrybomber Drone</color>\nConversion: Shovel <-> <color=red>Blover</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极樱桃射手</color></nobr>\n樱桃机枪射手+超级樱桃射手\n<nobr>解锁<color=red>究极浮空樱桃射手</color></nobr>\n铲除←→三叶草"
+      }
+    },
+    "2": {
+      "name": "",
+      "desc": "Unlock <color=red>Doominator</color>: <color=red>Glacier-shroom</color> + <color=red>Cryonic-shroom</color>\nand its Subspecies <color=red>Thornminator</color>\nConversion: <color=red>Fume-shroom</color> <-> <color=red>Cactus</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极大喷菇</color>\n超级大喷菇+寒冰魅惑菇</nobr>\n<nobr>解锁<color=red>究极仙人掌</color></nobr>\n大喷菇←→仙人掌"
+      }
+    },
+    "3": {
+      "name": "",
+      "desc": "Unlock <color=red>Infernal Squashwood</color>: <color=red>Spicy Squash</color> + <color=red>Infernowood</color>\nand its Subspecies <color=red>Infernal Sparkwood</color>\nConversion: <color=red>Squash</color> <-> <color=red>Starfruit</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极火爆窝炬</color>\n超级火炬树桩+火爆窝瓜</nobr>\n<nobr>解锁<color=red>究极火爆星炬</color></nobr>\n窝瓜←→杨桃"
+      }
+    },
+    "4": {
+      "name": "",
+      "desc": "Unlock <color=red>Magnetar</color>: <color=red>Stardrop</color> + <color=red>Magnet Cactus</color>\nand its Subspecies <color=red>Pulsar</color>\nConversion: <color=red>Starfruit</color> <-> <color=red>Blover</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极杨桃大帝</color>\n超级杨桃+磁力仙人掌</nobr>\n<nobr>解锁<color=red>究极五叶草</color></nobr>\n杨桃←→三叶草"
+      }
+    },
+    "5": {
+      "name": "",
+      "desc": "Unlock <color=red>Shroomageddon</color>: <color=red>Glacier-shroom</color> + <color=red>Frost Gloom-shroom</color>\nand its Subspecies <color=red>Atomheart Plantern</color>\nConversion: <color=red>Gloom-shroom</color> <-> <color=red>Plantern</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极忧郁菇</color>\n超级大喷菇+寒冰忧郁菇</nobr>\n<nobr>解锁<color=red>究极路灯花</color></nobr>\n忧郁菇←→路灯花"
+      }
+    },
+    "6": {
+      "name": "",
+      "desc": "Unlock <color=red>Wither-pult</color>: <color=red>Salad-pult</color> + <color=red>Garlic-pult</color>\nand its Subspecies <color=red>Litter-pult</color>\nConversion: ×3 + <color=red>Melon-pult</color> <-> <color=red>Puff-shroom</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极投手</color>\n超级投手+蒜西瓜投手</nobr>\n<nobr>解锁<color=red>究极小投手</color></nobr>\n西瓜投手←→小喷菇"
+      }
+    },
+    "7": {
+      "name": "",
+      "desc": "Unlock <color=red>Cob-literator</color>: <color=red>Cryo Cannon</color> + <color=red>Demise-shroom</color>\nand its Subspecies <color=red>Panmelonium</color>\nConversion: <color=red>Kernel-pult</color> <-> <color=red>Melon-pult</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极冷寂加农炮</color>\n寒冰加农炮+寒冰毁灭菇</nobr>\n<nobr>解锁<color=red>究极冷寂榴弹炮</color></nobr>\n玉米投手←→西瓜投手"
+      }
+    },
+    "8": {
+      "name": "",
+      "desc": "Unlock <color=red>Obsidian Tall-nut</color>: <color=red>Frost Tall-nut</color> + <color=red>Flame Tall-nut</color>\nand its Subspecies <color=red>Obsidian Mine</color>\nConversion: <color=red>Tall-nut</color> <-> <color=red>Potato Mine</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极黑曜石高坚果</color>\n寒冰高坚果+火焰高坚果</nobr>\n<nobr>解锁<color=red>究极黑曜石土豆坚果</color></nobr>\n高坚果←→土豆雷"
+      }
+    },
+    "9": {
+      "name": "",
+      "desc": "Unlock <color=red>Charmatron</color>: <color=red>Charm-shroom</color> + <color=red>Hypno Magnet</color>\nand its Subspecies <color=red>Pumpkaptivator</color>\nConversion: Shovel <-> Glove the <color=red>Charmatron</color> onto a <color=red>Pumpkin</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极魅惑菇</color>\n超级魅惑菇+魅惑磁力菇</nobr>\n<nobr>解锁<color=red>究极魅惑南瓜</color></nobr>\n铲除←→南瓜"
+      }
+    },
+    "10": {
+      "name": "",
+      "desc": "Unlock <color=red>Apeacalypse Minigun</color>: <color=red>Titan Pea Turret</color> + <color=red>Spicicle</color>\nand its Subspecies <color=red>Apeacalypse Railgun</color>\nConversion: <color=red>Peashooter</color> <-> <color=red>Snipea</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极机枪炮台</color></nobr>\n机枪豌豆炮台+黑曜石辣椒菇\n<nobr>解锁<color=red>究极激光炮台</color></nobr>\n豌豆射手←→狙击射手"
+      }
+    },
+    "11": {
+      "name": "",
+      "desc": "Unlock <color=red>Helios Cabbage</color>: <color=red>Solar-pult</color> + <color=red>Golden Cabbage</color>\nand its Subspecies <color=red>Selene Cabbage</color>\nConversion: <color=red>Sunflower</color> <-> <color=red>Plantern</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极太阳神卷心菜</color>\n阳光卷心菜+金卷心菜</nobr>\n<nobr>解锁<color=red>究极月亮神卷心菜</color></nobr>\n向日葵←→路灯花"
+      }
+    },
+    "12": {
+      "name": "",
+      "desc": "Unlock <color=red>Laser Pumpkin</color>: <color=red>Pumpkarrier</color> + <color=red>Magnet Blover</color>\nand its Subspecies <color=red>Blast Pumpkin</color>\nConversion: <color=red>Cactus</color> <-> <color=red>Cherry Bomb</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极激光南瓜</color>\n超级南瓜+磁力三叶草</nobr>\n<nobr>解锁<color=red>究极磁爆南瓜</color></nobr>\n仙人掌←→樱桃炸弹"
+      }
+    },
+    "13": {
+      "name": "",
+      "desc": "Unlock <color=red>Napalm-shroom</color>: <color=red>Summer Melon</color> + <color=red>Football-shroom</color>\nand its Subspecies <color=red>Magma-shroom</color>\nConversion: <color=red>Kernel-pult</color> <-> <color=red>Melon-pult</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极火神弹弹菇</color>\n火瓜+橄榄大喷菇</nobr>\n<nobr>解锁<color=red>究极火神黏黏菇</color></nobr>\n<nobr>西瓜投手←→玉米投手</nobr>"
+      }
+    },
+    "14": {
+      "name": "",
+      "desc": "Unlock <color=red>Kelptain Goldbeard</color>: <color=red>Twin Marigold</color> > <color=red>Hydra Kelp</color>\nand its Subspecies <color=red>Sea-greed Zombox</color>\nConversion: <color=red>Plant Giftbox</color> <-> <color=red>Zombie Giftbox</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极贪欲水草</color>\n超级水草+双子金盏花</nobr>\n<nobr>解锁<color=red>究极贪欲盒草</color></nobr>\n惊喜礼盒←→僵尸盲盒"
+      }
+    },
+    "15": {
+      "name": "",
+      "desc": "Unlock <color=red>Cosmo-pult</color>: <color=red>Baby Corn</color> ×3 + <color=red>Portal-pult</color>\nand its Subspecies <color=red>Astro-nut</color>\nConversion: <color=red>Kernel-pult</color> <-> <color=red>Wall-nut</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极超时空玉米</color></nobr>\n玉米小投手×3+超时空玉米投手\n<nobr>解锁<color=red>究极超时空坚果</color></nobr>\n玉米投手←→坚果"
+      }
+    },
+    "16": {
+      "name": "",
+      "desc": "Unlock <color=red>Lifereaver Spruce</color>: <color=red>Spruce Supershooter</color> + <color=red>Snowbloom Spruce</color>\nand its Subspecies <color=red>Soulrender Bamboo</color>\nConversion: <color=red>Spruce Sharpshooter</color> <-> <color=red>Bamblock</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极云杉</color>\n超级云杉+莲花云杉</nobr>\n<nobr>解锁<color=red>究极冬笋路障</color></nobr>\n<nobr>云杉弓手←→冬笋路障</nobr>"
+      }
+    },
+    "17": {
+      "name": "",
+      "desc": "Unlock <color=red>Tyrannoflora Lux</color>: <color=red>Lumos Angler</color> > <color=red>Chomper Maw</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极灯笼巨嘴花</color>\n巨嘴花+灯笼大嘴花</nobr>"
+      }
+    },
+    "18": {
+      "name": "",
+      "desc": "Unlock <color=red>Vulcannon</color>: <color=red>Pyro Cannon</color> + <color=red>Pepper Popper</color>\nand its Subspecies <color=red>Kaledera Eruptor</color>\nConversion: <color=red>Kernel-pult</color> <-> <color=red>Cabbage-pult</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极爆破加农炮</color>\n火焰加农炮+樱桃辣椒</nobr>\n<nobr>解锁<color=red>究极爆破迫击炮</color></nobr>\n玉米投手←→卷心菜投手"
+      }
+    },
+    "19": {
+      "name": "",
+      "desc": "Unlock <color=red>Princess Solarnova</color>: <color=red>Torchflower</color> + <color=red>Golden Sunflower</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极向日葵</color>\n火炬向日葵+金向日葵</nobr>"
+      }
+    },
+    "20": {
+      "name": "",
+      "desc": "Unlock Maelonstrom: <color=red>Winter Melon</color> + <color=red>Rift-pult</color>\nand its Subspecies <color=red>Fungularity</color>\nConversion: <color=red>Melon-pult</color> <-> <color=red>Doom-shroom</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极冰神西瓜</color>\n冰瓜+超时空西瓜投手</nobr>\n<nobr>解锁<color=red>究极冰神毁灭菇</color></nobr>\n西瓜投手←→毁灭菇"
+      }
+    },
+    "21": {
+      "name": "",
+      "desc": "Unlock <color=red>Prometheus Liontail</color>: <color=red>Flame Cattail</color> + <color=red>Pepper Popper</color>\nand its Subspecies <color=red>Deucalion-shroom</color>\nConversion: <color=red>Cattail</color> <-> <color=red>Sea-shroom</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极爆焱猫尾草</color>\n火焰猫尾草+樱桃辣椒</nobr>\n<nobr>解锁<color=red>究极爆焱海蘑菇</color></nobr>\n猫尾草←→海蘑菇"
+      }
+    },
+    "22": {
+      "name": "",
+      "desc": "Unlock <color=red>Scylla Leviathan</color>: <color=red>Minnow-shroom</color> + <color=red>Kraken-shroom</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极海妖菇</color>\n海妖菇+海蘑菇群</nobr>"
+      }
+    },
+    "23": {
+      "name": "",
+      "desc": "Unlock <color=red>Cryolina Reaper</color>: <color=red>Spicicle</color> + <color=red>Spicicle</color>\nand its Subspecies <color=red>Habanero Weeper</color>\nConversion: ×3 + <color=red>Jicamagic</color> <-> <color=red>Puff-shroom</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极黑曜石辣椒菇</color>\n黑曜石辣椒菇x2</nobr>\n<nobr>解锁<color=red>究极黑曜石小辣椒菇</color></nobr>\n融合洋芋←→小喷菇"
+      }
+    },
+    "24": {
+      "name": "",
+      "desc": "Unlock <color=red>Photon Splitter</color>: <color=red>Split Beam</color> + <color=red>Chrono Pea</color>\nand its Subspecies <color=red>Axion Orbiter</color>\nConversion: <color=red>Plantern</color> <-> <color=red>Garlic</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极流光射手   </color></nobr>\n流光中继射手+超时空豌豆射手\n<nobr>解锁<color=red>究极影蚀射手   </color></nobr>\n路灯花←→大蒜"
+      }
+    },
+    "25": {
+      "name": "",
+      "desc": "Unlock <color=red>Buckshot Commando</color>: <color=red>Football Gatling</color> + <color=red>Buckshooter</color>\nand its Subspecies <color=red>Synchronizer Snipea</color>\nConversion: <color=red>Football Helmet</color> <-> <color=red>Chrono Core</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极黑橄榄机枪射手</color></nobr>\n橄榄机枪射手+铁桶豌豆射手\n<nobr>解锁<color=red>究极超时空狙击射手</color></nobr>\n橄榄帽←→时空碎片"
+      }
+    },
+    "26": {
+      "name": "",
+      "desc": "Unlock <color=red>Obsidian Jugger-nut</color>: <color=red>Spicicle</color> > <color=red>Jugger-nut</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极堡垒坚果</color>\n堡垒坚果+黑曜石辣椒菇</nobr>"
+      }
+    },
+    "27": {
+      "name": "",
+      "desc": "Unlock <color=red>Firnessence Panacea</color>: <color=red>Firnurse</color> + <color=red>Aloe Nivea</color>",
+      "source": {
+        "name": "",
+        "desc": "<nobr>解锁<color=red>究极小松炉</color>\n超级小松炉+雪棘芦荟</nobr>"
+      }
+    }
+  },
+  "investmentBuffs": {
+    "0": {
+      "name": "",
+      "desc": "Le piante infliggono il 40% di danni in più nel primo 50% del round",
+      "source": {
+        "name": "",
+        "desc": "在关卡进度前50%时，植物攻击力增加40%"
+      }
+    },
+    "1": {
+      "name": "",
+      "desc": "Alla fine di ogni round, guadagni 300 punti per ogni tipo di pianta che ha inflitto 0 danni in questo round (fino a 10 tipi di piante)",
+      "source": {
+        "name": "",
+        "desc": "每一轮结束时，每有一种造成伤害为0的植物，获得300积分，最多计入10种"
+      }
+    },
+    "2": {
+      "name": "",
+      "desc": "Alla fine di ogni round, guadagni 1,5k punti e il 5% di HP massimi in più per tutte le tue piante se nessuna delle tue piante ha raggiunto 0 HP in questo round",
+      "source": {
+        "name": "",
+        "desc": "每一轮结束时，若没有植物血量低于0，获得1500积分，全体植物血量增加5%"
+      }
+    },
+    "3": {
+      "name": "",
+      "desc": "Turn all plants on the lawn into random plants, gain 1000 points immediately and the Glove will have no CD in this round",
+      "source": {
+        "name": "",
+        "desc": "将场上的植物变为随机植物，这一轮中手套不再有冷却，立即获得1000积分"
+      }
+    },
+    "4": {
+      "name": "",
+      "desc": "Ottieni immediatamente 10 piante Odyssey casuali come pacchetti di semi",
+      "source": {
+        "name": "",
+        "desc": "立即获取10个随机究级植物"
+      }
+    },
+    "5": {
+      "name": "",
+      "desc": "Ogni volta che un Mini-boss viene sconfitto, tutte le piante guariscono del 10% dei loro HP massimi",
+      "source": {
+        "name": "",
+        "desc": "每有一个领袖僵尸死亡，全体植物回复10%最大生命值"
+      }
+    },
+    "6": {
+      "name": "",
+      "desc": "Tutti gli zombi che non siano mini-boss hanno il 10% di HP in meno",
+      "source": {
+        "name": "",
+        "desc": "非领袖僵尸的血量降低10%"
+      }
+    },
+    "7": {
+      "name": "",
+      "desc": "Tutti i Mini-boss hanno il 10% di HP in meno",
+      "source": {
+        "name": "",
+        "desc": "领袖僵尸的血量降低10%"
+      }
+    },
+    "8": {
+      "name": "",
+      "desc": "Ad ogni ondata, il 1500% del danno base viene inflitto allo zombi con più HP",
+      "source": {
+        "name": "",
+        "desc": "每波僵尸出现时，对血量最高的僵尸造成1500%基础伤害"
+      }
+    },
+    "9": {
+      "name": "",
+      "desc": "The plant type that deals the most damage deals an additional 25% damage",
+      "source": {
+        "name": "",
+        "desc": "伤害统计排名第一的植物称为【榜样】，攻击力增加25%"
+      }
+    },
+    "10": {
+      "name": "",
+      "desc": "All'inizio di ogni round, le tue piante ottengono una riduzione del danno del 3% per ogni tipo di pianta non Odyssey sul prato, fino a un massimo del 30%",
+      "source": {
+        "name": "",
+        "desc": "每一轮开始时，场上每有一种非究极植物，我方植物获得3%伤害减免，最多计入10种"
+      }
+    },
+    "11": {
+      "name": "",
+      "desc": "All'inizio di ogni round, le 6 piante con il maggior danno ottengono un aumento del danno del 30%.",
+      "source": {
+        "name": "",
+        "desc": "每一轮开始时，攻击力最高的6株植物获得30%伤害加成"
+      }
+    },
+    "12": {
+      "name": "",
+      "desc": "You gain 6 extra rerolls in the Shop if you didn't buy anything from the last visit",
+      "source": {
+        "name": "",
+        "desc": "进入商店时，如果上一次进入商店没有购买东西，则获得6次额外刷新次数"
+      }
+    },
+    "13": {
+      "name": "",
+      "desc": "Ottieni 11 rilanci Negozio extra",
+      "source": {
+        "name": "",
+        "desc": "获得11次额外刷新次数"
+      }
+    },
+    "1000": {
+      "name": "",
+      "desc": "<color=#AF4900>Spala tutte le tue piante, ma il tuo Sole è raddoppiato e all'inizio di ogni round tutte le piante ottengono uno Scudo pari all'importo totale del costo in Sole delle piante spalate</color>",
+      "source": {
+        "name": "",
+        "desc": "铲除场上的全部植物，获得双倍阳光，之后每次进入战斗时，为我方全部植物提供护盾，护盾量为铲除植物的阳光数"
+      }
+    },
+    "1001": {
+      "name": "",
+      "desc": "<color=#AF4900>Spala tutte le tue piante, ma il tuo Sole è raddoppiato e i pacchetti di semi non contengono CD in questo round</color>",
+      "source": {
+        "name": "",
+        "desc": "铲除场上的全部植物，获得双倍阳光，在这一轮卡牌不再有冷却"
+      }
+    },
+    "1002": {
+      "name": "",
+      "desc": "<color=#AF4900>Le tue squadre ottengono una probabilità del 18% di critico</color>",
+      "source": {
+        "name": "",
+        "desc": "我方小队的幸运一击率提高18%"
+      }
+    },
+    "1003": {
+      "name": "",
+      "desc": "<color=#AF4900>All'inizio di ogni round, le tue piante ottengono il 2% di HP in più e il 3% di attacco fisico in più per ogni tipo di pianta sul prato</color>",
+      "source": {
+        "name": "",
+        "desc": "每一轮开始时，场上每有一种不同类型的植物，在场全体植物获得2%生命提高，3%伤害增幅"
+      }
+    },
+    "1004": {
+      "name": "",
+      "desc": "<color=#AF4900>Il tipo di pianta che infligge più danni infligge il 40% di danni aggiuntivi e anche le tue squadre infliggono il 10% di danni in più</color>",
+      "source": {
+        "name": "",
+        "desc": "伤害统计排名第一的植物称为【榜样】，攻击力增加40%，我方小队伤害增幅提高10%"
+      }
+    },
+    "1005": {
+      "name": "",
+      "desc": "<color=#AF4900>All'inizio di ogni round, la pianta normale più a sinistra in ogni corsia ottiene un aumento della velocità d'attacco del 150%, ma all'inizio di ogni ondata riceve un danno pari al 1000% dei suoi HP massimi</color>",
+      "source": {
+        "name": "",
+        "desc": "每一轮开始时，每行最靠左的常规植物获得150%攻速加成，每一小波开始时，受到等同于生命值上限1000%的伤害"
+      }
+    },
+    "1006": {
+      "name": "",
+      "desc": "<color=#AF4900>All'inizio di ogni round, la pianta regolare più a sinistra su ogni corsia ottiene un aumento del danno pari allo 0,1% dei PS massimi della pianta regolare più a destra, e la pianta regolare più a destra ottiene i PS massimi pari al 1000% del danno della pianta regolare più a sinistra</color>",
+      "source": {
+        "name": "",
+        "desc": "每一轮开始时，每行最靠左的常规植物获得每行最靠右的常规植物最大生命值0.1%的攻击力加成，每行最靠右的常规植物获得每行最靠左的常规植物攻击力1000%的血量加成"
+      }
+    },
+    "1007": {
+      "name": "",
+      "desc": "<color=#AF4900>All'inizio di ogni round, le tue squadre ottengono una probabilità del 25% di colpire un critico e una riduzione dei PS massimi del 30%</color>",
+      "source": {
+        "name": "",
+        "desc": "每一轮开始时，我方小队获得25%幸运一击率，生命值上限降低30%"
+      }
+    },
+    "1008": {
+      "name": "",
+      "desc": "<color=#AF4900>Le tue squadre ottengono una probabilità del 10% di essere critici. All'inizio di ogni round, tale probabilità aumenta dell'1%</color>",
+      "source": {
+        "name": "",
+        "desc": "我方小队获得10%幸运一击率，每一轮开始时，幸运一击率额外提高1%"
+      }
+    },
+    "1009": {
+      "name": "",
+      "desc": "<color=#AF4900>Le tue squadre ottengono un aumento del danno d'attacco del 20%. All'inizio di ogni round, se ci sono 200 o più piante nella tua squadra, tutte le piante ottengono un ulteriore aumento del danno d'attacco del 50%</color>",
+      "source": {
+        "name": "",
+        "desc": "我方小队获得20%攻击力加成，每一轮开始时，若我方小队的植物数量大于200，全场植物获得50%攻击力加成"
+      }
+    },
+    "1010": {
+      "name": "",
+      "desc": "<color=#AF4900>All'inizio di ogni round e adesso, guadagni 1,5k punti e un rilancio extra</color>",
+      "source": {
+        "name": "",
+        "desc": "现在以及每一轮开始，获得1500积分和1次额外刷新次数"
+      }
+    },
+    "1011": {
+      "name": "",
+      "desc": "<color=#AF4900>All'inizio di ogni round, promuovi una pianta casuale non Odyssey al livello 2</color>",
+      "source": {
+        "name": "",
+        "desc": "每一轮开始时，使一个非究植物升至2星"
+      }
+    },
+    "1012": {
+      "name": "",
+      "desc": "<color=#AF4900>Ottieni un <color=red>Pacchetto regalo pianta</color> ogni volta che esegui una fusione</color>",
+      "source": {
+        "name": "",
+        "desc": "每次融合，获得一个随机礼盒"
+      }
+    },
+    "1013": {
+      "name": "",
+      "desc": "<color=#AF4900>Le tue piante infliggono il 120% di danni in più nell'ultimo 50% del round</color>",
+      "source": {
+        "name": "",
+        "desc": "在关卡进度后50%时，植物攻击力增加120%"
+      }
+    },
+    "2000": {
+      "name": "",
+      "desc": "<color=#007FFF>Le tue squadre ottengono una probabilità del 25% di essere critici. Ottengono inoltre una probabilità pari al 30% della loro probabilità di critico di ridurre qualsiasi danno in arrivo a 1</color>",
+      "source": {
+        "name": "",
+        "desc": "我方小队获得25%幸运一击率，受到攻击时，有等同于30%幸运一击率的概率使受到的伤害变为1"
+      }
+    },
+    "2001": {
+      "name": "",
+      "desc": "<color=#007FFF>Le tue squadre ottengono una riduzione del danno del 25% e una probabilità di critico pari al loro tasso di riduzione del danno</color>",
+      "source": {
+        "name": "",
+        "desc": "我方小队获得25%伤害减免，且获得等同于伤害减免的幸运一击率"
+      }
+    },
+    "2002": {
+      "name": "",
+      "desc": "<color=#007FFF>All'inizio di ogni round, ogni pianta ha una probabilità del 50% di ottenere un aumento del danno d'attacco del 100%</color>",
+      "source": {
+        "name": "",
+        "desc": "每一轮开始时，每个植物有50%概率获得100%攻击力加成"
+      }
+    },
+    "2003": {
+      "name": "",
+      "desc": "<color=#007FFF>Le tue squadre ottengono un aumento permanente dell'8% del danno d'attacco ogni volta che un mini-boss viene sconfitto</color>",
+      "source": {
+        "name": "",
+        "desc": "每有一个领袖僵尸死亡，我方小队永久获得8%伤害增幅"
+      }
+    },
+    "2004": {
+      "name": "",
+      "desc": "<color=#007FFF>All'inizio di ogni round, promuovi una pianta casuale non Odyssey al livello 3</color>",
+      "source": {
+        "name": "",
+        "desc": "每一轮开始时，使一个随机的非究常规植物升至3星"
+      }
+    },
+    "2005": {
+      "name": "",
+      "desc": "<color=#007FFF>Aumenta la probabilità di critico delle tue squadre del 30%. Se la probabilità di critico è superiore al 100%, il danno critico aumenta del 40%</color>",
+      "source": {
+        "name": "",
+        "desc": "我方小队的幸运一击率提高30%，当幸运一击率达到100%以上时，幸运一击伤害增加40%"
+      }
+    },
+    "2006": {
+      "name": "",
+      "desc": "<color=#007FFF>Appare un <color=red>Endoflame</color> super raro che contiene un sacco di punti (guadagni 20k punti)</color>",
+      "source": {
+        "name": "",
+        "desc": "超稀有的飘飘登场！爆出超多积分！"
+      }
+    },
+    "2007": {
+      "name": "",
+      "desc": "<color=#007FFF>Guadagna immediatamente 5k punti. D'ora in poi, guadagnerai 3k punti se accedi al turno successivo senza acquistare nulla dal Negozio</color>",
+      "source": {
+        "name": "",
+        "desc": "获得5000积分，如果上次在商店没有消耗积分，则每次进入新的一轮获得3000积分"
+      }
+    },
+    "2008": {
+      "name": "",
+      "desc": "<color=#007FFF>Hai una probabilità del 45% di ottenere un rilancio extra quando rilanci</color>",
+      "source": {
+        "name": "",
+        "desc": "刷新时有45%概率获得一次额外刷新次数"
+      }
+    },
+    "2009": {
+      "name": "",
+      "desc": "<color=#007FFF>All'inizio di ogni round, guadagni 2k punti</color>",
+      "source": {
+        "name": "",
+        "desc": "每一轮开始时，获得2000积分"
+      }
+    },
+    "2010": {
+      "name": "",
+      "desc": "<color=#007FFF>All'inizio di ogni round, ottieni un <color=red>Imitatore</color> Stellare. Se utilizzato su una pianta con forma Stellare, diventa la variante Stellare di quella pianta</color>",
+      "source": {
+        "name": "",
+        "desc": "每一轮开始时，获得一张星辉模仿卡（模仿植物时，如果植物有星辉形态，则会生成一张星辉植物卡）"
+      }
+    },
+    "2011": {
+      "name": "",
+      "desc": "<color=#007FFF>Guadagna 500 punti ogni volta che rilanci nel Negozio o quando selezioni i Modificatori Zombie</color>",
+      "source": {
+        "name": "",
+        "desc": "每次刷新，获得500积分"
+      }
+    },
+    "2012": {
+      "name": "",
+      "desc": "<color=#007FFF>Esaurisci tutti i tuoi punti attuali. Per ogni 1.000 punti esauriti, le tue piante ottengono l'1% di probabilità di andare in critico</color>",
+      "source": {
+        "name": "",
+        "desc": "消耗你当前的全部积分，每消耗1000点积分，为全场植物永久提高1%幸运一击率"
+      }
+    },
+    "2013": {
+      "name": "",
+      "desc": "<color=#007FFF>Solo per questo round, guadagni 10.000 punti e vinci il round se uno zombi entra in casa tua</color>",
+      "source": {
+        "name": "",
+        "desc": "僵尸进家时视为直接通关本轮，并获得10000点积分"
+      }
+    }
+  }
+}
