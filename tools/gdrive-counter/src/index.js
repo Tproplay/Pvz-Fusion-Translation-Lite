@@ -19,7 +19,7 @@ export const LINKS = {
   "v4.2-converter":
     "https://drive.google.com/file/d/1-IDkf0dmqLkaIBYpWeSGc36VwwVnNsDd/view?usp=sharing",
   "v4.2-folder":
-    "https://drive.google.com/drive/folders/13-_YYffdW0_yJVgaGGvkU9yWBQS3jDfQ?usp=sharing",
+    "https://drive.google.com/drive/folders/15vrqygRWKA7mjRTIfQx9PrROhqHS4jCO?usp=sharing",
   "releases-folder":
     "https://drive.google.com/drive/folders/1BK-rXgwEvcMMiHCLsjI6xRRbH0_JEIu7?usp=sharing",
 };
