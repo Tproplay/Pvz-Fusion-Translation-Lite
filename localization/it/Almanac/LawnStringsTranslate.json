@@ -615,7 +615,7 @@
       "seedType": 212,
       "name": "Jack-in-the-Box",
       "introduce": "<align=left><size=36><color=black>Sorpresa, shock, panico; lo zombie Jack-in-the-Box non riusciva a distinguerli, e così è stata creata questa terrificante scatola.</color>",
-      "info": "The Jack-in-the-Box can fuse with certain plants, allowing them to generate or defend against Jack-in-the-Box explosions.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
+      "info": "Il Jack-in-the-Box può fondersi con alcune piante, permettendo loro di generare o difendersi da esplosioni Jack-in-the-Box.\n\n<color=black> Durezza: </color><color=#8B0000>1000</color>\n<color=black> Speciale: </color> <color=#8B0000>\n<color=black>•</color> Impianto corto (elude proiettili a fuoco diretto).\n<color=black>•</color> Può essere posizionato (piantato) sul terreno come una pianta normale, o usato come ingrediente di fusione.</color>",
       "cost": "",
       "source": {
         "name": "玩偶匣",
@@ -628,7 +628,7 @@
       "seedType": 213,
       "name": "Piccone",
       "introduce": "<align=left><size=36><color=black>Questo piccone apparteneva a uno zombi scavatore la cui richiesta per una licenza mineraria è stata respinta. All'insaputa di quel povero, onesto e senza cervello, i suoi coetanei continuavano tutti a estrarre senza licenza.</color>",
-      "info": "The Pickaxe can fuse with certain plants, enabling them to block Digger Zombies from progressing or attack zombies while being concealed underground.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
+      "info": "Il piccone può fondersi con alcune piante, consentendo loro di bloccare gli zombi Scavatori dal progredire o attaccare gli zombi mentre sono nascosti sottoterra.\n\n<color=black> Durezza: </color><color=#8B0000>1000</color>\n<color=black> Speciale: </color> <color=#8B0000>\n<color=black>•</color> Impianto corto (elude proiettili a fuoco diretto).\n<color=black>•</color> Può essere posizionato (piantato) sul terreno come una pianta normale, o usato come ingrediente di fusione.</color>",
       "cost": "",
       "source": {
         "name": "矿工镐",
@@ -641,7 +641,7 @@
       "seedType": 214,
       "name": "Crono Nucleo",
       "introduce": "<align=left><size=36><color=black>ATTENZIONE: è meglio non toccare questo oggetto. Anche se sembra essere un piccolo buco nero finto, possiede ancora un orizzonte degli eventi spietato.</color>",
-      "info": "The Chrono Core can fuse with certain plants, letting them inherit the powers of chronoshift.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
+      "info": "Il Chrono Core può fondersi con alcune piante, lasciando che ereditino i poteri di chronoshift.\n\n<color=black> Durezza: </color><color=#8B0000>1000</color>\n<color=black> Speciale: </color> <color=#8B0000>\n<color=black>•</color> Impianto corto (elude proiettili a fuoco diretto).\n<color=black>•</color> Può essere posizionato (piantato) sul terreno come una pianta normale, o usato come ingrediente di fusione.</color>",
       "cost": "",
       "source": {
         "name": "时空碎片",
@@ -654,7 +654,7 @@
       "seedType": 215,
       "name": "Frammento meccanico",
       "introduce": "<align=left><size=36><color=black>Il motivo per cui questo frammento è riuscito a cadere ed essere raccolto è perché non era stato installato correttamente in primo luogo. Questo lavoro di costruzione difettoso è proprio il motivo per cui gli zombi Noci Meccanici tendono a rompersi.</color>",
-      "info": "The Mecha Fragment can fuse with Wall-nut, allowing it to absorb damage for nearby plants.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
+      "info": "Il frammento Mecha può fondersi con il dado a parete, permettendogli di assorbire i danni per le piante vicine.\n\n<color=black> Durezza: </color><color=#8B0000>1000</color>\n<color=black> Speciale: </color> <color=#8B0000>\n<color=black>•</color> Impianto corto (elude proiettili a fuoco diretto).\n<color=black>•</color> Può essere posizionato (piantato) sul terreno come una pianta normale, o usato come ingrediente di fusione.</color>",
       "cost": "",
       "source": {
         "name": "机械碎片",
@@ -795,7 +795,7 @@
     },
     {
       "seedType": 226,
-      "name": "XXS Pot",
+      "name": "XXS Pentola",
       "introduce": "<align=left><size=36><color=black>Ripensandoci, la cosa è piuttosto inquietante: cosa fa sì che le piante qui crescano così vigorosamente?</color>",
       "info": "<size=36>Il vaso XXS è un vaso da fiori con terreno ricco che aumenta i danni della pianta che cresce su di esso.\n\n<color=blue>Xiaoxiaosu Collab Plant, esclusivo per le modalità Vasebreaker e Gacha</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> Consente di piantare piante su terreno/tetto nudo.\n<color=black>•</color> Pianta corta (elude i proiettili a fuoco diretto).\n<color=black>•</color> Aumenta del +10% il danno d'attacco delle piante nella sua tessera.</color>",
       "cost": "",
@@ -1289,7 +1289,7 @@
     },
     {
       "seedType": 309,
-      "name": "A.L.E.C.",
+      "name": "A. L. E. C.",
       "introduce": "<align=left><size=36>In qualità di celebrità mainstream emergente nel bel mezzo di una transizione di carriera, le finanze di A.L.E.C. sono state a lungo un argomento di discussione caldo. Le sue entrate provengono principalmente dai combattimenti, dalle apparizioni in spettacoli di varietà e interviste e dalla vendita di prodotti Chomp-nut. Le sue spese includono la gestione delle immagini, il volontariato per ripulire la spazzatura della comunità e il pagamento delle royalty a Chomper Wall-nut.",
       "info": "<size=36>Abbreviazione di Chompzilla d'élite a lungo raggio arsenalizzato, è un mostro perfettamente armato e dotato di mitragliatrice pesante e fucile di precisione.\n\n<color=#4A2900>Condizione di utilizzo: Modalità raccolta</color>\n<color=black>Resistenza: </color><color=#8B0000>8000</color>\n<color=black>Danno: </color><color=#8B0000>Cecchino: 1800/1,5 s\nMitragliatrice: 450×12/1,5s</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> Il danno in arrivo è limitato a 1/3 di Resistenza, anti-schiacciamento.\n<color=black>•</color> Prende di mira i nemici davanti a tutto il prato. Spara un laser a bersaglio singolo contro lo zombi più vicino che può prendere di mira l'aria, quindi spara proiettili che seguono lo stesso bersaglio. I proiettili hanno una probabilità di 1/8 di inghiottire i bersagli. Può ingoiare zombi giganti.\n<color=black>•</color> Ogni sesto attacco esegue un colpo alla testa, infliggendo 1 milione di danni e attivando la sua Ultimate: \n- Ripristina una salute pari a 1× Resistenza\n- Evoca 12 noci Zomb giganti che danneggiano e respingono i nemici al contatto.\n- Spara proiettili continuamente lungo traiettorie fisse per 1 secondo. Questi non tengono traccia degli obiettivi.</color>",
       "cost": "",
@@ -2185,7 +2185,7 @@
     },
     {
       "seedType": 944,
-      "name": "Tesla Magnet",
+      "name": "Magnete Tesla",
       "introduce": "<align=left><size=36><color=black>Tesla Magnet comanda il ferro con il tuono e il tuono con i campi magnetici. Concede al suo popolo un magnetismo eterno e costruisce un regno di elettricità. Ma al di là delle conquiste militari e dei successi politici, soffre ancora il mal di testa nella ricerca di una regina con l'incarico opposto.</color>",
       "info": "<size=36>Il Magnete Tesla è estremamente magnetico, assorbe rapidamente oggetti metallici e li trasforma in ciliegie esplosive, ma richiede molta luce per essere potente.\n\n<color=#4A2900>Condizioni di utilizzo: Modalità Odissea</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> Eredita le caratteristiche di Lumos Magnet, CD di assorbimento di oggetti metallici: 0,5 s.\n<color=black>•</color> Può estrarre i pogo stick dagli zombi Clown-on-the-Pogo e convertirli in Jack-in-the-Boxes; attira anche i droni Kirov e li converte in Jack-in-the-Boxes (uccisioni istantanee).\n<color=black>•</color> Ai livelli lumos 0/1/2/3, il raggio di attrazione è 1,5/3,7/4,5/5,2 tessere.\n<color=black>•</color> Al livello lumos 2 o superiore, innesca un'esplosione a piccolo raggio nel punto di attrazione.\n<color=black>•</color> Se non ci sono oggetti metallici da attirare, infligge 300 danni ogni 0,5 s a tutti i Giga Zombie-noci del tridente o Giga Zombie-noci del calcio nel raggio d'azione.\n<color=black>•</color> Lancia il metallo assorbito dopo 3 secondi, infliggendo lo stesso danno e AoE delle ciliegie esplosive; con puntamento su tutta la mappa e capacità antiaerea.</color>\n<color=black>Modificatori di Odissea:</color>\n<color=#8B0000>1. Portata di attacco ×2 | Sottospecie Dyson Magnet sbloccata\n2. Assorbe 3 oggetti metallici contemporaneamente, danneggiando Giga Zombie-noce di tridente o Giga Zombie-noce di calcio ×3</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Magnete Lumos + Magnete Granatiere</color>",
@@ -2811,7 +2811,7 @@
       "seedType": 992,
       "name": "Fungo da valanga",
       "introduce": "<align=left><size=36><color=black>Durante l'era glaciale era consuetudine indossare le corna o le corna delle prede catturate come dimostrazione del proprio potere. Il fungo della valanga non faceva eccezione; gli innumerevoli ghiaccioli che gli coronavano la testa erano i suoi trofei, poiché la «preda» da lui cacciata era l'intera era glaciale, catturando i venti gelidi del mondo e trasformandoli in una corona eterna sul suo capo.</color>",
-      "info": "Summons Earth-piercing ice spikes to rapidly freeze the zombie horde and strengthen himself, solidifying like a glacier.\n\n<color=#4A2900>Usage Conditions: </color><color=black>Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>300</color>\n<color=black>Attack Range: </color><color=#8B0000>5.2 Tile (Radius)</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Every second, raises ice spikes from the ground at the nearest zombie in range, freezing them for 10s and dealing equal splash damage in a 1.5 tile radius that chills and adds 50 Cryo points.\n<color=black>•</color> Every 60 attacks, gains 1 Arctic power stack (up to 50 each round) and triggers a Doom explosion that deals damage equal to (6 × Attack Power) to all zombies on the field and freezes them for 5s.\n<color=black>•</color> Each Arctic power stack provides a permanent 3% damage boost. For the first 200 stacks, each stack additionally grants +1% attack speed and splash radius. Every 10 stacks also increase Cryo point inflicted by splash damage by 5.\n<color=black>•</color> Triggers a Demise-shroom effect on death.</color></color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Oblivion-shroom Subspecies Unlocked | +100 Initial Energy\n2. Attack Radius ×2</color>",
+      "info": "Evoca picchi di ghiaccio perforanti per congelare rapidamente l'orda di zombi e rafforzarsi, solidificandosi come un ghiacciaio.\n\n<color=#4A2900>Condizioni d'uso: </color> <color=black>Modalità Odissea</color>\n<color=black> Danni: </color><color=#8B0000>300</color>\n<color=black>Raggio di attacco: </color> <color=#8B0000>5.2 Tile (raggio)</color>\n<color=black> Speciale: <color=#8B0000>\n<color=black>•</color> Ogni secondo, solleva picchi di ghiaccio da terra allo zombi più vicino nel raggio, congelandoli per 10 secondi e infliggendo danni da splash uguali in un raggio di 1,5 tessere che si raffredda e aggiunge 50 punti Crio.\n<color=black>•</color> Ogni 60 attacchi, guadagna 1 pila di potere artico (fino a 50 ogni round) e innesca un'esplosione Doom che infligge danni pari a (6 × Potenza di attacco) a tutti gli zombie sul campo e li congela per 5s.\n<color=black>•</color> Ogni pila di energia artica fornisce una spinta permanente ai danni del 3%. Per i primi 200 stack, ogni stack garantisce inoltre + 1% di velocità di attacco e raggio di splash. Ogni 10 pile aumentano anche il punto Crio inflitto dai danni da splash di 5.\n<color=black>•</color> Innesca un effetto shroom sulla morte.</color></color>\n<color=black>Modificatori Odyssey: </color>\n<color=#8B0000>1. Oblivion-Sottospecie shroom Sbloccata / + 100 Energia iniziale\n2. Raggio d'attacco ×2</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Fungo di morte + Fungo di ghiaccio</color>",
       "source": {
         "name": "冷寂寒冰菇",
@@ -5006,7 +5006,7 @@
     },
     {
       "seedType": 1161,
-      "name": "Titan Pea Turret",
+      "name": "Torretta Titan Pea",
       "introduce": "<size=36><color=black>As one of the ultimate weapons of the Pea family, the Titan Pea Turret is always taught not to lie down without reason. \"But my head is really heavy!\" Sometimes, when being scolded, he complains like this. Of course, he doesn’t know that the Pea elders tell him not to lie down just because it's actually kind of cute when he does.</color>",
       "info": "<size=36>La torretta pisello titano scatena un puro inferno di piselli sugli zombi!\n\n<color=black>Resistenza: </color><color=#8B0000>1000</color>\n<color=black>Danno: </color><color=#8B0000>(20×3×2,25)/0,5 s</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> Spara 3 piselli contemporaneamente.\n<color=black>•</color> La velocità di fuoco aumenta quanto più a lungo spara la torretta e ha 3 fasi. Dopo aver sparato 100 colpi, la velocità d'attacco aumenta del 50% (fino al 150%). Dopo aver sparato altri 200 colpi, la velocità d'attacco aumenta di un altro 50% (al 225% dell'originale).\n<color=black>•</color> La ​​velocità di fuoco ritorna normale quando il suo attacco si ripristina.\n<color=black>•</color> I piselli potrebbero non notare gli Imp a causa dell'altezza della torretta.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Ripetitore ∞ [Tre ripetitore] ∞ Ripetitore < Jicamagic (Posizionamento al centro)</color>",
@@ -5292,7 +5292,7 @@
     },
     {
       "seedType": 1183,
-      "name": "Twinkle-shroom",
+      "name": "Scintillio-shroom",
       "introduce": "<align=left><size=36><color=black>I funghi scintillanti sarebbero sparsi per tutta la casa di Dave, sul pavimento, sul tavolo, sul piatto della cena - Dave si dimenticava sempre del promemoria di Doc - chi se ne frega, Daisy adorava comunque le vitamine gommose!</color>",
       "info": "<size=36>Il fungo scintillante è un piccolo fungo che spara mini-stelle.\n\n<color=black>Danno: </color><color=#8B0000>20×5/2,25 secondi (equivalente al DPS di 10 cerbottane) </color>\n<color=black>Speciale: </color><color=#8B0000>Pianta corta (elude i proiettili a fuoco diretto).</color>",
       "cost": "<size=36>\nRicetta Fusione: <color=#8B0000>Carambola > Fungo Soffio</color>",
@@ -5331,7 +5331,7 @@
     },
     {
       "seedType": 1186,
-      "name": "Umbrella Thorn",
+      "name": "Ombrello Spina",
       "introduce": "<align=left><size=36><color=black>Gli Umbrella Thorn hanno appena pubblicato la sua ultima canzone, \"Prickly Cactus\". Con una luce di speranza negli occhi, rifletté: \"Forse un giorno, le persone mi apprezzeranno tanto quanto amano le rose. So che non accadrà da un giorno all'altro, ma continuerò a fare del mio meglio.\"</color>",
       "info": "<size=36>L'Umbrella Thorn può abbattere gli zombi volanti e respingere le aeronavi. \n\n<color=black>Speciale: </color><color=#8B0000>Può respingere solo gli zombi volanti. Fa scoppiare i palloncini. Quando si respingono i dirigibili, la forza di respinta viene ridotta del 75%. Vedi Umbrella Husk per i dettagli sulla meccanica del contraccolpo.</color>",
       "cost": "<size=36>\nRicetta fusione: <color=#8B0000>Cactus + Foglia ombrello</color>",
@@ -5591,7 +5591,7 @@
     },
     {
       "seedType": 1206,
-      "name": "Umbrella Shell",
+      "name": "Ombrello Shell",
       "introduce": "<align=left><size=36><color=black>Umbrella Shell è l'hairstylist più trendy del giardino, noto per la sua capacità di creare acconciature fantastiche su gusci di noce duri. Anche se la durata di questa acconciatura è breve, ciò non impedisce alle persone di amarla, né l'apertura della sesta catena di saloni di parrucchiere Nocciola.</color>",
       "info": "<size=36>Il guscio dell'ombrello può respingere a lungo gli zombi grazie alla sua elevata resistenza!\n\n<color=black>Resistenza: </color><color=#8B0000>4000</color>\n<color=black>Speciale: </color><color=#8B0000>Ha le caratteristiche della Foglia dell'Ombrello e del Noce da Muro. Può respingere gli zombi in avvicinamento, infliggendo 40 danni ogni volta a scapito della propria salute, per importi specifici di danno personale, vedere Umbrella Husk.</color>",
       "cost": "<size=36>\nRicetta Fusione: <color=#8B0000>Noce + Foglia di ombrello</color>",
@@ -6241,7 +6241,7 @@
     },
     {
       "seedType": 1256,
-      "name": "Thorn-nut",
+      "name": "Spina-nut",
       "introduce": "<align=left><size=36><color=black>Nocespina insiste con orgoglio di essere il vero Nocespina. \"Guarda queste spine! Questo colore!\" dichiara costantemente. Un giorno, qualcuno finalmente chiese: \"Aspetta... chi è di nuovo Spike-nut?\"</color>",
       "info": "<size=36>Il noce spinoso può diventare più alto per bloccare il volo degli zombi in volo.\n\n<color=black>Resistenza: </color><color=#8B0000>4000</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> Riflette 50 danni agli zombi che lo mordono.\n<color=black>•</color> Può far scoppiare i palloncini.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Noce + Cactus</color>",
@@ -6423,7 +6423,7 @@
     },
     {
       "seedType": 1270,
-      "name": "Gatling Hypno",
+      "name": "Gatling",
       "introduce": "<align=left><size=36><color=black>Gatling Hypno è una stella dello Zombuddies Club. \"Non c'è niente che non va nei miei occhi. So quali zombie possono essere riscattati.\" Critica duramente il radicale Hypno Squash: \"È troppo violento, dovremmo essere più amichevoli con i nostri potenziali collaboratori\". Il loro dibattito è ormai così intenso che nel club restano solo loro due, oltre a colui che ha dato inizio a tutto.</color>",
       "info": "<size=36>Gatling Hypno spara 4 piselli ipnotici alla volta!\n\n<color=black>Danno: </color><color=#8B0000>30×4/1,5 s</color>\n<color=black>Speciale: </color><color=#8B0000>Evoca uno zombi ipnopisello ipnotizzato dopo l'uccisione.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Pisello Gatling + Fungo Ipnotico</color>",
@@ -6748,7 +6748,7 @@
     },
     {
       "seedType": 1295,
-      "name": "Three-nuts",
+      "name": "Tre-noci",
       "introduce": "<align=left> <size=36> <color=black>\"Tre pazzi comuni insieme sono più intelligenti di Zhuge Liang!\" I tre dadi hanno unito le forze, diventando compagni inseparabili e liberando un potenziale inimmaginabile. Questi tre hanno un talento per la fisica e, a quanto pare, la dinamica dei fluidi è il loro punto di forza.</color>",
       "info": "<size=36>Tre noci attaccano con un proiettile di noci ad alto danno, ma quando ne viene perso uno, non può essere guarito.\n\n<color=black>Danno: </color><color=#8B0000>\n<color=black>•</color> (12-8k HP) 80/1,5 s, perfora due volte;\n<color=black>•</color> (8-4k HP) 60/1,5 s, perfora 4 volte;\n<color=black>•</color> (4k-0 HP) 40/1,5 s, perfora 6 volte</color>\n<color=black>Speciale: </color><color=#8B0000>Pianta alta. Ha 12k HP in totale. Ogni piccola noce ha 4k HP. Perdere un dado piccolo riduce permanentemente gli HP massimi di 4k.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Threeeater + Wall-nut</color>",
@@ -6826,7 +6826,7 @@
     },
     {
       "seedType": 1301,
-      "name": "Umbrella Cap",
+      "name": "Ombrello Cap",
       "introduce": "<align=left><size=36><color=black>Come gli altri ombrelli, gli Umbrella Caps hanno grandi ambizioni e sono disposti a sacrificarsi per proteggere il mondo. Sebbene non siano abbastanza alti per proteggere altre piante, hanno trovato qualcos'altro da proteggere, la terra sulla quale vivono e che amano così profondamente.</color>",
       "info": "<size=36>I cappelli a ombrello possono riprodursi sulla propria tessera, ma non sono efficaci contro gli zombi di dimensioni normali.\n\n<color=black>Resistenza: </color><color=#8B0000>300</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> Pianta corta (elude i proiettili a fuoco diretto).\n<color=black>•</color> Respinge il primo zombie al contatto, poi svanisce.\n<color=black>•</color> Contro gli zombi rimpiccioliti, li respinge e perde invece 50 HP.\n<color=black>•</color> Genera un nuovo berretto ombrello nella sua tessera ogni 30 secondi.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Foglia ombrello > Fungo-sbuffo</color>",
@@ -7814,7 +7814,7 @@
     },
     {
       "seedType": 1377,
-      "name": "Tingle Kelp",
+      "name": "Formicolio fuco",
       "introduce": "<align=left><size=36><color=black>Tingle Kelp è estremamente vigile. Vive solitario, nutrendosi solo in acque poco profonde. Quando necessario, si nasconde anche sotto gli zombi per sfuggire ai predatori. Dorme con un occhio aperto, impresa non facile per una pianta con un occhio solo.</color>",
       "info": "<size=36>L'Alga Tingle può generarsi dalla morte degli zombi tramite proiettili aggrovigliati. Al contatto esplode in un gruppo di proiettili aggrovigliati.\n\n<color=black>Danno: </color><color=#8B0000>20 × 30</color>\n<color=black>Speciale: </color><color=#8B0000>Quando uno zombi entra in contatto con Tingle Kelp, esploderà in 30 proiettili di alghe che infliggono 1 valore di Groviglio prima di scomparire. Se uno zombi viene ucciso da un proiettile di alghe, su quella tessera verrà generato un ulteriore Alga Tingle (se possibile).</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Fungo soffio > Alga groviglio</color>",
@@ -8477,7 +8477,7 @@
     },
     {
       "seedType": 1428,
-      "name": "Trigger-shroom",
+      "name": "Grilletto-shroom",
       "introduce": "<align=left><size=36><color=black>Per migliorare l'efficienza della linea di produzione dei proiettili di ciliegia, Trigger-shroom ha creato un colorante nuovo di zecca. Si asciuga rapidamente, è facile da applicare e non sbiadisce facilmente. È praticamente ineccepibile, salvo il fatto che è anche altamente volatile.</color>",
       "info": "<size=36>I fumi del fungo attivatore catalizzano le ciliegie rosa in ciliegie esplosive.\n\n<color=black>Danno: </color><color=#8B0000>40/1,5 s</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> Quando attacca, converte fino a 4 proiettili di ciliegia a fuoco diretto o proiettili di ciliegia accesi entro 5,5 caselle davanti in ciliegie esplosive. Le ciliegie convertite infliggono danni doppi.\n<color=black>•</color> Se ci sono proiettili convertibili nel raggio d'azione, attaccherà anche senza uno zombi.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Bomba di ciliegie + Fungo di fumo</color>",
@@ -8568,7 +8568,7 @@
     },
     {
       "seedType": 1435,
-      "name": "Three-pumpkin",
+      "name": "Tre-zucca",
       "introduce": "<align=left><size=36><color=black>A una delle facce di Tre Zucche piacciono le commedie, un'altra preferisce i film horror, mentre all'ultima faccia non piacciono entrambi. Ma non litigano mai per il telecomando: i loro tre volti puntano in direzioni diverse, per cui non riescono nemmeno a vedere lo stesso televisore.</color>",
       "info": "<size=36>La tre zucche crea piselli ogni volta che vengono colpiti gli zombi vicini, danneggiandoli ulteriormente.\n\n<color=black>Resistenza: </color><color=#8B0000>4000</color>\n<color=black>Portata di attacco: </color><color=#8B0000>Propria corsia e 2 corsie adiacenti</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> Quando uno zombi nel raggio d'azione subisce danni, crea un pisello nella posizione dello zombi danneggiato (limitato a una volta ogni 0,02 s). Questo proiettile non può prendere di mira le unità volanti e infliggere danni con questo proiettile non attiverà questo effetto.\n<color=black>•</color> Il danno da proiettile equivale al 20% del danno subito. Se la fonte del danno è una pianta di tipo Threepeater, il danno è x4.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Triplice > Zucca</color>",
@@ -8854,7 +8854,7 @@
     },
     {
       "seedType": 1457,
-      "name": "Winter Starfruit",
+      "name": "Starfruit invernale",
       "introduce": "<align=left><size=36><color=black>Fare in modo che innumerevoli stelle si sviluppino a spirale lungo traiettorie diverse non sembra un trucco facile. Ma come dice semplicemente il creatore di questa magia, Winter Starfruit: \"Per un mago a cinque stelle, non è un grosso problema.\"</color>",
       "info": "<size=36>Carambola invernale spara stelle ghiacciate che si sviluppano a spirale attorno a sé.\n\n<color=black>Danno: </color><color=#8B0000>20×5/1,5 s</color>\n<color=#0077b6>Sistema Cryo: </color><color=#8B0000>Gli attacchi infliggono Brividi, aggiungono 10 punti Cryo e infliggono danni x4 agli zombi congelati.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Funghi ghiacciati + carambola</color>",
@@ -9010,7 +9010,7 @@
     },
     {
       "seedType": 1469,
-      "name": "Wave-shroom",
+      "name": "Onda-shroom",
       "introduce": "<align=left><size=36><color=black>Fungoonda adora la sua parrucca e la indossa ovunque, anche sul campo di battaglia. Non ha altra scelta che fare a pezzi i nemici per proteggere la sua preziosa parrucca, poiché si dimentica sempre di togliersela mentre combatte gli zombi.</color>",
       "info": "<size=36>Il fungo ondulato sferra fendenti più potenti quando viene congelato.\n\n<color=black>Danno: </color><color=#8B0000>40/1,5 s</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> Infligge danni ad area alle 2 tessere davanti. Rilascia un <u>Barra speciale</u> quando appare. Infligge Gelo Profondo se ha carica.\n<color=black>•</color> Guadagna 1/15 di carica quando viene colpito da un attacco congelante o dall'effetto Fungo di ghiaccio. Può consumare 1 carica per infliggere danni x2, infliggere Gelo Profondo e 10 punti crio e infliggere danni contro gli zombi congelati x4.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Aloe acqua + fungo spada</color>",
@@ -9348,7 +9348,7 @@
     },
     {
       "seedType": 1495,
-      "name": "Umbrella Squash",
+      "name": "Ombrello Squash",
       "introduce": "<align=left><size=36><color=black>\"Mi sono cresciuti i capelli!\" gridò Umbrella Squash eccitato. Era l'unica zucca lì con una folta chioma, ma presto non lo sarebbe più stata. \"Ridatemi i miei capelli!!!!\" la Zucca Ombrello ruggì rabbiosamente mentre saltava verso lo zombie, determinato a vendicare i suoi capelli.</color>",
       "info": "<size=36>Una zucca travestita da foglia di ombrello. Una volta che la sua foglia appassisce, prenderà l'iniziativa di attaccare.\n\n<color=black>Danno: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> I respingimenti non infliggono danni.\n<color=black>•</color> Il proiettile deviato prende di mira uno zombi casuale sul prato, schiacciandolo e infliggendo 600 danni.\n<color=black>•</color> In grado di deviare/respingere 3 volte al massimo. Dopo aver deviato/respinto indietro 3 volte, schiaccia lo zombi più vicino nella sua corsia.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Zucca + Foglia di ombrello</color>",
@@ -9504,7 +9504,7 @@
     },
     {
       "seedType": 1507,
-      "name": "Umbrella Spikeweed",
+      "name": "Ombrello Spikeweed",
       "introduce": "<align=left><size=36><color=black>\"Sono ancora così basso!\" Che si tratti di creare un'acconciatura soffice o di ritagliare alte forcine per capelli, Umbrella Spikeweed non è mai soddisfatta della sua altezza. Anche così, il fatto di essere bassa rispetto al suolo non le impedisce mai di reggere una tettoia protettiva per le piante vicine, proprio come qualsiasi ombrellone alto.</color>",
       "info": "<size=36>Scoppiare una gomma ti fa volare!\n\n<color=black>Resistenza: </color><color=#8B0000>1000</color>\n<color=black>Danno: </color><color=#8B0000>20/1s</color>\n<color=black>Tratti: </color><color=#8B0000>Basso profilo</color>\n<color=black>Speciale: </color><color=#8B0000>Lancia e uccide istantaneamente i veicoli al contatto, infliggendo 2400 danni da schiacciamento AoE nel punto in cui atterrano. Perde 500 HP per veicolo lanciato.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Spiga + Foglia ombrello</color>",
@@ -9555,7 +9555,7 @@
     },
     {
       "seedType": 1511,
-      "name": "Triple Magnet-shroom",
+      "name": "Triplo magnete-shroom",
       "introduce": "<align=left> <size=36> <color=black> \"L'AC trifase è molto più efficiente: sì, faccio affidamento sull'elettromagnetismo per afferrare gli ingranaggi di ferro\", spiega Triple Magnet-shroom, attribuendo il merito ai due magneti extra accanto alle sue orecchie. Convenientemente, gli dà anche una scusa legittima per indossare le cuffie sul campo di battaglia e ascoltare la sua musica preferita.</color>",
       "info": "<size=36>Non solo digerisce gli oggetti di ferro, ma usa i suoi due magneti laterali per scagliarli contro gli zombie.\n\n<color=black>Gamma di attrazione: </color><color=#8B0000>Raggio di 3 tessere</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> Ha 1 magnete principale e 2 magneti laterali:\n  • Magnete principale: entra in un tempo di recupero della digestione di 15 secondi dopo aver attirato un oggetto.\n  • Magneti laterali: lancia gli oggetti di ferro attratti allo zombie più vicino a destra (CD da 10 secondi). Infligge [HP armatura rimanenti] se è armatura, o 720 danni altrimenti.\n<color=black>•</color> Conta come 3 piante magnetiche per i conteggi del Sistema Magnetico.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Fungo magnetico + Triplice effetto</color>",
@@ -9606,7 +9606,7 @@
     },
     {
       "seedType": 1515,
-      "name": "Triple Hypno-shroom",
+      "name": "Triplo Hypno-shroom",
       "introduce": "<align=left><size=36><color=black>Triple Hypno-shroom è un maestro illusionista famoso per intrappolare le menti in miraggi a triplo strato. Che cosa? Vedi un Hypno-fungo a tre teste? Piselli a tre teste? Tre funghi-sbuffo stipati su una tessera? Uno zombie ipnotizzato che si divide in tre? ...Aspetta: come puoi essere sicuro di non essere in un'illusione in questo momento?</color>",
       "info": "<size=36>Ipnotizza fino a tre zombi e clona gli zombi ipnotizzati in tre corsie.\n\n<color=black>Speciale: </color><color=#8B0000>Quando viene morso, nega il danno e ipnotizza l'attaccante (svanisce dopo 3 attivazioni). Genera 2 cloni dello zombie ipnotizzato e li sposta nelle corsie adiacenti.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Ipno-fungo + Trepe</color>",
@@ -9671,7 +9671,7 @@
     },
     {
       "seedType": 1520,
-      "name": "Lumino-Squash",
+      "name": "Lumino-Zucca",
       "introduce": "<align=left><size=36><color=black>\"La Luce Sacra mi guida!\" Lumino-Squash grida sempre subito prima di schiantarsi direttamente sulla testa di uno zombi. Altre piante si fanno beffe del suo misticismo: chiunque abbia gli occhi può vedere la luce che si irradia da sé, eppure lui insiste ostinatamente che è una benedizione del Dio della zucca.</color>",
       "info": "<size=36>Uno squash amante della luce la cui portata, danni e possibilità di rimborso della carta aumentano con il livello di luce.\n\n<color=black>Danno: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Intervallo di mira: </color><color=#8B0000>0,5 tessere a sinistra fino a 1 tessera a destra (estende 2 tessere in ogni direzione a Luce Lv.1; prato completo a Luce Lv.2+)</color>\n<color=black>Speciale: </color><color=#8B0000>\n<color=black>•</color> In caso di colpo, ha una probabilità del 2% di rimborsare il proprio pacchetto di semi. Ogni livello di luce durante il salto aggiunge +600 danni e +2% di possibilità di rimborso.\n<color=black>•</color> In caso di errore, garantisce il rimborso del proprio pacchetto di semi se il livello di luce è superiore a 0.</color>",
       "cost": "<size=36>Ricetta fusione: <color=#8B0000>Zucca + Fioriera</color>",

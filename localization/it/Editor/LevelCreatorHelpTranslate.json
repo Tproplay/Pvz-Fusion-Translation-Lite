@@ -33,7 +33,7 @@
       "body": "<b>Tre tipi di salvataggio:</b>\nPagina \"Salva modifiche\": invia le modifiche locali su quella pagina (carte, spawn, ecc.).\n\"Salva bozza nodo\": esegue il backup del grafico degli eventi per il ripristino della modifica del nodo.\nIn basso \"Salva e genera livello\": esporta il livello completo incluso il grafico degli eventi e tutte le impostazioni della pagina.\n\n<b>Elenco di controllo dei test:</b>\nPuoi scegliere carte, piantare e combattere gli zombi? Le onde avanzano? I trigger di vincita/perdita funzionano? Gli eventi si attivano al momento giusto? I premi una tantum si ripetono? Quando le piante bersaglio ritardate muoiono, la logica lo gestisce in modo pulito? Uscire e rientrare una volta per garantire il ripristino dei contatori."
     },
     {
-      "title": "What's New in This Update",
+      "title": "Cosa c'è di nuovo in questo aggiornamento",
       "body": "<b>Nuove funzionalità:</b>\n\n1. Inserisci i modelli direttamente (\"Wave 5 Tip\", \"5s Timed Sun\", \"Scegli 1 di 3 premi\") per saltare il cablaggio ripetitivo del nodo.\n2. Utilizzare i nodi di fase per organizzare i flussi di combattimento e ricompensa; usa \"Esegui una volta\" per evitare premi duplicati.\n3. Assegna un nome agli obiettivi sul prato (ad esempio \"Boss\") per fare riferimento a loro altrove; ascolta le fusioni, le soglie HP dei boss o controlla gli strati delle piante.\n4. Utilizza nodi dedicati alla selezione dei premi per i menu a 3 scelte, prevenendo errori di trasferimento.\n5. Annulla/Ripeti, Immissione valore di input, Descrizioni nodo e Controllo connessione rendono il debug molto più semplice."
     },
     {

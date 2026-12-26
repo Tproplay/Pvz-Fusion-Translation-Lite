@@ -509,7 +509,7 @@
     {
       "theZombieType": 46,
       "name": "Il dottor Zomboss Auric Prime",
-      "introduce": "<align=left><size=36><color=black>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In non consectetur odio, ac consectetur dui.</color>",
+      "introduce": "<align=left> <size=36> <color=black>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In non consectetur odio, ac consectetur dui.</color>",
       "info": "<size=36>Ti osservo passo per passo.\n\n<color=black>Resistenza: </color><color=#4B0082>45000</color>\n<color=black>Tratti: </color><color=#4B0082>Eredita tutti i tratti dal Dr. Zomboss. Quando gli HP sono inferiori al 50%, i veicoli colpiti liberano anche il nastro trasportatore.</color>\n<color=black>Ricetta e scena di fusione: </color><color=#4B0082>Dr. Zomboss + Trofeo. In [Dott. La vendetta di Zomboss], sconfiggere il BOSS Dr. Zomboss e raccogliere il trofeo attiva questa fusione.\n*In questa scena, il tuo martello e il tuo guanto sono sigillati. Il Maglio si sblocca la prima volta che gli HP scendono sotto i 2/3; il Guanto si sblocca la prima volta che gli HP scendono sotto 1/3.</color>",
       "source": {
         "name": "<BOSS>奖杯僵王博士",
@@ -718,7 +718,7 @@
     {
       "theZombieType": 65,
       "name": "Statua danzante in pietra",
-      "introduce": "<align=left><size=36><color=black>Moe moai kyee~.</color>",
+      "introduce": "<align=left> <size=36> <color=black>Moe moai kyee~.</color>",
       "info": "<size=36>Hm.\n\n<color=black>Resistenza: </color><color=#4B0082>500</color>\n<color=black>Velocità: </color><color=#4B0082>Immobile</color>\n<color=black>Tratti: </color><color=#4B0082>\n<color=black>•</color> Rompe e genera un Beach Michael con HP pari ai rimanenti HP 15 della statua dopo essere stata evocata.</color>",
       "source": {
         "name": "伴舞石像",
@@ -948,7 +948,7 @@
     },
     {
       "theZombieType": 86,
-      "name": "Zombie Emperor Penguin",
+      "name": "Zombie Pinguino Imperatore",
       "introduce": "<align=left><size=36><color=black>Il pinguino che scivola più velocemente viene scelto come Pinguino Imperatore. Conduce l'andatura dondolante, esplorando percorsi sicuri, la maggior parte dei pinguini osa solo camminare dove ha già camminato. Essendo il più nutrito tra loro, di solito è così pesante che quando scivola si scatena una valanga.</color>",
       "info": "<size=36>Il re dei pinguini, capace di creare condizioni favorevoli per i suoi simili.\n\n<color=black>Resistenza: </color><color=#4B0082>1440</color>\n<color=black>Velocità: </color><color=#4B0082>Medio veloce; Estremamente veloce nello scorrimento</color>\n<color=black>Proprietà: </color><color=#4B0082>Schiacciamento (durante lo scorrimento)</color>\n<color=black>Tratti: </color><color=#4B0082>Resistenza al freddo Lv. 1. Salta in avanti, infliggendo 500 danni due volte alle piante nel raggio d'azione all'atterraggio. Sulle piste ghiacciate scivola in avanti e schiaccia le piante. Nelle mappe innevate, innesca una bufera di neve immediatamente dopo la generazione; durante le bufere di neve, può cominciare a scivolare anche senza ghiaccio.</color>\n<color=black>Debolezza: </color><color=#4B0082>Bamblock</color>",
       "source": {
@@ -1036,7 +1036,7 @@
     },
     {
       "theZombieType": 94,
-      "name": "Vibroblade Automaton",
+      "name": "Vibroblade Automa",
       "introduce": "<align=left><size=36><color=black>Ha rilevato un suono insolito in lontananza. Un bagliore rosso si accese nei suoi programmi rimanenti, e tagliare era l'unico istinto che gli era rimasto.</color>",
       "info": "<size=36>Il segnale rosso segnala la sua potente vibrolama.\n\n<color=black>Resistenza: </color><color=#4B0082>500 + 500 (Tipo 2)</color>\n<color=black>Danno: </color><color=#4B0082>400 (Non morso)</color>\n<color=black>Velocità: </color><color=#4B0082>Lenta</color>\n<color=black>Tratti: </color><color=#4B0082>Resistenza al freddo Lv. 1. Eredita le caratteristiche di Lost Automaton. Ha un segnale rosso. Quando il segnale viene contrastato, rimane stordito per 4s e perde la vibrolama.</color>",
       "source": {
@@ -1091,7 +1091,7 @@
     },
     {
       "theZombieType": 99,
-      "name": "Turrethead Automaton",
+      "name": "Automa Turrethead",
       "introduce": "<align=left><size=36><color=black>Un tempo supervisore di antiche macchine intelligenti, veniva comunemente utilizzato per identificare ed eliminare altri automi che avevano funzionato male. Questa procedura \"marca e cancella\" era altamente affidabile centinaia di anni fa, e rimane straordinariamente efficace se utilizzata contro altri obiettivi oggi.</color>",
       "info": "<size=36>Un segnale rosso segnala la sua capacità di tiro.\n\n<color=black>Resistenza: </color><color=#4B0082>500</color>\n<color=black>Danno: </color><color=#4B0082>50 (Non morso)</color>\n<color=black>Velocità: </color><color=#4B0082>Lenta</color>\n<color=black>Tratti: </color><color=#4B0082>Resistenza al freddo Lv. 1. Eredita le caratteristiche di Lost Automaton. Spara palle di neve bianche contro le piante. Ogni terzo proiettile diventa un proiettile di segnale rosso con attacco 2× che non può essere riflesso da Umbrella Rind/Aegis Umbrella (può essere riflesso da Shield-shrooms). Ha un segnale rosso. Quando il segnale viene contrastato, rimane stordito per 4 secondi e perde la sua abilità di tiro.</color>\n<color=red>*I proiettili di segnale riflesso possono contrastare segnali dello stesso colore in un'area 3×3.</color>",
       "source": {
@@ -1256,7 +1256,7 @@
     },
     {
       "theZombieType": 114,
-      "name": "Screen Door Buckshooter",
+      "name": "Schermo porta Buckshooter",
       "introduce": "<color=black>Screen Door Buckshooter always piles on iron gear, baffling the other zombies. \"If Magnet-shrooms can just snag off our heads, why don't we just bring more metal?\" His outlandish logic remained valid — until he met the Magblover.</color>",
       "info": "<size=36>Lo Zombie sparatutto ha acquisito del nuovo equipaggiamento: un secchio e una zanzariera!\n\n<color=black>Danno: </color><color=#4B0082>80/1,5 s</color>\n<color=black>Resistenza: </color><color=#4B0082>1350 + 1100 (Tipo 1) + 1100 (Tipo 2)</color>\n<color=black>Tratti: </color><color=#4B0082>Spara costantemente piselli di ferro contro le tue piante pur avendo una difesa decente. Questi possono respingere gli zombi ipnotizzati.</color>",
       "source": {
@@ -1278,7 +1278,7 @@
     },
     {
       "theZombieType": 116,
-      "name": "Spicy Squash Zombie",
+      "name": "Zombie di zucca piccante",
       "introduce": "<color=black>The Spicy Squash Zombie is the most hot-headed one among the zombies. What’s the first thing he does when he appears? Of course, he shovels other zombies out of the way! Initially, he planned to stand in a prominent spot and shout, \"Ashes to ashes!\" But his head was even hotter than he was, so it ended up flying off first.</color>",
       "info": "<size=36>Salta e distrugge un intero viale di piante!\n\n<color=black>Resistenza: </color><color=#4B0082>1500</color>\n<color=black>Velocità: </color><color=#4B0082>Veloce</color>\n<color=black>Tratti: </color><color=#4B0082>Zombie uovo di Pasqua. Dopo aver contattato una pianta, la sua testa si stacca (muore) per schiacciare una tessera di piante non volanti e innescare un effetto Zombie Jalapeno (non si attiva mentre è freddo).\n<color=black>Zombie Jalapeno: </color>Uccide istantaneamente tutte le piante nella corsia (1.000.000 di danni). Non danneggia gli zombi ipnotizzati né elimina le tracce di ghiaccio.</color>",
       "source": {
@@ -1597,7 +1597,7 @@
     },
     {
       "theZombieType": 208,
-      "name": "Undying Wraith",
+      "name": "Wraith immortale",
       "introduce": "<size=30><color=black>This monster survived the harshest conditions and possesses enormous strength. It avoids brains and roams the world in search of a secluded place.</color>",
       "info": "<size=36>Uno spettro di mille anni fa, dotato di una forza immensa.\n\n<color=black>Resistenza: </color><color=#4B0082>3000</color>\n<color=black>Danno: </color><color=#4B0082>500 (Non morso)</color>\n<color=black>Tratti: </color><color=#4B0082>Ogni 8~14 secondi, scatta in avanti di 2 tessere ignorando le piante, infliggendo 500 danni alle piante sul suo percorso (l'intervallo del primo scatto è dimezzato). Alla morte, infligge 500 danni da esplosione Jack-in-the-Box alle piante in un'area 3×3, escluse le piante protette dalla zucca.</color>\n<color=black>Modificatori dell'Odissea:\n</color><color=#4B0082>1. L'esplosione alla morte ora infligge danni fisici (non è possibile immunizzarsi contro)\n2. CD del Dash ridotto a 1/3, attacco base x3</color>",
       "source": {
@@ -1652,7 +1652,7 @@
     },
     {
       "theZombieType": 213,
-      "name": "Abyssal Imp",
+      "name": "Imp abissale",
       "introduce": "<size=35><color=black>With a flashy entrance featuring winged blades and a death roll, the Abyssal Imp meticulously designed this stunt for the mini-pterosaur's role in Hollytomb's latest hit Jurassic Zombies. Little does anyone know, he was actually just accidentally flung out.</color>",
       "info": "<size=36>L'Imp abissale può facilmente infiltrarsi nella tua difesa.\n\n<color=black>Danno: </color><color=#4B0082>200</color>\n<color=black>Resistenza: </color><color=#4B0082>1500</color>\n<color=black>Tratti: </color><color=#4B0082>Carica in avanti di 2,7 tessere quando appare, non può essere preso di mira durante la carica ma può essere scagliato via dalle mosse definitive degli ombrelli.</color>",
       "source": {
@@ -1850,7 +1850,7 @@
     },
     {
       "theZombieType": 231,
-      "name": "Vengeful Archduke",
+      "name": "Arciduca vendicativo",
       "introduce": "<align=left><size=36><color=black>La guerra è la pietra per affilare più pregiata per un comandante. Una volta retrocesso e sconfitto, l'Arciduca Cavaliere della Morte tornò dall'addestramento infernale con il suo destriero, pronto a ricostruire la sua piattaforma di comando dai cadaveri dei suoi nemici.</color>",
       "info": "<size=36>\"Venite, miei guerrieri caduti, prendete le loro anime!\"\n\n<color=black>Danno: </color><color=#4B0082>500 (fendente con la spada)</color>\n<color=black>Resistenza: </color><color=#4B0082>90000</color>\n<color=black>Tratti: </color><color=#4B0082>\n<color=black>•</color> Capo. Distrugge le piante e sconfigge istantaneamente gli zombi ipnotizzati. Normalmente si sposta su e giù nella colonna più a destra. Utilizza periodicamente una delle seguenti abilità:\n<color=black>1.</color> Sventola il suo stendardo per evocare 1 zombie in ogni corsia.\n<color=black>2.</color> Carica in avanti, sferrando un colpo di spada, poi si gira e ne rilascia un altro.\n<color=black>3.</color> Spara tre ampi fendenti di spada in avanti.\n<color=black>4.</color> Evoca un Arciduca Fantasma all'estrema destra di ogni corsia che carica a sinistra, infliggendo 1000 danni alle piante lungo il percorso.\n<color=black>5.</color> Balza in un punto casuale nell'area sinistra o centrale, schiacciando le piante, quindi ritorna sul lato destro.</color>",
       "source": {
@@ -2026,7 +2026,7 @@
     },
     {
       "theZombieType": 247,
-      "name": "Zombie Soul",
+      "name": "Anima Zombie",
       "introduce": "<align=left><size=36><color=black>Non ho presentazioni</color>",
       "info": "<size=36>Non ho informazioni"
     },
@@ -2098,7 +2098,7 @@
     },
     {
       "theZombieType": 254,
-      "name": "War Elephant",
+      "name": "Elefante da guerra",
       "introduce": "<align=left><size=36><color=black>Dopo aver considerato in modo approfondito le dimensioni del cimitero e le scorte di materiali, il dottor Zomboss ha deciso che gli zombi elefanti da guerra dovrebbero essere schierati in squadre di massimo tre. Tuttavia lo Striker e l'Arciduca sollevarono obiezioni, sostenendo che tre elefanti semplicemente non bastavano per giocare una partita a scacchi cinesi.</color>",
       "info": "<size=36>Protegge il Generale e il Comandante fino alla morte.\n\n<color=black>Resistenza: </color><color=#4B0082>18000</color>\n<color=black>Danno: </color><color=#4B0082>1800 (Non morso)</color>\n<color=black>Velocità: </color><color=#4B0082>Lenta</color>\n<color=black>Proprietà: </color><color=#4B0082>Gigante</color>\n<color=black>Tratti: </color><color=#4B0082>\n<color=black>•</color> Appare solo nelle onde di bandiera.\n<color=black>•</color> Immune al contraccolpo e all'ipnotizzazione.\n<color=black>•</color> Indipendentemente dalla fazione, subisce danni per conto del Giga Football Striker e dell'Arciduca Deathrider.\n<color=black>•</color> Ogni 12 attacchi provoca uno schiacciamento, spingendo in avanti di 0,74 tessere gli zombi non mini-boss ai suoi piedi.\n<color=black>Modificatori di Odissea: </color><color=#4B0082>\n1. Genera in gruppi di 3\n2. Per ognuno presente sul campo, tutti i Mini-boss Zombie guadagnano 100 Valore DR</color>",
       "source": {
@@ -2571,7 +2571,7 @@
     },
     {
       "theZombieType": 334,
-      "name": "Trident Medium Hwacha",
+      "name": "Tridente Medio Hwacha",
       "introduce": "<align=left><size=36><color=black>L'allenamento con il Trident Medium Hwacha prevede esercizi di precisione unici. Poiché i tridenti non possono cambiare traiettoria a mezz'aria, l'autista deve riposizionare l'intero carro per mirare. \"Regola leggermente... di più... solo un po'...\" Splash! Il carro cade in uno stagno vicino.</color>",
       "info": "<size=36>Scatena un'ondata di tridenti più grande.\n\n<color=black>Resistenza: </color><color=#4B0082>3000 + 3000 (Tipo 1)</color>\n<color=black>Proprietà: </color><color=#4B0082>Schiaccia</color>\n<color=black>Tratti: </color><color=#4B0082>\n<color=black>•</color> Zombie evoluto di livello 2.\n<color=black>•</color> Eredita i tratti di Trident Light Hwacha ma spara 14 tridenti per salva.</color>",
       "source": {
@@ -2582,7 +2582,7 @@
     },
     {
       "theZombieType": 335,
-      "name": "Trident Heavy Hwacha",
+      "name": "Tridente pesante Hwacha",
       "introduce": "<align=left><size=36><color=black>Un veterano guerriero del tridente, decorato e esperto, si è unito alla divisione Hwacha come unità più recente. Ha cacciato gli Snowfurs nella tundra e combattuto i coccodrilli nelle paludi. Ora è davanti a te, pronto a combattere. Vediamo: puoi evitarlo?</color>",
       "info": "<size=36>Scatena tridenti che si disperdono in caso di morte.\n\n<color=black>Resistenza: </color><color=#4B0082>6000 + 6000 (Tipo 1)</color>\n<color=black>Proprietà: </color><color=#4B0082>Schiaccia</color>\n<color=black>Tratti: </color><color=#4B0082>\n<color=black>•</color> Zombie evoluto di livello 3.\n<color=black>•</color> Eredita i tratti del Trident Medium Hwacha.\n<color=black>•</color> Alla morte, i tridenti non utilizzati si disperdono casualmente entro 3,5 tessere nella sua corsia, danneggiando tutte le piante colpite.</color>",
       "source": {
@@ -2604,7 +2604,7 @@
     },
     {
       "theZombieType": 337,
-      "name": "Terror Elephant",
+      "name": "Terrore Elefante",
       "introduce": "<align=left><size=36><color=black>Gli elefanti da guerra si sono stancati della vita nelle forze del Giga Football. Addestramenti senza fine, massacri, tradimenti, sopravvivenza del più adatto... Non si fida più degli zombi, dei suoi simili e nemmeno dei frutti. L'unica cosa su cui può contare è l'elmo d'osso perfettamente adattato che gli copre il volto: un trofeo ottenuto dopo aver tradito un altro della sua specie.</color>",
       "info": "<size=36>Calpesta le piante durante l'assalto e spinge gli zombi più in profondità nella linea difensiva.\n\n<color=black>Danno: </color><color=#4B0082>3600 (Non morso)</color>\n<color=black>Resistenza: </color><color=#4B0082>36000</color>\n<color=black>Velocità: </color><color=#4B0082>Lenta</color>\n<color=black>Proprietà: </color><color=#4B0082>Gigante</color>\n<color=black>Tratti: </color><color=#4B0082>\n<color=black>•</color> Zombie evoluto di livello 2.\n<color=black>•</color> Immune al contraccolpo e all'ipnotizzazione. Ogni 12° attacco esegue un attacco schiacciante, spingendo in avanti di 0,74 tessere gli zombi non boss di fronte a sé.",
       "source": {
