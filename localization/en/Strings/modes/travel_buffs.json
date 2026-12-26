@@ -658,7 +658,7 @@
     },
     "3000": {
       "name": "Eternal Bulwark",
-      "desc": "When Zombizilla and <color=red>Obsidian Tall-nut</color> (or their subspecies) are both present, Zombizilla/<color=red>Garlizilla</color> no longer has a maximum Toughness cap, and <color=red>Obsidian Tall-nut</color>/<color=red>Obsidian Mine</color> gains a 90% damage reduction",
+      "desc": "When Cherrizilla and <color=red>Obsidian Tall-nut</color> (or their subspecies) are both present, Cherrizilla/<color=red>Garlizilla</color> no longer has a maximum Toughness cap, and <color=red>Obsidian Tall-nut</color>/<color=red>Obsidian Mine</color> gains a 90% damage reduction",
       "source": {
         "name": "",
         "desc": "<color=#800080>【我是传奇】</color>：\n<color=red>究极樱桃战神</color>和<color=red>究极黑曜石高坚果</color>同时在场时：前者不再有血量上限，后者额外获得90%减伤\n<color=red>究极毒蒜战神、究极黑曜石土豆坚果</color>共享以上效果"
@@ -857,16 +857,16 @@
       }
     },
     "6001": {
-      "name": "Zombizilla Mastery I",
-      "desc": "Zombizilla: Healing Power +100%",
+      "name": "Cherrizilla Mastery I",
+      "desc": "Cherrizilla: Healing Power +100%",
       "source": {
         "name": "",
         "desc": "究极樱桃战神专精I：究极樱桃战神的回血量翻倍"
       }
     },
     "6002": {
-      "name": "Zombizilla Mastery II",
-      "desc": "Zombizilla: Attack Damage +50%",
+      "name": "Cherrizilla Mastery II",
+      "desc": "Cherrizilla: Attack Damage +50%",
       "source": {
         "name": "",
         "desc": "究极樱桃战神专精II：究极樱桃战神造成的伤害+50%"
@@ -1860,7 +1860,7 @@
   "ultimateBuffs": {
     "0": {
       "name": "Bloodlust",
-      "desc": "Zombizilla & <color=red>Garlizilla</color>: HP Recovery ×3",
+      "desc": "Cherrizilla & <color=red>Garlizilla</color>: HP Recovery ×3",
       "source": {
         "name": "",
         "desc": "嗜血如命：\n◆<nobr><color=red>究极樱桃战神</color></nobr>：回血量x3\n◆<nobr><color=red>究极毒蒜战神</color></nobr>：共享以上效果"
@@ -1868,7 +1868,7 @@
     },
     "1": {
       "name": "Voracity",
-      "desc": "Zombizilla & <color=red>Garlizilla</color>: Devour CD reduced to 15s",
+      "desc": "Cherrizilla & <color=red>Garlizilla</color>: Devour CD reduced to 15s",
       "source": {
         "name": "",
         "desc": "极速吞噬：\n◆<nobr><color=red>究极樱桃战神</color></nobr>：吞噬冷却降低为15秒\n◆<nobr><color=red>究极毒蒜战神</color></nobr>：共享以上效果"
@@ -3456,7 +3456,7 @@
   "unlocks": {
     "0": {
       "name": "",
-      "desc": "Unlock Zombizilla: <color=red>Chompzilla</color> + <color=red>Cherry Chomper</color>\nand its Subspecies <color=red>Garlizilla</color>\nConversion: <color=red>Cherry Bomb</color> <-> <color=red>Garlic</color>",
+      "desc": "Unlock Cherrizilla: <color=red>Chompzilla</color> + <color=red>Cherry Chomper</color>\nand its Subspecies <color=red>Garlizilla</color>\nConversion: <color=red>Cherry Bomb</color> <-> <color=red>Garlic</color>",
       "source": {
         "name": "",
         "desc": "<nobr>解锁<color=red>究极樱桃战神</color>\n超级大嘴花+樱桃大嘴花</nobr>\n<nobr>解锁<color=red>究极毒蒜战神</color></nobr>\n樱桃炸弹←→大蒜"
