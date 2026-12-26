@@ -1,7 +1,7 @@
 {
-  "code": "en",
-  "name": "Inglese",
-  "native_name": "Inglese",
-  "font": "Fonts/English.ttf",
+  "code": "it",
+  "name": "Italian",
+  "native_name": "Italiano",
+  "font": "Fonts/Italian.ttf",
   "game_version": "4.2"
 }
