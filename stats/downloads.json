@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "repo": "Tproplay/Pvz-Fusion-Translation-Lite",
-  "github_downloads": 37425,
+  "github_downloads": 37430,
   "gdrive_downloads": 2961,
-  "total_downloads": 40386,
-  "updated_at": "2026-12-26T09:34:47Z",
+  "total_downloads": 40391,
+  "updated_at": "2026-12-26T09:40:00Z",
   "releases": {
     "dev-tools": {
       "total_downloads": 748,
@@ -70,7 +70,7 @@
       }
     },
     "v4.2": {
-      "total_downloads": 20761,
+      "total_downloads": 20764,
       "assets": {
         "PvZ-Fusion-4.2-English-Android.apk": {
           "current_asset_id": 879945662,
@@ -80,9 +80,9 @@
         },
         "PvZ-Fusion-4.2-English-Enhanced-Android.apk": {
           "current_asset_id": 879945652,
-          "current_downloads": 4603,
+          "current_downloads": 4606,
           "archived_downloads": 0,
-          "total_downloads": 4603
+          "total_downloads": 4606
         },
         "PvZ-Fusion-4.2-English-Enhanced-PC.zip": {
           "current_asset_id": 879945671,
@@ -105,7 +105,7 @@
       }
     },
     "v4.2-persian-test": {
-      "total_downloads": 2525,
+      "total_downloads": 2527,
       "assets": {
         "PvZ-Fusion-4.2-English-Android.apk": {
           "current_asset_id": 888781596,
@@ -133,9 +133,9 @@
         },
         "PvZ-Fusion-4.2-Persian-Android.apk": {
           "current_asset_id": 888781600,
-          "current_downloads": 256,
+          "current_downloads": 258,
           "archived_downloads": 0,
-          "total_downloads": 256
+          "total_downloads": 258
         },
         "PvZ-Fusion-4.2-Persian-Enhanced-Android.apk": {
           "current_asset_id": 888834437,
