@@ -1,6 +1,22 @@
-# Plants vs. Zombies: Fusion v4.2 — English Release (PC & Android)
+# Plants vs. Zombies: Fusion v4.2 — English & Persian Release (PC & Android)
 
-A complete English translation release of **Plants vs. Zombies: Fusion (植物大战僵尸: 融合版) v4.2** for both Windows PC and Android (available in **Lite** and **Enhanced** editions).
+A complete English and Persian translation release of **Plants vs. Zombies: Fusion (植物大战僵尸: 融合版) v4.2** for both Windows PC and Android (available in **Lite** and **Enhanced** editions).
+
+---
+
+## 🚨 Hotfix 7 (Dec 26, 2026)
+- **English Localization (`en`)**:
+  - Restored missing stats, traits, mechanics, and tips across **171** Zombie Almanac entries (`ZombieStringsTranslate.json`, PR #27).
+  - Reverted plant `Zombizilla` references back to `Cherrizilla` across strings, travel buffs, and almanac entries (PR #26).
+  - Aligned `Photon Splitter` / `Axion Orbiter` unlock key spacing and names.
+- **Persian Localization (`fa`)**:
+  - Added full **Persian (`fa`)** PC & Android release builds (Lite and Enhanced), merged via PR #22.
+  - Restored missing stats, traits, mechanics, and fixed translation errors across **140** Zombie Almanac entries and **391** Plant Almanac entries (PR #27).
+- **Android Enhanced Audio Fix**:
+  - Switched Android Enhanced replacement music clips from `Streaming` to `CompressedInMemory` (`scripts/lib/bundle_media.py`) to eliminate in-game music glitches and stalls.
+- **Credits & Release Pipeline**:
+  - Added Language Credits (**English:** Tproplay, AmirHosein; **Persian:** AmirHosein) in `README.md` and locale READMEs.
+  - Encrypted Google Drive release uploads as header-encrypted `.7z` archives and added download tracking (`download-stats` branch).
 
 ---
 
