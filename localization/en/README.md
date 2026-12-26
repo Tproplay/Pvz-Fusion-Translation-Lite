@@ -2,6 +2,8 @@
 
 Structured translation data for *Plants vs. Zombies: Fusion* (v4.2).
 
+**Credits:** Tproplay, AmirHosein
+
 ## Folder Layout
 
 ```text

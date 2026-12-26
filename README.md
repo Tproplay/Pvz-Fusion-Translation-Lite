@@ -83,6 +83,11 @@ Do **not** copy an old game installation's entire directory over a new installat
 
 ## Credits & Attribution
 
+### Language Credits
+- **English:** Tproplay, AmirHosein
+- **Persian:** AmirHosein
+
+### Project & Upstream Credits
 - **LanPiaoPiaoFly and the PvZ Fusion team:** The original game and official Chinese builds (**LanPiaoPiaoFly**, **机鱼**, **梦珞**, **蓝蝶**, and contributors).
 - **Teyliu and the PC Translation Community:** English translation strings, regex rules, Almanac databases, and community terminology ([Teyliu/PVZF-Translation](https://github.com/Teyliu/PVZF-Translation)).
 - **silvershadow:** Original Android translation project and font injection research ([silvershadowkat/pvzf-android-translation](https://github.com/silvershadowkat/pvzf-android-translation/releases)).
