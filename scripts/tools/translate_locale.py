@@ -52,8 +52,20 @@ NAME_FILES = {
 
 
 def build_name_regex(source_dir: Path) -> re.Pattern[str] | None:
-    """Build a longest-first regex of English plant and zombie names."""
+    """Build a longest-first regex of canonical plant and zombie names.
+
+    Uses the shared Almanac glossary helper from audit_names.py first, then
+    supplements with PlantType.json / ZombieType.json for completeness.
+    """
     names: set[str] = set()
+    try:
+        from tools.audit_names import get_zh_to_canonical_map  # noqa: E402
+
+        for canonical in get_zh_to_canonical_map(source_dir).values():
+            if len(canonical.strip()) >= 3:
+                names.add(canonical.strip())
+    except Exception:
+        pass
     for rel in NAME_FILES:
         path = source_dir / rel
         if not path.exists():

@@ -1,0 +1,54 @@
+{
+  "aliases": {
+    "plant:901": [
+      "Ultimate Cherry Shooter",
+      "Ultimate Cherrybomber"
+    ],
+    "plant:903": [
+      "Ultimate Cherry Warlord",
+      "Cherry war lord",
+      "Cherry Warlord",
+      "Ultimate Cherry War-God",
+      "Ultimate Cherry Chrrizilla"
+    ],
+    "plant:909": [
+      "Ultimate Starfruit Emperor"
+    ],
+    "plant:910": [
+      "Ultimate Gloom-shroom"
+    ],
+    "plant:921": [
+      "Ultimate Poison Garlic Chrrizilla",
+      "Ultimate Poison Garlic Warlord"
+    ],
+    "plant:925": [
+      "Ultimate Obsidian Potato-nut"
+    ],
+    "plant:949": [
+      "Ultimate Plantern"
+    ],
+    "plant:953": [
+      "Ultimate Blast Cannon",
+      "Ultimate Blast Mortar"
+    ],
+    "plant:957": [
+      "Ultimate Ice God Melon-pult",
+      "Ultimate Winter God Melon"
+    ],
+    "plant:1013": [
+      "Super Chomper"
+    ],
+    "zombie:229": [
+      "Ultimate Black Football Marshal",
+      "Football Warlord Prime"
+    ]
+  },
+  "zh_aliases": {},
+  "allowed_variants": {
+    "plant:903": [
+      "Cherrizillas"
+    ]
+  },
+  "ignore": [],
+  "extra_terms": []
+}

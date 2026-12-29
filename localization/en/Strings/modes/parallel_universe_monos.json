@@ -13,7 +13,6 @@
   "你可能发现了屏幕左边的快捷融合按钮": "You may have noticed the Quick Fusion button on the left side of the screen.",
   "曾经你想融合比如阳光炸弹这种植物，是不是得先按时停，然后很快的速度放下向日葵和坚果？": "Before, if you wanted to fuse something like Sun Bomb, you had to pause time and quickly place Sunflower and Cherry Bomb, right?",
   "现在不需要了，点击阳光炸弹，直接种植，并立即消耗向日葵和樱桃炸弹的阳光和冷却": "Not anymore! Click Sun Bomb to plant it directly, immediately spending the sun and cooldown of Sunflower and Cherry Bomb.",
-
   "樱桃炸弹": "Cherry Bomb",
   "种植后立即生效，对3x3范围内僵尸造成灰烬伤害": "Takes effect immediately upon planting, dealing ash damage to zombies in a 3×3 area.",
   "樱桃大嘴花": "Cherry Chomper",
@@ -62,7 +61,7 @@
   "每损失500生命值，掉落25阳光": "Drops 25 sun every 500 HP lost.",
   "向日葵": "Sunflower",
   "定期生产阳光，为种植和融合提供资源。": "Periodically produces sun for planting and fusing.",
-  "超级大嘴花": "Super Chomper",
+  "超级大嘴花": "Chompzilla",
   "啃咬前方僵尸造成100伤害并回复100生命，随后吐出一枚造成40伤害的子弹。每40秒获得一次吞噬次数": "Bites zombies ahead for 100 dmg and heals 100 HP, then spits a 40-dmg bullet. Gains 1 swallow charge every 40s.",
   "超级机枪射手": "Super Gatling",
   "一轮射击可以发射6发豌豆\n通关支线-机枪超进化后，每次射击有1%概率触发大招，立即发射大量豌豆": "Fires 6 peas per volley.\nAfter clearing Side: Gatling Hyper-Evo, has a 1% chance per shot to trigger its ult.",
@@ -72,7 +71,6 @@
   "产量是普通向日葵的两倍": "Produces twice as much sun as a regular Sunflower.",
   "坚果墙": "Wall-nut",
   "用较高的生命值拖住僵尸": "Holds back zombies with high HP.",
-
   "铁桶僵尸": "Buckethead Zombie",
   "铁桶可以承受大量伤害。": "His bucket can absorb a large amount of damage.",
   "铁桶门僵尸": "Buckethead Screendoor",

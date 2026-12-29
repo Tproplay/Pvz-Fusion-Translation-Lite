@@ -1,0 +1,26 @@
+{
+  "aliases": {
+    "plant:903": [
+      "Ultimate Cherry Warlord",
+      "Cherry war lord",
+      "Cherry Warlord"
+    ]
+  },
+  "zh_aliases": {
+    "plant:903": []
+  },
+  "allowed_variants": {
+    "plant:903": []
+  },
+  "ignore": [],
+  "extra_terms": [
+    {
+      "id": "extra:example_mode",
+      "zh": "示例术语",
+      "canonical": "Example Term",
+      "zh_aliases": [],
+      "allowed_variants": [],
+      "aliases": []
+    }
+  ]
+}
