@@ -33,7 +33,14 @@
     ],
     "plant:957": [
       "Ultimate Ice God Melon-pult",
-      "Ultimate Winter God Melon"
+      "Ultimate Winter God Melon",
+      "Winter God Melon"
+    ],
+    "plant:966": [
+      "Ultimate Fire-Cabbage Cannon",
+      "Ultimate Fire Cabbage Cannon",
+      "Fire-Cabbage Cannon",
+      "Fire Cabbage Cannon"
     ],
     "plant:1013": [
       "Super Chomper"
@@ -43,7 +50,15 @@
       "Football Warlord Prime"
     ]
   },
-  "zh_aliases": {},
+  "zh_aliases": {
+    "plant:957": [
+      "冰神西瓜"
+    ],
+    "plant:966": [
+      "究极火菜炮",
+      "火菜炮"
+    ]
+  },
   "allowed_variants": {
     "plant:903": [
       "Cherrizillas"
