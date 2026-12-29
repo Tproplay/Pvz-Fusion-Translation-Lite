@@ -21,7 +21,7 @@ public sealed record PageSizeOption(int Size, string Label)
     public override string ToString() => Label;
 }
 
-public sealed class MainViewModel : INotifyPropertyChanged
+public sealed partial class MainViewModel : INotifyPropertyChanged
 {
     private readonly record struct EntryStatSnapshot(bool IsUntranslated, bool HasWarning, bool IsModified);
 
@@ -256,7 +256,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public IReadOnlyList<string> TableCategories { get; } = new[] { "All", "Strings", "Almanac", "Enums" };
     public IReadOnlyList<string> TextureFilterModes { get; } = new[] { "All", "Localized", "Fallback" };
     public IReadOnlyList<string> TextureZoomModes { get; } = new[] { "Fit", "100%", "200%" };
-    public IReadOnlyList<string> GlossaryCategories { get; } = new[] { "All", "Plant", "Zombie" };
+    public IReadOnlyList<string> GlossaryCategories { get; } = new[] { "All", "Plant", "Zombie", "Extra" };
     public IReadOnlyList<RichTagSuggestion> TagSuggestions { get; } = RichTextHelper.DefaultSuggestions;
     public IReadOnlyList<PageSizeOption> PageSizeOptions { get; } = new PageSizeOption[]
     {
@@ -307,6 +307,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             : string.Empty;
         _zenFollowCaret = _settings.ZenFollowCaret;
         _zenEditorFont = _settings.ZenEditorFont is "Mono" or "Proportional" ? _settings.ZenEditorFont : "Mono";
+        InitNameAuditSettings();
 
         _zenFieldLintDebounce = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
         _zenFieldLintDebounce.Tick += (_, _) =>
@@ -410,6 +411,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         ["Dashboard"] = "Dashboard",
         ["Editor"] = "String Tables",
         ["Search"] = "Search & Replace",
+        ["NameAudit"] = "Name Audit",
         ["Assets"] = "Textures",
         ["Build"] = "Build & Audit",
         ["Locales"] = "Locales",
@@ -782,6 +784,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(CanZenNavigateNextWarning));
             RebuildZenFields();
             OnPropertyChanged(nameof(SingleZenCard));
+            RefreshActiveEntryTermHints();
             RefreshInsertableTokens();
             EvaluateRegexTest();
             NotifyAlmanacPreview();
@@ -2914,6 +2917,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
 
         BuildGlossaryFromCache();
+        OnLocaleLoadedForAudit();
 
         var texList = _repo.ListTextureItems(SelectedLocale.Code);
         _localizedTextureCount = texList.Count(t => t.IsCustomized);
@@ -2990,6 +2994,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
         AddGlossaryFromAlmanac("almanac_plants", "Plant", ref _glossaryPlantCount);
         AddGlossaryFromAlmanac("almanac_zombies", "Zombie", ref _glossaryZombieCount);
+        MergeNameAuditEntitiesIntoGlossary(items);
 
         GlossaryEntries.ReplaceAll(items);
         OnPropertyChanged(nameof(GlossarySummaryLabel));
@@ -3014,6 +3019,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
             {
                 var overflowMsg = string.Join(" ", overflows.Select(kv => $"[{kv.Key}] {kv.Value}"));
                 msg = string.IsNullOrEmpty(msg) ? overflowMsg : $"{msg} {overflowMsg}";
+            }
+
+            if (_auditHighWarningsByEntry.TryGetValue(entry, out var auditWarn) && !string.IsNullOrEmpty(auditWarn))
+            {
+                msg = string.IsNullOrEmpty(msg) ? auditWarn : $"{msg} {auditWarn}";
             }
 
             entry.Warning = msg;
@@ -3449,6 +3459,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 EvaluateRegexTest();
                 NotifyAlmanacPreview();
                 RefreshLintSpans();
+                UpdateTermHintsLiveState(entry.TargetText);
             }
 
             // Debounced lint validation (~150 ms)
@@ -4240,6 +4251,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _settings.SearchCaseSensitive = FindReplaceCaseSensitive;
         _settings.SearchUseRegex = FindReplaceUseRegex;
         _settings.SearchLastTableId = SelectedGlobalSearchTableOption?.Table?.Id ?? string.Empty;
+        _settings.NameAuditReportPath = _nameAuditReportPath;
+        _settings.PythonExecutablePath = _pythonExecutablePath;
+        _settings.NameAuditIncludeLowConfidence = _nameAuditIncludeLowConfidence;
+        _settings.NameAuditLastLocale = _nameAuditLastLocale;
         SettingsService.Save(_settings);
     }
 

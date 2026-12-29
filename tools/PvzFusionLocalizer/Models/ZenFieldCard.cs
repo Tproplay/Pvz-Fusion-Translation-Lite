@@ -25,6 +25,7 @@ public sealed class ZenFieldCard : INotifyPropertyChanged
     private TagQuickFix? _tagQuickFix;
     private int _relativeOverflowLines;
     private int _absoluteOverflowLines;
+    private IReadOnlyList<TermHintChip> _termHints = Array.Empty<TermHintChip>();
 
     public required string FieldName { get; init; }
     public required string Label { get; init; }
@@ -292,6 +293,19 @@ public sealed class ZenFieldCard : INotifyPropertyChanged
     }
 
     public bool HasOverflow => _relativeOverflowLines > 0 || _absoluteOverflowLines > 0;
+
+    public IReadOnlyList<TermHintChip> TermHints
+    {
+        get => _termHints;
+        set
+        {
+            _termHints = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasTermHints));
+        }
+    }
+
+    public bool HasTermHints => _termHints.Count > 0;
 
     public string OverflowLabel
     {

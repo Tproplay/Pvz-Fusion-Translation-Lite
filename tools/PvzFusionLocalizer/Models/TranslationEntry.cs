@@ -19,6 +19,7 @@ public sealed class TranslationEntry : INotifyPropertyChanged
     private string _almanacInfo = string.Empty;
     private string _almanacIntroduce = string.Empty;
     private string _warning = string.Empty;
+    private string _auditInfoMessage = string.Empty;
     private bool _isModified;
     private bool _sourceHasCjk;
 
@@ -175,6 +176,20 @@ public sealed class TranslationEntry : INotifyPropertyChanged
     }
 
     public bool HasWarning => !string.IsNullOrEmpty(_warning);
+
+    public string AuditInfoMessage
+    {
+        get => _auditInfoMessage;
+        set
+        {
+            if (_auditInfoMessage == value) return;
+            _auditInfoMessage = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasAuditInfo));
+        }
+    }
+
+    public bool HasAuditInfo => !string.IsNullOrEmpty(_auditInfoMessage);
 
     public bool IsUntranslated
     {

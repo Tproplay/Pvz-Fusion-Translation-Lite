@@ -7,9 +7,12 @@ public sealed class GlossaryEntry : INotifyPropertyChanged
 {
     private string _targetName = string.Empty;
 
-    public required string Category { get; init; } // "Plant" or "Zombie"
+    public required string Category { get; init; } // "Plant", "Zombie", or "Extra"
     public required string SourceChinese { get; init; }
     public required string EnglishReference { get; init; }
+    public string EntityId { get; init; } = string.Empty;
+    public bool IsIgnored { get; init; }
+    public string AliasesSummary { get; init; } = string.Empty;
 
     public string TargetName
     {
@@ -32,7 +35,9 @@ public sealed class GlossaryEntry : INotifyPropertyChanged
             ? _targetName
             : (!string.IsNullOrWhiteSpace(EnglishReference) ? EnglishReference : SourceChinese);
 
-    public string BadgeText => IsLocalized ? Category : $"{Category} (EN)";
+    public string BadgeText =>
+        IsIgnored ? $"{Category} (ignored)"
+        : IsLocalized ? Category : $"{Category} (EN)";
 
     public event PropertyChangedEventHandler? PropertyChanged;
 

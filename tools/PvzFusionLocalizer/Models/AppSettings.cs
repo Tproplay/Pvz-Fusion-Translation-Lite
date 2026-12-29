@@ -57,4 +57,8 @@ public sealed class AppSettings
     public bool SearchCaseSensitive { get; set; } = false;
     public bool SearchUseRegex { get; set; } = false;
     public string SearchLastTableId { get; set; } = string.Empty;
+    public string NameAuditReportPath { get; set; } = string.Empty;
+    public string PythonExecutablePath { get; set; } = "python";
+    public bool NameAuditIncludeLowConfidence { get; set; } = false;
+    public string NameAuditLastLocale { get; set; } = string.Empty;
 }

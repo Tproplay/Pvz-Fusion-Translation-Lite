@@ -2534,6 +2534,136 @@ public partial class MainWindow : Window
         // Overflow is now measured synchronously against the English baseline in MainViewModel.EvaluateZenFieldOverflow.
     }
 
+    // --- Name Audit Findings & Term Hint Chips ---
+
+    private async void OnBrowseAuditReportClick(object sender, RoutedEventArgs e)
+    {
+        var dlg = new OpenFileDialog
+        {
+            Title = "Select Name Audit JSON Report",
+            Filter = "JSON Reports (*.json)|*.json|All Files (*.*)|*.*"
+        };
+        if (!string.IsNullOrEmpty(Vm.RepoRoot))
+        {
+            var reportsDir = Path.Combine(Vm.RepoRoot, "reports");
+            if (Directory.Exists(reportsDir)) dlg.InitialDirectory = reportsDir;
+        }
+        if (dlg.ShowDialog(this) == true)
+        {
+            await Vm.LoadNameAuditReportAsync(dlg.FileName);
+        }
+    }
+
+    private async void OnReloadAuditReportClick(object sender, RoutedEventArgs e)
+    {
+        await Vm.LoadNameAuditReportAsync();
+    }
+
+    private async void OnRunAuditClick(object sender, RoutedEventArgs e)
+    {
+        await Vm.RunNameAuditAsync();
+    }
+
+    private void OnCancelAuditClick(object sender, RoutedEventArgs e)
+    {
+        Vm.CancelNameAudit();
+    }
+
+    private void OnJumpAuditFindingClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is NameAuditFindingItem item)
+        {
+            if (Vm.JumpToAuditFinding(item))
+            {
+                Dispatcher.BeginInvoke(() =>
+                {
+                    if (Vm.IsZenMode) FocusActiveOrFirstZenEditor();
+                    else if (TargetEditorBox.IsVisible) TargetEditorBox.Focus();
+                });
+            }
+        }
+    }
+
+    private void OnApplyAuditFixClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is NameAuditFindingItem item)
+        {
+            Vm.ApplyNameAuditFix(item);
+        }
+    }
+
+    private void OnBatchFixAuditTableClick(object sender, RoutedEventArgs e)
+    {
+        var preview = Vm.PrepareHighConfidenceBatchForCurrentTable();
+        if (preview.Count == 0)
+        {
+            var note = preview.SkippedStale > 0
+                ? $"No fresh fixes available ({preview.SkippedStale} skipped as stale — reload/re-run audit)."
+                : "No fixable high-confidence findings in the current table.";
+            Vm.StatusMessage = note;
+            return;
+        }
+
+        var msg = $"Apply {preview.Count:N0} safe high-confidence fix(es) in \"{Vm.SelectedTable?.ShortName}\"?";
+        if (preview.SkippedStale > 0)
+        {
+            msg += $"\n({preview.SkippedStale:N0} stale finding(s) will be skipped.)";
+        }
+        if (preview.Samples.Count > 0)
+        {
+            msg += "\n\nSamples:\n" + string.Join("\n", preview.Samples);
+        }
+
+        if (ConfirmDialog.ConfirmDestructive(this, "Batch Fix High-Confidence Findings", msg, $"Apply {preview.Count:N0} Fixes"))
+        {
+            Vm.CommitHighConfidenceBatch(preview);
+        }
+    }
+
+    private void OnRevertAuditBatchClick(object sender, RoutedEventArgs e)
+    {
+        Vm.RevertLastAuditBatch();
+    }
+
+    private async void OnIgnoreAuditFindingClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is NameAuditFindingItem item)
+        {
+            await Vm.IgnoreNameAuditFindingAsync(item, "Accepted via workbench");
+        }
+    }
+
+    private void OnTermHintChipClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement fe || fe.Tag is not string canonical || string.IsNullOrEmpty(canonical))
+        {
+            return;
+        }
+        if (Vm.SelectedEntry == null || Vm.SelectedEntry.IsProtected) return;
+
+        TextBox? box = null;
+        if (Vm.IsZenMode && _activeZenFieldEditor != null && _activeZenFieldEditor.IsVisible)
+            box = _activeZenFieldEditor;
+        else if (_activeTagEditor != null && _activeTagEditor.IsVisible)
+            box = _activeTagEditor;
+        else if (TargetEditorBox.IsVisible)
+            box = TargetEditorBox;
+
+        if (box == null) return;
+
+        Vm.UndoService.EnsureInitialized(Vm.SelectedEntry, box.CaretIndex);
+        int start = box.SelectionStart;
+        int len = box.SelectionLength;
+        using (box.DeclareChangeBlock())
+        {
+            box.Select(start, len);
+            box.SelectedText = canonical;
+        }
+        box.CaretIndex = Math.Clamp(start + canonical.Length, 0, box.Text.Length);
+        box.Focus();
+        Vm.UndoService.RecordEdit(Vm.SelectedEntry, Vm.SelectedEntry.TargetText, box.CaretIndex, forceNewStep: true);
+    }
+
     private static IEnumerable<T> FindVisualChildren<T>(DependencyObject root) where T : DependencyObject
     {
         int count = VisualTreeHelper.GetChildrenCount(root);

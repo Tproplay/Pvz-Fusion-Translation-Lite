@@ -251,6 +251,24 @@
                             </StackPanel>
                         </RadioButton>
 
+                        <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Name Audit Findings"
+                                     IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=NameAudit}">
+                            <DockPanel LastChildFill="True">
+                                <Border DockPanel.Dock="Right" Background="{DynamicResource WarningSoftBrush}" CornerRadius="8" Padding="6,1"
+                                        Visibility="{Binding AuditHighCount, Converter={StaticResource IntPosToVis}}" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding AuditHighCount}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource WarningTextBrush}"
+                                               Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+                                </Border>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="M 9,2 L 16,15 H 2 Z M 9,7 V 10.5 M 9,12.7 V 13"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                          StrokeThickness="1.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="17" Height="17"/>
+                                    <TextBlock Text="Name Audit" VerticalAlignment="Center" Margin="10,0,0,0"
+                                               Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </RadioButton>
+
                         <RadioButton Style="{StaticResource NavRailItem}" GroupName="MainNav" ToolTip="Textures (Ctrl+4)"
                                      IsChecked="{Binding ActiveSection, Converter={StaticResource EqToBool}, ConverterParameter=Assets}">
                             <StackPanel Orientation="Horizontal">
@@ -942,6 +960,28 @@
                                                                      VerticalAlignment="Top"
                                                                      Visibility="{Binding IsModified, Converter={StaticResource BoolToVis}}"
                                                                      ToolTip="Modified (unsaved)"/>
+                                                            <Ellipse Width="7" Height="7" Fill="{DynamicResource Warn}" Margin="0,4.5,5,0"
+                                                                     VerticalAlignment="Top"
+                                                                     Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}"
+                                                                     ToolTip="{Binding Warning}"/>
+                                                            <Ellipse Width="6" Height="6" Fill="{DynamicResource InfoBrush}" Opacity="0.65" Margin="0,5,5,0"
+                                                                     VerticalAlignment="Top"
+                                                                     ToolTip="{Binding AuditInfoMessage}">
+                                                                <Ellipse.Style>
+                                                                    <Style TargetType="Ellipse">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                        <Style.Triggers>
+                                                                            <MultiDataTrigger>
+                                                                                <MultiDataTrigger.Conditions>
+                                                                                    <Condition Binding="{Binding HasAuditInfo}" Value="True"/>
+                                                                                    <Condition Binding="{Binding HasWarning}" Value="False"/>
+                                                                                </MultiDataTrigger.Conditions>
+                                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                            </MultiDataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Ellipse.Style>
+                                                            </Ellipse>
                                                             <TextBlock Text="{Binding EffectiveDisplayKey}"
                                                                        FontFamily="Cascadia Code, Consolas, monospace"
                                                                        FontSize="11.5"
@@ -1181,6 +1221,53 @@
                                                 </StackPanel>
                                             </Border>
                                         </Grid>
+
+                                        <Border DockPanel.Dock="Top" Margin="0,0,0,6"
+                                                Visibility="{Binding HasActiveEntryTermHints, Converter={StaticResource BoolToVis}}">
+                                            <ItemsControl ItemsSource="{Binding ActiveEntryTermHints}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <WrapPanel Orientation="Horizontal"/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Button Margin="0,0,5,4"
+                                                                Padding="6,2"
+                                                                FontSize="10.5"
+                                                                Cursor="Hand"
+                                                                Click="OnTermHintChipClick"
+                                                                Tag="{Binding Canonical}"
+                                                                ToolTip="{Binding TooltipText}">
+                                                            <Button.Style>
+                                                                <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                                                                    <Setter Property="Height" Value="22"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsMissing}" Value="True">
+                                                                            <Setter Property="BorderBrush" Value="{DynamicResource Warn}"/>
+                                                                            <Setter Property="Background" Value="{DynamicResource WarnSoft}"/>
+                                                                            <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Button.Style>
+                                                            <TextBlock Text="{Binding DisplayLabel}"/>
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </Border>
+
+                                        <Border DockPanel.Dock="Bottom"
+                                                Background="{DynamicResource InfoSoftBrush}"
+                                                BorderBrush="{DynamicResource InfoBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="{DynamicResource RadiusSm}"
+                                                Padding="8,3"
+                                                Margin="0,4,0,0"
+                                                Visibility="{Binding SelectedEntry.HasAuditInfo, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
+                                            <TextBlock Text="{Binding SelectedEntry.AuditInfoMessage}" Foreground="{DynamicResource InfoBrush}" FontSize="11" TextWrapping="Wrap"/>
+                                        </Border>
 
                                         <Border DockPanel.Dock="Bottom"
                                                 Background="{DynamicResource WarningSoftBrush}"
@@ -1770,6 +1857,42 @@
                                                                        MouseLeftButtonDown="OnZenFieldSourceStripClick"
                                                                        ToolTip="{Binding SourceText}"/>
                                                         </DockPanel>
+
+                                                        <!-- Term Hint Chips (from audit string_terms[]) -->
+                                                        <ItemsControl ItemsSource="{Binding TermHints}"
+                                                                      Margin="0,0,0,6"
+                                                                      Visibility="{Binding HasTermHints, Converter={StaticResource BoolToVis}}">
+                                                            <ItemsControl.ItemsPanel>
+                                                                <ItemsPanelTemplate>
+                                                                    <WrapPanel Orientation="Horizontal"/>
+                                                                </ItemsPanelTemplate>
+                                                            </ItemsControl.ItemsPanel>
+                                                            <ItemsControl.ItemTemplate>
+                                                                <DataTemplate>
+                                                                    <Button Margin="0,0,5,4"
+                                                                            Padding="6,2"
+                                                                            FontSize="10.5"
+                                                                            Cursor="Hand"
+                                                                            Click="OnTermHintChipClick"
+                                                                            Tag="{Binding Canonical}"
+                                                                            ToolTip="{Binding TooltipText}">
+                                                                        <Button.Style>
+                                                                            <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                                                                                <Setter Property="Height" Value="21"/>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsMissing}" Value="True">
+                                                                                        <Setter Property="BorderBrush" Value="{DynamicResource Warn}"/>
+                                                                                        <Setter Property="Background" Value="{DynamicResource WarnSoft}"/>
+                                                                                        <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Button.Style>
+                                                                        <TextBlock Text="{Binding DisplayLabel}"/>
+                                                                    </Button>
+                                                                </DataTemplate>
+                                                            </ItemsControl.ItemTemplate>
+                                                        </ItemsControl>
 
                                                         <!-- Field Card Body: Left Reference (38%) | Right Editor (62%), both stretch to max height -->
                                                         <Grid>
@@ -2453,6 +2576,218 @@
                                            Visibility="{Binding IsGlobalSearchEmpty, Converter={StaticResource BoolToVis}}"/>
                             </Grid>
                         </DockPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ========================================================= -->
+                <!-- SECTION: NAME AUDIT FINDINGS                              -->
+                <!-- ========================================================= -->
+                <Grid Visibility="{Binding ActiveSection, Converter={StaticResource EqToVis}, ConverterParameter=NameAudit}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Controls Card: Report Path, Run Audit, Filters, Counts -->
+                    <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding NameAuditLoadedMeta}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <Button Content="Revert Batch"
+                                            Style="{StaticResource SoftDangerButton}"
+                                            Click="OnRevertAuditBatchClick"
+                                            Height="28" Padding="10,0" FontSize="11.5" Margin="0,0,6,0"
+                                            Visibility="{Binding CanRevertLastAuditBatch, Converter={StaticResource BoolToVis}}"
+                                            ToolTip="Undo the last high-confidence batch fix"/>
+                                    <Button Content="Fix all high in current table"
+                                            Style="{StaticResource PrimaryButton}"
+                                            Click="OnBatchFixAuditTableClick"
+                                            Height="28" Padding="12,0" FontSize="11.5"
+                                            ToolTip="Apply all safe high-confidence fixes in the active String Table as one undoable batch"/>
+                                </StackPanel>
+                                <TextBlock Text="Terminology / Entity-Name Audit" FontSize="14.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <!-- Report file + Run Audit row -->
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" Text="Report:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBox Grid.Column="1" Text="{Binding NameAuditReportPath, UpdateSourceTrigger=PropertyChanged}" FontSize="12" Height="28" VerticalContentAlignment="Center" Margin="0,0,6,0" helpers:TextBoxPlaceholder.Text="reports/name_audit_en.json"/>
+                                <Button Grid.Column="2" Content="Browse…" Style="{StaticResource SecondaryButton}" Click="OnBrowseAuditReportClick" Height="28" Padding="10,0" Margin="0,0,6,0"/>
+                                <Button Grid.Column="3" Content="Reload" Style="{StaticResource SecondaryButton}" Click="OnReloadAuditReportClick" Height="28" Padding="10,0" Margin="0,0,10,0"/>
+
+                                <TextBlock Grid.Column="4" Text="Compare to:" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBox Grid.Column="5" Text="{Binding NameAuditCompareTo, UpdateSourceTrigger=PropertyChanged}" FontSize="12" Height="28" VerticalContentAlignment="Center" Margin="0,0,10,0" helpers:TextBoxPlaceholder.Text="git ref (optional)"/>
+
+                                <TextBlock Grid.Column="6" Text="Python:" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBox Grid.Column="7" Text="{Binding PythonExecutablePath, UpdateSourceTrigger=PropertyChanged}" FontSize="12" Height="28" VerticalContentAlignment="Center" Margin="0,0,6,0"/>
+
+                                <StackPanel Grid.Column="8" Orientation="Horizontal">
+                                    <Button Content="Run Audit" Style="{StaticResource AccentButton}" Click="OnRunAuditClick" IsEnabled="{Binding CanRunNameAudit}" Height="28" Padding="12,0"/>
+                                    <Button Content="Cancel" Style="{StaticResource SoftDangerButton}" Click="OnCancelAuditClick" Height="28" Padding="10,0" Margin="6,0,0,0" Visibility="{Binding IsNameAuditRunning, Converter={StaticResource BoolToVis}}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Filter & Summary Row -->
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="7,2" Margin="0,0,5,0">
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"><Run Text="Total "/><Run Text="{Binding AuditTotalCount, Mode=OneWay, StringFormat=N0}" FontWeight="Bold"/></TextBlock>
+                                    </Border>
+                                    <Border Background="{DynamicResource InfoSoftBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="7,2" Margin="0,0,5,0">
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource InfoBrush}"><Run Text="Visible "/><Run Text="{Binding AuditVisibleCount, Mode=OneWay, StringFormat=N0}" FontWeight="Bold"/></TextBlock>
+                                    </Border>
+                                    <Border Background="{DynamicResource WarningSoftBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="7,2" Margin="0,0,5,0">
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource WarningTextBrush}"><Run Text="High "/><Run Text="{Binding AuditHighCount, Mode=OneWay, StringFormat=N0}" FontWeight="Bold"/></TextBlock>
+                                    </Border>
+                                    <Border Background="{DynamicResource SuccessSoft}" CornerRadius="{DynamicResource RadiusSm}" Padding="7,2">
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource Success}"><Run Text="Fixable "/><Run Text="{Binding AuditFixableCount, Mode=OneWay, StringFormat=N0}" FontWeight="Bold"/></TextBlock>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBox Text="{Binding NameAuditSearchText, UpdateSourceTrigger=PropertyChanged}" Width="210" Height="26" FontSize="12" VerticalContentAlignment="Center" Margin="0,0,8,0" helpers:TextBoxPlaceholder.Text="Filter entity, file, key, reason…"/>
+                                    <TextBlock Text="Confidence:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                    <ComboBox ItemsSource="{Binding NameAuditConfidenceOptions}" SelectedItem="{Binding NameAuditConfidenceFilter}" Width="84" Height="26" FontSize="11.5" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Kind:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                    <ComboBox ItemsSource="{Binding NameAuditKindOptions}" SelectedItem="{Binding NameAuditKindFilter}" Width="118" Height="26" FontSize="11.5" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Locale:" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                    <ComboBox ItemsSource="{Binding NameAuditLocaleOptions}" SelectedItem="{Binding NameAuditLocaleFilter}" Width="72" Height="26" FontSize="11.5" Margin="0,0,10,0"/>
+                                    <CheckBox Content="Include low-confidence" IsChecked="{Binding NameAuditIncludeLowConfidence}" VerticalAlignment="Center" FontSize="11.5" Margin="0,0,10,0"/>
+                                    <CheckBox Content="Show baselined" IsChecked="{Binding NameAuditShowBaselined}" VerticalAlignment="Center" FontSize="11.5"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Status / Error Banner -->
+                    <StackPanel Grid.Row="1" Margin="0,0,0,8">
+                        <Border Background="{DynamicResource DangerSoftBrush}" BorderBrush="{DynamicResource DangerBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="10,6" Margin="0,0,0,6"
+                                Visibility="{Binding HasNameAuditError, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="{Binding NameAuditLastError}" Foreground="{DynamicResource DangerBrush}" FontSize="12" TextWrapping="Wrap"/>
+                        </Border>
+                        <TextBlock Text="{Binding NameAuditStatusMessage}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="2,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Virtualized Findings List (grouped inline by entity_id then file to keep full virtualization) -->
+                    <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="8">
+                        <ListBox ItemsSource="{Binding NameAuditFindings}"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 HorizontalContentAlignment="Stretch"
+                                 ScrollViewer.CanContentScroll="True"
+                                 VirtualizingStackPanel.IsVirtualizing="True"
+                                 VirtualizingStackPanel.VirtualizationMode="Recycling">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                    <Setter Property="Padding" Value="0"/>
+                                    <Setter Property="Margin" Value="0"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <!-- Inline Entity Group Header -->
+                                        <Border Background="{DynamicResource ElevatedBgBrush}"
+                                                CornerRadius="{DynamicResource RadiusSm}"
+                                                Padding="10,4"
+                                                Margin="0,8,0,2"
+                                                Visibility="{Binding IsFirstInEntityGroup, Converter={StaticResource BoolToVis}}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding EntityHeaderLabel}" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}"/>
+                                                <TextBlock Text="{Binding EntityId}" FontSize="10.5" FontFamily="Cascadia Code, Consolas, monospace" Foreground="{DynamicResource TextMutedBrush}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Inline File Sub-header -->
+                                        <TextBlock Text="{Binding File}"
+                                                   FontSize="11"
+                                                   FontFamily="Cascadia Code, Consolas, monospace"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   Margin="10,4,0,2"
+                                                   Visibility="{Binding IsFirstInFileGroup, Converter={StaticResource BoolToVis}}"/>
+
+                                        <!-- Finding Row -->
+                                        <Border BorderBrush="{DynamicResource BorderBrush}"
+                                                BorderThickness="0,0,0,1"
+                                                Padding="10,6">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Opacity" Value="1.0"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding InBaseline}" Value="True">
+                                                            <Setter Property="Opacity" Value="0.5"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsApplied}" Value="True">
+                                                            <Setter Property="Opacity" Value="0.55"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <DockPanel>
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                                                    <Button Content="Jump" Style="{StaticResource SecondaryButton}" Height="24" Padding="8,0" FontSize="11" Margin="0,0,4,0" Click="OnJumpAuditFindingClick" ToolTip="Open table, select row, and focus editor"/>
+                                                    <Button Content="Apply fix" Style="{StaticResource PrimaryButton}" Height="24" Padding="8,0" FontSize="11" Margin="0,0,4,0" Click="OnApplyAuditFixClick" Visibility="{Binding CanApplyFix, Converter={StaticResource BoolToVis}}" ToolTip="Apply safe suggested_value (staleness-checked &amp; undoable)"/>
+                                                    <Button Content="Ignore" Style="{StaticResource GhostButton}" Height="24" Padding="8,0" FontSize="11" Click="OnIgnoreAuditFindingClick" IsEnabled="{Binding CanIgnore}" ToolTip="Add exception to known_ok.json via audit_names.py --baseline-add"/>
+                                                </StackPanel>
+
+                                                <StackPanel>
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                                        <Border CornerRadius="{DynamicResource RadiusSm}" Padding="6,1" Margin="0,0,6,0">
+                                                            <Border.Style>
+                                                                <Style TargetType="Border">
+                                                                    <Setter Property="Background" Value="{DynamicResource InfoSoftBrush}"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsHigh}" Value="True">
+                                                                            <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                            <TextBlock Text="{Binding Confidence}" FontSize="10" FontWeight="Bold">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsHigh}" Value="True">
+                                                                                <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                        </Border>
+                                                        <Border Background="{DynamicResource ElevatedBgBrush}" CornerRadius="{DynamicResource RadiusSm}" Padding="6,1" Margin="0,0,6,0">
+                                                            <TextBlock Text="{Binding Kind}" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                        </Border>
+                                                        <TextBlock Text="{Binding ReplacementSummary}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text=" (applied)" FontSize="11" Foreground="{DynamicResource Success}" FontWeight="SemiBold" Visibility="{Binding IsApplied, Converter={StaticResource BoolToVis}}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text=" (baselined)" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Visibility="{Binding InBaseline, Converter={StaticResource BoolToVis}}" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding Reason}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding KeyPreview}" FontSize="10.5" FontFamily="Cascadia Code, Consolas, monospace" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
                     </Border>
                 </Grid>
 
