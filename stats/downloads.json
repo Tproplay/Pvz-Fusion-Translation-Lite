@@ -1,65 +1,65 @@
 {
   "schema_version": 1,
   "repo": "Tproplay/Pvz-Fusion-Translation-Lite",
-  "github_downloads": 42706,
-  "gdrive_downloads": 3305,
-  "total_downloads": 46011,
-  "updated_at": "2026-12-28T03:31:20Z",
+  "github_downloads": 45638,
+  "gdrive_downloads": 3479,
+  "total_downloads": 49117,
+  "updated_at": "2026-12-29T05:01:43Z",
   "releases": {
     "dev-tools": {
-      "total_downloads": 1181,
+      "total_downloads": 1431,
       "assets": {
         "PvzFusionLocalizer-v2.0-win-x64-net10.zip": {
           "current_asset_id": 946199054,
-          "current_downloads": 62,
+          "current_downloads": 95,
           "archived_downloads": 157,
-          "total_downloads": 219
+          "total_downloads": 252
         },
         "PvzFusionLocalizer-v2.0-win-x64-standalone.zip": {
           "current_asset_id": 946199057,
-          "current_downloads": 371,
+          "current_downloads": 588,
           "archived_downloads": 591,
-          "total_downloads": 962
+          "total_downloads": 1179
         }
       }
     },
     "v4.0.5": {
-      "total_downloads": 2174,
+      "total_downloads": 2225,
       "assets": {
         "BepInEx-Harmony-Fix-v4.0.5.zip": {
           "current_asset_id": 681790243,
-          "current_downloads": 165,
+          "current_downloads": 171,
           "archived_downloads": 0,
-          "total_downloads": 165
+          "total_downloads": 171
         },
         "PvZ-Fusion-4.0.5-English-Android.apk": {
           "current_asset_id": 681783305,
-          "current_downloads": 1285,
+          "current_downloads": 1316,
           "archived_downloads": 0,
-          "total_downloads": 1285
+          "total_downloads": 1316
         },
         "PvZ-Fusion-4.0.5-English-PC.zip": {
           "current_asset_id": 681772727,
-          "current_downloads": 724,
+          "current_downloads": 738,
           "archived_downloads": 0,
-          "total_downloads": 724
+          "total_downloads": 738
         }
       }
     },
     "v4.1": {
-      "total_downloads": 11417,
+      "total_downloads": 11452,
       "assets": {
         "PvZ-Fusion-4.1-English-Android.apk": {
           "current_asset_id": 757800574,
-          "current_downloads": 7856,
+          "current_downloads": 7885,
           "archived_downloads": 0,
-          "total_downloads": 7856
+          "total_downloads": 7885
         },
         "PvZ-Fusion-4.1-English-PC.zip": {
           "current_asset_id": 757796277,
-          "current_downloads": 3417,
+          "current_downloads": 3423,
           "archived_downloads": 0,
-          "total_downloads": 3417
+          "total_downloads": 3423
         },
         "PvZ-Fusion-Custom-Level-Converter.zip": {
           "current_asset_id": 750628513,
@@ -70,61 +70,61 @@
       }
     },
     "v4.2": {
-      "total_downloads": 25407,
+      "total_downloads": 28003,
       "assets": {
         "PvZ-Fusion-4.2-English-Android.apk": {
           "current_asset_id": 945644899,
-          "current_downloads": 1435,
+          "current_downloads": 2210,
           "archived_downloads": 6931,
-          "total_downloads": 8366
+          "total_downloads": 9141
         },
         "PvZ-Fusion-4.2-English-Enhanced-Android.apk": {
           "current_asset_id": 945643411,
-          "current_downloads": 1100,
+          "current_downloads": 1765,
           "archived_downloads": 4606,
-          "total_downloads": 5706
+          "total_downloads": 6371
         },
         "PvZ-Fusion-4.2-English-Enhanced-PC.zip": {
           "current_asset_id": 945628054,
-          "current_downloads": 885,
+          "current_downloads": 1369,
           "archived_downloads": 3825,
-          "total_downloads": 4710
+          "total_downloads": 5194
         },
         "PvZ-Fusion-4.2-English-PC.zip": {
           "current_asset_id": 945628290,
-          "current_downloads": 948,
+          "current_downloads": 1448,
           "archived_downloads": 4960,
-          "total_downloads": 5908
+          "total_downloads": 6408
         },
         "PvZ-Fusion-4.2-Persian-Android.apk": {
           "current_asset_id": 945637067,
+          "current_downloads": 120,
+          "archived_downloads": 0,
+          "total_downloads": 120
+        },
+        "PvZ-Fusion-4.2-Persian-Enhanced-Android.apk": {
+          "current_asset_id": 945637209,
+          "current_downloads": 127,
+          "archived_downloads": 0,
+          "total_downloads": 127
+        },
+        "PvZ-Fusion-4.2-Persian-Enhanced-PC.zip": {
+          "current_asset_id": 945627428,
+          "current_downloads": 63,
+          "archived_downloads": 0,
+          "total_downloads": 63
+        },
+        "PvZ-Fusion-4.2-Persian-PC.zip": {
+          "current_asset_id": 945626834,
           "current_downloads": 61,
           "archived_downloads": 0,
           "total_downloads": 61
         },
-        "PvZ-Fusion-4.2-Persian-Enhanced-Android.apk": {
-          "current_asset_id": 945637209,
-          "current_downloads": 79,
-          "archived_downloads": 0,
-          "total_downloads": 79
-        },
-        "PvZ-Fusion-4.2-Persian-Enhanced-PC.zip": {
-          "current_asset_id": 945627428,
-          "current_downloads": 51,
-          "archived_downloads": 0,
-          "total_downloads": 51
-        },
-        "PvZ-Fusion-4.2-Persian-PC.zip": {
-          "current_asset_id": 945626834,
-          "current_downloads": 38,
-          "archived_downloads": 0,
-          "total_downloads": 38
-        },
         "PvZ-Fusion-Custom-Level-Converter.zip": {
           "current_asset_id": 945824058,
-          "current_downloads": 46,
+          "current_downloads": 76,
           "archived_downloads": 442,
-          "total_downloads": 488
+          "total_downloads": 518
         }
       }
     },
@@ -183,11 +183,11 @@
     }
   },
   "gdrive_links": {
-    "releases-folder": 1129,
+    "releases-folder": 1198,
     "v4.2-android-enhanced": 113,
     "v4.2-android-lite": 125,
-    "v4.2-converter": 10,
-    "v4.2-folder": 1716,
+    "v4.2-converter": 11,
+    "v4.2-folder": 1820,
     "v4.2-pc-enhanced": 126,
     "v4.2-pc-lite": 86
   }
