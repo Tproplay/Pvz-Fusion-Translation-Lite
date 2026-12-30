@@ -4,6 +4,21 @@ A complete English and Persian translation release of **Plants vs. Zombies: Fusi
 
 ---
 
+## 🚨 Hotfix 8 (Dec 30, 2026)
+- **English Localization (`en`)**:
+  - Added the entity-name consistency audit system (`scripts/tools/audit_names.py`) with `glossary_overrides.json` and standardized drifted plant/zombie names to `high=0` (including **Cherrizilla**, **Kaledera Eruptor**, and **Maelonstorm**).
+  - Matched the exact `global-metadata.dat` key for the **Photon Splitter** / **Axion Orbiter** unlock string (`0ddebf5`).
+- **Persian Localization (`fa`)**:
+  - Matched the exact `global-metadata.dat` key for the **Photon Splitter** / **Axion Orbiter** unlock string (PR #28).
+  - Added Persian (`fa`) support and port map to the Custom Level Converter.
+- **Italian Localization (`it`)**:
+  - Added base Italian (`it`) localization scaffold with Teyliu 4.2 overlay and translated changelog/port map (not yet included in release binaries).
+- **Dev Tools & Automation**:
+  - Integrated terminology audit reports and `parallel_universe_monos.json` table into `PvzFusionLocalizer`.
+  - Updated `build-release.yml` to automatically increment the release title's hotfix number after a successful build.
+
+---
+
 ## 🚨 Hotfix 7 (Dec 26, 2026)
 - **English Localization (`en`)**:
   - Restored missing stats, traits, mechanics, and tips across **171** Zombie Almanac entries (`ZombieStringsTranslate.json`, PR #27).

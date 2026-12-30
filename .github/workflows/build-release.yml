@@ -36,6 +36,11 @@ on:
         required: true
         default: true
         type: boolean
+      bump_hotfix:
+        description: "Auto-increment Hotfix number in the GitHub Release title after all builds succeed"
+        required: false
+        default: true
+        type: boolean
       upload_to_gdrive:
         description: "Also upload built files to Google Drive (requires RCLONE_GDRIVE_CONFIG secret)"
         required: true
@@ -336,3 +341,38 @@ jobs:
                 --stats 10s
             fi
           done
+
+  bump-hotfix:
+    needs: build
+    if: success() && inputs.bump_hotfix
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Increment Hotfix number in GitHub Release title
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          CURRENT_TITLE="$(gh release view "$TAG" --json name --jq '.name')"
+          NEW_TITLE="$(CURRENT_TITLE="$CURRENT_TITLE" python3 - <<'PY'
+          import os, re
+
+          title = os.environ["CURRENT_TITLE"]
+          match = re.search(r'(?i)\bhotfix\s+(\d+)\b', title)
+          if match:
+              next_num = int(match.group(1)) + 1
+              prefix = match.group(0)[:match.start(1) - match.start(0)]
+              suffix = match.group(0)[match.end(1) - match.start(0):]
+              new_title = title[:match.start()] + f"{prefix}{next_num}{suffix}" + title[match.end():]
+          elif re.search(r'(?i)\(PC\s*&\s*Android\)', title):
+              new_title = re.sub(r'(?i)\(PC\s*&\s*Android\)', '(Hotfix 1 - PC & Android)', title, count=1)
+          else:
+              new_title = f"{title} (Hotfix 1)"
+          print(new_title)
+          PY
+          )"
+          echo "Updating release '$TAG' title: '$CURRENT_TITLE' -> '$NEW_TITLE'"
+          gh release edit "$TAG" --title "$NEW_TITLE"
