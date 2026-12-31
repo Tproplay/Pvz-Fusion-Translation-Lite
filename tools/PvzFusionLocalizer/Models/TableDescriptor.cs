@@ -10,6 +10,7 @@ public enum TableKind
     AlmanacPlants,
     AlmanacZombies,
     TravelBuffs,
+    DetailStrings,
     PlainText
 }
 

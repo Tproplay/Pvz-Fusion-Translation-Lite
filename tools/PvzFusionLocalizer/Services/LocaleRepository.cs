@@ -180,7 +180,7 @@ public sealed class LocaleRepository
             new() { Id = "strings_changelog", ShortName = "Changelog", DisplayName = "Changelog (changelog.txt)", Category = "Strings", RelativePath = "Strings/core/changelog.txt", Kind = TableKind.PlainText, DumpRelativePath = "changelog.txt", Description = "In-game version update changelog displayed on the main menu." },
             new() { Id = "almanac_plants", ShortName = "Plants Almanac & Names", DisplayName = "Plants Almanac & Names (LawnStrings + PlantType)", Category = "Almanac", RelativePath = "Almanac/LawnStringsTranslate.json", Kind = TableKind.AlmanacPlants, DumpRelativePath = "LawnStrings.json", Description = "Combined plant names (synced with PlantType), combat info, and flavor bios." },
             new() { Id = "almanac_zombies", ShortName = "Zombies Almanac & Names", DisplayName = "Zombies Almanac & Names (ZombieStrings + ZombieType)", Category = "Almanac", RelativePath = "Almanac/ZombieStringsTranslate.json", Kind = TableKind.AlmanacZombies, DumpRelativePath = "ZombieStrings.json", Description = "Combined zombie names (synced with ZombieType), stats, and flavor bios." },
-            new() { Id = "almanac_details", ShortName = "Detail Strings", DisplayName = "Detail Strings (DetailStringsTranslate.json)", Category = "Almanac", RelativePath = "Almanac/DetailStringsTranslate.json", Kind = TableKind.FlatDict, Description = "Almanac mechanics explanations and keyword tooltip entries." },
+            new() { Id = "almanac_details", ShortName = "Detail Strings", DisplayName = "Detail Strings (DetailStringsTranslate.json)", Category = "Almanac", RelativePath = "Almanac/DetailStringsTranslate.json", Kind = TableKind.DetailStrings, DumpRelativePath = "DetailStrings.json", Description = "Almanac mechanics explanations and keyword tooltip entries." },
         };
 
         var enumsDir = Path.Combine(LocalizationRoot, localeCode, "Enums");
@@ -269,6 +269,7 @@ public sealed class LocaleRepository
             TableKind.AlmanacPlants => LoadAlmanacEntries(dumpPath, enPath, targetPath, enTypePath, tgtTypePath, "plants", "seedType", localeCode),
             TableKind.AlmanacZombies => LoadAlmanacEntries(dumpPath, enPath, targetPath, enTypePath, tgtTypePath, "zombies", "theZombieType", localeCode),
             TableKind.TravelBuffs => LoadTravelBuffEntries(dumpPath, enPath, targetPath, localeCode),
+            TableKind.DetailStrings => LoadDetailStringsEntries(dumpPath, enPath, targetPath, protectedKeys, localeCode),
             TableKind.PlainText => LoadPlainTextEntry(dumpPath, enPath, targetPath),
             _ => new List<TranslationEntry>()
         };
@@ -294,6 +295,7 @@ public sealed class LocaleRepository
         {
             case TableKind.FlatDict:
             case TableKind.RegexDict:
+            case TableKind.DetailStrings:
                 SaveFlatDictEntries(targetPath, entries);
                 break;
             case TableKind.AlmanacPlants:
@@ -692,6 +694,82 @@ public sealed class LocaleRepository
                 WriteTextAtomic(tgtTypePath, JsonSerializer.Serialize(typeDict, JsonWriteOptions));
             }
         }
+    }
+
+    private static List<TranslationEntry> LoadDetailStringsEntries(
+        string? dumpPath,
+        string enPath,
+        string targetPath,
+        HashSet<string> protectedKeys,
+        string localeCode)
+    {
+        var dumpMap = new Dictionary<string, (string Type, string Text)>(StringComparer.Ordinal);
+        var dumpOrder = new List<string>();
+        if (dumpPath != null && File.Exists(dumpPath))
+        {
+            var root = JsonNode.Parse(File.ReadAllText(dumpPath, Encoding.UTF8))?.AsObject();
+            if (root?["details"] is JsonArray details)
+            {
+                foreach (var node in details)
+                {
+                    if (node is not JsonObject obj) continue;
+                    var title = obj["title"]?.GetValue<string>();
+                    if (string.IsNullOrEmpty(title)) continue;
+                    var type = obj["type"]?.GetValue<string>() ?? string.Empty;
+                    var text = obj["text"]?.GetValue<string>() ?? string.Empty;
+                    if (!dumpMap.ContainsKey(title))
+                    {
+                        dumpOrder.Add(title);
+                    }
+                    dumpMap[title] = (type, text);
+                }
+            }
+        }
+
+        var enDict = ReadFlatDict(enPath);
+        var targetDict = File.Exists(targetPath) ? ReadFlatDict(targetPath) : new Dictionary<string, string>(StringComparer.Ordinal);
+
+        // Preserve dump order, then append any extra keys present only in target or English files.
+        var orderedKeys = new List<string>(Math.Max(dumpOrder.Count, Math.Max(enDict.Count, targetDict.Count)));
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var k in dumpOrder)
+        {
+            if (seen.Add(k)) orderedKeys.Add(k);
+        }
+        foreach (var k in targetDict.Keys)
+        {
+            if (seen.Add(k)) orderedKeys.Add(k);
+        }
+        foreach (var k in enDict.Keys)
+        {
+            if (seen.Add(k)) orderedKeys.Add(k);
+        }
+
+        var list = new List<TranslationEntry>(orderedKeys.Count);
+        foreach (var key in orderedKeys)
+        {
+            enDict.TryGetValue(key, out var enVal);
+            targetDict.TryGetValue(key, out var tgtVal);
+
+            bool hasDump = dumpMap.TryGetValue(key, out var dumpItem);
+            string sourceVal = hasDump && !string.IsNullOrEmpty(dumpItem.Text) ? dumpItem.Text : key;
+            string displayKey = hasDump && !string.IsNullOrEmpty(dumpItem.Type)
+                ? $"{key} [{dumpItem.Type}]"
+                : key;
+
+            var entry = new TranslationEntry
+            {
+                Key = key,
+                DisplayKey = displayKey,
+                SourceChinese = sourceVal,
+                EnglishReference = enVal ?? string.Empty,
+                IsProtected = protectedKeys.Contains(key)
+            };
+            entry.SetTargetSilently(tgtVal ?? string.Empty);
+            entry.Warning = TranslationLinter.Validate(entry, TableKind.FlatDict, localeCode);
+            list.Add(entry);
+        }
+        return list;
     }
 
     private static List<TranslationEntry> LoadTravelBuffEntries(string? dumpPath, string enPath, string targetPath, string localeCode)
