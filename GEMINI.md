@@ -12,3 +12,4 @@
 - **Screenshots**: In `localization/untranslated_screenshot/`, delete only verified `.png` files—never subfolders.
 - **Protected Enums**: Never translate `Enum.Parse()`/reflection IDs (e.g., `localization/en/Strings/shooting_group_names.json`).
 - **Changelog**: Store English changelog in `localization/en/Strings/changelog.txt` (paired with `localization/Dumps/changelog.txt`), never in `translation_strings*.json`.
+- **PR Descriptions**: Never pass inline markdown/backticks/newlines via PowerShell strings (`--body "..."`). Always write the body to a UTF-8 file and use `gh pr create --body-file <path>` / `gh pr edit --body-file <path>`.
