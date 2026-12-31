@@ -29,7 +29,7 @@ def main() -> int:
         if wanted and data.m_Name not in wanted:
             continue
         raw = data.m_Script.encode("utf-8", "surrogateescape")
-        suffix = ".json" if raw.lstrip().startswith((b"{", b"[")) else ".txt"
+        suffix = ".json" if raw.lstrip().lstrip(b"\xef\xbb\xbf").lstrip().startswith((b"{", b"[")) else ".txt"
         out = args.output_dir / f"{data.m_Name}{suffix}"
         out.write_bytes(raw)
         manifest.append({"name": data.m_Name, "path_id": obj.path_id, "size": len(raw), "output": out.name})

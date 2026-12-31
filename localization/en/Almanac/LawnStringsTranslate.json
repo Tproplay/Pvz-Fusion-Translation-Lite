@@ -3958,7 +3958,7 @@
       "info": "<size=36>Glowver dispels fog and increases the Lumos level of Lumos plants present.\n\n<color=#99582a>Lumos System: </color><color=#8B0000>Gives 1 Lumos Level for Lumos plants in the entire field for 30 seconds.</color></size>",
       "cost": "<size=36>Fusion Recipe: <color=#8B0000>Plantern + Blover</color>",
       "source": {
-        "name": "流光三叶草",
+        "name": "流明三叶草",
         "introduce": "<color=#3D1400>“银烛秋光冷画屏，轻罗小扇扑流萤。”这是流光三叶草最喜欢的一句诗，从小就对萤火虫充满了兴趣的她常在夜晚的水边吹起微风，欣赏荧光从风中缓缓升起，又闪动着慢慢落回昏暗的草丛，如此美景也只有僵尸才会不解风情了。</color>",
         "info": "明亮的三叶草，可以暂时为全场提供光照等级。\n\n<color=#3D1400>融合配方：</color><color=red>三叶草+路灯花</color>\n<color=#3D1400>特点：</color><color=red>释放三叶草效果后，为全场提供1级光照，持续30秒</color>",
         "cost": ""
@@ -5323,7 +5323,7 @@
       "info": "<size=36>Lumos Umbrella can dispel fog and block bullets.\n\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Energy Limit: </color><color=#8B0000>2000</color>\n<color=black>Shield & Light Range: </color><color=#8B0000>3×3</color>\n<color=black>Special: <color=#99582a>Lumos System</color></color><color=#8B0000>\n<color=black>•</color> Provides 1 Lumos Level and dispels fog like a Plantern.\n<color=black>•</color> Consumes Energy to block projectiles. Each block consumes Energy within a 1.5-tile radius based on the damage of the projectile (excluding basketballs). Tridents cannot be blocked.\n<color=black>•</color> Restores (25 x Lumos Level) Energy every second, pausing to rest for 5 seconds when it is completely exhausted.\n<color=black>•</color> Reduces Energy first to absorb damage, where 5 Energy = 1 Toughness.\n<color=black>•</color> Umbrella knockback deals 40 damage.</color>",
       "cost": "<size=36>\nFusion Recipe: <color=#8B0000>Plantern + Umbrella Leaf</color>",
       "source": {
-        "name": "光叶保护伞",
+        "name": "流明保护伞",
         "introduce": "<color=#3D1400>透过迷雾，看破一切，她是伟大的先知，智慧的化身。神说要有光，“吾便遵神旨意，来至斯地，愿用这圣洁的光辉，救斯地之民于水火之中”。</color>",
         "info": "会提供并存储光照的力量，用于抵挡子弹和伤害。\n\n<color=#3D1400>融合配方：</color><color=red>叶子保护伞+路灯花</color>\n<color=#3D1400>韧性：</color><color=red>1000</color>\n<color=#3D1400>能量上限：</color><color=red>2000</color>\n<color=#3D1400>光照范围：</color><color=red>3×3,1级</color>\n<color=#3D1400>特点：①</color><color=red>出场时拥有2000点能量，每秒回复(25×光照等级)点能量。能量耗尽后，5秒内不能回复</color>\n<color=#3D1400>②</color><color=red>可消耗能量抵挡伤害，比率为5:1</color>\n<color=#3D1400>③</color><color=red>可消耗伤害值1倍的能量（能量不足时则消耗全部能量），抵挡半径1.5格内的僵尸方子弹</color>\n<color=#3D1400>④</color><color=red>伞类击退：伤害40</color>",
         "cost": ""
@@ -5453,7 +5453,7 @@
       "info": "<size=36>Lumos Pot is a Flower Pot that can be used as a small Plantern, providing 1 Lumos level for its tile.\n\n<color=black>Special: </color><color=#8B0000>Dispels a small patch of fog, providing 1 Lumos level for its tile.</color>",
       "cost": "<size=36>\nFusion Recipe: <color=#8B0000>Flower Pot > Plantern</color>",
       "source": {
-        "name": "流光花盆",
+        "name": "流明花盆",
         "introduce": "<color=#3D1400>流光花盆总是发出温暖的荧光，因此也经常被当成小夜灯。如果凑近观察，你还会发现盆的边缘上刻着一行小字呢，上面写着“萤火虫栖息地，请勿打扰。”</color>",
         "info": "可以当作小路灯的花盆，为本格提供光照等级。\n\n<color=#3D1400>融合配方：</color><color=red>花盆<sub>[底座]</sub>+路灯花</color>\n<color=#3D1400>光照范围：</color><color=red>1×1,1级</color>\n<color=#3D1400>特性：</color><color=red>可种裸地，低矮，载体</color>",
         "cost": ""
@@ -9573,7 +9573,7 @@
       "info": "<size=36>Fires a three-lane volley in its own lane and can self-replicate into adjacent lanes.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Traits: </color><color=#8B0000>Low-profile, Dense-plantable</color>\n<color=black>Special: </color><color=#8B0000>Every 1s, has a 1% chance to replicate a Triple Puff-shroom in the tile above or below.</color>",
       "cost": "<size=36>Fusion Recipe: <color=#8B0000>Puff-shroom [Base] + Threepeater</color>",
       "source": {
-        "name": "三线小喷菇",
+        "name": "三重小喷菇",
         "introduce": "<color=#3D1400>三线小喷菇无论到哪里都会带着那顶塞得鼓鼓的帽子，里面装满了随时准备和朋友们分享的美食。令人惊喜的是，他的朋友也同样准备了想和他分享的帽子。</color>",
         "info": "在本行输出三线火力。可以在邻行自我繁殖。\n\n<color=#3D1400>融合配方：</color><color=red>小喷菇<sub>[底座]</sub>+三线射手</color>\n<color=#3D1400>伤害：</color><color=red>20×3/1.5秒</color>\n<color=#3D1400>特性：</color><color=red>低矮，可密植</color>\n<color=#3D1400>特点：</color><color=red>每1秒有1%概率，在上格或下格繁殖一株三线小喷菇</color>",
         "cost": ""
@@ -9901,6 +9901,292 @@
         "introduce": "<color=#3D1400>“成长是一种修行，需要在毁灭中磨练，才能壮大身躯……”泰坦毁灭地刺如是说道，但是大家都知道，他长这么长只是因为他刚刚生吞了一个超长长蛋挞。\n</color>",
         "info": "自动填坑并增长体型与力量，用以承载巨型保龄驻场输出。\n<color=blue>泰坦毁灭坚果亚种</color>\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式抽取词条</color>\n<color=#3D1400>转换配方：</color><color=red>坚果←→地刺</color>\n<color=#3D1400>韧性：</color><color=red>64000，限伤4000</color>\n<color=#3D1400>伤害：</color><color=red>320/1秒</color>\n<color=#3D1400>特性：</color><color=red>低矮，可种裸地</color>\n<color=#3D1400>特点：①</color><color=red>攻击会施加余烬状态</color>\n<color=#3D1400>②</color><color=red>扎胎时，释放毁灭菇效果，伤害为攻击力的60倍</color>\n<color=#3D1400>③</color><color=red>不会被坑洞产生摧毁，在场时立即填平坑洞。每当填平坑洞或[可控核聚变]词条阻止坑洞产生时，场上成长度最低的泰坦毁灭地刺获得1次成长</color>\n<color=#3D1400>④</color><color=red>每次成长获得8000护盾。前200次成长，每次永久增加1点空间和15%攻击力</color>\n<color=#3D1400>⑤</color><color=red>初始拥有100点空间。剩余空间不小于占用时，截停接触的滚动坚果植物。点击可以释放截停物</color>\n<color=red>泰坦毁灭坚果和巨型坚果的占用为[100+成长值]；阳光、火焰帝果召唤物的占用初始为80，随其体型减速增长</color>\n<color=#3D1400>⑥</color><color=red>截停期间：截停物仍可伤害接触目标，但攻击力永久÷10，不可叠除。自身不会主动攻击，而是为截停物承伤，并使其伤害增加[2%攻击力]</color>\n<color=#3D1400>词条1：</color><color=red>超质量体：伤害翻倍，受伤减半</color>\n<color=#3D1400>词条2：</color><color=red>余烬之灵：解锁配方。本行有余烬状态的僵尸死亡时，有5%概率获得1次成长</color>",
         "cost": ""
+      }
+    },
+    {
+      "seedType": 315,
+      "name": "Cosmic Thunder-nut",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Wherever the nut rolls, nothing remains.\n\n<color=#4A2900>Usage Condition: </color><color=#8B0000>Mystery Mode</color>\n<color=black>Damage: </color><color=#8B0000>600/0.02s</color>\n<color=black>Speed: </color><color=#8B0000></color>\n<color=black>Special: </color><color=#8B0000>Immune to damage. No matter where it is planted, it starts from the bottom-left corner of the map and crushes every zombie it contacts in each lane. Can hit airborne zombies.</color>",
+      "cost": "",
+      "source": {
+        "name": "宇宙雷霆大坚果",
+        "introduce": "<color=#3D1400></color>",
+        "info": "坚果过境，摧枯拉朽。\n\n<color=#3D1400>使用条件：</color><color=red>神秘模式</color>\n<color=#3D1400>伤害：</color><color=red>600/0.02秒</color>\n<color=#3D1400>移速：</color><color=red></color>\n<color=#3D1400>特点：</color><color=red>免疫伤害。不论种植在何处，从地图左下角出发，碾压每行接触的僵尸，可对空</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1521,
+      "name": "Tri-Umbrella",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Wildly attacks surrounding zombies and plants.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Umbrella Leaf + Threepeater</color>\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>200</color>\n<color=black>Special: </color><color=#8B0000>When a zombie is within 0.5 tiles ahead, attacks 1 random tile in a 3×3 area every 0.2s, damaging all zombies and other plants on that tile (30 damage to plants).</color>",
+      "cost": "",
+      "source": {
+        "name": "三线保护伞",
+        "introduce": "<color=#3D1400></color>",
+        "info": "疯狂攻击周围的僵尸和植物。\n\n<color=#3D1400>融合配方：</color><color=red>叶子保护伞+三线射手</color>\n<color=#3D1400>韧性：</color><color=red>1000</color>\n<color=#3D1400>伤害：</color><color=red>200</color>\n<color=#3D1400>特点：</color><color=red>前方0.5格有僵尸时，每0.2秒随机攻击3×3范围随机1格，伤害该格所有僵尸和其他植物（对植物伤害30）</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1522,
+      "name": "Silver Cactus",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>A higher-damage Cactus.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Marigold</color>\n<color=black>Damage: </color><color=#8B0000>30/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Can spend 3000 Money to upgrade into Golden Cactus.</color>",
+      "cost": "",
+      "source": {
+        "name": "银仙人掌",
+        "introduce": "<color=#3D1400></color>",
+        "info": "伤害更高的仙人掌。\n\n<color=#3D1400>融合配方：</color><color=red>仙人掌+金盏花</color>\n<color=#3D1400>伤害：</color><color=red>30/1.5秒</color>\n<color=#3D1400>特点：</color><color=red>可消耗3000金钱，升级为<color=#6E5500>金仙人掌</color></color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1523,
+      "name": "Golden Cactus",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Its ultimate scatters giant spikes and permanently empowers its basic attacks.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When upgraded from Silver Cactus, casts its Ultimate once for free.\n<color=black>•</color> Basic attack projectiles gain bonuses based on the number of Ultimates cast (N):\n  · Size +10%N (max +50%)\n  · Damage +10N (max 5× Attack)\n  · Pierce +N (max 2)</color>\n<color=black>Ultimate: </color><color=#8B0000>Costs 3000 Money, 2s cooldown. Fires 30 giant golden spikes across ±45° ahead in 2 waves. Hits both air and ground, infinite pierce, each dealing 5× Attack damage.</color>",
+      "cost": "",
+      "source": {
+        "name": "金仙人掌",
+        "introduce": "<color=#3D1400></color>",
+        "info": "大招会散射大型尖刺，并永久增幅普通攻击的效果。\n\n<color=#3D1400>伤害：</color><color=red>40/1.5秒</color>\n<color=#3D1400>特点：①</color><color=red>由<color=#6E5500>银仙人掌</color>升级而来时，免费释放1次大招</color>\n<color=#3D1400>②</color><color=red>普通攻击的子弹会根据大招已释放次数N获得加成：</color>\n·大小+10%N，最多+50%\n·伤害+10N，加成后伤害最多为5倍攻击力\n·穿透次数+N，最多2次\n<color=#3D1400>大招：</color><color=red>消耗3000金钱，冷却2秒。向前方±45°范围分2轮散射共30发大金刺，该子弹可同时对空对地，无限穿透，每发伤害为5倍攻击力</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1524,
+      "name": "Three-Cactus",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Fires volleys of spikes down three lanes in a growing rhythm.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Threepeater</color>\n<color=black>Damage: </color><color=#8B0000>20×3×(1~9)/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles hit both air and ground. After each volley, fires +1 extra projectile per lane on the next attack; resets after reaching 9.</color>",
+      "cost": "",
+      "source": {
+        "name": "三线仙人掌",
+        "introduce": "<color=#3D1400></color>",
+        "info": "向三行按规律发射大量尖刺。\n\n<color=#3D1400>融合配方：</color><color=red>仙人掌+三线射手</color>\n<color=#3D1400>伤害：</color><color=red>20×3×(1~9)/1.5秒</color>\n<color=#3D1400>特点：</color><color=red>子弹可同时对空对地。每轮攻击后，下次在每行发射的子弹+1，增加到9个后重置该加成</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1525,
+      "name": "Suncactus",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Fires spikes that lodge into zombies, increasing damage taken and dropping Sun.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Sunflower</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Each zombie is impaled the first time it is hit. While impaled, it takes +10% damage and drops 1 Sun per 20 damage taken (10 for flying zombies). Detaches after dropping 25 total Sun.</color>",
+      "cost": "",
+      "source": {
+        "name": "仙人向日掌",
+        "introduce": "<color=#3D1400></color>",
+        "info": "发射尖刺扎在僵尸身上，使僵尸受伤增加并掉落阳光。\n\n<color=#3D1400>融合配方：</color><color=red>仙人掌+向日葵</color>\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>特点：</color><color=red>每只僵尸首次被该子弹命中时会被扎穿。期间受到的伤害提高10%，每受到到20点（飞行僵尸为10点）伤害掉落1点阳光，累计掉落25阳光后松脱</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1526,
+      "name": "Tangle Cactus",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Periodically drags airborne enemies underwater; the splash damages nearby zombies.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Tangle Kelp [Base] + Cactus</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Tangle Kelp's traits.\n<color=black>•</color> Can drown flying zombies in its lane; on splashdown, deals damage equal to the drowned zombie's toughness to zombies in a 1×3 area (10s cooldown).</color>",
+      "cost": "",
+      "source": {
+        "name": "仙人掌水草",
+        "introduce": "<color=#3D1400></color>",
+        "info": "定期将空中敌人拖入水下，溅起的水花还能伤害附近僵尸。\n\n<color=#3D1400>融合配方：</color><color=red>缠绕水草<sub>[底座]</sub>+仙人掌</color>\n<color=#3D1400>特点：①</color><color=red>拥有<color=#6E5500>缠绕水草</color>的特点</color>\n<color=#3D1400>②</color><color=red>能<color=#800080>溺死</color>本行的飞行僵尸，落水时对1×3范围僵尸造成等同于其韧性的伤害，该效果冷却10秒</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1527,
+      "name": "Cherry Cactus",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Attaches half-baked cherries to airborne enemies, turning them into bombers.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Cherry Bomb</color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Triggers a mini cherry explosion when hitting ground zombies.\n<color=black>•</color> Against airborne targets, attaches a half-baked cherry before dealing damage, causing the target to drop an explosive cherry to the ground every 1.5s; pierces targets that already have one attached. Both attachment and dropped cherry deal 80 damage (2× Attack).</color>",
+      "cost": "",
+      "source": {
+        "name": "樱桃仙人掌",
+        "introduce": "<color=#3D1400></color>",
+        "info": "能为空中敌人挂载特殊的半熟樱桃，使其变成“轰炸机”。\n\n<color=#3D1400>融合配方：</color><color=red>仙人掌+樱桃炸弹</color>\n<color=#3D1400>伤害：</color><color=red>40/1.5秒</color>\n<color=#3D1400>特点：①</color><color=red>子弹命中地面僵尸时释放<color=#800080>小型樱桃爆炸</color></color>\n<color=#3D1400>②</color><color=red>对空时，子弹会在伤害前挂载<color=#800080>半熟樱桃</color>，成功时使目标挂载期间每1.5秒向地面掉落一发爆炸樱桃；否则穿透已挂载的目标。挂载和掉落的樱桃伤害均为80（2倍攻击力）</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1528,
+      "name": "Flame Cactus",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Makes dying zombies turn tail and flee, leaving a burning trail behind them.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Jalapeno</color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles apply Scorched. When successful, once the target drops below its <u>critical HP threshold</u>, it flees off the right edge of the map at ~6 tiles/s, leaving a flame trail for 1s that deals 10 damage every 0.02s to zombies touching it.</color>",
+      "cost": "",
+      "source": {
+        "name": "火焰仙人掌",
+        "introduce": "<color=#3D1400></color>",
+        "info": "令僵尸濒死时掉头就跑，并留下尾焰灼烧沿途僵尸。\n\n<color=#3D1400>融合配方：</color><color=red>仙人掌+火爆辣椒</color>\n<color=#3D1400>伤害：</color><color=red>40/1.5秒</color>\n<color=#3D1400>特点：</color><color=red>子弹施加<color=#800080>红温状态</color>，成功时使目标在血量低于<u>临界值</u>时，以约6格/1秒的速度向右逃出地图，并在身后留下持续1秒的尾焰：每0.02秒对接触的僵尸造成10点伤害</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1529,
+      "name": "Garlic Cactus",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Spikes pierce garlicked zombies and directly inflict Poison on airborne targets.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Garlic</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> On hit, multiplies damage by (1 + Garlic stacks, max 5), then applies +1 Garlic stack.\n<color=black>•</color> Projectiles pierce zombies that already have Garlic stacks; hitting a flying zombie also applies 5s of Poison.</color>",
+      "cost": "",
+      "source": {
+        "name": "蒜仙人掌",
+        "introduce": "<color=#3D1400></color>",
+        "info": "尖刺能穿透被蒜值浸染的僵尸，对空时还可直接施加中毒。\n\n<color=#3D1400>融合配方：</color><color=red>仙人掌+大蒜</color>\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>特点：①</color><color=red>命中时，伤害提升至（1+蒜值，最高5）倍，然后赋予1点<color=#800080>蒜值</color></color>\n<color=#3D1400>②</color><color=red>子弹可穿透已有蒜值的僵尸，命中飞行僵尸额外施加5秒<color=#800080>中毒状态</color></color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1530,
+      "name": "Hypno Cactus",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Hypnotizes low-HP zombies, with a chance to summon a hypnotized Zomppelin bomber.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Hypno-shroom</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Prioritizes airborne targets. Once every 15s, can hypnotize a zombie below 25% HP (50% if airborne).\n<color=black>•</color> When bitten, hypnotizes the attacking zombie and reverts into a Cactus.\n<color=black>•</color> On successful hypnosis, 30% chance to summon a hypnotized Zomppelin on this tile.</color>",
+      "cost": "",
+      "source": {
+        "name": "魅惑仙人掌",
+        "introduce": "<color=#3D1400></color>",
+        "info": "子弹能魅惑残血僵尸，魅惑时还有概率召唤飞艇轰炸机。\n\n<color=#3D1400>融合配方：</color><color=red>仙人掌+魅惑菇</color>\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>特点：①</color><color=red>优先对空。每15秒一次，子弹能<color=#800080>魅惑</color>血量低于25%（对空时为50%）的僵尸</color>\n<color=#3D1400>②</color><color=red>被啃咬时<color=#800080>魅惑</color>该僵尸，随后自身退化为仙人掌</color>\n<color=#3D1400>③</color><color=red><color=#800080>魅惑</color>成功时，有30%概率在本格召唤一个魅惑的飞艇僵尸</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1531,
+      "name": "Cabbage Cactus",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Lobs cabbages that ricochet between airborne zombies for multiple hits.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Cabbage-pult</color>\n<color=black>Damage: </color><color=#8B0000>40+40×2/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Lobbed cabbages<sup>[1]</sup> prioritize airborne targets and bounce to the nearest flying zombie up to 10 times.\n[1]: Cannot be caught by Umbrella Kale or Midas Umbrella.</color>",
+      "cost": "",
+      "source": {
+        "name": "卷心菜仙人掌",
+        "introduce": "<color=#3D1400></color>",
+        "info": "发射的卷心菜能在空中僵尸身上弹射，造成多次伤害。\n\n<color=#3D1400>融合配方：</color><color=red>仙人掌+卷心菜投手</color>\n<color=#3D1400>伤害：</color><color=red>40+40×2/1.5秒</color>\n<color=#3D1400>特点：</color><color=red>投出的卷心菜<sup>[1]<sup>优先对空，且对空时可以弹射至最近的飞行僵尸身上，最多10次</color>\n<color=#3D1400>[1]</color><color=red>：不会被卷心菜保护伞、绿宝石伞承接</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1532,
+      "name": "Melon Cactus",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Lobs melons that pierce straight through airborne zombies, causing repeated splashes.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Melon-pult</color>\n<color=black>Damage: </color><color=#8B0000>40+80×2/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Lobbed melons<sup>[1]</sup> prioritize airborne targets, infinitely pierce airborne zombies while dealing splash damage (can hit ground), and hit ground zombies as they fall.\n[1]: Cannot be caught by Umbrella Kale or Midas Umbrella.</color>",
+      "cost": "",
+      "source": {
+        "name": "西瓜仙人掌",
+        "introduce": "<color=#3D1400></color>",
+        "info": "发射的西瓜能贯穿空中僵尸，造成多次溅射伤害。\n\n<color=#3D1400>融合配方：</color><color=red>仙人掌+西瓜投手</color>\n<color=#3D1400>伤害：</color><color=red>40+80×2/1.5秒</color>\n<color=#3D1400>特点：</color><color=red>投出的西瓜<sup>[1]<sup>优先对空，且对空时能无限穿透并造成溅射伤害（可对地），下落时可命中地表的僵尸</color>\n<color=#3D1400>[1]</color><color=red>：不会被卷心菜保护伞、绿宝石伞承接</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1533,
+      "name": "Tangle Sea-shroom",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Fires kelp shots that slow zombies; the very first shot drags a zombie straight under.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Sea-shroom + Tangle Kelp</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Full-lane range. Fires kelp projectiles that apply 1 Kelp stack to aquatic zombies on hit. The first projectile can drown a zombie on hit.</color>",
+      "cost": "",
+      "source": {
+        "name": "水草海蘑菇",
+        "introduce": "<color=#3D1400></color>",
+        "info": "发射水草子弹减速僵尸，第一发还能直接把僵尸拖入水下。\n\n<color=#3D1400>融合配方：</color><color=red>海蘑菇+缠绕水草</color>\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>特点：</color><color=red>射程整行。发射水草子弹，命中时对水生僵尸赋予1点<color=#800080>水草值</color>。首发子弹命中时，可<color=#800080>溺死</color>僵尸</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 5011,
+      "name": "Golden Melon Tri-pult",
+      "introduce": "<align=left><size=36>",
+      "info": "<size=36>Spends vast wealth on its Ultimate, linking nearby cannons to summon a golden satellite.\n\n<color=#4A2900>Usage Condition: </color><color=#8B0000>Odyssey Mode (Purchase Recipe)</color>\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Golden Melon + Melon Tri-pult</color>\n<color=black>Damage: </color><color=#8B0000>180×3/2.25s</color>\n<color=black>Ultimate: </color><color=#8B0000>Requires at least 6000 Money. Spends [50% current Money + 3000], 2s cooldown. Causes every Golden Melon Tri-pult in a 3×3 area to cast its Ultimate for free, launching a flare:\n· Summons a Satellite for 18s.\n· If already summoned, refreshes duration and grants +22% damage and +18% attack speed (max 8 stacks).\nSatellite: Lasts 18s. Drops a golden melon on a random zombie every 0.45s, dealing 1500 damage in a 1.5-tile radius (ignores zombie height). Damage multiplier increases to √(Money spent ÷ 6000), using the highest-cost flare.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Windfall from Above: Satellite damage ×3.\n2. Megamelon Satellite: Every 3rd flare switches the Satellite to giant golden melons (damage ×6, half attack speed, 2.5-tile splash radius).</color>",
+      "cost": "",
+      "source": {
+        "name": "究极金西瓜炮手",
+        "introduce": "<color=#3D1400></color>",
+        "info": "大招能消耗巨额财富，联动炮手召唤卫星，降下泼天富贵。\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式购买配方</color>\n<color=#3D1400>融合配方：</color><color=red>金西瓜投手+三线西瓜炮手</color>\n<color=#3D1400>伤害：</color><color=red>180×3/2.25秒</color>\n<color=#3D1400>大招：</color><color=red>至少需要6000金钱。消耗[50%当前金钱+3000]金钱，冷却2秒。使3×3范围每个究极金西瓜炮手免费释放大招，发射一发信号弹：\n·召唤卫星，持续18秒\n·若卫星已被召唤，刷新持续时间，并使其伤害+22%、攻速+18%，该加成最多8次\n卫星：持续18秒，每0.45秒随机向场上僵尸投下1发金西瓜，对半径1.5格范围造成1500伤害，无视僵尸身位。伤害倍率会提升至[消耗金钱÷6000)的平方根]倍，以消耗最高的信号弹为准</color>\n<color=#3D1400>词条1：</color><color=red><color=#8B5A2B>天降横财：</color>卫星伤害×3</color>\n<color=#3D1400>词条2：</color><color=red><color=#8B5A2B>巨瓜卫星：</color>每第3发信号弹使卫星转为发射巨型金瓜，伤害×6，攻速减半，溅射半径增至2.5格</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1534,
+      "name": "Scaredy Cactus",
+      "introduce": "<align=left><size=36><color=black>Many Scaredy-shrooms admire Scaredy Cactus for never ducking down in fear of zombies—truth is, he's even more cowardly than all of them. The only reason he doesn't duck any lower is that normal Scaredy-shrooms' standing height is already the lowest he can shrink to.</color>",
+      "info": "<size=36>Gains attack speed against ground foes, and gains damage plus knockback when afraid or targeting air.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Scaredy-shroom + Cactus</color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> On the ground, gains +5% attack speed per attack (max +150%).\n<color=black>•</color> When afraid or a flying zombie is ahead, enters Anti-Air Mode: gains an extra +5% damage per attack (up to 100 damage, 5× Attack). Bonus is halved upon exiting Anti-Air Mode.\n<color=black>•</color> After entering Anti-Air Mode, attacks can knock back zombies.</color>",
+      "cost": "",
+      "source": {
+        "name": "仙人掌胆小菇",
+        "introduce": "<color=#3D1400>许多胆小菇都对仙人掌胆小菇面对僵尸不会害怕到缩头的勇敢感到敬畏，但仙人掌胆小菇事实上比任何胆小菇都要胆小。他之所以不会害怕到缩头，只是因为别的胆小菇站着的高度就已经是他缩头能缩到的极限高度了。</color>",
+        "info": "对地时增长攻速，对空和害怕时增长伤害并获得击退能力。\n\n<color=#3D1400>融合配方：</color><color=red>胆小菇+仙人掌</color>\n<color=#3D1400>伤害：</color><color=red>40/1.5秒</color>\n<color=#3D1400>特点：①</color><color=red>在地面时，每次攻击获得5%攻速加成，最多因此获得150%</color>\n<color=#3D1400>②</color><color=red>害怕或前方有飞行僵尸时，进入对空模式：每次攻击额外获得5%伤害加成，最高提升至100点（5倍攻击力）\n脱离对空模式时，该加成减半</color>\n<color=#3D1400>③</color><color=red>进入过对空模式后，能<color=#800080>击退</color>僵尸</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1535,
+      "name": "Torch Cactus",
+      "introduce": "<align=left><size=36><color=black>Desert cacti evolved tough skin and water-storing stems to survive drought. This special cactus goes a step further, converting stored energy into fuel in extreme conditions—add a little tinder and it becomes a living torch. Just don't let it burn too long, or all you'll get is green dye.</color>",
+      "info": "<size=36>Ignites spikes and turns peas into anti-air spikes.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Torchwood + Cactus</color>\n<color=black>Special: </color><color=#8B0000>Modifies passing projectiles:\n· Peas: Transformed into spikes hitting both ground and air.\n· Spikes<sup>[1]</sup>: Ignited, +30 damage, hitting both ground and air.\n[1]: Includes Cherry and Jalapeno spikes; cactus plants firing these no longer need to stretch tall.</color>",
+      "cost": "",
+      "source": {
+        "name": "仙人掌火炬树桩",
+        "introduce": "<color=#3D1400>沙漠中的仙人掌为了适应干旱环境，演化出了储存能量的茎干与坚韧的表皮。而这种特殊的仙人掌则更进一步，在极端情况下能将自身储存的能量转化为可燃物质，只要添些燃料，就能化为火炬，以燃烧的能量为生——就是别烧得太久，不然最后只会得到一份绿色染料。</color>",
+        "info": "能点燃尖刺子弹，还能将豌豆转化为对空尖刺。\n\n<color=#3D1400>融合配方：</color><color=red>火炬树桩+仙人掌</color>\n<color=#3D1400>特点：</color><color=red>影响经过的特定子弹：\n·豌豆：变成尖刺，同时对地对空\n·尖刺<sup>[1]</sup>：点燃，伤害+30，同时对地对空</color>\n<color=#3D1400>[1]</color><color=red>：包括樱桃尖刺、辣椒尖刺，能发射这类子弹的仙人掌类植物不需要再伸长</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1536,
+      "name": "Lily Spikeweed",
+      "introduce": "<align=left><size=36><color=black>Ever since it grew spikes for self-defense, no plant dared stand on this lily pad again. Lonely, it tried nudging its spikes to greet passing zombies, only to be ignored. It thought it would be alone forever—until it heard of a kindred spirit on land, and decided to visit someday.</color>",
+      "info": "<size=36>A Spikeweed that cannot pop tires, dealing double damage near water.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Spikeweed [Base] + Lily Pad</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Traits: </color><color=#8B0000>Low-profile</color>\n<color=black>Special: </color><color=#8B0000>Cannot pop tires. Damage ×2 when a water tile or a wet Sea Pot is within a 3×3 area.</color>",
+      "cost": "",
+      "source": {
+        "name": "睡莲地刺",
+        "introduce": "<color=#3D1400>自从长出了尖刺用于自卫，再也没有植物敢在这片莲叶的上方停留。不甘寂寞的他尝试挑动尖刺向路过的僵尸打招呼，却发现他们也不理自己。他本以为自己要一直孤独下去，直到她听说岸上有个同病相怜的伙伴，因此他打算哪天到陆地上看看。</color>",
+        "info": "无法扎胎的地刺，靠近水源时伤害会提高。\n\n<color=#3D1400>融合配方：</color><color=red>地刺<sub>[底座]</sub>+睡莲</color>\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>特性：</color><color=red>低矮</color>\n<color=#3D1400>特点：</color><color=red>无法施加扎胎。3×3范围有水路格子或处于湿润状态的<color=#6E5500>海蘑菇花盆</color>时，伤害×2</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1537,
+      "name": "Aquatic Lily Spikeweed",
+      "introduce": "<align=left><size=36><color=black>As far as Aquatic Lily Spikeweed is concerned, most zombies mean well—after all, none of them have ever attacked it. That's really only because its spikes are so soft that passing zombies mistake it for a massage mat.</color>",
+      "info": "<size=36>An aquatic Spikeweed that cannot pop tires.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Lily Pad [Base] + Spikeweed</color>\n<color=black>Damage: </color><color=#8B0000>60/1s</color>\n<color=black>Traits: </color><color=#8B0000>Aquatic, Low-profile</color>\n<color=black>Special: </color><color=#8B0000>Cannot pop tires.</color>",
+      "cost": "",
+      "source": {
+        "name": "睡莲水刺",
+        "introduce": "<color=#3D1400>在睡莲水刺看来，绝大多数僵尸对植物还是心存善念的，毕竟他过去从未有过被僵尸主动攻击的经历——虽然那单纯只是因为他的刺实在是太软了，以至于路过的僵尸都把他当成了按摩垫而已。</color>",
+        "info": "无法扎胎的水生地刺。\n\n<color=#3D1400>融合配方：</color><color=red>睡莲<sub>[底座]</sub>+地刺</color>\n<color=#3D1400>伤害：</color><color=red>60/1秒</color>\n<color=#3D1400>特性：</color><color=red>水生，低矮</color>\n<color=#3D1400>特点：</color><color=red>无法施加扎胎</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1538,
+      "name": "Squash Scaredy-shroom",
+      "introduce": "<align=left><size=36><color=black>After training with Uncle Squash for a whole year, Squash Scaredy-shroom is still terrified of zombies—but now he knows how to send them screaming away: by slamming mini squashes straight onto their pinky toes.</color>",
+      "info": "<size=36>Fires bouncing squashes, and spawns mini squashes to smash nearby zombies when afraid.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Scaredy-shroom + Squash</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Fires bouncing squash projectiles. When afraid, spawns a single-use mini squash every 1.5s to smash the nearest zombie for 225 damage.</color>",
+      "cost": "",
+      "source": {
+        "name": "窝瓜胆小菇",
+        "introduce": "<color=#3D1400>在跟窝瓜叔叔训练了一整年后，虽然窝瓜胆小菇依然很怕僵尸，但他已经知道该如何让僵尸尖叫着从身边跑开了——那就是拿迷你窝瓜猛砸僵尸的小脚趾。</color>",
+        "info": "发射弹跳窝瓜，害怕时会产生迷你窝瓜重击近处僵尸。\n\n<color=#3D1400>融合配方：</color><color=red>胆小菇+窝瓜</color>\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>特点：</color><color=red>发射弹跳窝瓜子弹。害怕时，每1.5秒产生一个迷你窝瓜（只能砸击一次）攻击最近的僵尸，造成225伤害</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 1539,
+      "name": "Cactus Chomper",
+      "introduce": "<align=left><size=36><color=black>\"Ground zombies taste way too earthy—I should grab one from the sky to cleanse my palate... wait, sky zombies are too soggy! Better eat another ground one to balance it out.\" Cactus Chomper enjoys this endless feast every day, all thanks to his daily stretching routine.</color>",
+      "info": "<size=36>Has two stomachs for digesting zombies: one for the sky, and one for the ground.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Chomper + Cactus</color>\n<color=black>Damage: </color><color=#8B0000>Instant kill (devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=black>Special: </color><color=#8B0000>Can devour flying zombies without occupying its normal ground digestion timer.</color>",
+      "cost": "",
+      "source": {
+        "name": "仙人掌大嘴花",
+        "introduce": "<color=#3D1400>“地面上的僵尸土腥味太重，应当吃些天上的用于缓解……可天上的僵尸口感湿软无力，或许要再吃些地上的中和一下？”仙人掌大嘴花每天就在这样的循环中享受着天地赐予的无尽盛宴，能这样还得归功于他之前坚持做拉伸训练。</color>",
+        "info": "拥有两个消化僵尸的胃袋，一个空之袋，一个陆之袋。\n\n<color=#3D1400>融合配方：</color><color=red>大嘴花+仙人掌</color>\n<color=#3D1400>伤害：</color><color=red>秒杀（吞食）</color>\n<color=#3D1400>消化时间：</color><color=red>40秒</color>\n<color=#3D1400>特点：</color><color=red>可吞食飞行僵尸，且不占用正常吞食的消化时间</color>",
+        "cost": ""
+      }
+    },
+    {
+      "seedType": 45,
+      "name": "Arc Scallion",
+      "introduce": "<align=left><size=36><color=black>Electric arcs flicker gently at the tips of its leaves. Don't touch—it'll numb you.</color>",
+      "info": "<size=36>Unleashes a full-column surge of electricity that chains between zombies, dealing damage and paralyzing them.\n\n<color=black>Damage: </color><color=#8B0000>600 (single-use)</color>\n<color=black>Range: </color><color=#8B0000>Entire column</color>\n<color=black>Special: </color><color=#8B0000>Shocks apply Paralyzed. Each target shocked inside the range chains lightning to the nearest unhit target outside it.</color>\n<color=black>Paralyzed: </color><color=#8B0000>Immobilizes the target for 0.5s. Duration ×5 against iron-bearing and mechanical enemies.</color>",
+      "cost": "<size=36>Cost: <color=#8B0000>50</color>\nRecharge: <color=#8B0000>30s</color>",
+      "source": {
+        "name": "电弧葱",
+        "introduce": "<color=#3D1400>叶尖的电弧总在轻轻摇曳。别碰，会麻。</color>",
+        "info": "释放整列电流，产生连锁电击，伤害并麻痹僵尸。\n\n<color=#3D1400>伤害：</color><color=red>600（一次性）</color>\n<color=#3D1400>范围：</color><color=red>本列</color>\n<color=#3D1400>特点：</color><color=red>电击会施加<color=#800080>麻痹状态</color>。每次电击范围内的目标，都会连锁电击范围外最近的目标（不重复）</color>\n<color=#3D1400>麻痹状态：</color><color=red>使目标无法行动0.5秒。对携带铁器的敌人和机械类敌人的影响时间×5</color>",
+        "cost": "花费：<color=red>50</color>\n冷却时间：<color=red>30秒</color>"
       }
     }
   ]

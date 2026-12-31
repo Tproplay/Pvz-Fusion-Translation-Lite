@@ -116,7 +116,7 @@
       "introduce": "<align=left><size=36><color=black>Black suit, black hat—he's not here for a funeral. He's just a dancer, and you can call him Michael Zombie.</color>",
       "info": "<size=36>Leads the charge with his ultimate dance moves.\n\n<color=black>Toughness: </color><color=#4B0082>720</color>\n<color=black>Traits: </color><color=#4B0082>Enters with a moonwalk and summons 4 Dancing Pole Vaulters around him. When a partner dies, summons replacements after 4 forward dance steps to keep 4 active. Does not summon while eating.</color>",
       "source": {
-        "name": "舞王僵尸",
+        "name": "黑衣舞王僵尸",
         "introduce": "<color=#3D1400>黑色的西装，黑色的帽子，他不从事殡葬行业，他只是个舞者，一个很酷的舞者，你可以叫他Michael Jackson。\n</color>",
         "info": "向传奇舞王迈克尔·杰克逊致敬！经典太空步入场。\n\n<color=#3D1400>韧性：</color><color=red>720</color>\n<color=#3D1400>特点：</color><color=red>太空步入场，在周围召唤4个舞王撑杆僵尸。有伙伴死亡时，在4个前进舞步后召唤，补齐4个伙伴。啃咬时不会召唤</color>"
       }
@@ -292,7 +292,7 @@
       "introduce": "<align=left><size=36><color=black>The Zomppelin, Dr. Edgar's latest creation, is quickly becoming the zombies' trusted ally. Speculation abounds about who will pilot this powerful weapon—perhaps the imp or even the airship itself? \"It's just a balloon,\" Dr. Edgar remarked. \"Zombies need to keep up with the times. I'm even considering turning it into a drone to avoid embarrassment when defeated by plants.\"</color>",
       "info": "<size=36>Drops deadly bombs as it flies over your plants.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Damage: </color><color=#4B0082>500</color>\n<color=black>Speed: </color><color=#4B0082>Very Slow</color>\n<color=black>Properties: </color><color=#4B0082>Flying</color>\n<color=black>Traits: </color><color=#4B0082>Slowly pushed back ~0.5 tiles by Blover effects. Drops a bomb every 3s directly below, dealing Jack-in-the-Box explosion damage. Crashes after being hit 10 times by Magnet Cactus or Magnetar projectiles.</color>",
       "source": {
-        "name": "飞艇僵尸",
+        "name": "玩偶匣飞艇僵尸",
         "introduce": "<color=#3D1400>飞艇是埃德加博士的最新力作，它出现后很快成为了僵尸们的得力助手，僵尸们都在猜测到底是谁有机会驾驶这架强大的武器。也许是小鬼，也许飞艇本身就是一只僵尸？\n“气球而已。”埃德加博士说道，“僵尸也要与时俱进。我正在考虑把我的飞艇也变成无人机。”这样他就不会在被植物打败时露出狼狈模样了。\n</color>",
         "info": "慢速飞行，向下方的植物投下玩偶匣炸弹。\n\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>伤害：</color><color=red>500</color>\n<color=#3D1400>移速：</color><color=red>极慢</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：</color><color=red>受到三叶草效果会被缓慢击退约半格。每3秒向下方投下炸弹，造成玩偶匣爆炸伤害。被磁力仙人掌、究极杨桃大帝子弹击中10次后坠机</color>"
       }
@@ -787,7 +787,7 @@
       "introduce": "<align=left><size=36><color=black>Hard to believe such a small speedboat could have serious leaks. What else do you expect when you don't commission Gfish Corps? But no worries — the manufacturer has an excellent fix: convert it into a hovercraft! Fuel consumption is higher, but premium fuel is also available.</color>",
       "info": "<size=36>Skims across water at high speed; collides with plants and ejects the driver before self-destruction.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Speed: </color><color=#4B0082>Fast</color>\n<color=black>Properties: </color><color=#4B0082>Crushing</color>\n<color=black>Traits: </color><color=#4B0082>Self-destructs upon hitting a plant, ejecting the driver (an Imp) onto nearby land beforehand.</color>",
       "source": {
-        "name": "机械鸡小鬼快艇",
+        "name": "鸡快艇",
         "introduce": "<color=#3D1400>很难相信这么小的快艇居然能出现严重的漏水问题，这就是图便宜不托付给机鱼公司制造的后果。不过没关系，制造方还有优秀的补救措施：将快艇改造为低空飞行器！燃油用量高了点也没关系，制造方还有优质燃油出售。\n</color>",
         "info": "驾驶快艇在水上飞驰，碰瓷植物后弃船逃逸。\n\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>移速：</color><color=red>快</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>撞到植物后自毁，并提前将驾驶员（小鬼僵尸）弹射至附近地面</color>"
       }
@@ -2666,6 +2666,138 @@
         "name": "僵尸海豚",
         "introduce": "<color=#3D1400>\n</color>",
         "info": "被投到地里无法挣脱，但潮湿的气息证明其仍存活。\n\n<color=#3D1400>韧性：</color><color=red>600</color>\n<color=#3D1400>移速：</color><color=red>不会移动</color>\n<color=#3D1400>特点：</color><color=red>免疫击退。为半径1格内的植物施加潮湿状态</color>"
+      }
+    },
+    {
+      "theZombieType": 402,
+      "name": "Disco Zombie",
+      "introduce": "<align=left><size=36><color=black>Disco Zombie's latest album, \"Wah Braaainz Ahp Ahp\", is skyrocketing up the undead charts.</color>",
+      "info": "<size=36>Any resemblance between Disco Zombie and persons living or dead is purely coincidental.\n\n<color=black>Toughness: </color><color=#4B0082><u>720</u>+?<sup>[Type I]</sup></color>\n<color=black>Speed: </color><color=#4B0082>Fast, Slow after summoning</color>\n<color=black>Special: </color><color=#4B0082>Enters with a moonwalk and summons 4 Backup Dancers around him. Whenever a dancer falls, replenishes all 4 after 4 forward dance steps. Won't summon while biting. Spawns with a chance of wearing one of: Cone (370), Bucket (1100), or Football Helmet (1400). Higher stage progress increases armor odds and tier.</color>\n<color=black>Spotlight effects can be toggled off in Settings.</color>",
+      "source": {
+        "name": "舞王僵尸",
+        "introduce": "<color=#3D1400>舞王僵尸的最新唱片“哇脑乳阿卜阿卜”在僵尸界的人气正急速飙升。\n</color>",
+        "info": "舞王僵尸和人类（在世或死去的）如有雷同，纯属巧合。\n\n<color=#3D1400>韧性：</color><color=red><u>720</u>+？<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>快，召唤后变为慢</color>\n<color=#3D1400>特点：</color><color=red>太空步入场。在周围召唤4个伴舞僵尸。有伴舞死亡时，在4个前进舞步后补齐4个伙伴。啃咬时不会召唤。出场时，有概率佩戴以下防具之一：韧性370的路障、韧性1100的铁桶、韧性1400的橄榄帽。关卡进程越深，佩戴防具及高级防具的概率越高</color>\n<color=#3D1400>可在设置处关闭聚光灯特效</color>"
+      }
+    },
+    {
+      "theZombieType": 403,
+      "name": "Backup Dancer",
+      "introduce": "<align=left><size=36><color=black>Backup Dancer spent six years studying dance at the Chewliard School of Performing Arts in New York Zombie City, and was even invited to \"So You Think You Can Rot\".</color>",
+      "info": "<size=36>When Disco Zombie gets his groove on, four of these zombies hit the floor.\n\n<color=black>Toughness: </color><color=#4B0082><u>270</u>+?<sup>[Type I]</sup></color>\n<color=black>Speed: </color><color=#4B0082>Synced with Disco Zombie</color>\n<color=black>Special: </color><color=#4B0082>Spawns with a chance of wearing one of: Cone (370), Bucket (1100), or Football Helmet (1400). Higher stage progress increases armor odds and tier.</color>",
+      "source": {
+        "name": "伴舞僵尸",
+        "introduce": "<color=#3D1400>伴舞僵尸曾在位于僵尸纽约城的“咀利牙”表演艺术学院深造过六年的舞技，还被特邀参加过“舞林大会”。\n</color>",
+        "info": "当舞王僵尸摇摆时，四个这种僵尸粉墨登场。\n\n<color=#3D1400>韧性：</color><color=red><u>270</u>+？<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>与舞王僵尸同步</color>\n<color=#3D1400>特点：</color><color=red>出场时，有概率佩戴以下防具之一：韧性370的路障、韧性1100的铁桶、韧性1400的橄榄帽。关卡进程越深，佩戴防具及高级防具的概率越高</color>"
+      }
+    },
+    {
+      "theZombieType": 137,
+      "name": "Glider Zombie",
+      "introduce": "<align=left><size=36><color=black>Glider Zombie loves his new flight suit. \"I used to be stuck walking on the ground—now I can finally soar!\" he says. Even though plants can't block him anymore, he's still weirdly afraid of tall plants, especially trees.</color>",
+      "info": "<size=36>Straps pink fabric wings to his arms to glide over plants, building momentum for a dash at the house.\n\n<color=black>Toughness: </color><color=#4B0082>200</color>\n<color=black>Speed: </color><color=#4B0082>Fast, Very Fast on 3rd pass</color>\n<color=black>Traits: </color><color=#4B0082>Flying</color>\n<color=black>Special: </color><color=#4B0082>On pass 1 (at column 6) and pass 2 (at column 5), pulls up, flies away, and dives back in from the last column. On pass 3, charges straight for the house at greatly increased speed. Blover immediately forces him to pull up and restart the current pass.</color>",
+      "source": {
+        "name": "滑翔翼僵尸",
+        "introduce": "<color=#3D1400>滑翔翼僵尸很喜欢自己的新飞行服。“以前我只能在地上走，现在我终于能自由地飞翔了！”他这样说道。虽然他已经不会再被植物挡住了，但不知为何，他还是很怕高大的植物，尤其是树木。\n</color>",
+        "info": "双手绑着粉色布翼飞越植物，借助飞行积攒动能冲向家门。\n\n<color=#3D1400>韧性：</color><color=red>200</color>\n<color=#3D1400>移速：</color><color=red>快，第三趟变为极快</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：</color><color=red>第一趟飞到第6列、第二趟飞到第5列时，都会抬升飞走，再从最后一列俯冲回来。第三趟会直冲家门，且移速大幅提升。受到三叶草效果时，立即抬升，重飞本趟</color>"
+      }
+    },
+    {
+      "theZombieType": 138,
+      "name": "Conehead Glider Zombie",
+      "introduce": "<align=left><size=36><color=black>Conehead Glider Zombie believes the most important thing in aviation isn't speed—it's safety. That's why he wore a streamlined cone. \"Steady as a rock even in turbulence.\" He's still not sure whether cones are actually aerodynamic, or what streamlined even means.</color>",
+      "info": "<size=36>A Glider Zombie wearing a road cone.\n\n<color=black>Toughness: </color><color=#4B0082>200+370<sup>[Type I]</sup></color>\n<color=black>Speed: </color><color=#4B0082>Fast, Very Fast on 3rd pass</color>\n<color=black>Traits: </color><color=#4B0082>Flying</color>\n<color=black>Special: </color><color=#4B0082>Inherits Glider Zombie's traits.</color>",
+      "source": {
+        "name": "路障滑翔翼僵尸",
+        "introduce": "<color=#3D1400>路障滑翔翼僵尸认为，飞行最重要的不是速度，而是安全。为此，他特意戴了个流线型的路障。“这样即使遇到气流也能稳如泰山。”虽然他暂时还不知道流线型的路障对飞行来说是否有用，以及流线型究竟是什么形状。\n</color>",
+        "info": "头顶路障的滑翔翼僵尸。\n\n<color=#3D1400>韧性：</color><color=red>200+370<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>快，第三趟变为极快</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：</color><color=red>拥有滑翔翼僵尸的特点</color>"
+      }
+    },
+    {
+      "theZombieType": 139,
+      "name": "Buckethead Glider Zombie",
+      "introduce": "<align=left><size=36><color=black>Unlike other Glider Zombies, Buckethead Glider Zombie has no idea how to actually glide. He's just an unlucky zombie who stole a bedsheet on a windy day and tripped into a bucket.</color>",
+      "info": "<size=36>A Glider Zombie wearing a bucket.\n\n<color=black>Toughness: </color><color=#4B0082>200+1100<sup>[Type I]</sup></color>\n<color=black>Speed: </color><color=#4B0082>Fast, Very Fast on 3rd pass</color>\n<color=black>Traits: </color><color=#4B0082>Flying</color>\n<color=black>Special: </color><color=#4B0082>Inherits Glider Zombie's traits.</color>",
+      "source": {
+        "name": "铁桶滑翔翼僵尸",
+        "introduce": "<color=#3D1400>与其他滑翔翼僵尸相比，铁桶滑翔翼僵尸并不知道该怎么使用滑翔翼。他只不过是一个大风天偷床单被铁桶绊倒的倒霉僵尸而已。\n</color>",
+        "info": "头顶铁桶的滑翔翼僵尸。\n\n<color=#3D1400>韧性：</color><color=red>200+1100<sup>[一类]</sup>\n<color=#3D1400>移速：</color><color=red>快，第三趟变为极快</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：</color><color=red>拥有滑翔翼僵尸的特点</color>"
+      }
+    },
+    {
+      "theZombieType": 140,
+      "name": "Transport Plane Zombie",
+      "introduce": "<align=left><size=36><color=black>Transport Plane Zombie used to be a Balloon Zombie, but got tired of drifting around tied to a balloon. He earned his pilot license and started an air-ferry service. He still hasn't learned how to land, though at least he packed enough parachutes for the passengers.</color>",
+      "info": "<size=36>Airdrops four Parachute Zombies into the middle of the lawn.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Speed: </color><color=#4B0082>Fast</color>\n<color=black>Traits: </color><color=#4B0082>Flying</color>\n<color=black>Special: </color><color=#4B0082>Appears on land lanes only. The first time it crosses the center of the map, drops 4 Parachute Zombies behind it, then flies back offscreen.</color>",
+      "source": {
+        "name": "运输机僵尸",
+        "introduce": "<color=#3D1400>运输机僵尸曾经是一名气球僵尸，但他实在是不想再被绑在气球上飘来飘去了，于是便考取了僵尸运输机的飞行执照，开始经营他的空中客运业务。虽然目前他还没学会怎么降落，但他至少为乘客们配备了足够的降落伞。\n</color>",
+        "info": "将四只跳伞僵尸运往中场。\n\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>移速：</color><color=red>快</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：</color><color=red>只在陆路出现。首次经过地图中央时，向后投放4个跳伞僵尸。随后返航离场</color>"
+      }
+    },
+    {
+      "theZombieType": 141,
+      "name": "Parachute Zombie",
+      "introduce": "<align=left><size=36><color=black>Like bungee jumping, skydiving is a sport of courage and romance—especially with zero training. Whenever the cargo bay opens, Parachute Zombies leap without hesitation; whether the landing zone is safe is a problem for after they hit the ground.</color>",
+      "info": "<size=36>A standard zombie airdropped by Transport Plane Zombie.\n\n<color=black>Toughness: </color><color=#4B0082><u>270</u>+?<sup>[Type I]</sup></color>\n<color=black>Speed: </color><color=#4B0082>Slow</color>\n<color=black>Traits: </color><color=#4B0082>Flying (on entry only)</color>\n<color=black>Special: </color><color=#4B0082>Can be blown away outright by Blover while descending. Chance of carrying armor on spawn:\n50% no armor\n25% Cone (270)\n15% Bucket (1100)\n10% Composite Cone (1470)</color>",
+      "source": {
+        "name": "跳伞僵尸",
+        "introduce": "<color=#3D1400>与蹦极类似，跳伞是一项充满勇气与浪漫的运动，尤其是在没有经过任何训练的情况下。每当运输机打开舱门，跳伞僵尸们都会毫不犹豫地纵身一跃，至于降落地点是否安全，那就是落地之后才需要考虑的问题了。\n</color>",
+        "info": "由运输机空投的普通类僵尸。\n\n<color=#3D1400>韧性：<u>270</u>+？<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特性：</color><color=red>飞行（仅出场时）</color>\n<color=#3D1400>特点：飞行时会被三叶草直接吹飞。出场时可能携带防具：\n50%概率不携带防具\n25%为270韧性的路障\n15%为1100韧性的铁桶\n10%为1470韧性的复合路障</color>"
+      }
+    },
+    {
+      "theZombieType": 142,
+      "name": "Miner Zomppelin",
+      "introduce": "<align=left><size=36><color=black>With underground ore getting harder to find, zombies looked upward, hoping to mine legendary floating sky-islands. No airship has found one yet, though plenty of Miner Zomppelins discovered a remarkably soft ore that screams like plants whenever they pickaxe it.</color>",
+      "info": "<size=36>Flies swiftly into defenses and pickaxes plants from above.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Damage: </color><color=#4B0082>50 (non-bite)</color>\n<color=black>Speed: </color><color=#4B0082>Medium-Fast, Slow on return</color>\n<color=black>Traits: </color><color=#4B0082>Flying</color>\n<color=black>Special: </color><color=#4B0082>Repeatedly pickaxes non-low-profile plants it contacts. Turns around upon reaching the far left at half speed. Crashes after being hit 10 times by Magnet Cactus or Magnetar projectiles.</color>",
+      "source": {
+        "name": "矿工飞艇僵尸",
+        "introduce": "<color=#3D1400>由于地下矿藏越来越难以寻找，僵尸们决定另辟蹊径，期望能在传说中漂浮于空中的岛屿上开采到新的矿物。虽然至今还没有飞艇成功找到这种岛屿，但不少矿工飞艇都发现了一种相当柔韧的矿物，而且每次挖掘时都会发出植物的喊叫声。\n</color>",
+        "info": "快速飞入防线刨伤植物。\n\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>伤害：</color><color=red>50（非啃咬）</color>\n<color=#3D1400>移速：</color><color=red>中等偏快，返程时变为慢</color>\n<color=#3D1400>特性：</color><color=red>飞行</color>\n<color=#3D1400>特点：</color><color=red>碰到植物时持续用矿镐攻击非低矮植物。移动至最左侧时调转方向移动，移速减半。被<color=#6E5500>磁力仙人掌</color>、<color=#6E5500>究极杨桃大帝</color>子弹击中10次后坠机</color>"
+      }
+    },
+    {
+      "theZombieType": 143,
+      "name": "Ladder Football Zombie",
+      "introduce": "<align=left><size=36><color=black>Ladder Football Zombie was the fastest zombie at the gym to figure out the stair-climber machine—rare wisdom for his kind. Better yet, he always remembers to take the ladder with him so public equipment never goes to waste.</color>",
+      "info": "<size=36>Uses a reusable portable ladder to clear paths for nearby zombies.\n\n<color=black>Toughness: </color><color=#4B0082><u>270</u>+1400<sup>[Type I]</sup>+1100<sub>[Type II]</sub></color>\n<color=black>Speed: </color><color=#4B0082>Medium-Fast</color>\n<color=black>Special: </color><color=#4B0082>While holding his ladder (Type II armor), vaults over sturdy plants and retrieves the ladder afterward, carrying nearby zombies forward with him.</color>",
+      "source": {
+        "name": "扶梯橄榄球僵尸",
+        "introduce": "<color=#3D1400>扶梯橄榄球僵尸是最快学会如何正确使用健身房的爬扶梯机的僵尸，这对他来说可是少有的智慧。更难能可贵的是，他每次都会记得把扶梯带走，绝不浪费公共设施。\n</color>",
+        "info": "手持的便携扶梯能反复利用，以此为僵尸开路，一同前进。\n\n<color=#3D1400>韧性：</color>\n<color=red><u>270</u>+1400<sup>[一类]</sup>+1100<sub>[二类]</sub></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特点：</color><color=red>手持扶梯（二类防具）时可以翻越坚实植物，随后收回扶梯。翻越时可以携带附近僵尸一同前进</color>"
+      }
+    },
+    {
+      "theZombieType": 144,
+      "name": "Scholar Football Zombie",
+      "introduce": "<align=left><size=36><color=black>He seems to have learned a lot about sports from that book—though nobody has the heart to tell him it's actually about footballs... wait, no, olives.</color>",
+      "info": "<size=36>A football player carrying a book; grows feral once enraged.\n\n<color=black>Toughness: </color><color=#4B0082><u>270</u>+1400<sup>[Type I]</sup>+1100<sub>[Type II]</sub></color>\n<color=black>Bite Damage: </color><color=#4B0082>400</color>\n<color=black>Speed: </color><color=#4B0082>Medium-Fast, Very Fast after book breaks</color>\n<color=black>Special: </color><color=#4B0082>While holding the book, his body and Type I armor are invincible and immune to chill from frost buildup. When the book breaks, briefly turns invincible (immune to new freeze/stun), then enrages: speed and attack speed ×4.</color>\n<color=black>Weakness: </color><color=#4B0082>Magnet-shroom plants (can steal his Football Helmet).</color>",
+      "source": {
+        "name": "学者橄榄球僵尸",
+        "introduce": "<color=#3D1400>看起来他已经从这本书中学到了很多体育知识，但目前还没人敢去告诉他那本书讲的其实是橄榄而非橄榄球。\n</color>",
+        "info": "手持书籍的橄榄球员，发怒后野性大增。\n\n<color=#3D1400>韧性：</color>\n<color=red><u>270</u>+1400<sup>[一类]</sup>+1100<sub>[二类]</sub></color>\n<color=#3D1400>啃咬伤害：</color><color=red>400</color>\n<color=#3D1400>移速：</color><color=red>中等偏快，破报后变为极快</color>\n<color=#3D1400>特点：</color><color=red>持有书籍时本体和一类防具无敌，不会因冻结值增加进入寒冷状态。失去书籍后短暂无敌（免疫新的冻结和定身），然后狂暴：移速和攻速×4</color>\n<color=#3D1400>弱点：</color><color=red>磁力菇类植物（橄榄帽会被其吸取）</color>"
+      }
+    },
+    {
+      "theZombieType": 145,
+      "name": "Stunt Car Zombie",
+      "introduce": "<align=left><size=36><color=black>As die-hard racing fanatics, Stunt Car Zombies chase the ultimate adrenaline rush at all costs—money, life, or getting permanently blacklisted by every auto insurance company on earth.</color>",
+      "info": "<size=36>Takes time to assemble a ramp, then launches straight over plants.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Speed: </color><color=#4B0082>Medium (after jump)</color>\n<color=black>Traits: </color><color=#4B0082>Crushing</color>\n<color=black>Special: </color><color=#4B0082>Stops after entering. Two crew members step out to build a ramp ahead; after ~7s, rockets forward over plants for 5.5 tiles.</color>",
+      "source": {
+        "name": "撑杆飞车僵尸",
+        "introduce": "<color=#3D1400>作为赛车的狂热爱好者，速度带来的极致感官刺激一直是撑杆飞车僵尸们的毕生所求。只要能够追求那一刻的刺激，不管是金钱、生命，还是被汽车保险公司终生拉进黑名单的代价，他们都不在乎。\n</color>",
+        "info": "会花费时间修理坡道，使车辆长驱直入。\n\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>移速：</color><color=red>中等（飞跃后）</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>出场后停止移动。两名队员下车在前方建造滑坡，约7秒后快速无视植物飞跃5.5格</color>"
+      }
+    },
+    {
+      "theZombieType": 146,
+      "name": "Trident Shuttle Zombie",
+      "introduce": "<align=left><size=36><color=black>Trident Shuttle is a newly founded transit crew dedicated to getting zombies to the plant line safely and swiftly. Don't mind the letters painted on the side—it was supposed to be an abbreviation for \"Zombie Bus\", but the painter wasn't great with letters.</color>",
+      "info": "<size=36>Advances slowly crushing plants while passengers in the back hurl tridents.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Speed: </color><color=#4B0082>Medium</color>\n<color=black>Traits: </color><color=#4B0082>Crushing</color>\n<color=black>Special: </color><color=#4B0082>Every 2s, throws a trident at the nearest plant ahead in its lane (no range limit), prioritizing Alchemist Umbrella and Midas Umbrella.</color>",
+      "source": {
+        "name": "三叉戟班车僵尸",
+        "introduce": "<color=#3D1400>三叉戟班车是一支新成立的运输队伍，专门负责将僵尸们安全、快捷地送往植物阵地。哦，别在意车上漆的字母，它原本应该是“Zombie Bus”的缩写，只不过负责喷漆的僵尸似乎不太擅长辨认字母。\n</color>",
+        "info": "徐徐前进碾压植物，后座的僵尸会持续投出三叉戟。\n\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>移速：</color><color=red>中等</color>\n<color=#3D1400>特性：</color><color=red>碾压</color>\n<color=#3D1400>特点：</color><color=red>每2秒向本行前方最近的植物投出一支<color=#800080>三叉戟</color>，优先攻击<color=#6E5500>超级保护伞</color>和<color=#6E5500>绿宝石伞</color>。投掷没有距离限制</color>"
       }
     }
   ]

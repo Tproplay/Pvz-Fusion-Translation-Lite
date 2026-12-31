@@ -184,7 +184,7 @@ def patch_text_assets(
 
         if name in ("LawnStrings", "ZombieStrings"):
             data = obj.read()
-            tree = json.loads(data.m_Script)
+            tree = json.loads(data.m_Script.lstrip("\ufeff"))
             if name == "LawnStrings":
                 list_key, id_key, fields, trans_by_id = (
                     "plants",
@@ -225,7 +225,7 @@ def patch_text_assets(
 
         elif name == "DetailStrings":
             data = obj.read()
-            tree = json.loads(data.m_Script)
+            tree = json.loads(data.m_Script.lstrip("\ufeff"))
             updated = 0
             for detail in tree.get("details", []):
                 orig_title = detail.get("title", "")
@@ -247,7 +247,7 @@ def patch_text_assets(
 
         elif name == "PlantEvolutionData":
             data = obj.read()
-            tree = json.loads(data.m_Script)
+            tree = json.loads(data.m_Script.lstrip("\ufeff"))
             updated = 0
             for item in tree.get("plants", []):
                 for route in item.get("value", {}).get("routes", []):
@@ -261,7 +261,7 @@ def patch_text_assets(
 
         elif name == "ShootingAlmanacIndex":
             data = obj.read()
-            tree = json.loads(data.m_Script)
+            tree = json.loads(data.m_Script.lstrip("\ufeff"))
             updated_entries = 0
             for entry in tree.get("entries", []):
                 for field in ("title", "description", "condition", "group"):
@@ -364,7 +364,7 @@ def patch_text_assets(
             try:
                 if data is None:
                     data = obj.read()
-                tree = json.loads(data.m_Script)
+                tree = json.loads(data.m_Script.lstrip("\ufeff"))
             except (json.JSONDecodeError, TypeError, ValueError):
                 tree = None
 
