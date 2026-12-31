@@ -1,6 +1,6 @@
 {
     "schemaVersion": 4,
-    "sourceHash": "1BCFBF3EB4F7E2FB86DDFED76C93E710D2C3D60CE2B549EFCACD0685DA62FBE5",
+    "sourceHash": "34FCB6FF8479CF5EBB52E57EF05304494FE4CEABCF0649EA22AFEF58A0A189FE",
     "roots": [
         "Peashooter",
         "WallNut",
@@ -13,6 +13,7 @@
         "HypnoShroom",
         "Jalapeno",
         "Magnetshroom",
+        "IceShroom",
         "ThreePeater",
         "Caltrop",
         "Cactus",
@@ -93,15 +94,6 @@
                     "type": "GameLevel.RogueShooting.UpgradeBuff",
                     "arguments": [
                         "WallNut",
-                        "SuperChomper"
-                    ],
-                    "maxCount": 0,
-                    "descriptionOverride": ""
-                },
-                {
-                    "type": "GameLevel.RogueShooting.UpgradeBuff",
-                    "arguments": [
-                        "WallNut",
                         "TallNut"
                     ],
                     "maxCount": 0,
@@ -178,6 +170,15 @@
                     "arguments": [
                         "Chomper",
                         "BigChomper"
+                    ],
+                    "maxCount": 0,
+                    "descriptionOverride": ""
+                },
+                {
+                    "type": "GameLevel.RogueShooting.UpgradeBuff",
+                    "arguments": [
+                        "Chomper",
+                        "SuperChomper"
                     ],
                     "maxCount": 0,
                     "descriptionOverride": ""
@@ -283,6 +284,21 @@
                     "arguments": [
                         "ScaredyShroom",
                         "ScaredyDoom"
+                    ],
+                    "maxCount": 0,
+                    "descriptionOverride": ""
+                }
+            ]
+        },
+        {
+            "plant": "IceShroom",
+            "configType": "GameLevel.RogueShooting.IceShroom",
+            "buffs": [
+                {
+                    "type": "GameLevel.RogueShooting.UpgradeBuff",
+                    "arguments": [
+                        "IceShroom",
+                        "IceDoom"
                     ],
                     "maxCount": 0,
                     "descriptionOverride": ""
@@ -921,6 +937,12 @@
                     "descriptionOverride": ""
                 },
                 {
+                    "type": "GameLevel.RogueShooting.UltimateGatling+PhoenixHeart",
+                    "arguments": [],
+                    "maxCount": 0,
+                    "descriptionOverride": "浴火-燃烧殆尽：究极樱桃射手吸收了浴火三线射手及其强化词条。子弹附加红温状态，弹道增至三行且可被「质变-百步穿杨」拓展"
+                },
+                {
                     "type": "GameLevel.RogueShooting.UltimateGatling+CherryCurse",
                     "arguments": [],
                     "maxCount": 0,
@@ -959,6 +981,12 @@
                     "arguments": [],
                     "maxCount": 0,
                     "descriptionOverride": "质变-噬化万军：战神吞噬僵尸后，将在每行生成一只幻化战神僵尸为你作战"
+                },
+                {
+                    "type": "GameLevel.RogueShooting.UltimateChomper+LegendaryReign",
+                    "arguments": [],
+                    "maxCount": 0,
+                    "descriptionOverride": "传奇-永不落幕：究极樱桃战神吸收了究极黑曜石高坚果及其强化词条。溢出血量上限升至10亿\n「分身」会产生战神分身\n「质变-虚无黑曜」会使战神免疫Boss级碾压，且啃食距离翻倍"
                 },
                 {
                     "type": "GameLevel.RogueShooting.StarUpBuff",
@@ -1009,6 +1037,12 @@
                     "arguments": [],
                     "maxCount": 0,
                     "descriptionOverride": ""
+                },
+                {
+                    "type": "GameLevel.RogueShooting.UltimateFume+FrostBreath",
+                    "arguments": [],
+                    "maxCount": 0,
+                    "descriptionOverride": "霜息-凝绝万物：究极大喷菇吸收了究极仙人掌及其强化词条。可以持续扫射黑冰锥。双方专属强化词条转化为黑冰锥增伤"
                 }
             ]
         },
@@ -1109,6 +1143,12 @@
                     "arguments": [],
                     "maxCount": 0,
                     "descriptionOverride": "<color=#FFD700>诅咒-壹肆叁柒</color>：究极杨桃大帝的攻击间隔翻倍，在攻击1437次后反转诅咒，每轮攻击计入5次\n<color=#7FFFD4>反转效果</color>：究极杨桃大帝发射的多功能子弹额外获得1437点基础伤害"
+                },
+                {
+                    "type": "GameLevel.RogueShooting.UltimateStar+JourneyToStars",
+                    "arguments": [],
+                    "maxCount": 0,
+                    "descriptionOverride": "此行-终抵群星：究极杨桃大帝吸收了究极太阳神卷心菜及其强化词条。每9秒召唤太阳神流星（受速度增幅影响），流星落地后逐渐嵌入地面，对全场造成10倍攻击力的伤害6次\n「陨星」每层使流星伤害提高100%\n「定点轰炸」将流星召唤缩短至3秒"
                 }
             ]
         },
@@ -2005,6 +2045,24 @@
             ]
         },
         {
+            "plant": "UltimateIceShroom",
+            "configType": "GameLevel.RogueShooting.UltimateIceShroom",
+            "buffs": [
+                {
+                    "type": "GameLevel.RogueShooting.UltimateIceShroom+UniqueBuff",
+                    "arguments": [],
+                    "maxCount": 0,
+                    "descriptionOverride": ""
+                },
+                {
+                    "type": "GameLevel.RogueShooting.UltimateIceShroom+SuperBuff",
+                    "arguments": [],
+                    "maxCount": 0,
+                    "descriptionOverride": "质变-寒冰叔叔正在热身：清空记录值时保留30%记录值，并额外对敌方全体造成一次清空前记录值10%的真实伤害"
+                }
+            ]
+        },
+        {
             "plant": "SuperThreePeater_sp",
             "configType": "GameLevel.RogueShooting.SuperThreePeater_sp",
             "buffs": [
@@ -2161,6 +2219,21 @@
                     "arguments": [
                         "IceFumeShroom",
                         "UltimateFume"
+                    ],
+                    "maxCount": 0,
+                    "descriptionOverride": ""
+                }
+            ]
+        },
+        {
+            "plant": "IceDoom",
+            "configType": "GameLevel.RogueShooting.IceDoom",
+            "buffs": [
+                {
+                    "type": "GameLevel.RogueShooting.UpgradeBuff",
+                    "arguments": [
+                        "IceDoom",
+                        "UltimateIceShroom"
                     ],
                     "maxCount": 0,
                     "descriptionOverride": ""
@@ -3119,6 +3192,10 @@
             "resourcePath": "Plants/ScaredyShroom/ScaredyShroompreview"
         },
         {
+            "plant": "IceShroom",
+            "resourcePath": "Plants/IceShroom/IceShroompreview"
+        },
+        {
             "plant": "Squash",
             "resourcePath": "Plants/Squash/Squashpreview"
         },
@@ -3371,6 +3448,10 @@
             "resourcePath": "Plants/GatlingPea/SuperGatling/UltimateHelmetGatling/UltimateHelmetGatlingpreview"
         },
         {
+            "plant": "UltimateIceShroom",
+            "resourcePath": "Plants/IceShroom/UltimateIceShroom/UltimateIceShroompreview"
+        },
+        {
             "plant": "SuperThreePeater_sp",
             "resourcePath": "Plants/ThreePeater/SuperThreePeater/SuperThreePeater_sp/SuperThreePeater_sppreview"
         },
@@ -3409,6 +3490,10 @@
         {
             "plant": "IceFumeShroom",
             "resourcePath": "Plants/_Mixer/IceFumeShroom/IceFumeShroompreview"
+        },
+        {
+            "plant": "IceDoom",
+            "resourcePath": "Plants/_Mixer/IceDoom/IceDoompreview"
         },
         {
             "plant": "ScaredyDoom",
@@ -4598,6 +4683,54 @@
             "relatedPlant": "",
             "showPlantBuffs": false,
             "group": "系统",
+            "tier": 4
+        },
+        {
+            "id": "Tactics:Shooting_熔火1",
+            "category": "Tactics",
+            "title": "领域-熔火",
+            "description": "敌方僵尸入场时立即红温",
+            "condition": "尚未获得本组战术时可出现。尚未获得此级词条。",
+            "quality": "gold",
+            "relatedPlant": "",
+            "showPlantBuffs": false,
+            "group": "熔火",
+            "tier": 1
+        },
+        {
+            "id": "Tactics:Shooting_熔火2",
+            "category": "Tactics",
+            "title": "领域-熔火",
+            "description": "火系植物造成伤害时附加伤害",
+            "condition": "已获得本组前 1 级词条后可出现。尚未获得此级词条。",
+            "quality": "gold",
+            "relatedPlant": "",
+            "showPlantBuffs": false,
+            "group": "熔火",
+            "tier": 2
+        },
+        {
+            "id": "Tactics:Shooting_熔火3",
+            "category": "Tactics",
+            "title": "领域-熔火",
+            "description": "火系植物触发的领域附加伤害翻倍",
+            "condition": "已获得本组前 2 级词条后可出现。尚未获得此级词条。",
+            "quality": "gold",
+            "relatedPlant": "",
+            "showPlantBuffs": false,
+            "group": "熔火",
+            "tier": 3
+        },
+        {
+            "id": "Tactics:Shooting_熔火Max",
+            "category": "Tactics",
+            "title": "熔火-领域展开",
+            "description": "熔火覆盖战场，持续对敌方全体造成高额领域伤害",
+            "condition": "已获得本组前 3 级词条后可出现。尚未获得此级词条。需在图鉴消耗300诸神币购买本战术满阶后才可出现。",
+            "quality": "diamond",
+            "relatedPlant": "",
+            "showPlantBuffs": false,
+            "group": "熔火",
             "tier": 4
         },
         {

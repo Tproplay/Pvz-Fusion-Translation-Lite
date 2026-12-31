@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a deterministic translated IL2CPP global-metadata.dat for PvZ Fusion 4.2.
+"""Build a deterministic translated IL2CPP global-metadata.dat for PvZ Fusion 4.3.
 
 The tool always starts from a clean metadata file, rebuilds the string-literal
 database once at EOF, and rewrites the literal lookup table. It deliberately

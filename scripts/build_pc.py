@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build PC English translation for PvZ Fusion 4.2.
+"""Build PC English translation for PvZ Fusion 4.3.
 
 Rebuilds:
 1. IL2CPP string literal metadata (global-metadata.dat)

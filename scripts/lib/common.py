@@ -19,7 +19,7 @@ NORMALIZE_PERCENT_SIZE_RE = re.compile(r"<size\s*=\s*(\d+%)>")
 RICH_TEXT_WRAP_RE = re.compile(r"^((?:<[^>]+>)+)(.+?)((?:</[^>]+>)+)$")
 VERSION_TAG_RE = re.compile(r"(\d+(?:\.\d+)+)")
 
-DEFAULT_GAME_VERSION = "4.2"
+DEFAULT_GAME_VERSION = "4.3"
 DEFAULT_LOCALE = "en"
 LOCALIZATION_ROOT_NAME = "localization"
 

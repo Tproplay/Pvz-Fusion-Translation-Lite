@@ -21,7 +21,7 @@ EXCLUDED_SUFFIXES = (".orig", ".tmp", ".bak")
 
 
 def detect_default_pc_dir() -> Path:
-    """Detect the newest build/PC_PVZ-Fusion-* folder, defaulting to v4.2."""
+    """Detect the newest build/PC_PVZ-Fusion-* folder, defaulting to v4.3."""
     for version in (DEFAULT_GAME_VERSION, "4.1", "4.0.5"):
         candidate = Path(f"build/PC_PVZ-Fusion-{version}")
         if candidate.is_dir():

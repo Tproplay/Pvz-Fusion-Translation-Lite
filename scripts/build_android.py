@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Android English translation release for PvZ Fusion 4.2.
+"""Build Android English translation release for PvZ Fusion 4.3.
 
 Pipeline:
 1. Android Metadata: global-metadata.dat (aligned with Android base)
