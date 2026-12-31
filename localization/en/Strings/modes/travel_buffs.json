@@ -82,7 +82,7 @@
     },
     "10": {
       "name": "Shattershot",
-      "desc": "<color=red>Gatling Icicle-shroom</color> & Sunburst-shroom: Icicles now pierce infinitely and split into two diagonal icicles upon impact the first five times\nEffects also apply to SP variants",
+      "desc": "<color=red>Gatling Icicle-shroom</color> & <color=red>Sunburst-shroom</color>: Icicles now pierce infinitely and split into two diagonal icicles upon impact the first five times\nEffects also apply to SP variants",
       "source": {
         "name": "",
         "desc": "势如破竹：\n◆<color=red>寒冰机枪小喷菇</color>：子弹能无限穿透，横向子弹前5次命中时会上下斜向分裂\n◆<color=red>阳光机枪小喷菇</color>：共享以上效果\n◆进阶形态共享以上效果"
@@ -218,7 +218,7 @@
     },
     "27": {
       "name": "Magnetomania",
-      "desc": "<color=red>Tesla Magnet</color>: Absorbs 3 Metal Objects at once, damage to Giga Trident-nut Zombies or Giga <color=red>Football-nut</color> Zombies ×3\n<color=red>Dyson Magnet</color>: Heal amount ×3, extra Metal Object production limit (3 + (n/m)/4) → (3 + (n/m)/3)",
+      "desc": "<color=red>Tesla Magnet</color>: Absorbs 3 Metal Objects at once, damage to <color=red>Giga Trident-nut Zombies</color> or <color=red>Giga Football-nut Zombies</color> ×3\n<color=red>Dyson Magnet</color>: Heal amount ×3, extra Metal Object production limit (3 + (n/m)/4) → (3 + (n/m)/3)",
       "source": {
         "name": "",
         "desc": "万磁王：\n◆<color=red>磁力菇王</color>：一次能吸3个铁器，对黑橄榄、三叉戟橄榄的辐射伤害×3\n◆<color=red>磁力菇后</color>：对磁力植物的治疗量×3，额外生产的铁器数量上限提升"
@@ -322,7 +322,7 @@
     },
     "40": {
       "name": "Arcane Prowess",
-      "desc": "Mesmer <color=red>Cattail</color>: Ability CD Halved, Ability radius +0.5 tiles",
+      "desc": "<color=red>Mesmer Cattail</color>: Ability CD Halved, Ability radius +0.5 tiles",
       "source": {
         "name": "",
         "desc": "泳池派对：\n<color=red>魔法猫娘·炫彩</color>：炫彩魔法冷却时间减半，作用半径增加0.5格"
@@ -330,7 +330,7 @@
     },
     "41": {
       "name": "Lovebite",
-      "desc": "Mesmer <color=red>Cattail</color>: Hypnotized zombies spawned by her ability deal an additional 30% true damage that ignores damage reduction when biting",
+      "desc": "<color=red>Mesmer Cattail</color>: Hypnotized zombies spawned by her ability deal an additional 30% true damage that ignores damage reduction when biting",
       "source": {
         "name": "",
         "desc": "爱与记忆：\n<color=red>魔法猫娘·炫彩</color>：炫彩魔法魅惑的僵尸，会在啃咬时追加30%无视减伤的伤害"
@@ -690,7 +690,7 @@
     },
     "3004": {
       "name": "Event Horizon",
-      "desc": "Hail melons from Maelonstrom's Nebula Rifts now deal 6× damage and create Singularities, and <color=red>Cosmo-pult</color> always lob Ultimate Black Holes. When an Ultimate Black Hole collapses, it also detonates all Singularities to further increase its own damage",
+      "desc": "Hail melons from <color=red>Maelonstorm</color>'s Nebula Rifts now deal 6× damage and create Singularities, and <color=red>Cosmo-pult</color> always lob Ultimate Black Holes. When an Ultimate Black Hole collapses, it also detonates all Singularities to further increase its own damage",
       "source": {
         "name": "",
         "desc": "<color=#800080>【永寂新星】</color>：\n<color=red>究极冰神西瓜</color>的星云的子弹伤害x6，且会生成黑洞扭曲；<color=red>究极超时空玉米</color>一定投出究极黑洞；究极黑洞坍缩时会引爆所有黑洞扭曲以增加自身坍缩伤害"
@@ -1860,7 +1860,7 @@
   "ultimateBuffs": {
     "0": {
       "name": "Bloodlust",
-      "desc": "Cherrizilla & <color=red>Garlizilla</color>: HP Recovery ×3",
+      "desc": "<color=red>Cherrizilla</color> & <color=red>Garlizilla</color>: HP Recovery ×3",
       "source": {
         "name": "",
         "desc": "嗜血如命：\n◆<nobr><color=red>究极樱桃战神</color></nobr>：回血量x3\n◆<nobr><color=red>究极毒蒜战神</color></nobr>：共享以上效果"
@@ -1868,7 +1868,7 @@
     },
     "1": {
       "name": "Voracity",
-      "desc": "Cherrizilla & <color=red>Garlizilla</color>: Devour CD reduced to 15s",
+      "desc": "<color=red>Cherrizilla</color> & <color=red>Garlizilla</color>: Devour CD reduced to 15s",
       "source": {
         "name": "",
         "desc": "极速吞噬：\n◆<nobr><color=red>究极樱桃战神</color></nobr>：吞噬冷却降低为15秒\n◆<nobr><color=red>究极毒蒜战神</color></nobr>：共享以上效果"
@@ -1956,7 +1956,7 @@
     },
     "12": {
       "name": "Perfect Pitch",
-      "desc": "<color=red>Wither-pult</color> & Rot-pult: Spread-fire is now guaranteed",
+      "desc": "<color=red>Wither-pult</color> & <color=red>Rot-pult</color>: Spread-fire is now guaranteed",
       "source": {
         "name": "",
         "desc": "见者有份：\n◆<nobr><color=red>究极投手</color></nobr>：散射概率提升至100%\n◆<nobr><color=red>究极小投手</color></nobr>：共享以上效果"
@@ -1988,7 +1988,7 @@
     },
     "16": {
       "name": "Eon Shell",
-      "desc": "Obsidian Tall-Nut & <color=red>Obsidian Mine</color>: Max HP Cap ×3",
+      "desc": "<color=red>Obsidian Tall-Nut</color> & <color=red>Obsidian Mine</color>: Max HP Cap ×3",
       "source": {
         "name": "",
         "desc": "世纪之盾：\n◆<nobr><color=red>究极黑曜石高坚果</color></nobr>：韧性增加2倍\n◆<nobr><color=red>究极黑曜石土豆坚果</color></nobr>：共享以上效果"
@@ -2020,7 +2020,7 @@
     },
     "20": {
       "name": "Heavy Ordinance",
-      "desc": "<color=red>Apeacalypse Minigun</color> & Railgun: Attack Power ×3",
+      "desc": "<color=red>Apeacalypse Minigun</color> & <color=red>Railgun</color>: Attack Power ×3",
       "source": {
         "name": "",
         "desc": "阻冲之：\n◆<nobr><color=red>究极机枪炮台</color></nobr>：子弹和冷焰伤害x3\n◆<nobr><color=red>究极激光炮台</color></nobr>：激光伤害x3"
@@ -2052,7 +2052,7 @@
     },
     "24": {
       "name": "Trinity Strike",
-      "desc": "Laser & <color=red>Blast Pumpkin</color>: Wingmen Amount 1 → 3",
+      "desc": "<color=red>Laser</color> & <color=red>Blast Pumpkin</color>: Wingmen Amount 1 → 3",
       "source": {
         "name": "",
         "desc": "三位一体：\n◆<nobr><color=red>究极激光南瓜</color></nobr>：僚机增加至3个\n◆<nobr><color=red>究极磁爆南瓜</color></nobr>：共享以上效果"
@@ -2180,7 +2180,7 @@
     },
     "40": {
       "name": "Target Lock",
-      "desc": "Maelonstrom: Nebula Rift now focuses on the zombie with the least HP for the first half of the barrage\n<color=red>Fungularity</color>: Now only creates one set of portals, but they spawn ×2 ice particle streams",
+      "desc": "<color=red>Maelonstorm</color>: Nebula Rift now focuses on the zombie with the least HP for the first half of the barrage\n<color=red>Fungularity</color>: Now only creates one set of portals, but they spawn ×2 ice particle streams",
       "source": {
         "name": "",
         "desc": "集中轰炸：\n◆<nobr><color=red>究极冰神西瓜</color></nobr>：召唤的星云命中效率大幅提高\n◆<nobr><color=red>究极冰神毁灭菇</color></nobr>：创建的传送门收束至一列，生成的时空冰流总数翻倍"
@@ -2188,7 +2188,7 @@
     },
     "41": {
       "name": "Concentration",
-      "desc": "Maelonstrom: Cryo-melon damage ×6, but with decreased splash radius\nMaelonstrom & <color=red>Fungularity</color>: Zombies immune to Chronoshift will still take damage equal to (Elapsed Time)% of their HP",
+      "desc": "<color=red>Maelonstorm</color>: Cryo-melon damage ×6, but with decreased splash radius\n<color=red>Maelonstorm</color> & <color=red>Fungularity</color>: Zombies immune to Chronoshift will still take damage equal to (Elapsed Time)% of their HP",
       "source": {
         "name": "",
         "desc": "聚精会神：\n◆<nobr><color=red>究极冰神西瓜</color></nobr>：投掷子弹伤害×6，溅射范围减半\n◆boss和领袖僵尸在免疫传送状态时，仍会受到（传送状态时间）%血量的伤害"
@@ -2310,7 +2310,7 @@
   "debuffs": {
     "0": {
       "name": "Breakthrough",
-      "desc": "<color=red>Gatling Cherry</color> Newspaper Zombie: Ability to walk through plants when its newspaper's broken\nProfessor Cherryz: -1 Spare Newspaper",
+      "desc": "<color=red>Gatling Cherry Newspaper Zombie</color>: Ability to walk through plants when its newspaper's broken\n<color=red>Professor Cherryz</color>: -1 Spare Newspaper",
       "source": {
         "name": "",
         "desc": "势不可挡：樱桃机枪读报僵尸愤怒的时候会无视植物\n未选取时，究极Z教授获得1份备用报纸"
@@ -2318,7 +2318,7 @@
     },
     "1": {
       "name": "Absolute Immunity",
-      "desc": "<color=red>Gatling Cherry</color> Newspaper Zombie: Now immune to all status effects\nProfessor Cherryz: -1 Spare Newspaper",
+      "desc": "<color=red>Gatling Cherry Newspaper Zombie</color>: Now immune to all status effects\n<color=red>Professor Cherryz</color>: -1 Spare Newspaper",
       "source": {
         "name": "",
         "desc": "怒不可遏：樱桃机枪读报僵尸免疫绝大多数状态异常\n未选取时，究极Z教授获得1份备用报纸"
@@ -2326,7 +2326,7 @@
     },
     "2": {
       "name": "Exsanguination",
-      "desc": "Giga <color=red>Football-nut</color> Zombie: Bites now disable plant healing for 1s",
+      "desc": "<color=red>Giga Football-nut Zombie</color>: Bites now disable plant healing for 1s",
       "source": {
         "name": "",
         "desc": "伤情恶化：被黑橄榄高坚果僵尸攻击的植物在1秒内无法回血"
@@ -2334,7 +2334,7 @@
     },
     "3": {
       "name": "Debilitation",
-      "desc": "Giga <color=red>Football-nut</color> Zombie: Bites weaken plants, making them receive 3× damage for 1s",
+      "desc": "<color=red>Giga Football-nut Zombie</color>: Bites weaken plants, making them receive 3× damage for 1s",
       "source": {
         "name": "",
         "desc": "深度创伤：被黑橄榄高坚果僵尸攻击的植物在1秒内受到的伤害x3"
@@ -2390,7 +2390,7 @@
     },
     "10": {
       "name": "Trident Torrents",
-      "desc": "Giga Trident-nut Zombie & Harpooneer <color=red>Frost Tall-nut</color> Zombie: Now throws 2 extra tridents/snow harpoons each attack\nPozeidon throws 3 giant tridents",
+      "desc": "<color=red>Giga Trident-nut Zombie</color> & <color=red>Harpooneer Frost Tall-nut Zombie</color>: Now throws 2 extra tridents/snow harpoons each attack\n<color=red>Pozeidon</color> throws 3 giant tridents",
       "source": {
         "name": "",
         "desc": "饱和投射：超级三叉戟僵尸、冰封三叉戟僵尸攻击额外散射两发"
@@ -2518,7 +2518,7 @@
     },
     "26": {
       "name": "Speed Charge",
-      "desc": "Trident <color=red>Jugger-nut</color> Gargantuar: Trident reload Speed ×3",
+      "desc": "<color=red>Trident Jugger-nut Gargantuar</color>: Trident reload Speed ×3",
       "source": {
         "name": "",
         "desc": "应急装填：堡垒巨人填充三叉戟的速度x3"
@@ -2526,7 +2526,7 @@
     },
     "27": {
       "name": "Pozeidon's Blessing",
-      "desc": "Trident <color=red>Jugger-nut</color> Gargantuar: Now recovers 10% max HP when throwing tridents",
+      "desc": "<color=red>Trident Jugger-nut Gargantuar</color>: Now recovers 10% max HP when throwing tridents",
       "source": {
         "name": "",
         "desc": "海神眷顾：堡垒巨人投掷三叉戟时回复10%韧性的血量"
@@ -2534,7 +2534,7 @@
     },
     "28": {
       "name": "Shock Absorber",
-      "desc": "<color=red>Giga Mecha-nut</color> Zombie: For the first 50 hits, all zombies take only 1 damage",
+      "desc": "<color=red>Giga Mecha-nut Zombie</color>: For the first 50 hits, all zombies take only 1 damage",
       "source": {
         "name": "",
         "desc": "缓冲保护：僵尸受到的前50次伤害降低至1"
@@ -2542,7 +2542,7 @@
     },
     "29": {
       "name": "Reactive Armor",
-      "desc": "<color=red>Giga Mecha-nut</color> Zombie: All zombies gain 0.2s of damage immunity after each hit to any damage that does not exceed the previous one; this triggers up to 100 times",
+      "desc": "<color=red>Giga Mecha-nut Zombie</color>: All zombies gain 0.2s of damage immunity after each hit to any damage that does not exceed the previous one; this triggers up to 100 times",
       "source": {
         "name": "",
         "desc": "受击保护：僵尸前100次受伤后，在0.2秒内免疫不高于上次受伤值的伤害"
@@ -2598,7 +2598,7 @@
     },
     "36": {
       "name": "Undead March",
-      "desc": "<color=red>Buckshot Commando</color> Zombie: Now ignores plants when moving",
+      "desc": "<color=red>Buckshot Commando Zombie</color>: Now ignores plants when moving",
       "source": {
         "name": "",
         "desc": "死亡行军：机枪黑橄榄僵尸移动时会无视植物"
@@ -2606,7 +2606,7 @@
     },
     "37": {
       "name": "Deathrider's Curse",
-      "desc": "<color=red>Buckshot Commando</color> Zombie: Now shoots Cursed iron peas instead",
+      "desc": "<color=red>Buckshot Commando Zombie</color>: Now shoots Cursed iron peas instead",
       "source": {
         "name": "",
         "desc": "帅令加身：机枪黑橄榄僵尸将发射诅咒铁豌豆"
@@ -2806,7 +2806,7 @@
     },
     "2000": {
       "name": "Crisis",
-      "desc": "Celestial Gargantuar will appear",
+      "desc": "<color=red>Celestial Gargantuar</color> will appear",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-特战金铠：</nobr>\n特种黄金巨人将会出现"
@@ -2814,7 +2814,7 @@
     },
     "2001": {
       "name": "Crisis",
-      "desc": "<color=red>Gatling Doom</color> Newspaper Zombie will appear",
+      "desc": "<color=red>Gatling Doom Newspaper Zombie</color> will appear",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-末日裁决：</nobr>\n毁灭机枪读报僵尸将会出现"
@@ -2822,7 +2822,7 @@
     },
     "2002": {
       "name": "Crisis",
-      "desc": "D.A.M.P. Disc will appear",
+      "desc": "<color=red>D.A.M.P. Disc</color> will appear",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-幽浮诅咒：</nobr>\n特种机械飞碟将会出现"
@@ -2830,7 +2830,7 @@
     },
     "2003": {
       "name": "Crisis",
-      "desc": "Alpha Assassin Hitman will appear",
+      "desc": "<color=red>Alpha Assassin Hitman</color> will appear",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-准心锁定：</nobr>\n阿尔法狙击手将会出现"
@@ -2838,7 +2838,7 @@
     },
     "2004": {
       "name": "Crisis",
-      "desc": "Buckshot Knight Captain Zombie will appear",
+      "desc": "<color=red>Buckshot Knight Captain Zombie</color> will appear",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-横扫千军：</nobr>\n机枪黑橄榄骑兵团长将会出现"
@@ -2846,7 +2846,7 @@
     },
     "2005": {
       "name": "Crisis",
-      "desc": "Giga <color=red>Football-nut</color> Acrobat Zombie will appear",
+      "desc": "<color=red>Giga Football-nut Acrobat Zombie</color> will appear",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-旗展千军：</nobr>\n黑橄榄高坚果武士团长将会出现"
@@ -2854,7 +2854,7 @@
     },
     "2006": {
       "name": "Crisis",
-      "desc": "Harpooneer <color=red>Frost Tall-nut</color> Zombie will appear",
+      "desc": "<color=red>Harpooneer Frost Tall-nut Zombie</color> will appear",
       "source": {
         "name": "",
         "desc": "<nobr>强敌-冰河覆疆：</nobr>\n冰封三叉戟僵尸将会出现"
@@ -2862,7 +2862,7 @@
     },
     "3000": {
       "name": "Nemesis",
-      "desc": "Abyssal Gargantuar will appear as a Mini-boss",
+      "desc": "<color=red>Abyssal Gargantuar</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-玄铠护军：</nobr>\n究极黑曜石巨人将会出现"
@@ -2878,7 +2878,7 @@
     },
     "3002": {
       "name": "Nemesis",
-      "desc": "Imperor's Ark of the Duck will appear as a Mini-boss",
+      "desc": "<color=red>Imperor's Ark of the Duck</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-鬼影王座：</nobr>\n究极小鬼国王将会出现"
@@ -2894,7 +2894,7 @@
     },
     "3004": {
       "name": "Nemesis",
-      "desc": "Jackson Worldwide will appear as a Mini-boss",
+      "desc": "<color=red>Jackson Worldwide</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-巡演终站：</nobr>\n究极舞台巡演车将会出现"
@@ -2910,7 +2910,7 @@
     },
     "3006": {
       "name": "Nemesis",
-      "desc": "Giga Football Striker will appear as a Mini-boss",
+      "desc": "<color=red>Giga Football Striker</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-将旗招展：</nobr>\n究极黑橄榄将军将会出现"
@@ -2926,7 +2926,7 @@
     },
     "3008": {
       "name": "Nemesis",
-      "desc": "Pozeidon will appear as a Mini-boss",
+      "desc": "<color=red>Pozeidon</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-怒海狂涛：</nobr>\n究极渊海三叉戟将会出现"
@@ -2934,7 +2934,7 @@
     },
     "3010": {
       "name": "Nemesis",
-      "desc": "<color=red>Ultra Mecha-nut</color> Zombie will appear as a Mini-boss",
+      "desc": "<color=red>Ultra Mecha-nut Zombie</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-铁幕推进：</nobr>\n究极机械保龄球将会出现"
@@ -2942,7 +2942,7 @@
     },
     "3012": {
       "name": "Nemesis",
-      "desc": "Skystrider Mecha will appear as a Mini-boss",
+      "desc": "<color=red>Skystrider Mecha</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-乌云压境：</nobr>\n究极鱼型裂空机甲将会出现"
@@ -2950,7 +2950,7 @@
     },
     "3014": {
       "name": "Nemesis",
-      "desc": "Professor Cherryz will appear as a Mini-boss",
+      "desc": "<color=red>Professor Cherryz</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-紧急授课：</nobr>\n究极Z教授将会出现"
@@ -2958,7 +2958,7 @@
     },
     "3016": {
       "name": "Nemesis",
-      "desc": "Queen Jill-in-the-Box will appear as a Mini-boss",
+      "desc": "<color=red>Queen Jill-in-the-Box</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-惊魂派对：</nobr>\n究极玩偶匣皇后将会出现"
@@ -2966,7 +2966,7 @@
     },
     "3018": {
       "name": "Nemesis",
-      "desc": "Omega Assassin Squad will appear as a Mini-boss",
+      "desc": "<color=red>Omega Assassin Squad</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-军团集结：</nobr>\n究极阿尔法小队将会出现"
@@ -2974,7 +2974,7 @@
     },
     "3020": {
       "name": "Nemesis",
-      "desc": "Archduke Deathrider will appear as a Mini-boss",
+      "desc": "<color=red>Archduke Deathrider</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-铁骑纵横：</nobr>\n究极黑橄榄大帅将会出现"
@@ -2990,7 +2990,7 @@
     },
     "3022": {
       "name": "Nemesis",
-      "desc": "Millennium Dragon & Warden will appear as a Mini-boss",
+      "desc": "<color=red>Millennium Dragon & Warden</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-不朽缚灵：</nobr>\n究极万年不化骨将会出现"
@@ -2998,7 +2998,7 @@
     },
     "3024": {
       "name": "Nemesis",
-      "desc": "Cerasocetus Rider will appear as a Mini-boss",
+      "desc": "<color=red>Cerasocetus Rider</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-巨鲸之怒：</nobr>\n究极古鲸骑士将会出现"
@@ -3006,7 +3006,7 @@
     },
     "3026": {
       "name": "Nemesis",
-      "desc": "King <color=red>Necroflame</color> will appear as a Mini-boss",
+      "desc": "<color=red>King Necroflame</color> will appear as a Mini-boss",
       "source": {
         "name": "",
         "desc": "<nobr>危机-世纪之花：</nobr>\n究极僵尸火红莲将会出现"
@@ -3422,7 +3422,7 @@
     },
     "10041": {
       "name": "Eon of Nyan",
-      "desc": "Zombies have a chance to disappear immediately upon spawning and spawn a <color=red>Nyan Squash</color> Zombie with its HP; this chance increases as wave progresses",
+      "desc": "Zombies have a chance to disappear immediately upon spawning and spawn a <color=red>Nyan Squash Zombie</color> with its HP; this chance increases as wave progresses",
       "source": {
         "name": "",
         "desc": "猫瓜纪元：僵尸出现时，有概率立即消失，并在原地生成一个继承血量的猫瓜僵尸，概率随波次增加"
