@@ -91,5 +91,7 @@
   "冠军撑杆僵尸": "Champion Pole Vaulter",
   "比普通撑杆跳得更远。": "Vaults farther than a regular Pole Vaulting Zombie.",
   "铁门僵尸": "Screen Door Zombie",
-  "铁门可以承受大量伤害，但害怕溅射、穿透等伤害。": "His screen door absorbs heavy damage, but is weak to splash and piercing attacks."
+  "铁门可以承受大量伤害，但害怕溅射、穿透等伤害。": "His screen door absorbs heavy damage, but is weak to splash and piercing attacks.",
+  "随机礼盒": "Random Gift Box",
+  "打开后随机获得一株已解锁的基础植物。放在植物上时，随机抽取可以融合的材料。": "Open to get a random unlocked base plant. When placed on a plant, draws a random compatible fusion ingredient."
 }

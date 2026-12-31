@@ -9958,5 +9958,13 @@
   "指向 {0} 圈": "Pointing at Ring {0}",
   "亿": "00M",
   "已含 {0}% 增伤 · 爆炸半径 {1:0.##} 格": "Incl. +{0}% DMG · Blast Radius {1:0.##} tiles",
-  "终极四转 · 领袖上限 90 名": "Final Rebirth 4 · Boss Cap 90"
+  "终极四转 · 领袖上限 90 名": "Final Rebirth 4 · Boss Cap 90",
+  "每击杀一只僵尸掉落 25 阳光": "Every zombie killed drops 25 Sun",
+  "特殊": "Special",
+  "特殊植物": "Special Plant",
+  "随机礼盒": "Random Gift Box",
+  "打开后随机获得一株已解锁的基础植物。放在植物上时，随机抽取可以融合的材料。": "Open to get a random unlocked base plant. When placed on a plant, draws a random compatible fusion ingredient.",
+  "第 {0}/{1} 波": "Wave {0}/{1}",
+  "空格蓄力": "Space Charge",
+  "空格蓄力  {0}秒": "Space Charge  {0}s"
 }

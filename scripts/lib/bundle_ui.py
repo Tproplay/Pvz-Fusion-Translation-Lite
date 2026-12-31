@@ -117,11 +117,17 @@ def _patch_parallel_universe_monos(
     env: UnityPy.Environment,
     data_dir: Path,
     stats: dict[str, Any],
+    almanac_names: dict[str, str] | None = None,
 ) -> None:
     """Patch Parallel Universe (NewPVZ) MonoBehaviour strings from JSON."""
     pu_map = read_json_with_english_fallback(data_dir / "Strings", "parallel_universe_monos.json", default=None, warn=False)
-    if not isinstance(pu_map, dict) or not pu_map:
+    if not isinstance(pu_map, dict):
+        pu_map = {}
+    if not pu_map and not almanac_names:
         return
+
+    # v4.3 Parallel Universe PlantData / ZombieData ScriptableObject script IDs
+    pu_entity_script_ids = {10295036608514, 9844065042434}
 
     pu_patched_objects = 0
     pu_patched_strings = 0
@@ -131,6 +137,11 @@ def _patch_parallel_universe_monos(
         raw = bytes(obj.get_raw_data())
         if not any(b >= 0xE4 for b in raw):
             continue
+        is_pu_entity = (
+            bool(almanac_names)
+            and len(raw) >= 28
+            and struct.unpack_from("<q", raw, 16)[0] in pu_entity_script_ids
+        )
         out_buf = bytearray()
         i = 0
         n = len(raw)
@@ -142,8 +153,10 @@ def _patch_parallel_universe_monos(
                 if i + 4 + padded_old <= n:
                     try:
                         s = raw[i + 4 : i + 4 + ln].decode("utf-8")
-                        if s in pu_map:
-                            translated = pu_map[s]
+                        translated = pu_map.get(s)
+                        if translated is None and is_pu_entity and almanac_names:
+                            translated = almanac_names.get(s)
+                        if translated is not None:
                             is_desc = ("\n" in translated) or len(translated) > 25 or translated.endswith((".", "!"))
                             out_buf.extend(
                                 serialized_string(
@@ -477,7 +490,7 @@ def patch_ui_strings(
             obj.set_raw_data(new_raw)
 
     _patch_hover_garden_config(env, exact_map, stats)
-    _patch_parallel_universe_monos(env, data_dir, stats)
+    _patch_parallel_universe_monos(env, data_dir, stats, almanac_names=almanac_names)
 
     game_object_name_map = {
         name: exact_map[name] for name in ("铅笔", "橡皮") if name in exact_map
