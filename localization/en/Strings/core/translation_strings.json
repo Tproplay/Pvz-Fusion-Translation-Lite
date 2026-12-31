@@ -9941,8 +9941,8 @@
   "{0:0.##} 秒/次": "{0:0.##}s/shot",
   "{0:0.##} 格": "{0:0.##} tiles",
   "{0:0.##} 倍": "{0:0.##}×",
-  "{0} 只": "{0}",
-  " 只": "",
+  "{0} 只": "{0} kills",
+  " 只": " kills",
   "{0}  {1} 级": "{0}  Lv.{1}",
   "{0}　{1} 级　{2}": "{0} Lv.{1} {2}",
   "本种仅保留 1 只，强化清零": "Only 1 kept per type; upgrades reset",
@@ -10015,5 +10015,12 @@
   "齐射3发，屏内全穿，屏外穿10个": "3-shot volley; full pierce on screen, 10 off screen",
   "发射速度": "Fire Rate",
   "橄榄球": "Football",
-  "黑巨每五击重砸": "Obsidian Heavy Slam every 5th hit"
+  "黑巨每五击重砸": "Obsidian Heavy Slam every 5th hit",
+  "招募": "Recruit",
+  "近身重砸": "Melee Slam",
+  "余{0}秒": "{0}s left",
+  "瞄准中": "Aiming",
+  "机枪黑橄榄": "Buckshot Commando",
+  "达成 ": "Reached ",
+  "」": "\""
 }
