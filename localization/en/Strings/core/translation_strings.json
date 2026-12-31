@@ -10022,5 +10022,13 @@
   "瞄准中": "Aiming",
   "机枪黑橄榄": "Buckshot Commando",
   "达成 ": "Reached ",
-  "」": "\""
+  "」": "\"",
+  "已歼灭全体僵尸！": "All zombies eliminated!",
+  "重新布置  V": "Redeploy  V",
+  "免费招募": "Free Recruit",
+  "每五锤扩大一格": "Expands +1 tile every 5th swing",
+  "黑巨每三击重砸": "Obsidian Heavy Slam every 3rd hit",
+  "无法清除自动档，已取消重新开始": "Could not clear autosave; restart cancelled",
+  "【战锤与技能】": "[Hammer & Skills]",
+  "● ": "• "
 }
