@@ -9905,7 +9905,7 @@
     },
     {
       "seedType": 315,
-      "name": "Cosmic Thunder-nut",
+      "name": "Wall-nut XXXXL",
       "introduce": "<align=left><size=36><color=black>An unwritten rule has long circulated on the lawn: whoever manages to carry off a Wall-nut Bowling ball gets to keep it. After Titan Doom-spike became the first plant to successfully prove that rule true, the Wall-nut Bowling balls faced an unprecedented crisis—and immediately pulled out the Nut family's ultimate trump card.</color>",
       "info": "<size=36>Wherever the nut rolls, nothing remains.\n\n<color=#4A2900>Usage Condition: </color><color=#8B0000>Mystery Mode</color>\n<color=black>Damage: </color><color=#8B0000>600/0.02s</color>\n<color=black>Speed: </color><color=#8B0000></color>\n<color=black>Special: </color><color=#8B0000>Immune to damage. No matter where it is planted, it starts from the bottom-left corner of the map and crushes every zombie it contacts in each lane. Can hit airborne zombies.</color>",
       "cost": "",
@@ -9918,8 +9918,8 @@
     },
     {
       "seedType": 1521,
-      "name": "Tri-Umbrella",
-      "introduce": "<align=left><size=36><color=black>Though she's an Umbrella Leaf, Tri-Umbrella is quite a loner. All the noise on the lawn—from allies and zombies alike—has long gotten on her nerves. She just wants a quiet moment alone to break her old Whack-a-Zombie record to the rhythm of the Leek Spin song.</color>",
+      "name": "Triple Umbrella",
+      "introduce": "<align=left><size=36><color=black>Though she's an Umbrella Leaf, Triple Umbrella is quite a loner. All the noise on the lawn—from allies and zombies alike—has long gotten on her nerves. She just wants a quiet moment alone to break her old Whack-a-Zombie record to the rhythm of the Leek Spin song.</color>",
       "info": "<size=36>Wildly attacks surrounding zombies and plants.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Umbrella Leaf + Threepeater</color>\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>600</color>\n<color=black>Special: </color><color=#8B0000>When a zombie is within 0.5 tiles ahead, attacks 1 random tile in a 3×3 area every 0.2s, damaging all zombies and other plants on that tile (60 damage to plants).</color>",
       "cost": "",
       "source": {
@@ -9944,8 +9944,8 @@
     },
     {
       "seedType": 1523,
-      "name": "Golden Cactus",
-      "introduce": "<align=left><size=36><color=black>Golden Cactus pursues wealth with near-fanatical passion. He firmly believes money can buy anything: sharper spikes, greater power, and a better life. \"Good money should be spent on spikes,\" he once declared—then promptly blew a fortune on a glittering fireworks show for himself.</color>",
+      "name": "Gold Cactus",
+      "introduce": "<align=left><size=36><color=black>Gold Cactus pursues wealth with near-fanatical passion. He firmly believes money can buy anything: sharper spikes, greater power, and a better life. \"Good money should be spent on spikes,\" he once declared—then promptly blew a fortune on a glittering fireworks show for himself.</color>",
       "info": "<size=36>Its ultimate scatters giant spikes and permanently empowers its basic attacks.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When upgraded from Silver Cactus, casts its Ultimate once for free.\n<color=black>•</color> Basic attack projectiles gain bonuses based on the number of Ultimates cast (N):\n  · Size +10%N (max +50%)\n  · Damage +10N (max 5× Attack)\n  · Pierce +N (max 2)</color>\n<color=black>Ultimate: </color><color=#8B0000>Costs 3000 Money, 2s cooldown. Fires 30 giant golden spikes across ±45° ahead in 2 waves. Hits both air and ground, infinite pierce, each dealing 5× Attack damage.</color>",
       "cost": "",
       "source": {
@@ -9957,7 +9957,7 @@
     },
     {
       "seedType": 1524,
-      "name": "Three-Cactus",
+      "name": "Triple Cactus",
       "introduce": "<align=left><size=36><color=black>He never intended for the arms that had already grown into heads to keep growing more arms, but he lost the vote 1 to 2 against his other two heads.</color>",
       "info": "<size=36>Fires volleys of spikes down three lanes in a growing rhythm.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Threepeater</color>\n<color=black>Damage: </color><color=#8B0000>20×3×(1~3)/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles hit both air and ground. After each volley, fires +1 extra projectile per lane on the next attack; cycles 1 → 2 → 3 volleys per lane.</color>",
       "cost": "",
@@ -9970,8 +9970,8 @@
     },
     {
       "seedType": 1525,
-      "name": "Suncactus",
-      "introduce": "<align=left><size=36><color=black>Ever since Suncactus arrived in the garden, the plants on the lawn often see two suns rising in the sky at once: one is the real sun, and the other is the glowing sun sitting atop Suncactus's head.</color>",
+      "name": "Sun Cactus",
+      "introduce": "<align=left><size=36><color=black>Ever since Sun Cactus arrived in the garden, the plants on the lawn often see two suns rising in the sky at once: one is the real sun, and the other is the glowing sun sitting atop Sun Cactus's head.</color>",
       "info": "<size=36>Fires spikes that lodge into zombies, increasing damage taken and dropping Sun.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Sunflower</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Each zombie is impaled the first time it is hit. While impaled, it takes +10% damage and drops 5 Sun per 20 damage taken (10 for flying zombies). Detaches after dropping 25 total Sun.</color>",
       "cost": "",
       "source": {
@@ -10087,9 +10087,9 @@
     },
     {
       "seedType": 5011,
-      "name": "Golden Melon Tri-pult",
-      "introduce": "<align=left><size=36><color=black>Because of their overwhelming power, Golden Melon Tri-pult's satellite melons were once hailed by scientists as an undiscovered piece of high tech, earning him generous research grants from across the garden. To this day, the mastermind behind it all still has no idea why hurling melons into the sky with all his might keeps getting him grant money.</color>",
-      "info": "<size=36>Spends wealth to charge an orbital satellite, raining golden fortune onto a targeted spot.\n\n<color=black>Fusion Recipe: </color><color=#4B0082>Golden Melon + Melon-pult</color>\n<color=black>Damage: </color><color=#4B0082>300 × 3 / 2.25s</color>\n<color=black>Ultimate: </color><color=#4B0082>Costs 4,000 Coins (10s CD). If planted on a golden carrier plant, pays the cost for all linked Golden Melon Tri-pults; each extra paid increases Ultimate damage by +40%.</color>\n<color=black>Ultimate Effect: </color><color=#4B0082>Summons the Satellite and fires a volley of golden melons at it, increasing its damage by the volley's total damage for 15s (each volley calculated independently).</color>\n<color=black>Overload Barrage: </color><color=#4B0082>While Ultimate is on CD and you have 4,000 Coins, spend 50% of current Coins to boost Satellite damage by 20% of the Coins spent for 6s (refreshes/overwrites on recast).</color>\n<color=black>Satellite: </color><color=#4B0082>Attacks for a period after receiving golden melons. Drops 1 golden melon every 0.25s onto the beacon (1.5-tile splash radius, hits airborne and underground zombies). Beacon follows the mouse; click to place or pick up.</color>\n<color=black>Modifier 2 (Golden Bombardment): </color><color=#4B0082>For 15s after Overload Barrage, Satellite melon splash radius expands to 2.5 tiles, and all Golden Melon Tri-pults cast their Ultimate every 3s at double Coin cost.</color>",
+      "name": "Ultimate Gold Melon Cannoneer",
+      "introduce": "<align=left><size=36><color=black>Because of their overwhelming power, Ultimate Gold Melon Cannoneer's satellite melons were once hailed by scientists as an undiscovered piece of high tech, earning him generous research grants from across the garden. To this day, the mastermind behind it all still has no idea why hurling melons into the sky with all his might keeps getting him grant money.</color>",
+      "info": "<size=36>Spends wealth to charge an orbital satellite, raining golden fortune onto a targeted spot.\n\n<color=black>Fusion Recipe: </color><color=#4B0082>Golden Melon + Melon-pult</color>\n<color=black>Damage: </color><color=#4B0082>300 × 3 / 2.25s</color>\n<color=black>Ultimate: </color><color=#4B0082>Costs 4,000 Coins (10s CD). If planted on a golden carrier plant, pays the cost for all linked Ultimate Gold Melon Cannoneers; each extra paid increases Ultimate damage by +40%.</color>\n<color=black>Ultimate Effect: </color><color=#4B0082>Summons the Satellite and fires a volley of golden melons at it, increasing its damage by the volley's total damage for 15s (each volley calculated independently).</color>\n<color=black>Overload Barrage: </color><color=#4B0082>While Ultimate is on CD and you have 4,000 Coins, spend 50% of current Coins to boost Satellite damage by 20% of the Coins spent for 6s (refreshes/overwrites on recast).</color>\n<color=black>Satellite: </color><color=#4B0082>Attacks for a period after receiving golden melons. Drops 1 golden melon every 0.25s onto the beacon (1.5-tile splash radius, hits airborne and underground zombies). Beacon follows the mouse; click to place or pick up.</color>\n<color=black>Modifier 2 (Golden Bombardment): </color><color=#4B0082>For 15s after Overload Barrage, Satellite melon splash radius expands to 2.5 tiles, and all Ultimate Gold Melon Cannoneers cast their Ultimate every 3s at double Coin cost.</color>",
       "cost": "",
       "source": {
         "name": "究极金西瓜炮手",
@@ -10139,8 +10139,8 @@
     },
     {
       "seedType": 1537,
-      "name": "Aquatic Lily Spikeweed",
-      "introduce": "<align=left><size=36><color=black>As far as Aquatic Lily Spikeweed is concerned, most zombies mean well—after all, none of them have ever attacked it. That's really only because its spikes are so soft that passing zombies mistake it for a massage mat.</color>",
+      "name": "Aqua Lily Spikeweed",
+      "introduce": "<align=left><size=36><color=black>As far as Aqua Lily Spikeweed is concerned, most zombies mean well—after all, none of them have ever attacked it. That's really only because its spikes are so soft that passing zombies mistake it for a massage mat.</color>",
       "info": "<size=36>An aquatic Spikeweed that cannot pop tires.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Lily Pad [Base] + Spikeweed</color>\n<color=black>Damage: </color><color=#8B0000>60/1s</color>\n<color=black>Traits: </color><color=#8B0000>Aquatic, Low-profile</color>\n<color=black>Special: </color><color=#8B0000>Cannot pop tires.</color>",
       "cost": "",
       "source": {
@@ -10152,8 +10152,8 @@
     },
     {
       "seedType": 1538,
-      "name": "Squash Scaredy-shroom",
-      "introduce": "<align=left><size=36><color=black>After training with Uncle Squash for a whole year, Squash Scaredy-shroom is still terrified of zombies—but now he knows how to send them screaming away: by slamming mini squashes straight onto their pinky toes.</color>",
+      "name": "Scaredy-squash",
+      "introduce": "<align=left><size=36><color=black>After training with Uncle Squash for a whole year, Scaredy-squash is still terrified of zombies—but now he knows how to send them screaming away: by slamming mini squashes straight onto their pinky toes.</color>",
       "info": "<size=36>Fires bouncing squashes, and spawns mini squashes to smash nearby zombies when afraid.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Scaredy-shroom + Squash</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Fires bouncing squash projectiles. When afraid, spawns a single-use mini squash every 1.5s to smash the nearest zombie for 225 damage.</color>",
       "cost": "",
       "source": {

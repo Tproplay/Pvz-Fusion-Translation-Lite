@@ -318,6 +318,14 @@ def patch_text_assets(
             data.save()
             stats["patched_assets"].append({"name": name, "talents_updated": updated})
 
+        elif name == "ParallelTimeOpening":
+            opening_path = strings_dir / "modes" / "parallel_universe_opening.txt"
+            if opening_path.is_file():
+                data = obj.read()
+                data.m_Script = opening_path.read_text(encoding="utf-8")
+                data.save()
+                stats["patched_assets"].append({"name": name, "chars_written": len(data.m_Script)})
+
         elif name == "LevelCreatorHelp":
             help_json = read_json_with_english_fallback(almanac_dir, "LevelCreatorHelpTranslate.json", default=None, warn=False)
             if isinstance(help_json, dict):

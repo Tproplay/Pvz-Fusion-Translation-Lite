@@ -13,11 +13,11 @@ Happy New Year!
 - Base Plant:
   - Arc Scallion
 - Standard Series:
-  - Tri-Umbrella
+  - Triple Umbrella
   - Silver Cactus
-  - Golden Cactus
-  - Three-Cactus
-  - Suncactus
+  - Gold Cactus
+  - Triple Cactus
+  - Sun Cactus
   - Tangle Cactus
   - Cherry Cactus
   - Flame Cactus
@@ -29,12 +29,12 @@ Happy New Year!
   - Scaredy Cactus
   - Torch Cactus
   - Lily Spikeweed
-  - Aquatic Lily Spikeweed
-  - Squash Scaredy-shroom
+  - Aqua Lily Spikeweed
+  - Scaredy-squash
   - Cactus Chomper
 - Ultimate Series:
-  - Cosmic Thunder-nut
-  - Golden Melon Tri-pult
+  - Wall-nut XXXXL
+  - Ultimate Gold Melon Cannoneer
 
 3. New Zombies
 - Standard Zombies:
@@ -43,13 +43,13 @@ Happy New Year!
   - Glider Zombie
   - Conehead Glider Zombie
   - Buckethead Glider Zombie
-  - Transport Plane Zombie
+  - Zomplane
   - Parachute Zombie
   - Miner Zomppelin
   - Ladder Football Zombie
   - Scholar Football Zombie
-  - Stunt Car Zombie
-  - Trident Shuttle Zombie
+  - Pole-Vaulting Stunt Car
+  - Trident Shuttle Bus
 
 4. New Skins
 - Cob-literator — Captain Hookfang (clear Skin Challenge to unlock)

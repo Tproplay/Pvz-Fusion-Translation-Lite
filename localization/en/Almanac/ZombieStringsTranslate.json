@@ -2725,8 +2725,8 @@
     },
     {
       "theZombieType": 140,
-      "name": "Transport Plane Zombie",
-      "introduce": "<align=left><size=36><color=black>Transport Plane Zombie used to be a Balloon Zombie, but got tired of drifting around tied to a balloon. He earned his pilot license and started an air-ferry service. He still hasn't learned how to land, though at least he packed enough parachutes for the passengers.</color>",
+      "name": "Zomplane",
+      "introduce": "<align=left><size=36><color=black>Zomplane used to be a Balloon Zombie, but got tired of drifting around tied to a balloon. He earned his pilot license and started an air-ferry service. He still hasn't learned how to land, though at least he packed enough parachutes for the passengers.</color>",
       "info": "<size=36>Airdrops four Parachute Zombies into the middle of the lawn.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Speed: </color><color=#4B0082>Fast</color>\n<color=black>Traits: </color><color=#4B0082>Flying</color>\n<color=black>Special: </color><color=#4B0082>Appears on land lanes only. The first time it crosses the center of the map, drops 4 Parachute Zombies behind it, then flies back offscreen.</color>",
       "source": {
         "name": "运输机僵尸",
@@ -2780,8 +2780,8 @@
     },
     {
       "theZombieType": 145,
-      "name": "Stunt Car Zombie",
-      "introduce": "<align=left><size=36><color=black>As die-hard racing fanatics, Stunt Car Zombies chase the ultimate adrenaline rush at all costs—money, life, or getting permanently blacklisted by every auto insurance company on earth.</color>",
+      "name": "Pole-Vaulting Stunt Car",
+      "introduce": "<align=left><size=36><color=black>As die-hard racing fanatics, Pole-Vaulting Stunt Cars chase the ultimate adrenaline rush at all costs—money, life, or getting permanently blacklisted by every auto insurance company on earth.</color>",
       "info": "<size=36>Takes time to assemble a ramp, then launches straight over plants.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Speed: </color><color=#4B0082>Medium (after jump)</color>\n<color=black>Traits: </color><color=#4B0082>Crushing</color>\n<color=black>Special: </color><color=#4B0082>Stops after entering. Two crew members step out to build a ramp ahead; after ~7s, rockets forward over plants for 5.5 tiles.</color>",
       "source": {
         "name": "撑杆飞车僵尸",
@@ -2791,7 +2791,7 @@
     },
     {
       "theZombieType": 146,
-      "name": "Trident Shuttle Zombie",
+      "name": "Trident Shuttle Bus",
       "introduce": "<align=left><size=36><color=black>Trident Shuttle is a newly founded transit crew dedicated to getting zombies to the plant line safely and swiftly. Don't mind the letters painted on the side—it was supposed to be an abbreviation for \"Zombie Bus\", but the painter wasn't great with letters.</color>",
       "info": "<size=36>Advances slowly crushing plants while passengers in the back hurl tridents.\n\n<color=black>Toughness: </color><color=#4B0082>1350</color>\n<color=black>Speed: </color><color=#4B0082>Medium</color>\n<color=black>Traits: </color><color=#4B0082>Crushing</color>\n<color=black>Special: </color><color=#4B0082>Every 2s, throws a trident at the nearest plant ahead in its lane (no range limit), prioritizing Alchemist Umbrella and Midas Umbrella.</color>",
       "source": {
