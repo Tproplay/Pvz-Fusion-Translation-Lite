@@ -1356,7 +1356,7 @@
       "seedType": 314,
       "name": "Dreadnought Cattail",
       "introduce": "<align=left><size=36><color=black>Dreadnought Cattail always pauses for a quiet moment before opening fire. It isn't hesitation—he's simply waiting for the next missile to lock into launch position. Two slowly curving contrails in the sky almost always announce the bombardment before the alarm ever sounds.</color>",
-      "info": "<size=36>Manually targets a bombardment site to continuously launch twin cruise missiles.\n\n<color=#4A2900>Usage Condition: Mystery Mode</color>\n<color=black>Damage: </color><color=#8B0000>12000×2/6s (Ash)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Click to select a target location, then continuously fire missiles with a Doom-shroom blast radius (3.7 tiles).\n<color=black>•</color> Attack speed buffs do not increase firing rate; instead, they proportionally increase missile damage.</color>",
+      "info": "<size=36>Manually targets a bombardment site to continuously launch twin cruise missiles.\n\n<color=#4A2900>Usage Condition: Harvest Mode</color>\n<color=black>Damage: </color><color=#8B0000>12000×2/6s (Ash)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Click to select a target location, then continuously fire missiles with a Doom-shroom blast radius (3.7 tiles).\n<color=black>•</color> Attack speed buffs do not increase firing rate; instead, they proportionally increase missile damage.</color>",
       "source": {
         "name": "无畏级香蒲",
         "introduce": "<color=#3D1400>无畏级猫尾草习惯在开火前保持片刻安静。那并不是犹豫，而是他在等待下一枚导弹进入发射位。天空中两道缓缓转向的尾烟，往往比警报更早宣告轰炸的到来。</color>",
@@ -9907,7 +9907,7 @@
       "seedType": 315,
       "name": "Wall-nut XXXXL",
       "introduce": "<align=left><size=36><color=black>An unwritten rule has long circulated on the lawn: whoever manages to carry off a Wall-nut Bowling ball gets to keep it. After Titan Doom-spike became the first plant to successfully prove that rule true, the Wall-nut Bowling balls faced an unprecedented crisis—and immediately pulled out the Nut family's ultimate trump card.</color>",
-      "info": "<size=36>Wherever the nut rolls, nothing remains.\n\n<color=#4A2900>Usage Condition: </color><color=#8B0000>Mystery Mode</color>\n<color=black>Damage: </color><color=#8B0000>600/0.02s</color>\n<color=black>Speed: </color><color=#8B0000></color>\n<color=black>Special: </color><color=#8B0000>Immune to damage. No matter where it is planted, it starts from the bottom-left corner of the map and crushes every zombie it contacts in each lane. Can hit airborne zombies.</color>",
+      "info": "<size=36>Wherever the nut rolls, nothing remains.\n\n<color=#4A2900>Usage Condition: </color><color=#8B0000>Harvest Mode</color>\n<color=black>Damage: </color><color=#8B0000>600/0.02s</color>\n<color=black>Speed: </color><color=#8B0000></color>\n<color=black>Special: </color><color=#8B0000>Immune to damage. No matter where it is planted, it starts from the bottom-left corner of the map and crushes every zombie it contacts in each lane. Can hit airborne zombies.</color>",
       "cost": "",
       "source": {
         "name": "大大大大大坚果",

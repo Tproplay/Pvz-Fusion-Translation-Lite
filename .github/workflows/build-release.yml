@@ -6,7 +6,7 @@ on:
       tag:
         description: "GitHub Release tag (created or updated)"
         required: true
-        default: "v4.2-build"
+        default: "v4.3-build"
         type: string
       locales:
         description: "Comma-separated locales to build (e.g. en,fa)"
@@ -57,14 +57,14 @@ on:
         default: "Tproplay"
         type: string
       pc_drive_id:
-        description: "Google Drive file ID for PC_PVZ-Fusion-4.2-Base.zip"
+        description: "Google Drive file ID for PC_PVZ-Fusion-4.3-Base.zip"
         required: true
-        default: "1xxruF3vwWrLgAbb63wCmYEUXOyFADH1w"
+        default: "1w73CWtfQ934rguTwakFSGgNnKo6pTikB"
         type: string
       apk_drive_id:
-        description: "Google Drive file ID for pvzrh4.2.apk"
+        description: "Google Drive file ID for pvzrh4.3.apk"
         required: true
-        default: "1PXNRZH6bwvgL_qNe9n0owWFZjEW2wydn"
+        default: "18o7TejZ9jl9ibf8l-SmYQncV6c5YY5xr"
         type: string
 
 permissions:
@@ -160,7 +160,7 @@ jobs:
               PRE_FLAG="--prerelease"
             fi
             gh release create "$TAG" \
-              --title "PvZ Fusion 4.2 (${{ inputs.locales }})" \
+              --title "PvZ Fusion 4.3 (${{ inputs.locales }})" \
               --notes "Automated build from branch \`${{ github.ref_name }}\` (${{ github.sha }})." \
               $PRE_FLAG
           fi
@@ -203,7 +203,7 @@ jobs:
             if [ -n "${{ inputs.gdrive_version_folder_id }}" ]; then
               rclone mkdir "${REMOTE_NAME}:${label}" --drive-root-folder-id "${{ inputs.gdrive_version_folder_id }}"
             else
-              rclone mkdir "${REMOTE_NAME}:Pvz-Fusion-Translation-Lite/Version 4.2/${label}"
+              rclone mkdir "${REMOTE_NAME}:Pvz-Fusion-Translation-Lite/Version 4.3/${label}"
             fi
           done
 
@@ -246,13 +246,13 @@ jobs:
         if: matrix.platform == 'pc'
         run: |
           mkdir -p build
-          gdown "${{ inputs.pc_drive_id }}" -O build/PC_PVZ-Fusion-4.2-Base.zip
+          gdown "${{ inputs.pc_drive_id }}" -O build/PC_PVZ-Fusion-4.3-Base.zip
 
       - name: Download base Android APK from Google Drive
         if: matrix.platform == 'android'
         run: |
           mkdir -p build
-          gdown "${{ inputs.apk_drive_id }}" -O build/pvzrh4.2.apk
+          gdown "${{ inputs.apk_drive_id }}" -O build/pvzrh4.3.apk
 
       - name: Build ${{ matrix.label }} (${{ matrix.platform }}-${{ matrix.variant }})
         shell: bash
@@ -262,27 +262,27 @@ jobs:
 
           ENHANCED_FLAGS=""
           VAR_SUFFIX=""
-          ANDROID_DIR="build/android-42"
+          ANDROID_DIR="build/android-43"
           if [ "${{ matrix.variant }}" = "enhanced" ]; then
             ENHANCED_FLAGS="--enhanced-textures --enhanced-audio"
             VAR_SUFFIX="-Enhanced"
-            ANDROID_DIR="build/android-42-enhanced"
+            ANDROID_DIR="build/android-43-enhanced"
           fi
 
           if [ "${{ matrix.platform }}" = "pc" ]; then
-            mkdir -p build/PC_PVZ-Fusion-4.2
-            unzip -q build/PC_PVZ-Fusion-4.2-Base.zip -d build/PC_PVZ-Fusion-4.2
+            mkdir -p build/PC_PVZ-Fusion-4.3
+            unzip -q build/PC_PVZ-Fusion-4.3-Base.zip -d build/PC_PVZ-Fusion-4.3
             python scripts/build_pc.py --locale "${{ matrix.locale }}" $ENHANCED_FLAGS
             python scripts/package_pc_zip.py \
-              --pc-dir build/PC_PVZ-Fusion-4.2 \
-              --output "dist/PvZ-Fusion-4.2-${{ matrix.label }}${VAR_SUFFIX}-PC.zip"
+              --pc-dir build/PC_PVZ-Fusion-4.3 \
+              --output "dist/PvZ-Fusion-4.3-${{ matrix.label }}${VAR_SUFFIX}-PC.zip"
           else
             python scripts/build_android.py \
               --locale "${{ matrix.locale }}" \
-              --base-apk build/pvzrh4.2.apk \
+              --base-apk build/pvzrh4.3.apk \
               $ENHANCED_FLAGS
-            mv "${ANDROID_DIR}/PvZ-Fusion-4.2-English${VAR_SUFFIX}-Android.apk" \
-              "dist/PvZ-Fusion-4.2-${{ matrix.label }}${VAR_SUFFIX}-Android.apk"
+            mv "${ANDROID_DIR}/PvZ-Fusion-4.3-English${VAR_SUFFIX}-Android.apk" \
+              "dist/PvZ-Fusion-4.3-${{ matrix.label }}${VAR_SUFFIX}-Android.apk"
           fi
 
           ls -lh dist/
@@ -336,7 +336,7 @@ jobs:
                 --transfers 2 \
                 --stats 10s
             else
-              rclone copyto "$out_path" "${REMOTE_NAME}:Pvz-Fusion-Translation-Lite/Version 4.2/${{ matrix.label }}/${out_name}" \
+              rclone copyto "$out_path" "${REMOTE_NAME}:Pvz-Fusion-Translation-Lite/Version 4.3/${{ matrix.label }}/${out_name}" \
                 --transfers 2 \
                 --stats 10s
             fi
