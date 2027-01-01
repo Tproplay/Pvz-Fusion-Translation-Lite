@@ -10224,5 +10224,13 @@
   "普砸 / 重击半径": "Slam / Heavy Hit Radius",
   "升至 {0} 级": "Upgrade to Lv. {0}",
   "{0} 升至 {1} 级": "{0} Upgraded to Lv. {1}",
-  "索敌距离与普通砸击半径相同": "Targeting range matches normal slam radius"
+  "索敌距离与普通砸击半径相同": "Targeting range matches normal slam radius",
+  "<color=#80F5D5>持续吸引</color>": "<color=#80F5D5>Pulling</color>",
+  "<color=#80F5D5>剩{0}秒</color>": "<color=#80F5D5>{0}s left</color>",
+  "</color>　攻击 ": "</color> ATK ",
+  "终极四转": "Final Rebirth 4",
+  "<color=#FFDA75>清场</color> 还剩 {0:N0} 只": "<color=#FFDA75>Purge</color> {0:N0} left",
+  "已结算": "Settled",
+  "僵尸清除计划启动！火墙将在 60 秒内扫过全图": "Zombie Purge initiated! Firewall sweeps the lawn in 60s!",
+  "{0:0.##}万亿": "{0:0.##}T"
 }
