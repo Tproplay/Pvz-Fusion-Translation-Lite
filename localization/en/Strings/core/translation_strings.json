@@ -10048,5 +10048,6 @@
   "怒火攻心：\n红温状态增伤幅度+100%，且可由火焰豌豆类子弹施加": "Raging Heart:\nEnflamed DMG bonus +100%, and can be applied by flaming pea projectiles",
   "肉身成圣：魅惑僵尸获得400%啃咬伤害加成和80%减伤": "Flesh Ascendance: Charmed zombies gain +400% bite damage and 80% damage reduction.",
   "子弹击中僵尸后会爆炸，伤害由范围内僵尸均摊，最伤害低为20点\n登场后立即发射3发威力600的爆炸樱桃子弹": "Shots explode on hit; DMG is split evenly among zombies in range (min. 20).\nImmediately fires 3 Exploding Cherry shots (600 DMG) on spawn.",
-  "子弹击中僵尸后会爆炸，伤害由范围内僵尸均摊，最伤害低为20点\n登场后立即发射1发威力1800的爆炸毁灭子弹": "Shots explode on hit; DMG is split evenly among zombies in range (min. 20).\nImmediately fires 1 Exploding Doom shot (1800 DMG) on spawn."
+  "子弹击中僵尸后会爆炸，伤害由范围内僵尸均摊，最伤害低为20点\n登场后立即发射1发威力1800的爆炸毁灭子弹": "Shots explode on hit; DMG is split evenly among zombies in range (min. 20).\nImmediately fires 1 Exploding Doom shot (1800 DMG) on spawn.",
+  "金币  {0:N0}": "Coins  {0:N0}"
 }
