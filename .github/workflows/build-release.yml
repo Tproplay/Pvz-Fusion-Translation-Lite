@@ -244,15 +244,47 @@ jobs:
 
       - name: Download base PC build from Google Drive
         if: matrix.platform == 'pc'
+        env:
+          RCLONE_GDRIVE_CONFIG: ${{ secrets.RCLONE_GDRIVE_CONFIG }}
         run: |
+          set -euo pipefail
           mkdir -p build
-          gdown "${{ inputs.pc_drive_id }}" -O build/PC_PVZ-Fusion-4.3-Base.zip
+          if [ -n "$RCLONE_GDRIVE_CONFIG" ]; then
+            curl -fsSL https://rclone.org/install.sh | sudo bash
+            mkdir -p ~/.config/rclone
+            printf '%s\n' "$RCLONE_GDRIVE_CONFIG" > ~/.config/rclone/rclone.conf
+            REMOTE_NAME="$(grep -m1 -E '^\[[^]]+\]' ~/.config/rclone/rclone.conf | tr -d '[]\r' || true)"
+            if [ -z "$REMOTE_NAME" ]; then
+              sed -i '1i [gdrive]' ~/.config/rclone/rclone.conf
+              REMOTE_NAME="gdrive"
+            fi
+            rclone backend copyid "${REMOTE_NAME}:" "${{ inputs.pc_drive_id }}" build/PC_PVZ-Fusion-4.3-Base.zip || \
+              gdown "${{ inputs.pc_drive_id }}" -O build/PC_PVZ-Fusion-4.3-Base.zip
+          else
+            gdown "${{ inputs.pc_drive_id }}" -O build/PC_PVZ-Fusion-4.3-Base.zip
+          fi
 
       - name: Download base Android APK from Google Drive
         if: matrix.platform == 'android'
+        env:
+          RCLONE_GDRIVE_CONFIG: ${{ secrets.RCLONE_GDRIVE_CONFIG }}
         run: |
+          set -euo pipefail
           mkdir -p build
-          gdown "${{ inputs.apk_drive_id }}" -O build/pvzrh4.3.apk
+          if [ -n "$RCLONE_GDRIVE_CONFIG" ]; then
+            curl -fsSL https://rclone.org/install.sh | sudo bash
+            mkdir -p ~/.config/rclone
+            printf '%s\n' "$RCLONE_GDRIVE_CONFIG" > ~/.config/rclone/rclone.conf
+            REMOTE_NAME="$(grep -m1 -E '^\[[^]]+\]' ~/.config/rclone/rclone.conf | tr -d '[]\r' || true)"
+            if [ -z "$REMOTE_NAME" ]; then
+              sed -i '1i [gdrive]' ~/.config/rclone/rclone.conf
+              REMOTE_NAME="gdrive"
+            fi
+            rclone backend copyid "${REMOTE_NAME}:" "${{ inputs.apk_drive_id }}" build/pvzrh4.3.apk || \
+              gdown "${{ inputs.apk_drive_id }}" -O build/pvzrh4.3.apk
+          else
+            gdown "${{ inputs.apk_drive_id }}" -O build/pvzrh4.3.apk
+          fi
 
       - name: Build ${{ matrix.label }} (${{ matrix.platform }}-${{ matrix.variant }})
         shell: bash
