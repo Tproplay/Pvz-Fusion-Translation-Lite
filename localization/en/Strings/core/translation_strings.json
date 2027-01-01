@@ -10219,5 +10219,10 @@
   "连续发射樱桃，范围爆炸": "Continuously fires cherries with splash damage",
   "单发已含 {0}% 增伤 · 每轮 3 发": "Each shot includes +{0}% DMG · 3 shots/volley",
   "{0}（+{1:0.###}）": "{0} (+{1:0.###})",
-  "{0:0.##} / {1:0.##} 格": "{0:0.##} / {1:0.##} tiles"
+  "{0:0.##} / {1:0.##} 格": "{0:0.##} / {1:0.##} tiles",
+  "<color=#D1FF80>就绪</color>": "<color=#D1FF80>Ready</color>",
+  "普砸 / 重击半径": "Slam / Heavy Hit Radius",
+  "升至 {0} 级": "Upgrade to Lv. {0}",
+  "{0} 升至 {1} 级": "{0} Upgraded to Lv. {1}",
+  "索敌距离与普通砸击半径相同": "Targeting range matches normal slam radius"
 }
