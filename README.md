@@ -12,27 +12,30 @@ This project provides automated tools to build, test, and package complete Engli
 
 ---
 
-## 📥 Downloads (v4.2)
+## 📥 Downloads (v4.3)
 
 | Platform | Primary Download (GitHub) | Alternative Mirror (Google Drive) |
 | :--- | :--- | :--- |
-| **PC (English — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-PC.zip) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
-| **PC (English — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-PC.zip) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
-| **Android (English — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Android.apk) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
-| **Android (English — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-English-Enhanced-Android.apk) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
-| **PC (Persian — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-PC.zip) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
-| **PC (Persian — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-Enhanced-PC.zip) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
-| **Android (Persian — Lite)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-Android.apk) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
-| **Android (Persian — Enhanced)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-Enhanced-Android.apk) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
+| **PC (English — Lite)** | [GitHub Release (v4.3)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.3/PvZ-Fusion-4.3-English-PC.zip) | [Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder) |
+| **PC (English — Enhanced)** | [GitHub Release (v4.3)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.3/PvZ-Fusion-4.3-English-Enhanced-PC.zip) | [Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder) |
+| **Android (English — Lite)** | [GitHub Release (v4.3)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.3/PvZ-Fusion-4.3-English-Android.apk) | [Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder) |
+| **Android (English — Enhanced)** | [GitHub Release (v4.3)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.3/PvZ-Fusion-4.3-English-Enhanced-Android.apk) | [Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder) |
+| **PC (Persian — Lite, v4.2)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-PC.zip) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
+| **PC (Persian — Enhanced, v4.2)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-Enhanced-PC.zip) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
+| **Android (Persian — Lite, v4.2)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-Android.apk) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
+| **Android (Persian — Enhanced, v4.2)** | [GitHub Release (v4.2)](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-4.2-Persian-Enhanced-Android.apk) | [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder) |
 | **Custom Level Converter** | [GitHub Release Download](https://github.com/Tproplay/Pvz-Fusion-Translation-Lite/releases/download/v4.2/PvZ-Fusion-Custom-Level-Converter.zip) | [Google Drive Mirror](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-converter) |
 
-> 📁 **Google Drive Folder**: Access all v4.2 downloads in the [Version 4.2 Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/v4.2-folder), or browse all versions in the [PvZ Fusion Translation Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder).
+> [!NOTE]
+> **v4.3 Status:** The initial v4.3 English release may still contain some untranslated text. Report any missing strings or bugs on [Discord](https://discord.gg/mDeAWbfnKP).
+>
+> 📁 **Google Drive Folder**: Browse all versions (including `Version 4.3/English/` and `Version 4.2/`) in the [PvZ Fusion Translation Releases Folder](https://pvz-fusion-gdrive-counter.gdrive-counter.workers.dev/releases-folder).
 >
 > 🔐 **Google Drive Archive Password**: `Tproplay` (`.7z` files on Google Drive use header encryption — extract with 7-Zip, WinRAR, or ZArchiver).
 >
 > 🔀 **Lite vs. Enhanced**: Not sure which version to pick? See [docs/EDITIONS.md](docs/EDITIONS.md).
 >
-> 📜 **Release Notes & Checksums**: View complete release notes, changelog, and SHA-256 verification hashes in [docs/release-notes/RELEASE-4.2-EN.md](docs/release-notes/RELEASE-4.2-EN.md).
+> 📜 **Release Notes & Checksums**: View complete release notes, changelog, and SHA-256 verification hashes in [docs/release-notes/RELEASE-4.3-EN.md](docs/release-notes/RELEASE-4.3-EN.md) (previous v4.2 notes: [RELEASE-4.2-EN.md](docs/release-notes/RELEASE-4.2-EN.md)).
 
 ---
 
