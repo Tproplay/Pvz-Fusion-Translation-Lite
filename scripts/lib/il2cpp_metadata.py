@@ -207,6 +207,154 @@ def resolve_contiguous_enum_fields(
     return {start + offset: entry for offset, entry in enumerate(ordered)}
 
 
+def _read_compressed_uint32(buf: bytes, pos: int) -> tuple[int, int]:
+    """Read an IL2CPP compressed uint32 and return (value, new_pos)."""
+    b0 = buf[pos]
+    if (b0 & 0x80) == 0:
+        return b0, pos + 1
+    if (b0 & 0xC0) == 0x80:
+        return ((b0 & 0x3F) << 8) | buf[pos + 1], pos + 2
+    if (b0 & 0xE0) == 0xC0:
+        return (
+            ((b0 & 0x1F) << 24)
+            | (buf[pos + 1] << 16)
+            | (buf[pos + 2] << 8)
+            | buf[pos + 3],
+            pos + 4,
+        )
+    if b0 == 0xF0:
+        return struct.unpack_from("<I", buf, pos + 1)[0], pos + 5
+    if b0 == 0xFE:
+        return 0xFFFFFFFE, pos + 1
+    if b0 == 0xFF:
+        return 0xFFFFFFFF, pos + 1
+    raise ValueError(f"invalid IL2CPP compressed uint32 prefix: 0x{b0:02x}")
+
+
+def _encode_compressed_uint32(value: int) -> bytes:
+    """Encode an unsigned integer using IL2CPP's compressed uint32 wire format."""
+    if value < 0:
+        raise ValueError(f"value must be non-negative: {value}")
+    if value < 0x80:
+        return bytes((value,))
+    if value < 0x4000:
+        return bytes((0x80 | (value >> 8), value & 0xFF))
+    if value < 0x20000000:
+        return bytes(
+            (
+                0xC0 | (value >> 24),
+                (value >> 16) & 0xFF,
+                (value >> 8) & 0xFF,
+                value & 0xFF,
+            )
+        )
+    return b"\xF0" + struct.pack("<I", value)
+
+
+def _decode_single_string_field_attr(blob: bytes) -> tuple[bytes, str] | None:
+    """Decode a single-string FieldDef custom attribute blob (e.g. InspectorName)."""
+    if len(blob) < 10 or blob[0] != 1 or blob[5:9] != b"\x01\x00\x00\x0e":
+        return None
+    try:
+        zigzag_len, text_pos = _read_compressed_uint32(blob, 9)
+    except (IndexError, ValueError):
+        return None
+    if zigzag_len & 1:
+        return None
+    str_len = zigzag_len >> 1
+    if text_pos + str_len != len(blob):
+        return None
+    try:
+        text = blob[text_pos : text_pos + str_len].decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    return blob[:9], text
+
+
+def translate_inspector_name_attributes(
+    base: bytes,
+    translations: dict[str, str],
+) -> tuple[bytes, list[dict[str, object]]]:
+    """Rewrite validated single-string FieldDef attributes (e.g. [InspectorName]) in IL2CPP v31."""
+    if not translations:
+        return base, []
+    magic, version = struct.unpack_from("<2I", base, 0)
+    if magic != MAGIC_INT or version != 31:
+        raise ValueError(
+            f"unsupported IL2CPP metadata header for attribute patch: "
+            f"magic=0x{magic:08x}, version={version}"
+        )
+    attr_data_offset, attr_data_size = struct.unpack_from("<2I", base, 200)
+    attr_range_offset, attr_range_size = struct.unpack_from("<2I", base, 208)
+    if attr_data_offset + attr_data_size > len(base):
+        raise ValueError("attributeData table points outside the metadata file")
+    if attr_range_offset + attr_range_size > len(base) or attr_range_size % 8:
+        raise ValueError("attributeDataRange table is invalid")
+
+    count = attr_range_size // 8
+    ranges = [
+        struct.unpack_from("<2I", base, attr_range_offset + idx * 8)
+        for idx in range(count)
+    ]
+
+    output = bytearray(base)
+    new_attr_data = bytearray()
+    changes: list[dict[str, object]] = []
+
+    for idx in range(count):
+        token, start = ranges[idx]
+        end = ranges[idx + 1][1] if idx + 1 < count else attr_data_size
+        if not (0 <= start <= end <= attr_data_size):
+            raise ValueError(f"attributeDataRange entry {idx} is out of bounds")
+        blob = base[attr_data_offset + start : attr_data_offset + end]
+        new_start = len(new_attr_data)
+
+        if (token >> 24) == 0x04:
+            decoded = _decode_single_string_field_attr(blob)
+            if decoded is not None and decoded[1] in translations:
+                header_bytes, source_text = decoded
+                translated_text = translations[source_text]
+                encoded = translated_text.encode("utf-8")
+                blob = header_bytes + _encode_compressed_uint32(len(encoded) << 1) + encoded
+                changes.append(
+                    {
+                        "range_index": idx,
+                        "token": f"0x{token:08x}",
+                        "source": source_text,
+                        "translation": translated_text,
+                    }
+                )
+
+        struct.pack_into("<I", output, attr_range_offset + idx * 8 + 4, new_start)
+        new_attr_data.extend(blob)
+
+    if not changes:
+        return base, []
+
+    new_attr_data_offset = len(output)
+    output.extend(new_attr_data)
+    struct.pack_into("<2I", output, 200, new_attr_data_offset, len(new_attr_data))
+
+    # Round-trip verify every patched entry.
+    for change in changes:
+        idx = int(change["range_index"])
+        _tok, start = struct.unpack_from("<2I", output, attr_range_offset + idx * 8)
+        end = (
+            struct.unpack_from("<2I", output, attr_range_offset + (idx + 1) * 8 + 4)[0]
+            if idx + 1 < count
+            else len(new_attr_data)
+        )
+        patched_blob = bytes(
+            output[new_attr_data_offset + start : new_attr_data_offset + end]
+        )
+        decoded = _decode_single_string_field_attr(patched_blob)
+        if decoded is None or decoded[1] != change["translation"]:
+            raise RuntimeError(
+                f"attribute round-trip validation failed at range {idx}: {change['source']!r}"
+            )
+    return bytes(output), changes
+
+
 def build_metadata(base: bytes, layout: MetadataLayout, translated: list[bytes]) -> bytes:
     """Append a rebuilt string-literal table at EOF and rewrite the lookup index."""
     output = bytearray(base)

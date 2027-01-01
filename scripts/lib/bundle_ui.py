@@ -457,6 +457,10 @@ def patch_ui_strings(
                             val = val.replace("\r\n", "\n").replace("\n", "\r\n")
 
                 if val is not None:
+                    # Keep the Adventure Expanded menu button wrapped on two lines while
+                    # leaving the runtime metadata header on a single line.
+                    if obj.path_id == 247158 and val == "Adventure Mode: Expanded":
+                        val = "<size=70%>Adventure Mode:\nExpanded</size>"
                     val = format_ui_text_for_platform(val, platform=platform, is_ui_text=is_ui_text)
                     new_raw = replacer(new_raw, val)
                     stats["exact_matches"] += 1

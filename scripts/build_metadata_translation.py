@@ -35,6 +35,7 @@ from lib.il2cpp_metadata import (  # noqa: E402
     parse_metadata,
     read_definition_string,
     resolve_contiguous_enum_fields,
+    translate_inspector_name_attributes,
     translate_validated_enum_fields,
 )
 from lib.metadata_modifiers import (  # noqa: E402
@@ -318,6 +319,14 @@ def main() -> int:
     definition_patched_base, display_enum_changes = translate_validated_enum_fields(
         base, all_enum_fields, "display enum"
     )
+    inspector_names_map = read_json_with_english_fallback(
+        args.strings_dir, "inspector_names.json", default=None, warn=False
+    )
+    inspector_attr_changes: list[dict[str, object]] = []
+    if isinstance(inspector_names_map, dict) and inspector_names_map:
+        definition_patched_base, inspector_attr_changes = translate_inspector_name_attributes(
+            definition_patched_base, inspector_names_map
+        )
     synergy_enum_changes = [
         change for change in display_enum_changes if int(change["field_index"]) in synergy_fields
     ]
@@ -403,6 +412,11 @@ def main() -> int:
             "strategy": "validated field-name rename; enum values and all IL2CPP code unchanged",
             "changed_field_count": len(invest_enum_changes),
             "changes": invest_enum_changes,
+        },
+        "inspector_name_attributes": {
+            "strategy": "validated single-string FieldDef attribute rebuild at EOF",
+            "changed_count": len(inspector_attr_changes),
+            "changes": inspector_attr_changes,
         },
         "reference_pairs": reference_stats,
         "reference_conflicts": reference_conflicts,
