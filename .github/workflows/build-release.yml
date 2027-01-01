@@ -176,7 +176,9 @@ jobs:
             exit 0
           fi
 
-          curl -fsSL https://rclone.org/install.sh | sudo bash
+          if ! command -v rclone >/dev/null 2>&1; then
+            curl -fsSL https://rclone.org/install.sh | sudo bash
+          fi
           mkdir -p ~/.config/rclone
           printf '%s\n' "$RCLONE_GDRIVE_CONFIG" > ~/.config/rclone/rclone.conf
 
@@ -250,7 +252,9 @@ jobs:
           set -euo pipefail
           mkdir -p build
           if [ -n "$RCLONE_GDRIVE_CONFIG" ]; then
+            if ! command -v rclone >/dev/null 2>&1; then
             curl -fsSL https://rclone.org/install.sh | sudo bash
+          fi
             mkdir -p ~/.config/rclone
             printf '%s\n' "$RCLONE_GDRIVE_CONFIG" > ~/.config/rclone/rclone.conf
             REMOTE_NAME="$(grep -m1 -E '^\[[^]]+\]' ~/.config/rclone/rclone.conf | tr -d '[]\r' || true)"
@@ -272,7 +276,9 @@ jobs:
           set -euo pipefail
           mkdir -p build
           if [ -n "$RCLONE_GDRIVE_CONFIG" ]; then
+            if ! command -v rclone >/dev/null 2>&1; then
             curl -fsSL https://rclone.org/install.sh | sudo bash
+          fi
             mkdir -p ~/.config/rclone
             printf '%s\n' "$RCLONE_GDRIVE_CONFIG" > ~/.config/rclone/rclone.conf
             REMOTE_NAME="$(grep -m1 -E '^\[[^]]+\]' ~/.config/rclone/rclone.conf | tr -d '[]\r' || true)"
@@ -341,7 +347,9 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
           fi
 
-          curl -fsSL https://rclone.org/install.sh | sudo bash
+          if ! command -v rclone >/dev/null 2>&1; then
+            curl -fsSL https://rclone.org/install.sh | sudo bash
+          fi
           mkdir -p ~/.config/rclone
           printf '%s\n' "$RCLONE_GDRIVE_CONFIG" > ~/.config/rclone/rclone.conf
 
