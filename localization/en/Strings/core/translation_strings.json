@@ -9898,7 +9898,7 @@
   "使僵尸持续中毒": "Continuously poisons zombies",
   "场上  {0}/{1} 球": "{0}/{1} Balls on Field",
   "连击 {0}   最高 {1}": "Combo {0}   Best {1}",
-  "冒险拓展": "<size=70%>Adventure Mode:\\nExpanded</size>",
+  "冒险拓展": "<size=70%>Adventure Mode:\nExpanded</size>",
   "冒险拓展：第{0}关": "Adventure Expanded: Stage {0}",
   "僵尸清除计划": "Zombie Purge",
   "僵尸清除计划  X": "Zombie Purge  X",
@@ -10199,5 +10199,6 @@
   "产阳光的速度会越来越快，但害怕时会重置速度": "Produces sun faster over time, but resets speed when scared.",
   "种植120秒后可以长大并获得更多产量": "Grows larger after 120s on the lawn for increased sun production.",
   "有目标时持续向前喷出冰蓝孢子，穿透前方整行。每 0.3 秒对同行每只命中的僵尸造成 8 点伤害并累积 10 点寒意": "Continuously sprays icy-blue spores piercing the entire lane when targeting zombies. Deals 8 DMG and adds 10 Cryo every 0.3s to each hit zombie.",
-  "可融合": "Fusable"
+  "可融合": "Fusable",
+  "以下内容为冒险拓展内容，由于冒险模式近年来没有更新，所以新增白天、黑夜共18关作为过渡关卡，以便你能轻松上手冒险模式，再往后将出现新地图与新机制，冒险拓展在n4n5难度下没有减伤，改为僵尸血量随波次递增，更方便你应对前期了": "The following is Adventure Expanded content. Since Adventure Mode hasn't been updated in recent years, 18 new Day and Night levels have been added as transitional stages to help ease you in. New maps and mechanics appear later on. On N4 and N5 difficulties, Adventure Expanded has no damage reduction; instead, zombie HP scales with each wave to make the early game more manageable."
 }
