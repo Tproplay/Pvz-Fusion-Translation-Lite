@@ -91,33 +91,6 @@ def _inject_runtime_text_asset(
     if not isinstance(payload, dict):
         return None
 
-    # Merge custom-level online server strings & regex rules into the embedded payload
-    # so TranslationLite stays data-blind and requires zero DLL rebuilds.
-    merged_exact = dict(payload.get("exact") or {})
-    cl_strings = read_json_with_english_fallback(strings_dir, "modes/customlevel_strings.json", default=None, warn=False)
-    if isinstance(cl_strings, dict):
-        for k, v in cl_strings.items():
-            if isinstance(k, str) and isinstance(v, str) and v and k not in merged_exact:
-                merged_exact[k] = v
-
-    merged_regex = list(payload.get("regex") or [])
-    existing_patterns = {r.get("pattern") for r in merged_regex if isinstance(r, dict)}
-    cl_regexs = read_json_with_english_fallback(strings_dir, "modes/customlevel_regexs.json", default=None, warn=False)
-    if isinstance(cl_regexs, dict):
-        for pattern, repl in cl_regexs.items():
-            if isinstance(pattern, str) and isinstance(repl, str) and pattern not in existing_patterns:
-                merged_regex.append({"pattern": pattern, "replacement": repl})
-                existing_patterns.add(pattern)
-
-    payload = {
-        "schema_version": payload.get("schema_version", 1),
-        "locale": payload.get("locale", "en"),
-        "exact": merged_exact,
-        "replace": dict(payload.get("replace") or {}),
-        "regex": merged_regex,
-        "exclude_objects": list(payload.get("exclude_objects") or []),
-    }
-
     asset_name = "TranslationLiteRuntimeText"
     container_key = asset_name.lower()
     script_text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))

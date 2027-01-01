@@ -61,8 +61,6 @@ Static translation patches (`global-metadata.dat` / `data.unity3d`) cover almost
 The bundle builder (`scripts/lib/bundle_text_assets.py`) constructs `TranslationLiteRuntimeText` from:
 
 - `localization/<locale>/Strings/config/runtime_text.json` *(base schema, `exact`, `replace`, `regex`, `exclude_objects`)*
-- `localization/<locale>/Strings/modes/customlevel_strings.json` *(merged into `exact` without overriding explicit entries in `runtime_text.json`)*
-- `localization/<locale>/Strings/modes/customlevel_regexs.json` *(merged into `regex`)*
 
 ```json
 {
@@ -116,7 +114,7 @@ dotnet build tools/TranslationLite/TranslationLite.csproj -c MelonLoader -p:Melo
 ## Updating Translations (No DLL Rebuild Needed)
 
 To add or update runtime rules:
-1. Edit `localization/<locale>/Strings/config/runtime_text.json`, `modes/customlevel_strings.json`, or `modes/customlevel_regexs.json`.
+1. Edit `localization/<locale>/Strings/config/runtime_text.json`.
 2. Run `.venv\Scripts\python.exe scripts/tools/validate_localization.py`.
 3. Rebuild the bundle (`scripts/build_pc.py` / `scripts/build_android.py`).
 
