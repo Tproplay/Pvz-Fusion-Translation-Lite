@@ -93,5 +93,7 @@
   "铁门僵尸": "Screen Door Zombie",
   "铁门可以承受大量伤害，但害怕溅射、穿透等伤害。": "His screen door absorbs heavy damage, but is weak to splash and piercing attacks.",
   "随机礼盒": "Random Gift Box",
-  "打开后随机获得一株已解锁的基础植物。放在植物上时，随机抽取可以融合的材料。": "Open to get a random unlocked base plant. When placed on a plant, draws a random compatible fusion ingredient."
+  "打开后随机获得一株已解锁的基础植物。放在植物上时，随机抽取可以融合的材料。": "Open to get a random unlocked base plant. When placed on a plant, draws a random compatible fusion ingredient.",
+  "子弹击中僵尸后会爆炸，伤害由范围内僵尸均摊，最伤害低为20点\n登场后立即发射3发威力600的爆炸樱桃子弹": "Shots explode on hit; DMG is split evenly among zombies in range (min. 20).\nImmediately fires 3 Exploding Cherry shots (600 DMG) on spawn.",
+  "子弹击中僵尸后会爆炸，伤害由范围内僵尸均摊，最伤害低为20点\n登场后立即发射1发威力1800的爆炸毁灭子弹": "Shots explode on hit; DMG is split evenly among zombies in range (min. 20).\nImmediately fires 1 Exploding Doom shot (1800 DMG) on spawn."
 }
