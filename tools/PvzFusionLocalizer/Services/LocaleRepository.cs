@@ -175,6 +175,9 @@ public sealed class LocaleRepository
             new() { Id = "strings_regex", ShortName = "Regex Rules", DisplayName = "Regex Rules (translation_regexs.json)", Category = "Strings", RelativePath = "Strings/core/translation_regexs.json", Kind = TableKind.RegexDict, Description = "Dynamic pattern-matching rules with 1-based capture groups ({1}, $1)." },
             new() { Id = "strings_odyssey", ShortName = "Odyssey Evolutions", DisplayName = "Odyssey Evolutions (odyssey_evolution.json)", Category = "Strings", RelativePath = "Strings/modes/odyssey_evolution.json", Kind = TableKind.FlatDict, Description = "Odyssey Evolved / Super Stack Up mode descriptions and modifiers." },
             new() { Id = "strings_parallel_universe", ShortName = "Parallel Universe", DisplayName = "Parallel Universe (parallel_universe_monos.json)", Category = "Strings", RelativePath = "Strings/modes/parallel_universe_monos.json", Kind = TableKind.FlatDict, Description = "Parallel Universe mode dialogue, plant names, and ability descriptions." },
+            new() { Id = "strings_runtime_text", ShortName = "Runtime Text Rules", DisplayName = "Runtime Text Rules (runtime_text.json)", Category = "Strings", RelativePath = "Strings/config/runtime_text.json", Kind = TableKind.RuntimeText, Description = "Structured rules embedded into data.unity3d (exact, replace, regex with 1-based groups, exclude_objects)." },
+            new() { Id = "strings_inspector_names", ShortName = "Inspector Names", DisplayName = "Inspector Names (inspector_names.json)", Category = "Strings", RelativePath = "Strings/config/inspector_names.json", Kind = TableKind.FlatDict, Description = "IL2CPP v31 [InspectorName] attribute labels (e.g. PlantCategory seed-picker buttons)." },
+            new() { Id = "strings_shooting_groups", ShortName = "Shooting Almanac Groups", DisplayName = "Shooting Almanac Groups (shooting_almanac_groups.json)", Category = "Strings", RelativePath = "Strings/config/shooting_almanac_groups.json", Kind = TableKind.FlatDict, Description = "Localized display names for shooting almanac groups." },
             new() { Id = "strings_abyss", ShortName = "Abyss Buffs", DisplayName = "Abyss Buffs (abyss_buffs.json)", Category = "Strings", RelativePath = "Strings/modes/abyss_buffs.json", Kind = TableKind.FlatDict, Description = "Realm / Abyss modifier names and buff descriptions." },
             new() { Id = "strings_travel", ShortName = "Travel Buffs", DisplayName = "Travel Buffs (travel_buffs.json)", Category = "Strings", RelativePath = "Strings/modes/travel_buffs.json", Kind = TableKind.TravelBuffs, DumpRelativePath = "travel_buffs.json", Description = "Investment Odyssey travel buff titles and full descriptions." },
             new() { Id = "strings_tips_fs", ShortName = "Tips — Fusion", DisplayName = "Tips - Fusion (tips_fs.json)", Category = "Strings", RelativePath = "Strings/modes/tips_fs.json", Kind = TableKind.FlatDict, DumpRelativePath = "tips_fs.json", Description = "Fusion Showcase & Recipe level loading/banner tips." },
@@ -274,6 +277,7 @@ public sealed class LocaleRepository
             TableKind.AlmanacZombies => LoadAlmanacEntries(dumpPath, enPath, targetPath, enTypePath, tgtTypePath, "zombies", "theZombieType", localeCode),
             TableKind.TravelBuffs => LoadTravelBuffEntries(dumpPath, enPath, targetPath, localeCode),
             TableKind.DetailStrings => LoadDetailStringsEntries(dumpPath, enPath, targetPath, protectedKeys, localeCode),
+            TableKind.RuntimeText => LoadRuntimeTextEntries(enPath, targetPath, localeCode),
             TableKind.PlainText => LoadPlainTextEntry(dumpPath, enPath, targetPath),
             _ => new List<TranslationEntry>()
         };
@@ -310,6 +314,9 @@ public sealed class LocaleRepository
                 break;
             case TableKind.TravelBuffs:
                 SaveTravelBuffEntries(enPath, targetPath, entries);
+                break;
+            case TableKind.RuntimeText:
+                SaveRuntimeTextEntries(enPath, targetPath, localeCode, entries);
                 break;
             case TableKind.PlainText:
                 if (entries.Count > 0)
@@ -879,6 +886,181 @@ public sealed class LocaleRepository
             list.Add(entry);
         }
         return list;
+    }
+
+    private static List<TranslationEntry> LoadRuntimeTextEntries(string enPath, string targetPath, string localeCode)
+    {
+        var enRoot = File.Exists(enPath) ? JsonNode.Parse(File.ReadAllText(enPath, Encoding.UTF8))?.AsObject() : null;
+        var tgtRoot = File.Exists(targetPath) ? JsonNode.Parse(File.ReadAllText(targetPath, Encoding.UTF8))?.AsObject() : null;
+
+        var list = new List<TranslationEntry>();
+        if (enRoot == null && tgtRoot == null) return list;
+
+        // 1. exact / replace flat dictionaries
+        foreach (var section in new[] { "exact", "replace" })
+        {
+            var enObj = enRoot?[section] as JsonObject;
+            var tgtObj = tgtRoot?[section] as JsonObject;
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+
+            var keys = new List<string>();
+            if (tgtObj != null) foreach (var kv in tgtObj) if (seen.Add(kv.Key)) keys.Add(kv.Key);
+            if (enObj != null) foreach (var kv in enObj) if (seen.Add(kv.Key)) keys.Add(kv.Key);
+
+            foreach (var k in keys)
+            {
+                var enVal = enObj?[k]?.GetValue<string>() ?? string.Empty;
+                var tgtVal = tgtObj?[k]?.GetValue<string>() ?? string.Empty;
+                var entry = new TranslationEntry
+                {
+                    Key = $"{section}.{k}",
+                    DisplayKey = $"[{section}] {k}",
+                    SourceChinese = k,
+                    EnglishReference = enVal
+                };
+                entry.SetTargetSilently(tgtVal);
+                entry.Warning = TranslationLinter.Validate(entry, TableKind.FlatDict, localeCode);
+                list.Add(entry);
+            }
+        }
+
+        // 2. regex array: [{ "pattern": "...", "replacement": "..." }]
+        var enRegex = ReadRuntimeRegexMap(enRoot?["regex"] as JsonArray);
+        var tgtRegex = ReadRuntimeRegexMap(tgtRoot?["regex"] as JsonArray);
+        var seenPatterns = new HashSet<string>(StringComparer.Ordinal);
+        var patterns = new List<string>();
+        foreach (var p in tgtRegex.Keys) if (seenPatterns.Add(p)) patterns.Add(p);
+        foreach (var p in enRegex.Keys) if (seenPatterns.Add(p)) patterns.Add(p);
+
+        foreach (var pattern in patterns)
+        {
+            enRegex.TryGetValue(pattern, out var enRep);
+            tgtRegex.TryGetValue(pattern, out var tgtRep);
+            var entry = new TranslationEntry
+            {
+                Key = $"regex.{pattern}",
+                DisplayKey = $"[regex] {pattern}",
+                SourceChinese = pattern,
+                EnglishReference = enRep ?? string.Empty
+            };
+            entry.SetTargetSilently(tgtRep ?? string.Empty);
+            entry.Warning = ValidateRuntimeRegexEntry(pattern, entry.TargetText, localeCode);
+            list.Add(entry);
+        }
+
+        // 3. exclude_objects string array
+        var enExcludes = ReadStringArray(enRoot?["exclude_objects"] as JsonArray);
+        var tgtExcludes = ReadStringArray(tgtRoot?["exclude_objects"] as JsonArray);
+        var activeExcludes = tgtRoot?["exclude_objects"] is JsonArray ? tgtExcludes : enExcludes;
+        for (int i = 0; i < activeExcludes.Count; i++)
+        {
+            var val = activeExcludes[i];
+            var entry = new TranslationEntry
+            {
+                Key = $"exclude_objects.{i}",
+                DisplayKey = $"[exclude] #{i + 1}",
+                SourceChinese = i < enExcludes.Count ? enExcludes[i] : val,
+                EnglishReference = i < enExcludes.Count ? enExcludes[i] : val
+            };
+            entry.SetTargetSilently(val);
+            list.Add(entry);
+        }
+
+        return list;
+    }
+
+    public static string ValidateRuntimeRegexEntry(string pattern, string replacement, string localeCode)
+    {
+        var tmp = new TranslationEntry
+        {
+            Key = pattern,
+            SourceChinese = pattern,
+            EnglishReference = string.Empty
+        };
+        tmp.SetTargetSilently(replacement);
+        return TranslationLinter.Validate(tmp, TableKind.RegexDict, localeCode);
+    }
+
+    private static Dictionary<string, string> ReadRuntimeRegexMap(JsonArray? arr)
+    {
+        var map = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (arr == null) return map;
+        foreach (var node in arr)
+        {
+            if (node is not JsonObject obj) continue;
+            var pat = obj["pattern"]?.GetValue<string>();
+            if (string.IsNullOrEmpty(pat)) continue;
+            map[pat] = obj["replacement"]?.GetValue<string>() ?? string.Empty;
+        }
+        return map;
+    }
+
+    private static List<string> ReadStringArray(JsonArray? arr)
+    {
+        var list = new List<string>();
+        if (arr == null) return list;
+        foreach (var node in arr)
+        {
+            var s = node?.GetValue<string>();
+            if (s != null) list.Add(s);
+        }
+        return list;
+    }
+
+    private static void SaveRuntimeTextEntries(string enPath, string targetPath, string localeCode, IReadOnlyList<TranslationEntry> entries)
+    {
+        // Never rewrite untouched file when nothing was modified
+        if (File.Exists(targetPath) && entries.All(e => !e.IsModified)) return;
+
+        var templatePath = File.Exists(targetPath) ? targetPath : enPath;
+        JsonObject root = File.Exists(templatePath)
+            ? (JsonNode.Parse(File.ReadAllText(templatePath, Encoding.UTF8))?.AsObject() ?? new JsonObject())
+            : new JsonObject();
+
+        // Preserve schema_version (default 1) and set locale
+        if (root["schema_version"] == null) root["schema_version"] = 1;
+        root["locale"] = localeCode;
+
+        var exactObj = new JsonObject();
+        var replaceObj = new JsonObject();
+        var regexArr = new JsonArray();
+        var excludeArr = new JsonArray();
+
+        foreach (var entry in entries)
+        {
+            if (entry.Key.StartsWith("exact.", StringComparison.Ordinal))
+            {
+                exactObj[entry.Key["exact.".Length..]] = entry.TargetText;
+            }
+            else if (entry.Key.StartsWith("replace.", StringComparison.Ordinal))
+            {
+                replaceObj[entry.Key["replace.".Length..]] = entry.TargetText;
+            }
+            else if (entry.Key.StartsWith("regex.", StringComparison.Ordinal))
+            {
+                regexArr.Add(new JsonObject
+                {
+                    ["pattern"] = entry.Key["regex.".Length..],
+                    ["replacement"] = entry.TargetText
+                });
+            }
+            else if (entry.Key.StartsWith("exclude_objects.", StringComparison.Ordinal))
+            {
+                if (!string.IsNullOrWhiteSpace(entry.TargetText))
+                {
+                    excludeArr.Add(entry.TargetText);
+                }
+            }
+        }
+
+        root["exact"] = exactObj;
+        root["replace"] = replaceObj;
+        root["regex"] = regexArr;
+        root["exclude_objects"] = excludeArr;
+
+        var json = root.ToJsonString(JsonWriteOptions).Replace("\r\n", "\n");
+        if (!json.EndsWith('\n')) json += "\n";
+        WriteTextAtomic(targetPath, json);
     }
 
     private static List<TranslationEntry> LoadTravelBuffEntries(string? dumpPath, string enPath, string targetPath, string localeCode)

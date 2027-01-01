@@ -11,6 +11,7 @@ public enum TableKind
     AlmanacZombies,
     TravelBuffs,
     DetailStrings,
+    RuntimeText,
     PlainText
 }
 

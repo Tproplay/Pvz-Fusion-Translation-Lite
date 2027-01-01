@@ -3003,8 +3003,16 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         if (SelectedLocale != null)
         {
-            var lintKind = entry.Key.EndsWith(".type", StringComparison.Ordinal) ? TableKind.FlatDict : table.Kind;
-            var msg = TranslationLinter.Validate(entry, lintKind, SelectedLocale.Code);
+            string msg;
+            if (table.Kind == TableKind.RuntimeText && entry.Key.StartsWith("regex.", StringComparison.Ordinal))
+            {
+                msg = LocaleRepository.ValidateRuntimeRegexEntry(entry.Key["regex.".Length..], entry.TargetText, SelectedLocale.Code);
+            }
+            else
+            {
+                var lintKind = entry.Key.EndsWith(".type", StringComparison.Ordinal) ? TableKind.FlatDict : table.Kind;
+                msg = TranslationLinter.Validate(entry, lintKind, SelectedLocale.Code);
+            }
 
             if (_fieldOverflowWarnings.TryGetValue(entry, out var overflows) && overflows.Count > 0)
             {
