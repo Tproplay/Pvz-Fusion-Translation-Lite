@@ -10202,5 +10202,17 @@
   "可融合": "Fusable",
   "以下内容为冒险拓展内容，由于冒险模式近年来没有更新，所以新增白天、黑夜共18关作为过渡关卡，以便你能轻松上手冒险模式，再往后将出现新地图与新机制，冒险拓展在n4n5难度下没有减伤，改为僵尸血量随波次递增，更方便你应对前期了": "The following is Adventure Expanded content. Since Adventure Mode hasn't been updated in recent years, 18 new Day and Night levels have been added as transitional stages to help ease you in. New maps and mechanics appear later on. On 4th and 5th difficulties, Adventure Expanded has no damage reduction, instead zombie HP scales with each wave to make the early game more manageable.",
   "红眼": "Giga",
-  "精准打击！红眼引爆全场": "Precision Strike! Giga detonates the lawn!"
+  "精准打击！红眼引爆全场": "Precision Strike! Giga detonates the lawn!",
+  "已加成": "Boosted",
+  "转生": "Rebirth",
+  "可转生": "Can Rebirth",
+  "已完成最终转生": "Final Rebirth Complete",
+  "领袖重招并重置强化，三转可招募 60 名领袖。": "Leaders are re-recruited and upgrades reset. Rebirth 3 unlocks up to 60 Leaders.",
+  "每转阳光收益 +25%，第四转原地突破。": "Sun gain +25% per Rebirth. Rebirth 4 breaks through in place.",
+  "砸击范围同步扩大索敌范围": "Slam radius also increases targeting range",
+  "砸击": "Slam ",
+  "砸击与索敌半径": "Slam & Target Radius",
+  "砸击半径 {0:0.##}": "Slam Radius {0:0.##}",
+  "攻击": "ATK",
+  "暴击 ": "CRIT "
 }
