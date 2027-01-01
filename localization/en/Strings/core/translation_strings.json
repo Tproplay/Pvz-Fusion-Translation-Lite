@@ -9975,7 +9975,7 @@
   "左键点击或按住连续挥锤": "Click or hold LMB to swing continuously",
   "战锤伤害": "Hammer DMG",
   "迷你黑巨": "Mini Obsidian",
-  "迷你小丑": "Mini Jester",
+  "迷你小丑": "Mini Jill",
   "招募小丑": "Recruit Jester",
   "投掷小丑盒，落地爆炸": "Throws Jack-in-the-Boxes that explode on landing",
   "路障": "Conehead",
@@ -10237,5 +10237,8 @@
   "无队友": "No Allies",
   "扫描中": "Scanning",
   "扫描中  {0} 秒": "Scanning {0}s",
-  "立即释放 · 60 秒扫清全图": "Instant cast · Clears lawn in 60s"
+  "立即释放 · 60 秒扫清全图": "Instant cast · Clears lawn in 60s",
+  "究极加农炮\n皮肤挑战": "Cob-literator\nSkin Challenge",
+  "究极冷寂加农炮皮肤挑战": "Cob-literator Skin Challenge",
+  "究极冷寂加农炮皮肤": "Cob-literator Skin"
 }
