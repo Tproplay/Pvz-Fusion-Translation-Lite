@@ -4993,7 +4993,7 @@
   "满阶": "Max Tier",
   "满阶已购买": "Max Tier Purchased",
   "第 ": "Tier ",
-  " 级": "class",
+  " 级": "",
   "出现条件：": "Requirements: ",
   "查看完整描述与出现条件": "View Full Description & Requirements",
   "{0} · {1} / {2} 项": "{0} · {1} / {2} Items",
@@ -10126,5 +10126,15 @@
   "虚假幸运：幸运能影响的词条范围降低": "False Fortune: Reduces the range of modifiers affected by Luck",
   "孤军奋战：本局游戏无法获得新植物和专家邀请": "Lone Stand: Cannot obtain new plants or Expert Invitations this run",
   "战术陷阱：本局游戏无法获得战术词条": "Tactical Trap: Cannot obtain Tactic modifiers this run",
-  "吸星魔王：禁用之前的僵尸词条，每禁用一个，使boss战的敌人生命值提高30%，速度提高30%，攻击力提高30%\n若一个都没有禁用，使boss战的敌人生命值提高30%，速度提高30%，攻击力提高30%": "Star-Devouring Overlord: Disables all prior zombie modifiers. For each one disabled, Boss fight enemies gain +30% HP, +30% speed, and +30% ATK.\nIf none are disabled, Boss fight enemies gain +30% HP, +30% speed, and +30% ATK"
+  "吸星魔王：禁用之前的僵尸词条，每禁用一个，使boss战的敌人生命值提高30%，速度提高30%，攻击力提高30%\n若一个都没有禁用，使boss战的敌人生命值提高30%，速度提高30%，攻击力提高30%": "Star-Devouring Overlord: Disables all prior zombie modifiers. For each one disabled, Boss fight enemies gain +30% HP, +30% speed, and +30% ATK.\nIf none are disabled, Boss fight enemies gain +30% HP, +30% speed, and +30% ATK",
+  "强化：啃咬": "Upgrade: Bite",
+  "强化：记录": "Upgrade: Record",
+  "记录的伤害比例提高4%": " recorded damage ratio increased by 4%",
+  "领域-熔火": "Domain - Molten",
+  "熔火-领域展开": "Molten - Domain Expansion",
+  "敌方僵尸入场时立即红温": "Enemy zombies become Enflamed immediately on entering the lawn",
+  "火系植物造成伤害时附加伤害": "Fire plants deal bonus damage on hit",
+  "火系植物触发的领域附加伤害翻倍": "Doubles Domain bonus DMG triggered by Fire plants",
+  "熔火覆盖战场，持续对敌方全体造成高额领域伤害": "Coats the lawn in lava, dealing continuous heavy Domain DMG to all enemies",
+  "熔火覆盖战场,持续对敌方全体造成高额领域伤害": "Coats the lawn in lava, dealing continuous heavy Domain DMG to all enemies"
 }
