@@ -10232,5 +10232,10 @@
   "<color=#FFDA75>清场</color> 还剩 {0:N0} 只": "<color=#FFDA75>Purge</color> {0:N0} left",
   "已结算": "Settled",
   "僵尸清除计划启动！火墙将在 60 秒内扫过全图": "Zombie Purge initiated! Firewall sweeps the lawn in 60s!",
-  "{0:0.##}万亿": "{0:0.##}T"
+  "{0:0.##}万亿": "{0:0.##}T",
+  "三叉戟": "Trident",
+  "无队友": "No Allies",
+  "扫描中": "Scanning",
+  "扫描中  {0} 秒": "Scanning {0}s",
+  "立即释放 · 60 秒扫清全图": "Instant cast · Clears lawn in 60s"
 }
