@@ -1,9 +1,9 @@
 #if BEPINEX
 using BepInEx;
 using BepInEx.Unity.IL2CPP;
-using TranslationLiteRuntimeText.Core;
+using TranslationLite.Core;
 
-namespace TranslationLiteRuntimeText.Core;
+namespace TranslationLite.Core;
 
 [BepInPlugin(ModInfo.HarmonyId, ModInfo.ModName, ModInfo.Version)]
 public class BepInExEntry : BasePlugin

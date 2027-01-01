@@ -1,13 +1,13 @@
 #if MELONLOADER
 using MelonLoader;
-using TranslationLiteRuntimeText;
-using TranslationLiteRuntimeText.Core;
+using TranslationLite;
+using TranslationLite.Core;
 
 [assembly: MelonInfo(typeof(MelonLoaderEntry), ModInfo.ModName, ModInfo.Version, ModInfo.Developer)]
 [assembly: MelonGame("LanPiaoPiao", "PlantsVsZombiesRH")]
 [assembly: HarmonyDontPatchAll]
 
-namespace TranslationLiteRuntimeText.Core;
+namespace TranslationLite.Core;
 
 public class MelonLoaderEntry : MelonMod
 {

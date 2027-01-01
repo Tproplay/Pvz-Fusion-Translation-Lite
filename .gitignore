@@ -22,11 +22,11 @@
 tools/PvzFusionLocalizer/bin/
 tools/PvzFusionLocalizer/obj/
 tools/PvzFusionLocalizer/.vs/
-!/tools/TranslationLiteRuntimeText/
-!/tools/TranslationLiteRuntimeText/**
-tools/TranslationLiteRuntimeText/bin/
-tools/TranslationLiteRuntimeText/obj/
-tools/TranslationLiteRuntimeText/.vs/
+!/tools/TranslationLite/
+!/tools/TranslationLite/**
+tools/TranslationLite/bin/
+tools/TranslationLite/obj/
+tools/TranslationLite/.vs/
 !/tests/
 !/tests/**
 !/assets/

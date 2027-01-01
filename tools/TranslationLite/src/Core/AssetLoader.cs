@@ -1,7 +1,7 @@
 using System.Reflection;
 using HarmonyLib;
 
-namespace TranslationLiteRuntimeText.Core;
+namespace TranslationLite.Core;
 
 /// <summary>
 /// Loads TranslationLiteRuntimeText from an optional loose PC dev file first,

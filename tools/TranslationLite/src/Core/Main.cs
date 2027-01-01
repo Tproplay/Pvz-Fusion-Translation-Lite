@@ -1,4 +1,4 @@
-namespace TranslationLiteRuntimeText.Core;
+namespace TranslationLite.Core;
 
 public sealed class Main
 {

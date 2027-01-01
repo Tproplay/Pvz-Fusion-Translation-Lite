@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace TranslationLiteRuntimeText.Core;
+namespace TranslationLite.Core;
 
 public sealed class RuntimeTextConfig
 {

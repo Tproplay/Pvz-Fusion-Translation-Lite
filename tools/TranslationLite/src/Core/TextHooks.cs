@@ -1,7 +1,7 @@
 using System.Reflection;
 using HarmonyLib;
 
-namespace TranslationLiteRuntimeText.Core;
+namespace TranslationLite.Core;
 
 /// <summary>
 /// Version-independent Harmony hooks on stable Unity/TextMeshPro rendering setters.

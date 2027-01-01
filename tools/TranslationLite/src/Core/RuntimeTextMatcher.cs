@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace TranslationLiteRuntimeText.Core;
+namespace TranslationLite.Core;
 
 /// <summary>
 /// Pure C# matching engine with zero Unity/loader dependencies.

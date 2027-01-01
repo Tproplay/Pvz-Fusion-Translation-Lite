@@ -8,8 +8,8 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Configurations>BepInEx;MelonLoader</Configurations>
     <Configuration Condition="'$(Configuration)' == '' or '$(Configuration)' == 'Debug' or '$(Configuration)' == 'Release'">BepInEx</Configuration>
-    <AssemblyName>TranslationLiteRuntimeText.$(Configuration)</AssemblyName>
-    <RootNamespace>TranslationLiteRuntimeText</RootNamespace>
+    <AssemblyName>TranslationLite.$(Configuration)</AssemblyName>
+    <RootNamespace>TranslationLite</RootNamespace>
     <Version>1.0.0</Version>
     <Authors>Tproplay</Authors>
     <Description>Version-independent runtime text replacement mod for PvZ Fusion Translation Lite (reads embedded TranslationLiteRuntimeText TextAsset from data.unity3d).</Description>

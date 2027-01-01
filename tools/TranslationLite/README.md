@@ -1,4 +1,4 @@
-# TranslationLiteRuntimeText
+# TranslationLite
 
 Single, build-once, version-independent runtime text replacement mod for **PvZ Fusion Translation Lite**.
 
@@ -12,16 +12,16 @@ Single, build-once, version-independent runtime text replacement mod for **PvZ F
 
 ### BepInEx 6 (IL2CPP)
 ```powershell
-dotnet build tools/TranslationLiteRuntimeText/TranslationLiteRuntimeText.csproj -c BepInEx
+dotnet build tools/TranslationLite/TranslationLite.csproj -c BepInEx
 ```
-Output: `tools/TranslationLiteRuntimeText/bin/BepInEx/net6.0/TranslationLiteRuntimeText.BepInEx.dll`
+Output: `tools/TranslationLite/bin/BepInEx/net6.0/TranslationLite.BepInEx.dll`
 
 ### MelonLoader (IL2CPP)
 Point `MelonLoaderDir` at your game's `MelonLoader/net6` directory:
 ```powershell
-dotnet build tools/TranslationLiteRuntimeText/TranslationLiteRuntimeText.csproj -c MelonLoader -p:MelonLoaderDir="C:\path\to\game\MelonLoader\net6"
+dotnet build tools/TranslationLite/TranslationLite.csproj -c MelonLoader -p:MelonLoaderDir="C:\path\to\game\MelonLoader\net6"
 ```
-Output: `tools/TranslationLiteRuntimeText/bin/MelonLoader/net6.0/TranslationLiteRuntimeText.MelonLoader.dll`
+Output: `tools/TranslationLite/bin/MelonLoader/net6.0/TranslationLite.MelonLoader.dll`
 
 ## Rule Source
 Edit `localization/<locale>/Strings/config/runtime_text.json` and rebuild the bundle (`scripts/build_pc.py` / `scripts/build_android.py`) — **no DLL rebuild is ever needed** when rules change.
