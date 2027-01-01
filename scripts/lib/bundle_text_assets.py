@@ -170,6 +170,7 @@ def patch_text_assets(
     compiled_regexs = _load_compiled_regex_pairs(strings_dir, ("translation_regexs.json",))
 
     almanac_type_map = read_json_with_english_fallback(strings_dir, "almanac_type_map.json", default={}, warn=False) or {}
+    shooting_almanac_groups = read_json_with_english_fallback(strings_dir, "shooting_almanac_groups.json", default={}, warn=False) or {}
     custom_iz_level_map = read_json_with_english_fallback(strings_dir, "custom_iz_level_map.json", default={}, warn=False) or {}
     tips_iz = read_json_with_english_fallback(strings_dir, "tips_iz.json", default={}, warn=False) or {}
     tips_fs = read_json_with_english_fallback(strings_dir, "tips_fs.json", default={}, warn=False) or {}
@@ -268,7 +269,9 @@ def patch_text_assets(
                     val = entry.get(field)
                     if not val:
                         continue
-                    if val in exact_strings:
+                    if field == "group" and val in shooting_almanac_groups:
+                        entry[field] = shape_rtl_for_unity(shooting_almanac_groups[val], wrap_width=52, align_right=True)
+                    elif val in exact_strings:
                         entry[field] = shape_rtl_for_unity(exact_strings[val], wrap_width=52, align_right=True)
                     elif CJK_RE.search(val):
                         rendered = _translate_with_regex(val, compiled_regexs, exact_strings)
