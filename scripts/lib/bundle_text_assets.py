@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 from typing import Any
@@ -69,11 +71,91 @@ def _translate_with_regex(
     return None
 
 
+def _encode_text_asset_raw(name: str, script: str) -> bytes:
+    """Encode a Unity TextAsset binary payload (4-byte aligned length-prefixed UTF-8 strings)."""
+    def _pack_str(val: str) -> bytes:
+        raw = val.encode("utf-8")
+        pad = (4 - (len(raw) % 4)) % 4
+        return struct.pack("<i", len(raw)) + raw + (b"\x00" * pad)
+
+    return _pack_str(name) + _pack_str(script)
+
+
+def _inject_runtime_text_asset(
+    env: UnityPy.Environment,
+    strings_dir: Path,
+    stats: dict[str, Any],
+) -> tuple[str, int] | None:
+    """Embed runtime_text.json as a new TextAsset named 'TranslationLiteRuntimeText' inside data.unity3d."""
+    payload = read_json_with_english_fallback(strings_dir, "config/runtime_text.json", default=None, warn=False)
+    if not isinstance(payload, dict):
+        return None
+
+    asset_name = "TranslationLiteRuntimeText"
+    container_key = asset_name.lower()
+    script_text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    raw = _encode_text_asset_raw(asset_name, script_text)
+
+    # Reuse an existing TextAsset in resources.assets (prefer LawnStrings) as the clone template.
+    template_obj = None
+    existing_obj = None
+    for obj in env.objects:
+        if obj.type.name != "TextAsset" or obj.assets_file.name != "resources.assets":
+            continue
+        peek = obj.peek_name()
+        if peek == asset_name:
+            existing_obj = obj
+            break
+        if peek == "LawnStrings" and template_obj is None:
+            template_obj = obj
+        elif template_obj is None:
+            template_obj = obj
+
+    if existing_obj is not None:
+        existing_obj.set_raw_data(raw)
+        if hasattr(existing_obj.assets_file, "mark_changed"):
+            existing_obj.assets_file.mark_changed()
+        stats["runtime_text_asset"] = {
+            "name": asset_name,
+            "path_id": existing_obj.path_id,
+            "bytes": len(script_text.encode("utf-8")),
+            "action": "updated",
+        }
+        print(f"Updated embedded TextAsset '{asset_name}' (PathID {existing_obj.path_id}, {len(script_text.encode('utf-8'))} bytes)")
+        return (container_key, existing_obj.path_id)
+
+    if template_obj is None:
+        print(f"Warning: could not find a TextAsset template to embed '{asset_name}'", file=sys.stderr)
+        return None
+
+    af = template_obj.assets_file
+    new_pid = max(af.objects.keys()) + 1
+    new_obj = copy.copy(template_obj)
+    new_obj.path_id = new_pid
+    new_obj.data = raw
+    new_obj.byte_size = len(raw)
+    new_obj.is_destroyed = False
+    new_obj.set_raw_data(raw)
+    af.objects[new_pid] = new_obj
+    if hasattr(af, "mark_changed"):
+        af.mark_changed()
+
+    stats["runtime_text_asset"] = {
+        "name": asset_name,
+        "path_id": new_pid,
+        "bytes": len(script_text.encode("utf-8")),
+        "action": "created",
+    }
+    print(f"Embedded TextAsset '{asset_name}' (PathID {new_pid}, {len(script_text.encode('utf-8'))} bytes)")
+    return (container_key, new_pid)
+
+
 def _patch_resource_manager(
     env: UnityPy.Environment,
     custom_iz_level_map: dict[str, str],
     exact_strings: dict[str, str],
     stats: dict[str, Any],
+    runtime_text_entry: tuple[str, int] | None = None,
 ) -> None:
     """Update ResourceManager container for renamed CustomIZ assets and TravelRogue aliases."""
     for obj in env.objects:
@@ -130,6 +212,26 @@ def _patch_resource_manager(
                     if (alias, pid) not in existing_entries:
                         new_entries.append((alias, value))
                         existing_entries.add((alias, pid))
+
+        if runtime_text_entry is not None:
+            rt_key, rt_pid = runtime_text_entry
+            if not any(k.lower() == rt_key for k, _ in existing_entries):
+                # Copy PPtr from an existing resources.assets TextAsset entry (prefer 'lawnstrings')
+                template_pptr = None
+                for k, v in updated_container:
+                    if k.lower() == "lawnstrings":
+                        template_pptr = v
+                        break
+                if template_pptr is not None:
+                    rt_pptr = copy.copy(template_pptr)
+                    rt_pptr.m_PathID = rt_pid
+                    new_entries.append((rt_key, rt_pptr))
+                    existing_entries.add((rt_key, rt_pid))
+                else:
+                    print(
+                        f"Warning: could not find 'lawnstrings' PPtr in ResourceManager to register '{rt_key}'",
+                        file=sys.stderr,
+                    )
 
         rm.m_Container = updated_container + new_entries
         # CRITICAL: ResourceManager.m_Container MUST be sorted alphabetically by key
@@ -392,7 +494,8 @@ def patch_text_assets(
             if modified and data is not None:
                 data.save()
 
-    _patch_resource_manager(env, custom_iz_level_map, exact_strings, stats)
+    runtime_text_entry = _inject_runtime_text_asset(env, strings_dir, stats)
+    _patch_resource_manager(env, custom_iz_level_map, exact_strings, stats, runtime_text_entry=runtime_text_entry)
     return stats
 
 

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "locale": "en",
+  "exact": {
+    "业火": "Hellfire",
+    "交易": "Trade",
+    "光棱": "Prism",
+    "全能": "Almighty",
+    "天罚": "Smite",
+    "宝藏": "Treasure",
+    "战锤": "Hammer",
+    "慎行": "Caution",
+    "明月": "Bright Moon",
+    "木桩": "Target Dummy",
+    "烈阳": "Blazing Sun",
+    "爆炸保护": "Blast Protection",
+    "熔火": "Molten",
+    "硬化": "Hardening",
+    "系统": "System",
+    "裂空": "Skystrider",
+    "铁卫": "Iron Guard",
+    "返回菜单": "Back to Menu",
+    "上一页": "Previous Page",
+    "下一页": "Next Page",
+    "回到索引": "Back to Index"
+  },
+  "replace": {
+    "CherryDamage": "Cherry Damage",
+    "TridentDamage": "Trident Damage"
+  },
+  "regex": [
+    {
+      "pattern": "(\\d+)转",
+      "replacement": "Rebirth {1}"
+    }
+  ],
+  "exclude_objects": [
+    "InputField",
+    "SearchInput"
+  ]
+}

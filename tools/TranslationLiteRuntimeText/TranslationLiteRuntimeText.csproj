@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Configurations>BepInEx;MelonLoader</Configurations>
+    <Configuration Condition="'$(Configuration)' == '' or '$(Configuration)' == 'Debug' or '$(Configuration)' == 'Release'">BepInEx</Configuration>
+    <AssemblyName>TranslationLiteRuntimeText.$(Configuration)</AssemblyName>
+    <RootNamespace>TranslationLiteRuntimeText</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Tproplay</Authors>
+    <Description>Version-independent runtime text replacement mod for PvZ Fusion Translation Lite (reads embedded TranslationLiteRuntimeText TextAsset from data.unity3d).</Description>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'BepInEx'">
+    <DefineConstants>$(DefineConstants);BEPINEX</DefineConstants>
+    <OutputPath>bin\BepInEx\</OutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'MelonLoader'">
+    <DefineConstants>$(DefineConstants);MELONLOADER</DefineConstants>
+    <OutputPath>bin\MelonLoader\</OutputPath>
+    <MelonLoaderDir Condition="'$(MelonLoaderDir)' == ''">$(SolutionDir)MelonLoader\net6</MelonLoaderDir>
+  </PropertyGroup>
+
+  <!-- BepInEx 6 (IL2CPP) references -->
+  <ItemGroup Condition="'$(Configuration)' == 'BepInEx'">
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.788" PrivateAssets="all" />
+    <PackageReference Include="HarmonyX" Version="2.10.2" PrivateAssets="all" />
+    <PackageReference Include="Il2CppInterop.Runtime" Version="1.5.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- MelonLoader (IL2CPP) references (point -p:MelonLoaderDir=... to your MelonLoader/net6 directory) -->
+  <ItemGroup Condition="'$(Configuration)' == 'MelonLoader'">
+    <Reference Include="MelonLoader">
+      <HintPath>$(MelonLoaderDir)\MelonLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(MelonLoaderDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(MelonLoaderDir)\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
