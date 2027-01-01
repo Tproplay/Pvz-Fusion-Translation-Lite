@@ -61,4 +61,5 @@ public sealed class AppSettings
     public string PythonExecutablePath { get; set; } = "python";
     public bool NameAuditIncludeLowConfidence { get; set; } = false;
     public string NameAuditLastLocale { get; set; } = string.Empty;
+    public bool AutoSaveEnabled { get; set; } = true;
 }

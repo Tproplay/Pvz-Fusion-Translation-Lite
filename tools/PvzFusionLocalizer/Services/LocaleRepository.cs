@@ -1,11 +1,15 @@
 using System.IO;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using PvzFusionLocalizer.Helpers;
 using PvzFusionLocalizer.Models;
 
 namespace PvzFusionLocalizer.Services;
+
+public sealed record FileStateSnapshot(string FullPath, DateTime LastWriteTimeUtc, string Sha256Hex);
 
 public sealed class LocaleRepository
 {
@@ -478,12 +482,117 @@ public sealed class LocaleRepository
 
     private static void SaveFlatDictEntries(string targetPath, IReadOnlyList<TranslationEntry> entries)
     {
+        var changed = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var entry in entries)
+        {
+            if (entry.IsModified)
+            {
+                changed[entry.Key] = entry.TargetText;
+            }
+        }
+
+        if (File.Exists(targetPath))
+        {
+            // Never rewrite untouched files when nothing was modified
+            if (changed.Count == 0) return;
+
+            var rawDisk = File.ReadAllText(targetPath, Encoding.UTF8);
+            var (ok, didChange, patched) = MinimalJsonPatcher.PatchFlatObject(rawDisk, changed);
+            if (ok)
+            {
+                if (didChange)
+                {
+                    WriteTextAtomic(targetPath, patched);
+                }
+                return;
+            }
+        }
+
+        // Fallback for new/non-flat files: write with lowercase control escapes & ensure_ascii=False
         var dict = new Dictionary<string, string>(entries.Count, StringComparer.Ordinal);
         foreach (var entry in entries)
         {
             dict[entry.Key] = entry.TargetText;
         }
-        WriteTextAtomic(targetPath, JsonSerializer.Serialize(dict, JsonWriteOptions));
+        WriteTextAtomic(targetPath, SerializeFlatDictMinimal(dict));
+    }
+
+    public bool SaveFlatDictPatch(string localeCode, TableDescriptor table, IReadOnlyDictionary<string, string> changedKeyValues)
+    {
+        if (changedKeyValues.Count == 0) return false;
+        var targetPath = ResolveLocaleTablePath(localeCode, table);
+        if (File.Exists(targetPath))
+        {
+            var rawDisk = File.ReadAllText(targetPath, Encoding.UTF8);
+            var (ok, didChange, patched) = MinimalJsonPatcher.PatchFlatObject(rawDisk, changedKeyValues);
+            if (ok)
+            {
+                if (didChange)
+                {
+                    WriteTextAtomic(targetPath, patched);
+                }
+                return didChange;
+            }
+        }
+
+        var dict = File.Exists(targetPath) ? ReadFlatDictSafe(targetPath) : new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (k, v) in changedKeyValues)
+        {
+            dict[k] = v;
+        }
+        WriteTextAtomic(targetPath, SerializeFlatDictMinimal(dict));
+        return true;
+    }
+
+    private static string SerializeFlatDictMinimal(IReadOnlyDictionary<string, string> dict)
+    {
+        var sb = new StringBuilder();
+        sb.Append("{\n");
+        int i = 0;
+        foreach (var (k, v) in dict)
+        {
+            if (i > 0) sb.Append(",\n");
+            sb.Append("  ")
+              .Append(MinimalJsonPatcher.EncodeJsonString(k))
+              .Append(": ")
+              .Append(MinimalJsonPatcher.EncodeJsonString(v));
+            i++;
+        }
+        if (i > 0) sb.Append('\n');
+        sb.Append("}\n");
+        return sb.ToString();
+    }
+
+    public string GetTableFilePath(string localeCode, TableDescriptor table) =>
+        ResolveLocaleTablePath(localeCode, table);
+
+    public Dictionary<string, string> ReadFlatDictSafe(string path)
+    {
+        try
+        {
+            return File.Exists(path) ? ReadFlatDict(path) : new Dictionary<string, string>(StringComparer.Ordinal);
+        }
+        catch
+        {
+            return new Dictionary<string, string>(StringComparer.Ordinal);
+        }
+    }
+
+    public static FileStateSnapshot? ComputeFileState(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path)) return null;
+        try
+        {
+            var full = Path.GetFullPath(path);
+            var mtime = File.GetLastWriteTimeUtc(full);
+            using var fs = new FileStream(full, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            var hash = Convert.ToHexString(SHA256.HashData(fs));
+            return new FileStateSnapshot(full, mtime, hash);
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private static bool IsPureNumericText(string value)

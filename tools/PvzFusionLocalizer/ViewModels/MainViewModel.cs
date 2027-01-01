@@ -308,6 +308,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         _zenFollowCaret = _settings.ZenFollowCaret;
         _zenEditorFont = _settings.ZenEditorFont is "Mono" or "Proportional" ? _settings.ZenEditorFont : "Mono";
         InitNameAuditSettings();
+        InitSyncAndAutoSave();
 
         _zenFieldLintDebounce = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
         _zenFieldLintDebounce.Tick += (_, _) =>
@@ -2129,17 +2130,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         FlushPendingLint();
         if (_repo == null || SelectedLocale == null || SelectedTable == null) return;
         if (IsZenMode && SelectedTable.ModifiedCount == 0) return;
-        if (!_tableCache.TryGetValue(SelectedTable.Id, out var allEntries)) return;
-        _repo.SaveTable(SelectedLocale.Code, SelectedTable, allEntries);
-        RecalculateTableStats(SelectedTable, allEntries);
-        RecalculateOverallStats();
-        TablesView.Refresh();
-        OnPropertyChanged(nameof(HasCurrentTableUnsaved));
-        OnPropertyChanged(nameof(CurrentTableUnsavedCount));
-        OnPropertyChanged(nameof(ZenTableProgressRatio));
-        OnPropertyChanged(nameof(ZenTableProgressLabel));
-        OnPropertyChanged(nameof(ZenTableProgressPercentText));
-        StatusMessage = $"Saved {SelectedTable.RelativePath} ({SelectedLocale.Code})";
+        SaveTableWithConflictCheck(SelectedTable, isAutoSave: false);
     }
 
     public void SaveAllModifiedTables()
@@ -2147,20 +2138,18 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         FlushPendingLint();
         if (_repo == null || SelectedLocale == null) return;
         int savedCount = 0;
-        foreach (var table in Tables)
+        foreach (var table in Tables.ToList())
         {
-            if (table.ModifiedCount > 0 && _tableCache.TryGetValue(table.Id, out var cachedEntries))
+            if (table.ModifiedCount > 0)
             {
-                _repo.SaveTable(SelectedLocale.Code, table, cachedEntries);
-                RecalculateTableStats(table, cachedEntries);
+                SaveTableWithConflictCheck(table, isAutoSave: false);
                 savedCount++;
             }
         }
-        RecalculateOverallStats();
-        TablesView.Refresh();
-        StatusMessage = savedCount > 0
-            ? $"Saved {TextFormatHelper.Plural(savedCount, "modified table")} for '{SelectedLocale.Code}'."
-            : "All tables are already saved.";
+        if (savedCount == 0)
+        {
+            StatusMessage = "All tables are already saved.";
+        }
     }
 
     public void OpenTableInEditor(TableDescriptor table, bool filterUntranslated = false, bool filterWarnings = false, string? selectKey = null)
@@ -2904,6 +2893,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             _totalUnsavedCount += modified;
 
             _tableCache[table.Id] = loaded;
+            RecordTableFileState(table);
             Tables.Add(table);
             GlobalSearchTableOptions.Add(new SearchTableOption(table.ShortName, table));
         }
@@ -2917,6 +2907,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
 
         BuildGlossaryFromCache();
+        StartLocaleFileWatcher();
         OnLocaleLoadedForAudit();
 
         var texList = _repo.ListTextureItems(SelectedLocale.Code);
@@ -3461,6 +3452,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 RefreshLintSpans();
                 UpdateTermHintsLiveState(entry.TargetText);
             }
+
+            NotifyEntryEditedForSync(entry, table);
 
             // Debounced lint validation (~150 ms)
             if (_pendingLintTarget is { } prev && !ReferenceEquals(prev.Entry, entry))
@@ -4255,6 +4248,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         _settings.PythonExecutablePath = _pythonExecutablePath;
         _settings.NameAuditIncludeLowConfidence = _nameAuditIncludeLowConfidence;
         _settings.NameAuditLastLocale = _nameAuditLastLocale;
+        _settings.AutoSaveEnabled = _autoSaveEnabled;
         SettingsService.Save(_settings);
     }
 

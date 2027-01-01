@@ -107,6 +107,24 @@ public partial class MainWindow : Window
         };
 
         RestoreLayoutMetrics();
+
+        vm.PromptDiskConflict = (tablePath, conflicts) =>
+        {
+            var dlg = new DiskConflictDialog(tablePath, conflicts, !vm.IsLightTheme) { Owner = this };
+            SetModalScrim(true);
+            try
+            {
+                return dlg.ShowDialog() == true;
+            }
+            finally
+            {
+                SetModalScrim(false);
+            }
+        };
+
+        Activated += (_, _) => Vm.CheckAllTablesForExternalChanges();
+        Deactivated += (_, _) => Vm.FlushAutoSave();
+        Closing += (_, _) => Vm.FlushAutoSave();
     }
 
     private void RestoreLayoutMetrics()

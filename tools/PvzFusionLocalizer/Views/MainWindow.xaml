@@ -74,6 +74,50 @@
 
                     <Border Width="1" Height="20" Background="{DynamicResource BorderStrongBrush}" Margin="0,0,10,0"/>
 
+                    <!-- Subtle Sync / Auto-Save Status Chip -->
+                    <Border CornerRadius="{DynamicResource RadiusSm}" Padding="8,4" Margin="0,0,8,0" VerticalAlignment="Center"
+                            ToolTip="{Binding SyncStatusTooltip}">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="{DynamicResource ElevatedBgBrush}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                                <Setter Property="BorderThickness" Value="1"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsSyncUnsaved}" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}"/>
+                                        <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsSyncReloaded}" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource InfoSoftBrush}"/>
+                                        <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsSyncConflict}" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}"/>
+                                        <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="{Binding SyncStatusLabel}" FontSize="11" FontWeight="SemiBold">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsSyncUnsaved}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsSyncReloaded}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsSyncConflict}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Border>
+
                     <Button Width="34" Height="32" Padding="0" Click="OnSaveClick" Margin="0,0,6,0" ToolTip="Save active table (Ctrl+S)">
                         <Path Data="M 3,2 H 12 L 14,4 V 14 H 2 V 2 Z M 5,2 V 6 H 11 V 2 M 5,14 V 9 H 11 V 14"
                               Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -1542,6 +1586,48 @@
                                         <Button Content="Next ▶" Style="{StaticResource SecondaryButton}" Click="OnNextEntryClick" IsEnabled="{Binding CanZenNavigateNext}" Margin="0,0,8,0" ToolTip="Next Entry (Alt+Right)"/>
                                         <Button Content="Next Untranslated" Style="{StaticResource SecondaryButton}" Click="OnNextUntranslatedClick" IsEnabled="{Binding CanZenNavigateNextUntranslated}" Margin="0,0,4,0" ToolTip="Next Untranslated (F3)"/>
                                         <Button Content="Next Warning" Style="{StaticResource SecondaryButton}" Click="OnNextWarningClick" IsEnabled="{Binding CanZenNavigateNextWarning}" Margin="0,0,8,0" ToolTip="Next Warning (Alt+W)"/>
+                                        <Border CornerRadius="{DynamicResource RadiusSm}" Padding="7,3" Margin="0,0,6,0" VerticalAlignment="Center"
+                                                ToolTip="{Binding SyncStatusTooltip}">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="{DynamicResource ElevatedBgBrush}"/>
+                                                    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                                                    <Setter Property="BorderThickness" Value="1"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsSyncUnsaved}" Value="True">
+                                                            <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}"/>
+                                                            <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsSyncReloaded}" Value="True">
+                                                            <Setter Property="Background" Value="{DynamicResource InfoSoftBrush}"/>
+                                                            <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsSyncConflict}" Value="True">
+                                                            <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}"/>
+                                                            <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding SyncStatusLabel}" FontSize="10.5" FontWeight="SemiBold">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsSyncUnsaved}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsSyncReloaded}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsSyncConflict}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Border>
                                         <Button Content="Revert Entry"
                                                 Style="{StaticResource SoftDangerButton}"
                                                 Click="OnRevertEntryClick"
@@ -3429,7 +3515,8 @@
                                         </StackPanel>
                                         <StackPanel Grid.Column="2">
                                             <CheckBox Content="Tag autocomplete on '&lt;' &amp; auto-close" IsChecked="{Binding EnableTagAutocomplete}" Margin="0,0,0,9"/>
-                                            <CheckBox Content="Show Entry Inspector" IsChecked="{Binding ShowEntryInspector}" Margin="0,0,0,9"/>
+                                            <CheckBox Content="Auto-save changes (~1s debounce, on blur &amp; close)" IsChecked="{Binding AutoSaveEnabled}" Margin="0,0,0,9"/>
+                                    <CheckBox Content="Show Entry Inspector" IsChecked="{Binding ShowEntryInspector}" Margin="0,0,0,9"/>
                                             <CheckBox Content="Show Rich-Text / Card Preview pane" IsChecked="{Binding ShowInspectorPreview}" Margin="0,0,0,9"/>
                                         </StackPanel>
                                     </Grid>
