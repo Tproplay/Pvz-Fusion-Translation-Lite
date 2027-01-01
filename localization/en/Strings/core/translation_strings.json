@@ -10214,5 +10214,10 @@
   "砸击与索敌半径": "Slam & Target Radius",
   "砸击半径 {0:0.##}": "Slam Radius {0:0.##}",
   "攻击": "ATK",
-  "暴击 ": "CRIT "
+  "暴击 ": "CRIT ",
+  "{0} · {1}转": "{0} · Rebirth {1}",
+  "连续发射樱桃，范围爆炸": "Continuously fires cherries with splash damage",
+  "单发已含 {0}% 增伤 · 每轮 3 发": "Each shot includes +{0}% DMG · 3 shots/volley",
+  "{0}（+{1:0.###}）": "{0} (+{1:0.###})",
+  "{0:0.##} / {1:0.##} 格": "{0:0.##} / {1:0.##} tiles"
 }
