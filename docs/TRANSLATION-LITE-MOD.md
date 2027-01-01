@@ -34,9 +34,12 @@ Static translation patches (`global-metadata.dat` / `data.unity3d`) cover almost
    ```
 
 ### MelonLoader (IL2CPP)
-*(Dual-loader source is included; build from source with `-c MelonLoader -p:MelonLoaderDir="<path>\MelonLoader\net6"`.)*
-
-Place `TranslationLite.MelonLoader.dll` in `<Game Folder>/Mods/`.
+1. Download `TranslationLite.MelonLoader.dll` from the GitHub Release.
+2. Place it in:
+   ```text
+   <Game Folder>/Mods/TranslationLite.MelonLoader.dll
+   ```
+3. Launch the game. Check the MelonLoader console/log for the same initialization lines above.
 
 > **Note:** On unpatched/vanilla games without the embedded `TranslationLiteRuntimeText` asset, the mod logs a single warning and stays inert — it will never crash the game.
 

@@ -18,7 +18,7 @@ public static class TextHooks
 
     public static void Install()
     {
-        var harmony = new Harmony(ModInfo.HarmonyId);
+        var harmony = new HarmonyLib.Harmony(ModInfo.HarmonyId);
         int patchedCount = 0;
 
         var prefix = new HarmonyMethod(typeof(TextHooks), nameof(StringArg0Prefix));
@@ -50,7 +50,7 @@ public static class TextHooks
         Main.LogInfo($"Installed {patchedCount} runtime text hook(s).");
     }
 
-    private static int TryPatch(Harmony harmony, MethodBase? target, HarmonyMethod prefix)
+    private static int TryPatch(HarmonyLib.Harmony harmony, MethodBase? target, HarmonyMethod prefix)
     {
         if (target is null)
             return 0;
