@@ -13,6 +13,8 @@ public static class AssetLoader
     private static bool _reflectionInitialized;
     private static MethodInfo? _resourcesLoadMethod;
     private static PropertyInfo? _textAssetTextProp;
+    private static PropertyInfo? _il2CppPointerProp;
+    private static ConstructorInfo? _textAssetPtrCtor;
     private static object? _textAssetIl2CppType;
     private static bool _missingAssetWarned;
     private static long _lastDevCheckTickMs;
@@ -113,7 +115,16 @@ public static class AssetLoader
                 return false;
             }
 
-            json = _textAssetTextProp.GetValue(asset) as string;
+            var typedAsset = asset;
+            if (_textAssetPtrCtor is not null && _il2CppPointerProp is not null && !asset.GetType().IsAssignableTo(_textAssetTextProp.DeclaringType))
+            {
+                var ptr = _il2CppPointerProp.GetValue(asset);
+                if (ptr is not IntPtr nativePtr || nativePtr == IntPtr.Zero)
+                    return false;
+                typedAsset = _textAssetPtrCtor.Invoke(new object[] { nativePtr });
+            }
+
+            json = _textAssetTextProp.GetValue(typedAsset) as string;
             return !string.IsNullOrWhiteSpace(json);
         }
         catch (Exception ex)
@@ -146,6 +157,9 @@ public static class AssetLoader
             var fromMethod = il2CppTypeHelper?.GetMethod("From", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(Type) }, null);
             _textAssetIl2CppType = fromMethod?.Invoke(null, new object[] { textAssetType });
             _textAssetTextProp = AccessTools.Property(textAssetType, "text");
+            _textAssetPtrCtor = textAssetType.GetConstructor(new[] { typeof(IntPtr) });
+            var il2CppObjBaseType = AccessTools.TypeByName("Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase");
+            _il2CppPointerProp = il2CppObjBaseType is not null ? AccessTools.Property(il2CppObjBaseType, "Pointer") : null;
             _resourcesLoadMethod = resourcesType.GetMethod(
                 "Load",
                 BindingFlags.Public | BindingFlags.Static,
