@@ -9918,8 +9918,8 @@
     },
     {
       "seedType": 1521,
-      "name": "Triple Umbrella",
-      "introduce": "<align=left><size=36><color=black>Though she's an Umbrella Leaf, Triple Umbrella is quite a loner. All the noise on the lawn—from allies and zombies alike—has long gotten on her nerves. She just wants a quiet moment alone to break her old Whack-a-Zombie record to the rhythm of the Leek Spin song.</color>",
+      "name": "Whack-a-brella",
+      "introduce": "<align=left><size=36><color=black>Though she's an Umbrella Leaf, Whack-a-brella is quite a loner. All the noise on the lawn—from allies and zombies alike—has long gotten on her nerves. She just wants a quiet moment alone to break her old Whack-a-Zombie record to the rhythm of the Leek Spin song.</color>",
       "info": "<size=36>Wildly attacks surrounding zombies and plants.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Umbrella Leaf + Threepeater</color>\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>600</color>\n<color=black>Special: </color><color=#8B0000>When a zombie is within 0.5 tiles ahead, attacks 1 random tile in a 3×3 area every 0.2s, damaging all zombies and other plants on that tile (60 damage to plants).</color>",
       "cost": "",
       "source": {
@@ -9957,7 +9957,7 @@
     },
     {
       "seedType": 1524,
-      "name": "Triple Cactus",
+      "name": "Cacthree",
       "introduce": "<align=left><size=36><color=black>He never intended for the arms that had already grown into heads to keep growing more arms, but he lost the vote 1 to 2 against his other two heads.</color>",
       "info": "<size=36>Fires volleys of spikes down three lanes in a growing rhythm.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Threepeater</color>\n<color=black>Damage: </color><color=#8B0000>20×3×(1~3)/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles hit both air and ground. After each volley, fires +1 extra projectile per lane on the next attack; cycles 1 → 2 → 3 volleys per lane.</color>",
       "cost": "",
@@ -9970,8 +9970,8 @@
     },
     {
       "seedType": 1525,
-      "name": "Sun Cactus",
-      "introduce": "<align=left><size=36><color=black>Ever since Sun Cactus arrived in the garden, the plants on the lawn often see two suns rising in the sky at once: one is the real sun, and the other is the glowing sun sitting atop Sun Cactus's head.</color>",
+      "name": "Heliocactus",
+      "introduce": "<align=left><size=36><color=black>Ever since Heliocactus arrived in the garden, the plants on the lawn often see two suns rising in the sky at once: one is the real sun, and the other is the glowing sun sitting atop Heliocactus's head.</color>",
       "info": "<size=36>Fires spikes that lodge into zombies, increasing damage taken and dropping Sun.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Sunflower</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Each zombie is impaled the first time it is hit. While impaled, it takes +10% damage and drops 5 Sun per 20 damage taken (10 for flying zombies). Detaches after dropping 25 total Sun.</color>",
       "cost": "",
       "source": {
@@ -9983,8 +9983,8 @@
     },
     {
       "seedType": 1526,
-      "name": "Tangle Cactus",
-      "introduce": "<align=left><size=36><color=black>An accomplished collector, Tangle Cactus keeps an aquarium showroom filled with models of all kinds of zombie aircraft. Each model is recreated in astonishing detail—get close enough, and you can even hear the tiny zombies yelling inside.</color>",
+      "name": "Barbed Kelp",
+      "introduce": "<align=left><size=36><color=black>An accomplished collector, Barbed Kelp keeps an aquarium showroom filled with models of all kinds of zombie aircraft. Each model is recreated in astonishing detail—get close enough, and you can even hear the tiny zombies yelling inside.</color>",
       "info": "<size=36>Periodically drags airborne enemies underwater; the splash damages nearby zombies.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Tangle Kelp [Base] + Cactus</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Tangle Kelp's traits.\n<color=black>•</color> Can drown flying zombies in its lane; on splashdown, deals damage equal to the drowned zombie's toughness to zombies in a 1×3 area (10s cooldown).</color>",
       "cost": "",
       "source": {
@@ -9996,8 +9996,8 @@
     },
     {
       "seedType": 1527,
-      "name": "Cherry Cactus",
-      "introduce": "<align=left><size=36><color=black>\"Fighting zombies takes more than firepower—you have to know how to use strategy,\" Cherry Cactus always teaches the garden's plants. Whenever he brings it up, he never fails to mention the time he used cherries to turn ground zombies and airborne blimps against each other.</color>",
+      "name": "Bomberthorn",
+      "introduce": "<align=left><size=36><color=black>\"Fighting zombies takes more than firepower—you have to know how to use strategy,\" Bomberthorn always teaches the garden's plants. Whenever he brings it up, he never fails to mention the time he used cherries to turn ground zombies and airborne blimps against each other.</color>",
       "info": "<size=36>Attaches half-baked cherries to airborne enemies, turning them into bombers.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Cherry Bomb</color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Triggers a mini cherry explosion when hitting ground zombies.\n<color=black>•</color> Against airborne targets, attaches a half-baked cherry before dealing damage, causing the target to drop an explosive cherry to the ground every 1.5s; pierces targets that already have one attached. Both attachment and dropped cherry deal 80 damage (2× Attack).</color>",
       "cost": "",
       "source": {
@@ -10009,7 +10009,7 @@
     },
     {
       "seedType": 1528,
-      "name": "Flame Cactus",
+      "name": "Scorchthorn",
       "introduce": "<align=left><size=36><color=black>Everyone knows spiciness is actually a sensation of pain. In other words, when a pepper burns your tongue, it's really biting you back. Maybe the jalapeno that turned Cactus into this actually shares an origin with a certain mysterious spider...</color>",
       "info": "<size=36>Ignites dying zombies, launching them backward and leaving flames that scorch zombies along the way.\n\n<color=black>Fusion Recipe: </color><color=#4B0082>Cactus + Jalapeno</color>\n<color=black>Damage: </color><color=#4B0082>80 / 1.5s</color>\n<color=black>Traits: </color><color=#4B0082>Projectiles apply Enflamed. If applied to a zombie below its critical HP threshold, blasts it backward off the right side of the lawn at ~6 tiles/s, leaving a 1s flame trail that deals 10 damage every 0.02s to zombies touching it.</color>",
       "cost": "",
@@ -10022,8 +10022,8 @@
     },
     {
       "seedType": 1529,
-      "name": "Garlic Cactus",
-      "introduce": "<align=left><size=36><color=black>Garlic Cactus wears whatever hotpot seasoning he ate on his sleeve. Since he only ever adds minced garlic to his hotpot, he ended up looking like this. If his skin ever turns green, feel sorry for him—that means he accidentally ate a big bite of cilantro.</color>",
+      "name": "Venomclove",
+      "introduce": "<align=left><size=36><color=black>Venomclove wears whatever hotpot seasoning he ate on his sleeve. Since he only ever adds minced garlic to his hotpot, he ended up looking like this. If his skin ever turns green, feel sorry for him—that means he accidentally ate a big bite of cilantro.</color>",
       "info": "<size=36>Spikes pierce poisoned zombies and rapidly poison airborne enemies.\n\n<color=black>Fusion Recipe: </color><color=#4B0082>Cactus + Garlic</color>\n<color=black>Damage: </color><color=#4B0082>40 / 1.5s</color>\n<color=black>Traits: </color><color=#4B0082>Projectiles pierce Poisoned zombies. On hit, deals +20 × Garlic stacks bonus damage, then applies 1 Garlic stack (3 stacks against airborne zombies).</color>",
       "cost": "",
       "source": {
@@ -10035,8 +10035,8 @@
     },
     {
       "seedType": 1530,
-      "name": "Hypno Cactus",
-      "introduce": "<align=left><size=36><color=black>\"We don't care about your past—only your future.\" That's what Hypno Cactus wrote in his recruitment ads for hypnotized zombies. The only believable part is that those ads really did land him a blimp pilot, though that pilot doesn't always show up to work on time.</color>",
+      "name": "Mesmerthorn",
+      "introduce": "<align=left><size=36><color=black>\"We don't care about your past—only your future.\" That's what Mesmerthorn wrote in his recruitment ads for hypnotized zombies. The only believable part is that those ads really did land him a blimp pilot, though that pilot doesn't always show up to work on time.</color>",
       "info": "<size=36>Hypnotizes airborne zombies and can even recruit a blimp!\n\n<color=black>Fusion Recipe: </color><color=#4B0082>Cactus + Hypno-shroom</color>\n<color=black>Damage: </color><color=#4B0082>20 / 1.5s</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>1.</color> Prioritizes airborne zombies. Projectiles have a 10% chance to hypnotize flying zombies.\n<color=black>2.</color> Once every 15s, projectiles can hypnotize zombies below 25% HP (no HP limit against airborne zombies).\n<color=black>3.</color> When bitten, hypnotizes the attacker and reverts to a Cactus.\n<color=black>4.</color> Upon a successful hypnotism, has a 30% chance to summon a hypnotized Zomppelin on this tile.</color>",
       "cost": "",
       "source": {
@@ -10048,8 +10048,8 @@
     },
     {
       "seedType": 1531,
-      "name": "Cabbage Cactus",
-      "introduce": "<align=left><size=36><color=black>\"Getting a cabbage to ricochet that many times in midair is no easy feat,\" says Cabbage Cactus. \"Wind direction, altitude, parabola, and most importantly the landing spot—it's a very refined art.\"</color>",
+      "name": "Cabbricochet",
+      "introduce": "<align=left><size=36><color=black>\"Getting a cabbage to ricochet that many times in midair is no easy feat,\" says Cabbricochet. \"Wind direction, altitude, parabola, and most importantly the landing spot—it's a very refined art.\"</color>",
       "info": "<size=36>Lobs cabbages that ricochet between airborne zombies for multiple hits.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Cabbage-pult</color>\n<color=black>Damage: </color><color=#8B0000>40+40×2/3s</color>\n<color=black>Special: </color><color=#8B0000>Lobbed cabbages<sup>[1]</sup> prioritize airborne targets and bounce to the nearest flying zombie up to 10 times.\n[1]: Cannot be caught by Umbrella Kale or Midas Umbrella.</color>",
       "cost": "",
       "source": {
@@ -10061,8 +10061,8 @@
     },
     {
       "seedType": 1532,
-      "name": "Melon Cactus",
-      "introduce": "<align=left><size=36><color=black>Melon Cactus grows the sweetest melons in the entire Melon family, earning him the role of the plants' summer melon supplier. On top of running his desert business, he also took a night shift out in the snowfields. Asked the secret to his success, he gladly shares: \"Big day-night temperature swings mean more net sugar buildup—that's why the melons are sweeter.\"</color>",
+      "name": "Prickly Kabob",
+      "introduce": "<align=left><size=36><color=black>Prickly Kabob grows the sweetest melons in the entire Melon family, earning him the role of the plants' summer melon supplier. On top of running his desert business, he also took a night shift out in the snowfields. Asked the secret to his success, he gladly shares: \"Big day-night temperature swings mean more net sugar buildup—that's why the melons are sweeter.\"</color>",
       "info": "<size=36>Lobs melons that pierce straight through airborne zombies, causing repeated splashes.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Cactus + Melon-pult</color>\n<color=black>Damage: </color><color=#8B0000>40+80×2/3s</color>\n<color=black>Special: </color><color=#8B0000>Lobbed melons<sup>[1]</sup> prioritize airborne targets, infinitely pierce airborne zombies while dealing splash damage (can hit ground), and hit ground zombies as they fall.\n[1]: Cannot be caught by Umbrella Kale or Midas Umbrella.</color>",
       "cost": "",
       "source": {
@@ -10074,8 +10074,8 @@
     },
     {
       "seedType": 1533,
-      "name": "Tangle Sea-shroom",
-      "introduce": "<align=left><size=36><color=black>People often poke fun at Tangle Sea-shroom's peculiar head—some say he looks like a cupcake, others compare him to some kind of fertilizer. Though the jokes irritate and anger him, he never snaps at anyone; instead, he vents his frustration by drowning zombies.</color>",
+      "name": "Undertow-shroom",
+      "introduce": "<align=left><size=36><color=black>People often poke fun at Undertow-shroom's peculiar head—some say he looks like a cupcake, others compare him to some kind of fertilizer. Though the jokes irritate and anger him, he never snaps at anyone; instead, he vents his frustration by drowning zombies.</color>",
       "info": "<size=36>Aquatic mushroom that shoots tangling spores and drowns zombies.\n\n<color=black>Fusion Recipe: </color><color=#4B0082>Tangle Kelp + Sea-shroom</color>\n<color=black>Attributes: </color><color=#4B0082>Low, Aquatic</color>\n<color=black>Traits: </color><color=#4B0082>\n<color=black>1.</color> 2-tile range. Expands to full lane after 60s.\n<color=black>2.</color> Fires kelp projectiles that apply 1 Kelp stack to aquatic zombies.\n<color=black>3.</color> First projectile has unlimited range and drowns the hit zombie.</color>",
       "cost": "",
       "source": {
@@ -10087,9 +10087,9 @@
     },
     {
       "seedType": 5011,
-      "name": "Ultimate Gold Melon Cannoneer",
-      "introduce": "<align=left><size=36><color=black>Because of their overwhelming power, Ultimate Gold Melon Cannoneer's satellite melons were once hailed by scientists as an undiscovered piece of high tech, earning him generous research grants from across the garden. To this day, the mastermind behind it all still has no idea why hurling melons into the sky with all his might keeps getting him grant money.</color>",
-      "info": "<size=36>Spends wealth to charge an orbital satellite, raining golden fortune onto a targeted spot.\n\n<color=black>Fusion Recipe: </color><color=#4B0082>Golden Melon + Melon-pult</color>\n<color=black>Damage: </color><color=#4B0082>300 × 3 / 2.25s</color>\n<color=black>Ultimate: </color><color=#4B0082>Costs 4,000 Coins (10s CD). If planted on a golden carrier plant, pays the cost for all linked Ultimate Gold Melon Cannoneers; each extra paid increases Ultimate damage by +40%.</color>\n<color=black>Ultimate Effect: </color><color=#4B0082>Summons the Satellite and fires a volley of golden melons at it, increasing its damage by the volley's total damage for 15s (each volley calculated independently).</color>\n<color=black>Overload Barrage: </color><color=#4B0082>While Ultimate is on CD and you have 4,000 Coins, spend 50% of current Coins to boost Satellite damage by 20% of the Coins spent for 6s (refreshes/overwrites on recast).</color>\n<color=black>Satellite: </color><color=#4B0082>Attacks for a period after receiving golden melons. Drops 1 golden melon every 0.25s onto the beacon (1.5-tile splash radius, hits airborne and underground zombies). Beacon follows the mouse; click to place or pick up.</color>\n<color=black>Modifier 2 (Golden Bombardment): </color><color=#4B0082>For 15s after Overload Barrage, Satellite melon splash radius expands to 2.5 tiles, and all Ultimate Gold Melon Cannoneers cast their Ultimate every 3s at double Coin cost.</color>",
+      "name": "Orbital Melonanza",
+      "introduce": "<align=left><size=36><color=black>Because of their overwhelming power, Orbital Melonanza's satellite melons were once hailed by scientists as an undiscovered piece of high tech, earning him generous research grants from across the garden. To this day, the mastermind behind it all still has no idea why hurling melons into the sky with all his might keeps getting him grant money.</color>",
+      "info": "<size=36>Spends wealth to charge an orbital satellite, raining golden fortune onto a targeted spot.\n\n<color=black>Fusion Recipe: </color><color=#4B0082>Golden Melon + Melon-pult</color>\n<color=black>Damage: </color><color=#4B0082>300 × 3 / 2.25s</color>\n<color=black>Ultimate: </color><color=#4B0082>Costs 4,000 Coins (10s CD). If planted on a golden carrier plant, pays the cost for all linked Orbital Melonanzas; each extra paid increases Ultimate damage by +40%.</color>\n<color=black>Ultimate Effect: </color><color=#4B0082>Summons the Satellite and fires a volley of golden melons at it, increasing its damage by the volley's total damage for 15s (each volley calculated independently).</color>\n<color=black>Overload Barrage: </color><color=#4B0082>While Ultimate is on CD and you have 4,000 Coins, spend 50% of current Coins to boost Satellite damage by 20% of the Coins spent for 6s (refreshes/overwrites on recast).</color>\n<color=black>Satellite: </color><color=#4B0082>Attacks for a period after receiving golden melons. Drops 1 golden melon every 0.25s onto the beacon (1.5-tile splash radius, hits airborne and underground zombies). Beacon follows the mouse; click to place or pick up.</color>\n<color=black>Modifier 2 (Golden Bombardment): </color><color=#4B0082>For 15s after Overload Barrage, Satellite melon splash radius expands to 2.5 tiles, and all Orbital Melonanzas cast their Ultimate every 3s at double Coin cost.</color>",
       "cost": "",
       "source": {
         "name": "究极金西瓜炮手",
@@ -10100,8 +10100,8 @@
     },
     {
       "seedType": 1534,
-      "name": "Scaredy Cactus",
-      "introduce": "<align=left><size=36><color=black>Many Scaredy-shrooms admire Scaredy Cactus for never ducking down in fear of zombies—truth is, he's even more cowardly than all of them. The only reason he doesn't duck any lower is that normal Scaredy-shrooms' standing height is already the lowest he can shrink to.</color>",
+      "name": "Bristle-shroom",
+      "introduce": "<align=left><size=36><color=black>Many Scaredy-shrooms admire Bristle-shroom for never ducking down in fear of zombies—truth is, he's even more cowardly than all of them. The only reason he doesn't duck any lower is that normal Scaredy-shrooms' standing height is already the lowest he can shrink to.</color>",
       "info": "<size=36>Gains attack speed against ground foes, and gains damage plus knockback when afraid or targeting air.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Scaredy-shroom + Cactus</color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> On the ground, gains +5% attack speed per attack (max +150%).\n<color=black>•</color> When afraid or a flying zombie is ahead, enters Anti-Air Mode: gains an extra +5% damage per attack (up to 100 damage, 5× Attack). Bonus is halved upon exiting Anti-Air Mode.\n<color=black>•</color> After entering Anti-Air Mode, attacks can knock back zombies.</color>",
       "cost": "",
       "source": {
@@ -10113,7 +10113,7 @@
     },
     {
       "seedType": 1535,
-      "name": "Torch Cactus",
+      "name": "Matchstick Cactus",
       "introduce": "<align=left><size=36><color=black>Desert cacti evolved tough skin and water-storing stems to survive drought. This special cactus goes a step further, converting stored energy into fuel in extreme conditions—add a little tinder and it becomes a living torch. Just don't let it burn too long, or all you'll get is green dye.</color>",
       "info": "<size=36>Ignites spikes and turns peas into anti-air spikes.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Torchwood + Cactus</color>\n<color=black>Special: </color><color=#8B0000>Modifies passing projectiles:\n· Peas: Transformed into spikes hitting both ground and air.\n· Spikes<sup>[1]</sup>: Ignited, +30 damage, hitting both ground and air.\n[1]: Includes Cherry and Jalapeno spikes; cactus plants firing these no longer need to stretch tall.</color>",
       "cost": "",
@@ -10126,7 +10126,7 @@
     },
     {
       "seedType": 1536,
-      "name": "Lily Spikeweed",
+      "name": "Shorethorn",
       "introduce": "<align=left><size=36><color=black>Ever since it grew spikes for self-defense, no plant dared stand on this lily pad again. Lonely, it tried nudging its spikes to greet passing zombies, only to be ignored. It thought it would be alone forever—until it heard of a kindred spirit on land, and decided to visit someday.</color>",
       "info": "<size=36>A Spikeweed that cannot pop tires, dealing double damage near water.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Spikeweed [Base] + Lily Pad</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Traits: </color><color=#8B0000>Low-profile</color>\n<color=black>Special: </color><color=#8B0000>Cannot pop tires. Damage ×2 when a water tile or a wet Sea Pot is within a 3×3 area.</color>",
       "cost": "",
@@ -10139,8 +10139,8 @@
     },
     {
       "seedType": 1537,
-      "name": "Aqua Lily Spikeweed",
-      "introduce": "<align=left><size=36><color=black>As far as Aqua Lily Spikeweed is concerned, most zombies mean well—after all, none of them have ever attacked it. That's really only because its spikes are so soft that passing zombies mistake it for a massage mat.</color>",
+      "name": "Barbed Lily",
+      "introduce": "<align=left><size=36><color=black>As far as Barbed Lily is concerned, most zombies mean well—after all, none of them have ever attacked it. That's really only because its spikes are so soft that passing zombies mistake it for a massage mat.</color>",
       "info": "<size=36>An aquatic Spikeweed that cannot pop tires.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Lily Pad [Base] + Spikeweed</color>\n<color=black>Damage: </color><color=#8B0000>60/1s</color>\n<color=black>Traits: </color><color=#8B0000>Aquatic, Low-profile</color>\n<color=black>Special: </color><color=#8B0000>Cannot pop tires.</color>",
       "cost": "",
       "source": {
@@ -10152,8 +10152,8 @@
     },
     {
       "seedType": 1538,
-      "name": "Scaredy-squash",
-      "introduce": "<align=left><size=36><color=black>After training with Uncle Squash for a whole year, Scaredy-squash is still terrified of zombies—but now he knows how to send them screaming away: by slamming mini squashes straight onto their pinky toes.</color>",
+      "name": "Panicgourd",
+      "introduce": "<align=left><size=36><color=black>After training with Uncle Squash for a whole year, Panicgourd is still terrified of zombies—but now he knows how to send them screaming away: by slamming mini squashes straight onto their pinky toes.</color>",
       "info": "<size=36>Fires bouncing squashes, and spawns mini squashes to smash nearby zombies when afraid.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Scaredy-shroom + Squash</color>\n<color=black>Damage: </color><color=#8B0000>20/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Fires bouncing squash projectiles. When afraid, spawns a single-use mini squash every 1.5s to smash the nearest zombie for 225 damage.</color>",
       "cost": "",
       "source": {
@@ -10165,8 +10165,8 @@
     },
     {
       "seedType": 1539,
-      "name": "Cactus Chomper",
-      "introduce": "<align=left><size=36><color=black>\"Ground zombies taste way too earthy—I should grab one from the sky to cleanse my palate... wait, sky zombies are too soggy! Better eat another ground one to balance it out.\" Cactus Chomper enjoys this endless feast every day, all thanks to his daily stretching routine.</color>",
+      "name": "Skychomper",
+      "introduce": "<align=left><size=36><color=black>\"Ground zombies taste way too earthy—I should grab one from the sky to cleanse my palate... wait, sky zombies are too soggy! Better eat another ground one to balance it out.\" Skychomper enjoys this endless feast every day, all thanks to his daily stretching routine.</color>",
       "info": "<size=36>Has two stomachs for digesting zombies: one for the sky, and one for the ground.\n\n<color=#4A2900>Fusion Recipe: </color><color=#8B0000>Chomper + Cactus</color>\n<color=black>Damage: </color><color=#8B0000>Instant kill (devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=black>Special: </color><color=#8B0000>Can devour flying zombies without occupying its normal ground digestion timer.</color>",
       "cost": "",
       "source": {
