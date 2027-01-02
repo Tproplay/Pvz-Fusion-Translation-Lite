@@ -423,11 +423,24 @@ def patch_text_assets(
             data.save()
             stats["patched_assets"].append({"name": name, "talents_updated": updated})
 
-        elif name == "ParallelTimeOpening":
-            opening_path = strings_dir / "modes" / "parallel_universe_opening.txt"
-            if opening_path.is_file():
+        elif name in (
+            "ParallelTimeOpening",
+            "ParallelTimeDay2",
+            "ParallelTimeDay3",
+            "ParallelTimeDay4",
+            "ParallelTimeGlove",
+        ):
+            story_files = {
+                "ParallelTimeOpening": "parallel_universe_opening.txt",
+                "ParallelTimeDay2": "parallel_universe_day2.txt",
+                "ParallelTimeDay3": "parallel_universe_day3.txt",
+                "ParallelTimeDay4": "parallel_universe_day4.txt",
+                "ParallelTimeGlove": "parallel_universe_glove.txt",
+            }
+            story_path = strings_dir / "modes" / story_files[name]
+            if story_path.is_file():
                 data = obj.read()
-                data.m_Script = opening_path.read_text(encoding="utf-8")
+                data.m_Script = story_path.read_text(encoding="utf-8")
                 data.save()
                 stats["patched_assets"].append({"name": name, "chars_written": len(data.m_Script)})
 
