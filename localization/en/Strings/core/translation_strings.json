@@ -10285,5 +10285,6 @@
   "禁用动画": "Disable Animation",
   "允许动画": "Enable Animation",
   "启用动画": "Enable Animation",
-  "至少需要{0}金币": "Requires at least {0} Coins"
+  "至少需要{0}金币": "Requires at least {0} Coins",
+  "准备迎战   {0} 波": "Prepare for {0} Waves"
 }
