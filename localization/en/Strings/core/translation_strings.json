@@ -10278,5 +10278,7 @@
   "下一波额外出现2只铁路障僵尸": "Spawns 2 extra Iron Conehead Zombies next wave",
   "下一波额外出现3只铁路障僵尸": "Spawns 3 extra Iron Conehead Zombies next wave",
   "每补回1辆小推车，下一波额外出现2只旗帜黑橄榄僵尸": "For each lawnmower restored, spawns 2 extra Flag Giga Football Zombies next wave",
-  "菌脉相生：大喷菇类或忧郁菇类植物攻击时，使全场同种植物获得持续10秒的2%攻击力加成，可叠加": "Mycelial Synergy: When Fume-shroom or Gloom-shroom plants attack, all plants of the same type gain +2% ATK for 10s (stackable)."
+  "菌脉相生：大喷菇类或忧郁菇类植物攻击时，使全场同种植物获得持续10秒的2%攻击力加成，可叠加": "Mycelial Synergy: When Fume-shroom or Gloom-shroom plants attack, all plants of the same type gain +2% ATK for 10s (stackable).",
+  "寒冰菇闪屏 - Off": "Ice-shroom Flash - Off",
+  "至少需要{0}金币": "Requires at least {0} Coins"
 }
