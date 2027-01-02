@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 CJK_RE = re.compile(r"[\u3400-\u9fff]")
-NON_CJK_UI_SYMBOL_RE = re.compile(r"[\u2190-\u21ff\uff0b\uff0d]")
+NON_CJK_UI_SYMBOL_RE = re.compile(r"[\u2190-\u21ff\u3001\uff0b\uff0d]")
 CSHARP_FORMAT_FIELD_RE = re.compile(r"\{(\d+)(?:,[^}:]+)?(?::[^}]+)?\}")
 SIZE_TAG_RE = re.compile(r"</?size(?:=[^>]+)?>")
 NORMALIZE_PERCENT_SIZE_RE = re.compile(r"<size\s*=\s*(\d+%)>")

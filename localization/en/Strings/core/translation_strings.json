@@ -6875,7 +6875,7 @@
   "已完成": "Completed",
   "待挑战": "Pending",
   "待": "Pending",
-  "路线": "Route",
+  "路线": " Route",
   "机械": "Mechanical",
   "机械路线": "Mechanical Route",
   "Normal路线": "Normal Route",
@@ -9823,7 +9823,7 @@
   "胜利结算": "Victory Summary",
   "胜利，还是胜利": "Victory, Always Victory",
   "自动存档只在关卡结算时更新，手动保存会复制最近自动档": "Autosave updates only after stage clear; manual save copies the latest autosave",
-  "解锁": "Unlock",
+  "解锁": " unlock",
   "解锁 Q 万磁王，按键吸引鼠标附近的僵尸": "Unlock Q Magneto: press to pull zombies near cursor",
   "解锁 Z 小领袖狂暴": "Unlock Z Mini-Boss Frenzy",
   "解锁 · 以下为解锁后数值": "Unlock · Values below are post-unlock",
@@ -10286,5 +10286,6 @@
   "允许动画": "Enable Animation",
   "启用动画": "Enable Animation",
   "至少需要{0}金币": "Requires at least {0} Coins",
+  "、": ", ",
   "准备迎战   {0} 波": "Prepare for {0} Waves"
 }
